@@ -25,7 +25,7 @@
       },
       {
         "group": "Integrations",
-        "pages": ["integrations/overview", "integrations/hibob"]
+        "pages": ["integrations/overview", "integrations/hibob", "integrations/workable"]
       },
       {
         "group": "Access",
