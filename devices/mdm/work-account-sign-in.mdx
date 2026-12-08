@@ -1,0 +1,113 @@
+---
+title: "Work account sign-in"
+description: "People sign in to their device with their Okta, Microsoft Entra or Google Workspace account."
+---
+
+## What it is
+
+With **Work Account Sign-In**, people open their device with the same company account they use for email and apps, instead of a separate local password. The device account is made from the company account the first time the person signs in, and its password stays the same as the company password.
+
+Caspian supports three identity providers. Each uses a sign-in app on the device, which Caspian installs by itself on the same devices:
+
+| Identity provider | How it works on the device | App Caspian installs |
+| --- | --- | --- |
+| Okta | Apple's Platform Single Sign-On | Okta Verify |
+| Microsoft Entra | Apple's Platform Single Sign-On | Microsoft Company Portal |
+| Google Workspace | XCreds, an open-source sign-in window, because Google has no Platform Single Sign-On | XCreds |
+
+A workspace uses one identity provider for device sign-in at a time. A device can take only one sign-in setup, so choosing another provider later turns the previous one off.
+
+The section is on the **Zero-Touch Deployment & Onboarding** page of **Devices › MDM**. It needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
+
+## Why a company turns it on
+
+- IT never creates local accounts or hands out device passwords.
+- People remember one password. When they change it at the identity provider, the device password follows.
+- The accounts made this way are standard accounts, without admin rights. People ask for admin rights when they need them; see [Admin rights on request](/devices/mdm/admin-rights-on-request).
+- When someone leaves, the company account that opens the device is the one IT turns off anyway.
+
+## What the employee experiences
+
+### Okta and Microsoft Entra
+
+On a new device running macOS 26 or later, the person signs in with their company account during the first-start screens, and the device makes their account from it. Their name and account name come from the identity provider.
+
+On a device that is already set up, macOS shows a **Registration Required** notification once the setting reaches it. The person clicks it and signs in with their company account; from then on the device password and the company password are the same.
+
+At the login window, a colleague who has no account on the device yet can sign in with their company account, and the device makes an account for them. With Microsoft Entra, the Entra password also unlocks the disk at start-up on macOS 15 and later.
+
+### Google Workspace
+
+The device's login window shows Google's sign-in page instead of the usual one, and offers only accounts of the company's Google Workspace domain. The first time someone signs in, XCreds makes their account on the device; after that, the device password follows their Google password. The person can also type their Google address at the login window and the lock screen.
+
+## Set it up in Caspian
+
+The section has an **On** switch at the top and its settings under it. You can fill in the settings while the switch is off; the switch stays unavailable until everything it needs is in place, and its tooltip names what is still missing.
+
+<Steps>
+  <Step title="Choose the identity provider">
+    Under **Identity Provider**, choose **Okta**, **Microsoft Entra** or **Google Workspace**. When Caspian is not connected to that provider yet, a row appears with **Connect Okta**, **Connect Microsoft Entra** or **Connect Google Workspace**: click it and connect the provider, which Caspian also uses to read people and groups.
+  </Step>
+  <Step title="Set up the provider's app">
+    This step is only for Okta and Google Workspace. Caspian's connection to them only reads, so an admin of that provider creates the app there and copies its details into Caspian. Microsoft Entra needs nothing here.
+
+    <AccordionGroup>
+      <Accordion title="Okta: Set Up Okta App">
+        Click **Set Up Okta App**, then:
+
+        1. **Add the Okta App**: in the Okta Admin Console, open **Applications**, then **Browse App Catalog**, and add **Platform Single Sign-On for macOS**.
+        2. **Assign the App**: assign it to the people who sign in to company devices.
+        3. **Enter the App Details**: type the **Okta Address** (for example `https://acme.okta.com`) and the **Client ID** from the app's **Authentication** tab, then click **Save**.
+
+        The row then reads **Platform Single Sign-On**. Click it to change the details later.
+      </Accordion>
+      <Accordion title="Google Workspace: Set Up Google OAuth Client">
+        Click **Set Up Google OAuth Client**, then:
+
+        1. **Set Up Google Auth Platform**: in the Google Cloud console, open **Google Auth Platform**, then **Branding**, choose **Get Started** and set the **Audience** to **Internal**.
+        2. **Create the Client**: open **Clients**, choose **Create Client**, pick **Web Application** and add `https://twocanoes.com/xcreds-redirect` under **Authorized Redirect URIs**.
+        3. **Enter the Client Details**: type the **Google Workspace Domain** people sign in with, and the **Client ID** and **Client Secret** Google shows once the client is created, then click **Save**.
+
+        The row then shows the domain. Caspian keeps the client secret sealed and sends it only to devices. To change the details later, click the row; leave **Client Secret** empty to keep the saved one.
+      </Accordion>
+    </AccordionGroup>
+  </Step>
+  <Step title="Choose the devices">
+    Under **Devices**, keep **All Devices** or choose one or more device groups, for example to try it on IT's own devices first. **New Group…** and **Edit Groups…** in the same list make and change groups.
+  </Step>
+  <Step title="Turn it on">
+    Turn on **On**. Caspian sends the sign-in setting and its app to the chosen devices. Changing **Devices** while it is on applies right away; turning **On** off takes the setting off the devices again.
+  </Step>
+</Steps>
+
+## When someone leaves
+
+The device account is tied to the person's company account, so turning that account off at the identity provider is what stops their sign-in, the same step that closes their email and apps.
+
+To take the device back as well, use the offboarding in Caspian. For each device the leaver holds, it offers **Lock**, **Unassign** and **Erase**. By default it locks the device on the last day, with the PIN kept on the device's **Keys** tab, then unassigns it so it shows **Ready for Next Person**.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="The On switch is greyed out">
+    Hover over it: the tooltip names what is missing. It is one of these: Caspian MDM is not set up yet, no identity provider is chosen, the provider is not connected, the **Okta App** or **Google OAuth Client** is not set up, or no devices are chosen.
+  </Accordion>
+  <Accordion title="Do I have to install Okta Verify, Company Portal or XCreds myself?">
+    No. Caspian installs the provider's app on the same devices as the sign-in setting. An assignment of that app you made yourself stays as it is.
+  </Accordion>
+  <Accordion title="What happens to the existing account on a device?">
+    It stays. With Okta or Microsoft Entra, the person registers the existing account from the **Registration Required** notification, and its password then follows the company password. New accounts made at the login window come from the identity provider.
+  </Accordion>
+  <Accordion title="Can I use two identity providers on different devices?">
+    No. A device takes only one sign-in setup, so a workspace uses one identity provider for device sign-in. Saving the setup of another provider turns the previous one off on every device.
+  </Accordion>
+  <Accordion title="Do people get admin rights on the device?">
+    No. Accounts made from the company account are standard accounts. People ask for admin rights in the Caspian app; see [Admin rights on request](/devices/mdm/admin-rights-on-request).
+  </Accordion>
+  <Accordion title="Google sign-in offers the wrong accounts">
+    The sign-in window offers only accounts of the **Google Workspace Domain** you saved. Click the row under **Google OAuth Client** and check the domain.
+  </Accordion>
+  <Accordion title="Okta sign-in does not work on a device">
+    Check that the person is assigned to the **Platform Single Sign-On for macOS** app in Okta, and that the **Okta Address** and **Client ID** saved in Caspian match that app.
+  </Accordion>
+</AccordionGroup>

@@ -3,9 +3,12 @@
   "theme": "mint",
   "name": "Caspian",
   "colors": {
-    "primary": "#3785f0",
-    "light": "#6fe3d6",
-    "dark": "#006be0"
+    "primary": "#0A0A0A",
+    "light": "#FAFAFA",
+    "dark": "#292524"
+  },
+  "background": {
+    "color": { "light": "#FCFCFB", "dark": "#0A0A0A" }
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -33,7 +36,21 @@
       },
       {
         "group": "Devices",
-        "pages": ["devices/overview"]
+        "pages": [
+          "devices/overview",
+          {
+            "group": "MDM",
+            "pages": [
+              "devices/mdm/overview",
+              "devices/mdm/set-up-caspian-mdm",
+              "devices/mdm/move-devices",
+              "devices/mdm/work-account-sign-in",
+              "devices/mdm/admin-rights-on-request",
+              "devices/mdm/apps",
+              "devices/mdm/custom-settings"
+            ]
+          }
+        ]
       },
       {
         "group": "Spend",

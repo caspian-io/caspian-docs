@@ -1,0 +1,158 @@
+---
+title: "Admin Rights on Request"
+description: "Give people standard accounts on their Macs, keep a hidden IT admin account on every device, and let people ask for one hour of admin rights in the Caspian app."
+---
+
+*Updated 8 December 2026.*
+
+## What it is
+
+Admin Rights on Request is one setting in Caspian MDM that turns on three things together. People on new Macs get a standard account instead of an administrator account, so they cannot install risky software or switch off security settings by themselves. Caspian keeps its own hidden IT admin account on every company Mac it manages, with a password that only Caspian holds and changes on a schedule. And when someone really needs admin rights, they ask in the Caspian app, with a reason, and get them for one hour.
+
+The three parts are switched on and off as one, so they can never drift apart: there is never a hidden admin without admin on request, or standard accounts without a way to get rights back when the work needs it.
+
+This page is part of Caspian MDM. Start at the [MDM overview](/devices/mdm/overview) if Caspian MDM is not set up yet.
+
+<Note>
+Admin Rights on Request works on Macs managed by Caspian MDM. It needs Caspian MDM to be set up first; until then the switch stays off and its tooltip says so.
+</Note>
+
+## Why companies turn it on
+
+Most security frameworks expect that people do not work as local administrators every day. An administrator account can install anything, remove security tools and change system settings without anyone noticing. A standard account cannot, which closes off a large share of everyday risk.
+
+The usual objection is that people still need admin rights now and then, to install a printer driver or a developer tool. Admin on request answers that: the person asks in the Caspian app, IT approves (or Caspian approves automatically, if you choose that), and the rights end by themselves after an hour. The hidden IT admin account means IT always has a way into the device, for example to help someone who is locked out, without knowing a shared password.
+
+## What it changes
+
+### Standard accounts on new Macs
+
+When a new Mac goes through Apple's setup through Apple Business Manager while the setting is on, the account the person creates during setup is a standard account. When Caspian knows who the device belongs to, it fills in the person's full name and account name in setup and locks them, so the account matches the person's work identity.
+
+Standard accounts only come with a new setup. Caspian never takes admin rights away from people on a Mac that is already in use. If you want an existing Mac to have a standard account, set it up again through Apple Business Manager.
+
+### The hidden IT admin account
+
+Every company Mac that Caspian MDM manages gets a hidden local administrator account named `_caspianadmin`, with the full name **Caspian Admin**. It does not appear on the login window and nobody signs in to it for daily work. It exists so that IT has an account to act as when the person who uses the Mac is not available, for example to reset a password or approve a system prompt.
+
+- On a new Mac set up through Apple Business Manager, Apple's setup creates the account. Caspian generates a 24-character random password, stores it encrypted, and sends the Mac only a hash of it. If Caspian cannot store the password safely, it does not create the account at all, so there is never an admin account nobody can sign in to. In that case setup goes on as before and the person's own account is an administrator.
+- On a Mac that was already in use, the Caspian app on the device creates the account. It generates the password on the Mac and hands it to Caspian for encrypted storage before it creates the account. If that hand-over fails, it creates no account.
+
+The password is encrypted with your workspace's key and is never shown anywhere unless an IT admin asks to see it. Caspian changes it in two cases:
+
+- every 30 days;
+- one hour after anyone has viewed it, because a password a person has read is no longer one that only Caspian knows.
+
+A new password only replaces the old one once the Mac confirms the change. A Mac that is asleep or offline when the change is due is asked again later, and until then the previous password stays the one Caspian shows.
+
+### Temporary admin rights
+
+While the setting is on, a person who holds a company Mac can ask for admin rights on it in the Caspian app. Rights always last one hour. They are removed by the Mac itself at the deadline, even if the Mac is offline at that moment (it then removes them at the next start), and Caspian also sends the removal from its side as a second safeguard. A Mac that receives a grant after its hour has already passed gives no rights at all.
+
+Caspian never changes the hidden IT admin account or the system's root account through a request. If the person was already an administrator before asking, Caspian leaves their account as it was and the request shows that they are already an administrator.
+
+## What the employee experiences
+
+On a new Mac, the person sets up the device as usual. Their account is a standard account, with their name already filled in when Caspian knows who they are. They do not see the hidden IT admin account.
+
+When they need admin rights:
+
+<Steps>
+  <Step title="Open the request">
+    In the Caspian app, the person opens **Devices**, where their Mac shows an **Admin Rights** row, and clicks **Request Admin Rights**. On a Mac, the Caspian menu bar icon also has **Request Admin Rights…**, which opens the same place.
+  </Step>
+  <Step title="Give a reason">
+    The dialog **Request Admin Rights for** the device explains whether IT approves each request first or rights start right away, and that they end by themselves after one hour. The person types a **Reason** and clicks **Request**.
+  </Step>
+  <Step title="Wait for approval, if needed">
+    When IT approves each request, the row reads **Waiting for IT approval**. Once approved, it reads **Waiting for the device** until the Mac picks up the change.
+  </Step>
+  <Step title="Work as an administrator">
+    The Mac shows a notification that admin rights are on until a given time, and the row reads **Admin until** that time. After the hour, the Mac takes the rights away and shows a notification that admin rights on this device ended.
+  </Step>
+</Steps>
+
+A Mac can have only one open request or grant at a time. A personal Mac, or a Mac without the Caspian app, cannot receive admin rights.
+
+## What IT does in Caspian
+
+### Turn it on
+
+<Steps>
+  <Step title="Open the MDM settings">
+    In Caspian, go to **Devices** and open **MDM**. In the left column, choose **Zero-Touch Deployment & Onboarding**.
+  </Step>
+  <Step title="Switch it on">
+    Under **Admin Rights on Request**, turn on the **On** switch: "A hidden IT admin on each device, standard accounts at setup, and admin rights on request." The change saves at once.
+
+    If Apple Business Manager is not connected yet, Caspian saves the setting and says that new devices get it once the server token is uploaded.
+  </Step>
+  <Step title="Choose how requests are approved">
+    In the **Temporary Admin Rights** row, choose one of:
+
+    - **IT Approves Each Request**: every request waits for an IT admin. This is the default.
+    - **Approved Automatically**: rights start as soon as the person asks. Every request is still recorded with its reason.
+  </Step>
+</Steps>
+
+### Approve or deny a request
+
+When IT approves each request, a new request appears for your Owners and Admins in **Requests** in the sidebar, and as a task titled **Approve admin rights for** the person **on** the device.
+
+<Steps>
+  <Step title="Open the request">
+    Open **Requests** and select the admin rights request. It shows the **Device**, how long the rights last (**For**), the person's **Reason** and when they asked.
+  </Step>
+  <Step title="Decide">
+    Under **Decision**, choose **Approve for** the person, or **Deny**. **What Happens** explains the result in one sentence, then click the button to confirm.
+  </Step>
+</Steps>
+
+You can also see every request, past and present, on the **Admin Rights** page under Devices, with its **Device**, **Reason**, **Status** and when it was **Requested**. Requests that are still waiting have **Approve** and **Deny** buttons there too.
+
+If the setting was switched off, or the person no longer holds the Mac, approving the request denies it instead, and Caspian tells you why.
+
+### See the hidden IT admin password
+
+<Steps>
+  <Step title="Open the device">
+    In **Devices**, open the Mac and choose **Show Password**: "Shows the password of the hidden IT account on the device."
+  </Step>
+  <Step title="Give a reason">
+    Type why you need it and click **Show Password**. If you have not signed in recently, the button reads **Sign In and Show** and Caspian asks you to sign in again first.
+  </Step>
+  <Step title="Use it">
+    Caspian shows the **Account** (`_caspianadmin`) and the **Password** once, each with a copy button, and the time at which Caspian will change the password.
+  </Step>
+</Steps>
+
+Only Owners and Admins can see the password. Caspian records who viewed it and why, and changes it one hour later.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Does turning this on take admin rights away from people today?">
+    No. Standard accounts only come with a new setup through Apple Business Manager. People on Macs that are already in use keep the account type they have. The hidden IT admin account and admin on request do apply to those Macs.
+  </Accordion>
+  <Accordion title="The switch is greyed out">
+    Admin Rights on Request needs Caspian MDM. Hover over the switch to see what is missing, then finish the setup on the **Caspian MDM** page of MDM.
+  </Accordion>
+  <Accordion title="A person does not see Request Admin Rights">
+    The button appears only while the setting is on, on a company Mac that has the Caspian app and that the person holds. It is hidden while the person already has a request waiting or rights that have not ended. A personal Mac never gets admin rights through Caspian.
+  </Accordion>
+  <Accordion title="The request says the person is already an administrator">
+    The person's account was an administrator before they asked, so Caspian changed nothing. This is common on a Mac that was set up before you turned the setting on.
+  </Accordion>
+  <Accordion title="Can the person ask for longer than one hour?">
+    No. Admin rights always last one hour. When they need more time, they can ask again once the hour has ended.
+  </Accordion>
+  <Accordion title="What happens if the Mac is offline when the hour ends?">
+    The Mac removes the rights on its own at the deadline, or at the next start if it was off. Caspian also sends the removal from its side when the Mac is back online.
+  </Accordion>
+  <Accordion title="What happens when I switch the setting off?">
+    New requests are refused and approving a waiting request denies it. New Macs set up after that get an administrator account for the person, as Apple's setup does by default.
+  </Accordion>
+  <Accordion title="Who can see or change the hidden IT admin password?">
+    Only Owners and Admins can view it, one at a time, with a reason and a recent sign-in. Nobody types or chooses the password: Caspian generates it and changes it every 30 days and one hour after each view.
+  </Accordion>
+</AccordionGroup>
