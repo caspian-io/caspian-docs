@@ -13,8 +13,8 @@ Caspian MDM is that service, built into Caspian. It works with Apple's own devic
 
 - New devices set themselves up when they are first switched on, so IT no longer prepares each one by hand.
 - People sign in to their device with the same company account they use for email and apps.
-- The apps everyone needs install by themselves, and people ask for admin rights in the Caspian app instead of keeping them all the time.
-- Devices that another MDM manages today can come over to Caspian without a wipe, so people keep their files and apps.
+- Caspian installs the chosen apps on new and existing devices, and people on new devices ask for admin rights in the Caspian app instead of keeping them all the time.
+- Devices that another MDM manages today can come over to Caspian without a wipe, so files and apps stay on the device.
 
 ## The MDM screen
 
@@ -25,7 +25,7 @@ In Caspian, open **Devices**, then **MDM**. The left column lists four pages, in
 | **Caspian MDM** | **Set Up Caspian MDM**, **Move Devices to Caspian MDM** | Connect Apple and move devices over from the current MDM. |
 | **Zero-Touch Deployment & Onboarding** | **Work Account Sign-In**, **Admin Rights on Request** | How new devices sign in and which rights people get. |
 | **Device Management & Configuration** | **Custom Settings and Scripts** | Settings and scripts that go to devices beyond the built-in ones. |
-| **Application Management** | **Install and Configure Apps on Devices** | Apps every device installs at first start. |
+| **Application Management** | **Install and Configure Apps on Devices** | Apps Caspian installs on the chosen devices, new and already in use. |
 
 <Note>
   Every section except **Set Up Caspian MDM** needs the Apple Push Certificate first. Until it is connected, those sections say **Needs Caspian MDM to be set up first.**
@@ -46,10 +46,10 @@ Start with **Set Up Caspian MDM** on the first page. If another MDM manages the 
     People sign in to their device with their Okta, Microsoft Entra or Google Workspace account.
   </Card>
   <Card title="Admin rights on request" href="/devices/mdm/admin-rights-on-request">
-    People work as standard users and ask for admin rights in the Caspian app when they need them.
+    New devices start with a standard account, and people ask for admin rights in the Caspian app when they need them.
   </Card>
-  <Card title="Apps" href="/devices/mdm/apps">
-    The apps everyone needs install by themselves on new and existing devices.
+  <Card title="Install and configure apps on devices" href="/devices/mdm/apps">
+    Caspian installs the chosen apps on new and existing devices, with the settings they start with.
   </Card>
   <Card title="Custom settings and scripts" href="/devices/mdm/custom-settings">
     Send a Wi-Fi network, a certificate, a security tool or a script to devices.
