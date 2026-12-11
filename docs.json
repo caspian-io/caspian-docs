@@ -28,7 +28,7 @@
       },
       {
         "group": "Integrations",
-        "pages": ["integrations/overview", "integrations/hibob", "integrations/workable"]
+        "pages": ["integrations/overview", "integrations/hibob", "integrations/recruitee", "integrations/workable"]
       },
       {
         "group": "Access",

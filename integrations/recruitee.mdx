@@ -1,0 +1,108 @@
+---
+title: "Recruitee"
+description: "Connect Recruitee to Caspian so that every hire in Recruitee gets their IT set up before their first day."
+---
+
+*Updated 11 December 2026.*
+
+## Overview
+
+Caspian is an IT platform. It connects to a company's identity provider, SaaS apps and laptops, and runs the IT side of joining, moving and leaving. The Recruitee integration makes Recruitee (by Tellent) a source of new hires: when a candidate is hired in Recruitee, Caspian opens an onboarding for them and can set up their accounts, app access and laptop before their start date.
+
+The integration only reads from Recruitee. Caspian never changes anything in Recruitee.
+
+## Before you start
+
+- A Recruitee admin who sees every job. A personal API token sees only the jobs of the person who created it, so a token from someone with fewer jobs misses hires.
+- A Caspian workspace at [app.getcaspian.io](https://app.getcaspian.io) and a Caspian admin login. A new workspace first connects its identity provider (Microsoft Entra ID, Google Workspace or Okta); that is the directory where Caspian creates accounts. See [Connect your identity provider](/getting-started/connect-identity-provider).
+- About five minutes.
+
+## Connect Recruitee
+
+<Steps>
+  <Step title="Create a personal API token in Recruitee">
+    As a Recruitee admin, open **Settings › Apps and plugins › Personal API tokens** and create a token named Caspian. Recruitee may mail you a six-digit code to confirm it is you. Copy the token, and the **company ID** shown on the same page.
+  </Step>
+  <Step title="Open Recruitee in Caspian">
+    In Caspian, go to **Integrations**, filter on HR and click the **Recruitee** tile.
+  </Step>
+  <Step title="Paste the token and the company ID">
+    Paste the token under **API token** and the number under **Company ID**. The company ID is also the number after `/c/` in Recruitee API addresses. Click **Connect**.
+  </Step>
+  <Step title="Connected">
+    Caspian checks the token with one read from Recruitee before it saves the connection, then shows Recruitee as connected and reads the hires for the first time.
+
+    <Frame>
+      <img src="/images/recruitee/recruitee-connected.png" alt="Recruitee connected on Caspian's Integrations page" />
+    </Frame>
+  </Step>
+</Steps>
+
+The token and company ID go straight from the browser to Caspian's credential vault. A wrong token or company ID fails at **Connect**, so nothing half-connected stays behind.
+
+## Turn on onboardings from Recruitee
+
+Connecting Recruitee does not change anything on its own. To let its hires start onboardings:
+
+1. In Caspian, open **Users › Onboardings** and click the **Settings** tab.
+2. Under **HR Source**, choose **Recruitee**. Under **Who**, keep **Every hire**.
+3. Add the groups and default apps every new hire gets, under **Automatic Groups** and **Default Apps**.
+
+<Frame>
+  <img src="/images/recruitee/onboarding-hr-source.png" alt="Onboarding settings in Caspian with Recruitee as HR Source and Every hire under Who" />
+</Frame>
+
+Each hire then shows under **Onboardings** with their job and start date.
+
+<Frame>
+  <img src="/images/recruitee/onboardings.png" alt="Two hires from Recruitee on Caspian's Onboardings page, with their start dates" />
+</Frame>
+
+Recruitee is a recruiting system, so it only starts onboardings. Leavers and department changes come from your HR system or identity provider.
+
+## What Caspian reads, and how often
+
+Caspian reads candidates hired on a job in Recruitee. For each hire it reads:
+
+| Field in Recruitee | What Caspian uses it for |
+| --- | --- |
+| Name | Who the person is |
+| Job title, department and location of the job | Which apps, groups and laptop the person gets |
+| Hiring manager's name and work email | Who to ask about the new hire |
+| Hire date | When the candidate was hired |
+| Start date (on the hire's details) | When onboarding runs, for example a week before day one |
+
+Caspian does not keep the candidate's email address; it only notes that one is on file, and reads it from Recruitee at the moment it sends a message to it. It never reads CVs, evaluations, notes, messages or phone numbers.
+
+**How often:** Caspian reads Recruitee every hour, and right away when you click the **Recruitee sync** label at the top of **Onboardings**. It looks at candidates hired in the last 365 days, and keeps those whose start date is still ahead or at most 30 days past.
+
+A hire without a start date still appears in Caspian, with no first day, for 90 days after the hire date, instead of a guessed first day. To fix that, set the start date on the candidate's hire details in Recruitee.
+
+A candidate who is moved out of **Hired** drops out on the next read, and the onboarding Caspian opened for them is withdrawn.
+
+Caspian stores what it reads in the EU (AWS, Frankfurt). The [Trust Center](https://trust.getcaspian.io) and the [DPA](https://getcaspian.io/dpa) describe how it is processed.
+
+## Disconnect
+
+In Caspian, open **Integrations › Recruitee**, open the connection's menu and click **Disconnect**. Caspian stops reading Recruitee and forgets the hires and onboardings it read from it. To stop access from Recruitee's side too, delete the token in Recruitee under **Settings › Apps and plugins › Personal API tokens**.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Connect fails, or Recruitee shows an error">
+    The token was deleted, or the company ID does not belong to it. Create a new personal API token and copy the company ID from the same page, then connect again.
+  </Accordion>
+  <Accordion title="A hire is missing">
+    The token only sees the jobs of the admin who created it. Create the token as an admin who sees every job. A new hire shows within the hour; click the **Recruitee sync** label on **Onboardings** to read it right away.
+  </Accordion>
+  <Accordion title="A hire shows without a start date">
+    Recruitee leaves the start date optional. Set it on the candidate's hire details in Recruitee; Caspian picks it up on the next read.
+  </Accordion>
+  <Accordion title="The location is the job's, not the hire's">
+    Caspian takes the location from the job the candidate was hired on. A work location set only on the hire itself is not read yet.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+Write to [support@getcaspian.io](mailto:support@getcaspian.io). Caspian answers on working days, from Belgium. For Recruitee's side, see the [Recruitee help center](https://support.recruitee.com/).
