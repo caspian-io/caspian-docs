@@ -1,84 +1,52 @@
 ---
 title: "Device Groups"
-description: "Put devices into groups by rule or by hand, and use the groups to choose which devices get an app, a setting or a script."
+description: "Put devices into groups by rule or by hand, and use the groups to choose which devices get a setting, an app or a script."
 ---
 
 *Updated 12 December 2026.*
 
-## What it is
+**Devices** > **Groups** lists the device groups of the workspace. A group fills itself from rules, such as "Platform is macOS", holds devices added by hand, or both. Pick a group wherever Caspian asks which devices a setting, app, profile or script is for.
 
-A **device group** is a named list of devices. A group can fill itself from rules, such as "Platform is macOS" or "Slack is installed", or you can add devices to it by hand, or both. Caspian shows the groups on the **Groups** tab of **Devices**.
+The list always starts with **All Devices**, which holds every device. It opens read-only, with only **Close**.
 
-Next to your own groups, the list always starts with **All Devices**, which holds every device. You can open it to see the devices, but you cannot change or delete it.
+## Where groups are used
 
-Groups are for Owners and Admins. A person with a User role does not have them.
+- **Applies To** in the settings on **Devices** > **MDM** that have one, such as **Wi-Fi** and **OS Updates**, with **Except** to leave devices or groups out. The **Add** list there also has **New Device Group**, which opens the group editor and adds the new group.
+- **Install On** for an app in **Required Apps**. See [Required Apps](/devices/mdm/apps).
+- **Applies To** and **Except** for a profile or script in **Custom Scripts & Profiles**. See [Custom Scripts & Profiles](/devices/mdm/custom-settings).
 
-## Why companies use it
+## The list
 
-Most settings should not go to every device. You want the design team's Macs to get one app, the sales laptops a stricter setting, and a handful of IT devices to try a change first. A group names that set of devices once, and you pick it wherever Caspian asks which devices something is for.
+Go to **Devices** and click the **Groups** tab, next to **Devices**. The tab shows for owners and admins. The table shows each group's **Name**, how many **Devices** it holds and its **Condition** in words; a group without rules reads **Devices added by hand**. Use **Search groups** to find one, and click a row to open it.
 
-A group that fills itself from rules stays correct without work: when a device or the person it is assigned to changes, the device joins or leaves the group. A new Mac that matches "Platform is macOS" is in the group without anyone adding it.
+## Create a group
 
-## What groups are used for
+1. Click **Create Group** and type a **Name**. Each name must be unique.
+2. To let the group fill itself, click **Add Rule** under **Condition**, and pick a field, how to compare it and a value. Fields cover the device (such as **Platform**, **macOS Version**, **Model**, **Serial Number**, **Enrollment Type**, **Disk Encryption**, **Last Check-In**, **Installed App** and **Managed By**) and the person it is assigned to. A group holds up to 30 rules. With two or more rules, choose **And** (every rule must match) or **Or** (one is enough).
+3. To add devices by hand, click **Add Devices** under **Devices** and pick them. These stay in the group even when no rule matches them.
+4. Check the list under **Devices**, which shows who is in the group, and click **Create Group**.
 
-You pick groups in the places where Caspian asks which devices a thing applies to:
+Matching devices join and leave by themselves as a device or its person changes.
 
-- **Install On**, when you add an app to the list of apps Caspian installs. See [Install and Configure Apps on Devices](/devices/mdm/apps).
-- **Applies To**, when you create a setting, profile or script, or change who gets one. See [Custom Settings and Scripts](/devices/mdm/custom-settings). In the same places, **Except** leaves devices or groups out.
-- The **Install On** list also has **New Group…** and **Edit Groups…**, and the **Applies To** list has **New Device Group**, so you can make a group without leaving the form.
+## Change or delete a group
 
-## What IT does in Caspian
+Open the group, change its **Name**, rules or devices, and click **Save**. While editing, the list marks devices that **Joins** or **Leaves**, and a line above it counts them. When the change moves devices in a group that settings use, Caspian first asks to confirm with **Save Changes** and says how many controls apply to the group.
 
-### Open the groups
-
-In Caspian, go to **Devices** and click the **Groups** tab, next to **Devices**. The table shows each group's **Name**, the number of **Devices** in it and its **Condition**, written as a sentence. A group with no rules reads **Devices added by hand**. Use **Search groups** to find one, and click a row to open the group.
-
-### Create a group
-
-<Steps>
-  <Step title="Start the group">
-    Click **Create Group** and type a **Name**. The name must be unique.
-  </Step>
-  <Step title="Add rules, if the group should fill itself">
-    Under **Condition**, click **Add Rule**. Pick a field, how to compare it and the value. The fields cover the device (for example **Platform**, **macOS Version**, **Model**, **Serial Number**, **Enrollment Type**, **Disk Encryption**, **Last Check-In**, **Installed App** and **Managed By**) and the person it is assigned to, when Caspian knows them from your identity provider or HR tool. A group can have up to 30 rules.
-
-    With two or more rules, choose **And** (a device must match all of them) or **Or** (matching one is enough) in front of each extra rule.
-  </Step>
-  <Step title="Add devices by hand, if you want">
-    Under **Devices**, click **Add Devices** and pick them. Devices added by hand stay in the group even when no rule matches them.
-  </Step>
-  <Step title="Check the list and save">
-    The list under **Devices** shows who is in the group before you save. Click **Create Group**.
-  </Step>
-</Steps>
-
-### Change or delete a group
-
-Click a group to open it, change its **Name**, rules or devices, and click **Save**. While you edit, the list marks devices that **Join** or **Leave** the group, and a line above it counts them.
-
-If the group is already used by a setting, app or script, and your change moves devices in or out, Caspian first asks you to confirm with **Save Changes** and tells you how many controls apply to the group.
-
-To delete a group, open it and click **Delete Group**. Caspian first says what happens to the settings that use the group, for example that a setting reaches no device until you pick another group. The devices themselves do not change.
+To delete a group, open it and click **Delete Group**. Caspian first says what happens to the settings that use it, for example that a setting reaches no device until another group is picked. The devices themselves do not change.
 
 ## Common questions
 
 <AccordionGroup>
   <Accordion title="A device matches the rules but is not in the group">
-    Open the group and read the list under **Devices**. A rule that is not finished is not applied: the list says **Complete the rule.** until every rule has its value. Check also that the rules are joined with **And** or **Or** as you intended.
+    Open the group and read the list under **Devices**. A rule without a value is not applied: the list says **Complete the rule.** until every rule is finished. Check also whether the rules are joined with **And** or **Or**.
   </Accordion>
   <Accordion title="Can a device be in more than one group?">
-    Yes. A device joins every group whose rules it matches, plus every group you added it to by hand.
+    Yes. A device is in every group whose condition it matches, and in every group it was added to by hand.
   </Accordion>
-  <Accordion title="Can I remove a device that a rule matches?">
-    Not one by one. A device that matches the condition leaves the group when the condition no longer matches it, so change the rules. A device you added by hand has a bin icon on its row when you hover over it; click it and save.
+  <Accordion title="How to remove a device that a rule matches">
+    Change the rules: a matched device leaves when the condition no longer matches it. A device added by hand has a bin icon on its row on hover; click it and save.
   </Accordion>
-  <Accordion title="Why can I not save the group?">
-    **Save** needs a name, finished rules and at least one rule or one device added by hand. Caspian also refuses a name another group already uses: "A group with this name already exists. Pick another name."
-  </Accordion>
-  <Accordion title="Why is the edit and delete button missing on All Devices?">
-    **All Devices** is not a stored group. It always means every device, so it opens read-only with only a **Close** button.
-  </Accordion>
-  <Accordion title="Someone deleted the group while I had it open">
-    Caspian tells you the group was deleted. Pick another group, or name a new one.
+  <Accordion title="Save stays greyed out">
+    A group needs a name, finished rules, and at least one rule or one device added by hand. A name another group uses is refused: "A group with this name already exists. Pick another name."
   </Accordion>
 </AccordionGroup>
