@@ -7,7 +7,9 @@ description: "Keep company devices on a current operating system with an update 
 
 **OS Updates** keeps managed devices on a current operating system version. Open it at **Devices** > **MDM** > **Security and Updates** > **OS Updates**; the row shows **Enforced** or **Not enforced**. The admin sets how many days a device has after each new release, and how far Caspian goes when a device misses that deadline: list it, remind the person, or have Caspian MDM install the update.
 
-The same rule is the check **Operating system needs to be up to date** on **Devices** > **Checks**, where its **Devices** tab lists each device.
+The same rule is the check **Operating system needs to be up to date** on **Devices** > **Checks**.
+
+While OS Updates is on and every device needs the same macOS version, the dialog shows one line, such as "2 of 3 devices run macOS 26.2." The line is hidden when devices need different versions or no version is known yet.
 
 ## Choose how far Caspian goes
 
@@ -34,7 +36,7 @@ The same rule is the check **Operating system needs to be up to date** on **Devi
     - On **Read & Enforce** also **Restart Time** (the hour on each device's clock), **Major macOS Upgrades** (**Approve each one first** or **Install automatically**), **macOS Beta Versions** (**Not allowed** or **Allowed**) and **Pin One macOS Version**.
   </Step>
   <Step title="Write the nudge (Read & Nudge)">
-    Click **Nudge**. **Send Via** shows the channel set in **Settings** > **Communication**, with email when the chat app cannot find the person. In **Message Text**, `{version}`, `{device}` and `{deadline}` are filled in per device; **Reset to Default** brings back Caspian's text. **Reminder Frequency** is **Every day until updated**, **Every 2 days until updated** or **Every week until updated**.
+    The **Nudge** row shows on Read & Nudge, and also on Read & Enforce when **Outside Caspian MDM** is **Read & Nudge**. Click **Nudge** to open **Nudge Settings**. **Send Via** shows the channel set in **Settings** > **Communication**, with email when the chat app cannot find the person. In **Message Text**, `{version}`, `{device}` and `{deadline}` are filled in per device; **Reset to Default** brings back Caspian's text. **Reminder Frequency** is **Every day until updated**, **Every 2 days until updated** or **Every week until updated**.
   </Step>
   <Step title="Save">
     Click **Save**. **Cancel** drops the changes.
@@ -51,7 +53,7 @@ With **Approve each one first**, a new major version, such as 26 to 27, waits: t
 
 - **Read**: nothing.
 - **Read & Nudge**: a message when an update is due and reminders until the device is up to date. A device with nobody assigned gets no message and shows **Not sent, no person assigned**.
-- **Read & Enforce**: on a device in Caspian MDM, macOS shows its own notices, more often as the deadline nears and through Do Not Disturb in the last 24 hours; at the deadline it quits open apps and restarts if needed ([Apple: install and enforce software updates](https://support.apple.com/guide/deployment/install-and-enforce-software-updates-depd30715cbb/web)). Caspian sends no nudge there.
+- **Read & Enforce**: on a device in Caspian MDM, macOS warns the person in the 5 days before the deadline, even through Do Not Disturb in the last 24 hours; at the deadline it quits open apps and restarts if needed ([Apple: install and enforce software updates](https://support.apple.com/guide/deployment/install-and-enforce-software-updates-depd30715cbb/web)). Caspian sends no nudge there.
 
 The deadline follows each device's own time zone.
 
@@ -62,6 +64,6 @@ The deadline follows each device's own time zone.
     Caspian installs updates only through Caspian MDM. The mode menu says what is missing; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
   </Accordion>
   <Accordion title="Save stays off on Read & Nudge">
-    Read & Nudge needs a channel that can send and a message that is not empty. Turn on a channel in **Settings** > **Communication**, or write the message.
+    Read & Nudge needs a channel that can send and a message that is not empty. Turn on a channel in **Settings** > **Communication**, or write the message. **Save** is also off until something changed, and the reason shows beside the button, such as "Choose the devices first."
   </Accordion>
 </AccordionGroup>
