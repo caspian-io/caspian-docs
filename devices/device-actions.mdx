@@ -30,7 +30,7 @@ The tab shows only for people whose role may act on devices. **Erase** also need
 - **Remove From Caspian MDM** stops managing the device and removes its policies. Its files stay, and the device stays in **Devices** under Removed.
 - **Erase** deletes all data and resets the device to factory settings.
 
-An iPhone or iPad takes only **Lock**, **Restart**, **Shut Down**, **Rename**, **Erase** and **Remove From Caspian MDM**; **Restart**, **Shut Down** and **Rename** need a supervised device. A personal device takes no whole-device action.
+An iPhone or iPad takes **Lock**, **Restart**, **Shut Down**, **Rename**, **Erase**, **Remove From Caspian MDM** and **Clear Old Enrollment**; the other actions are for Macs. **Restart**, **Shut Down** and **Rename** need a supervised iPhone or iPad: on one that is not supervised they can be clicked, but Caspian refuses them and sends nothing. On a personal device every action except **Remove From Caspian MDM** is greyed.
 
 ## Show a recovery key
 
@@ -38,7 +38,7 @@ When Caspian keeps a key for the device, a card with **Show** appears: **Show Re
 
 1. Click **Show** and type a **Reason**, for example "Locked out after a password reset".
 2. Click the button. Caspian may ask to sign in again first (**Sign In and Show**).
-3. The key shows once. Caspian records who read it and why. The hidden IT account's password changes an hour after it is read.
+3. A key shows once; the PIN can be shown again. Caspian records who read it and why. The hidden IT account's password changes an hour after it is read.
 
 ## Erase or remove a device
 
@@ -52,7 +52,7 @@ Open the device on **Overview**. Next to **Assigned To**, click **Change**, then
 
 <AccordionGroup>
   <Accordion title="An action is greyed out">
-    Hover over it to read why: for example, the device is not in Caspian MDM, it is a personal device, another MDM manages it, or it is an iPhone or iPad that is not supervised.
+    Hover over it to read why: for example, the device is not in Caspian MDM, it is a personal device, or another MDM manages it.
   </Accordion>
   <Accordion title="The device is managed by Jamf Pro or Iru">
     Caspian sends **Lock**, **Restart**, **Shut Down**, **Rename** and **Erase** through that system; the other actions need Caspian MDM. A device that Caspian only reads is locked and erased in the system that manages it.
