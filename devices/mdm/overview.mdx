@@ -13,10 +13,10 @@ Caspian MDM is that service, built into Caspian. It works with Apple's own devic
 
 ## Why a company turns it on
 
-- New devices set themselves up when they are first switched on, so IT no longer prepares each one by hand.
+- Company devices bought through Apple Business Manager and assigned to Caspian MDM there enroll in Caspian MDM during setup, so IT no longer prepares each one by hand.
 - People sign in to their device with the same company account they use for email and apps.
 - Caspian installs the chosen apps on new and existing devices, and people on new devices ask for admin rights in the Caspian app instead of keeping them all the time.
-- Devices that another MDM manages today can come over to Caspian without a wipe, so files and apps stay on the device.
+- Devices that another MDM manages today can come over to Caspian without a wipe.
 
 ## Where it lives
 
@@ -25,10 +25,10 @@ Caspian MDM has no page of its own. Everything sits on the **Devices** page:
 | Where | What it covers |
 | --- | --- |
 | **Configure Caspian MDM** at the top of **Devices** (it reads **Caspian MDM Configured** once set up) | Connect Apple, set up Apple Business, renew them, and delete Caspian MDM. |
-| **Controls** under Devices: **Platform SSO**, **Admin on Request** and **Wi-Fi** | How new devices sign in, which rights people get, and the company network. |
+| **Controls** under Devices: **Platform SSO**, **Admin on Request** and **Wi-Fi** (macOS only) | How new devices sign in, which rights people get, and the company network. |
 | **Controls**: **Required apps need to be installed** | Apps Caspian installs on the chosen devices, new and already in use. |
 | **Controls**: **Create Control** | Settings and scripts that go to devices beyond the built-in ones. |
-| A device's **Actions** tab: **Move to Caspian MDM** | Bring a device over from another MDM. |
+| A control's **Devices** tab: **Enroll in Caspian MDM** beside a device another MDM manages | Bring a device over from another MDM. |
 
 <Note>
   Until the Apple Push Certificate is connected, the controls that need Caspian MDM cannot be turned **On**, and the list says what is missing.
@@ -66,7 +66,7 @@ Start with **Configure Caspian MDM** at the top of **Devices**. If another MDM m
     No. Caspian also reads devices from other MDMs it connects to and from the Caspian app on each device. Caspian MDM is what lets Caspian send settings and apps to devices and set up new ones by itself.
   </Accordion>
   <Accordion title="Can a device be in two MDMs at once?">
-    No. A device can be in only one MDM, so a device that another MDM manages has to leave it before Caspian MDM can manage it. **Move to Caspian MDM** does that for you, without a wipe.
+    No. A device can be in only one MDM, so a device that another MDM manages has to leave it before Caspian MDM can manage it. A [move](/devices/mdm/move-devices) does that without a wipe.
   </Accordion>
   <Accordion title="Who can change these settings?">
     Only owners and admins of the Caspian workspace.
