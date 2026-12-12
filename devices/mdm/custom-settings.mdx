@@ -10,7 +10,7 @@ description: "Send custom profiles, scripts and declarations to devices, for any
 - A **profile** sets device settings through MDM, for example a VPN, a certificate or a security tool's configuration.
 - A **script** runs commands through the Caspian app. Scripts run with full system rights (root on macOS), so they need no MDM.
 
-Each row shows the name, who gets it (**No one** when nothing is chosen) and **On**, **Off** or what went wrong. Profiles Caspian makes for its own settings, such as Platform SSO or Wi-Fi, are not listed. Owners and admins open, create and change these items, scripts included. Members cannot open them.
+Each row shows the name, who gets it (**No one** when nothing is chosen) and **On**, **Off** or what went wrong. Profiles Caspian makes for its own settings, such as Platform SSO or Wi-Fi, are not listed. Owners and admins open, create and change these items, scripts included. A role without the **Change Apps, Access and People** permission cannot open them.
 
 ## Create a profile or script
 
@@ -29,7 +29,7 @@ Each row shows the name, who gets it (**No one** when nothing is chosen) and **O
     For a script: **Run** is **Once**, **Every day** or **When a device starts**; **If It Fails** is **Only report it** or **Try again later**.
   </Step>
   <Step title="Create">
-    Click **Create Profile** or **Create Script** (**Create All** for more than one), then confirm. Without Caspian MDM, a set of profiles only is created straight from the first screen. It goes live at once on the devices in **Applies To**.
+    Click **Create Profile** or **Create Script** (**Create All** for more than one), then confirm. It goes live at once on the devices in **Applies To**. Without Caspian MDM, a set of profiles only is created straight from the first screen.
   </Step>
 </Steps>
 
