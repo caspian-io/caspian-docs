@@ -37,17 +37,17 @@ A workspace uses one identity provider for device sign-in. Saving another provid
       <Accordion title="Okta: Okta App">
         Click **Set Up Okta App**, then:
 
-        1. **Add the Okta App**: in the Okta Admin Console, open **Applications**, then **Browse App Catalog**, and add **Platform Single Sign-On for macOS**.
+        1. **Add the Okta App**: in the Okta Admin Console, add the Platform Single Sign-on app from **Browse App Catalog**, as Okta describes in [Add and configure the Platform SSO app](https://help.okta.com/OIE/en-us/content/topics/oda/macos-pw-sync/configure-macos-psso-app.htm).
         2. **Assign the App**: assign it to the people who sign in to company devices.
-        3. **Enter the App Details**: type the **Okta Address** (for example `https://acme.okta.com`) and the **Client ID** from the app's **Authentication** tab, then click **Save**.
+        3. **Enter the App Details**: type the **Okta Address** (for example `https://acme.okta.com`) and the app's **Client ID**, then click **Save**.
 
         The row then reads **Platform Single Sign-On**; click it to change the details.
       </Accordion>
       <Accordion title="Google Workspace: Google OAuth Client">
         Click **Set Up Google OAuth Client**, then:
 
-        1. **Set Up Google Auth Platform**: in the Google Cloud console, open **Google Auth Platform**, then **Branding**, choose **Get Started** and set the **Audience** to **Internal**.
-        2. **Create the Client**: open **Clients**, choose **Create Client**, pick **Web Application** and add `https://twocanoes.com/xcreds-redirect` under **Authorized Redirect URIs**.
+        1. **Set Up Google Auth Platform**: in the Google Cloud console, set up Google Auth Platform for internal users.
+        2. **Create the Client**: create an OAuth client of type Web application with `https://twocanoes.com/xcreds-redirect` as an authorized redirect URI, as Google describes in [Manage OAuth Clients](https://support.google.com/cloud/answer/15549257).
         3. **Enter the Client Details**: type the **Google Workspace Domain** people sign in with, and the **Client ID** and **Client Secret** Google shows once the client is created, then click **Save**.
 
         The row then shows the domain. Caspian keeps the client secret sealed and sends it only to devices. To change the details, click the row; leave **Client Secret** empty to keep the saved one.
@@ -64,7 +64,7 @@ A workspace uses one identity provider for device sign-in. Saving another provid
 
 ## What people see
 
-With Microsoft Entra, a Mac that is already set up shows a **Registration Required** notification; the person registers from it with their work account ([Microsoft guide](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos)). With Google Workspace, the login window offers only accounts of the saved **Google Workspace Domain**, and the accounts XCreds makes are standard accounts.
+With Microsoft Entra, a Mac that is already set up shows a **Registration Required** notification; the person registers from it with their work account ([Microsoft guide](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos)). With Google Workspace, the login window shows Google's sign-in page for accounts of the saved **Google Workspace Domain**, and XCreds makes the account at the first sign-in ([XCreds guide](https://twocanoes.com/knowledge-base/xcreds-admin-guide/)).
 
 ## Common questions
 
@@ -76,12 +76,12 @@ With Microsoft Entra, a Mac that is already set up shows a **Registration Requir
     No. Caspian installs the provider's app on the same devices as the sign-in. An assignment of that app made by an admin stays as it is.
   </Accordion>
   <Accordion title="Can different devices use two identity providers?">
-    No. A Mac takes one Platform SSO profile, so a workspace uses one identity provider. Picking another shows which sign-in it replaces before **Save**.
+    No. A workspace uses one identity provider for device sign-in. Picking another shows which sign-in it replaces before **Save**.
   </Accordion>
   <Accordion title="How do people get admin rights?">
     Through [Admin rights on request](/devices/mdm/admin-rights-on-request).
   </Accordion>
   <Accordion title="Okta sign-in does not work on a device">
-    Check that the person is assigned to the **Platform Single Sign-On for macOS** app in Okta, and that the **Okta Address** and **Client ID** saved in Caspian match that app.
+    Check that the person is assigned to the Platform Single Sign-on app in Okta, and that the **Okta Address** and **Client ID** saved in Caspian match that app.
   </Accordion>
 </AccordionGroup>

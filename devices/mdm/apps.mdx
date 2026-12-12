@@ -31,7 +31,7 @@ An app that comes with **Platform SSO**, such as Okta Verify, is not on this lis
     Turn on **Wait During Setup** to keep a new device from Apple Business Manager in Setup Assistant until this app is installed, for at most 30 minutes. Not available for App Store apps.
   </Step>
   <Step title="Add settings, if the app needs them">
-    In **Preference Domain**, enter where the app reads its managed settings, usually its bundle ID, such as `com.tinyspeck.slackmacgap` for Slack. Then click **Add Setting** for each value and fill in **Setting**, **Type** (**Text**, **Number**, **True or false**, **List (JSON)** or **Dictionary (JSON)**) and **Set To**. People on the device cannot change these values. Save stays off while a setting is filled in and the domain is empty.
+    In **Preference Domain**, enter where the app reads its managed settings, usually its bundle ID, such as `com.tinyspeck.slackmacgap` for Slack. Then click **Add Setting** for each value and fill in **Setting**, **Type** (**Text**, **Number**, **True or false**, **List (JSON)** or **Dictionary (JSON)**) and **Set To**. Save stays off while a setting is filled in and the domain is empty.
   </Step>
   <Step title="Save">
     Click **Save**. The app joins the list and installs on the chosen devices.
@@ -73,7 +73,7 @@ Each device installs the apps one at a time, from the top of the list down. Drag
 
 Mac apps the company holds licences for through Apple's Apps and Books show up as App Store apps once Caspian MDM has the company's App Licenses token. They are added and assigned like any other app, but they go to a device through Caspian MDM rather than the Caspian app, so only devices in Caspian MDM get them.
 
-Caspian MDM installs App Store apps and does not remove them. When an App Store app no longer reaches a Mac, Caspian takes back the licence it gave that Mac; the app stays on the Mac and gets no more updates. A licence that a previous MDM gave a Mac stays on it.
+Caspian MDM installs App Store apps and does not remove them. When an App Store app no longer reaches a Mac, Caspian takes back the licence it gave that Mac; Caspian does not remove the app from the Mac. A licence that a previous MDM gave a Mac stays on it.
 
 ## Common questions
 

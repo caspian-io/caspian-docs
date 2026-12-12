@@ -3,9 +3,11 @@ title: "Wi-Fi"
 description: "Company Macs join the office network by themselves, without anyone typing the Wi-Fi password."
 ---
 
+*Updated 12 December 2026.*
+
 The **Wi-Fi** dialog puts one company network on managed Macs, so they join it without anyone entering the password. Open it in **Devices** > **MDM** > **Device Setup** > **Wi-Fi**; the row shows **On** or **Off**.
 
-Caspian MDM sends the network name and password to each Mac the setting applies to, set to join the network by itself ([Apple's Wi-Fi payload](https://developer.apple.com/documentation/devicemanagement/wifi)). The network is one for the whole workspace and uses one shared WPA2 password. **Device Setup** shows once Caspian MDM is set up; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
+Caspian MDM sends the network name and password to each Mac the setting applies to, with Apple's Auto Join setting on, so the Mac joins it whenever it is in range without asking the person ([Apple: Wi-Fi device management settings](https://support.apple.com/guide/deployment/dep168e876c9/web)). The network is one for the whole workspace and uses one shared WPA2 password. **Device Setup** shows once Caspian MDM is set up; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
 
 ## Set it up
 

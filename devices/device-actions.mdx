@@ -18,13 +18,13 @@ The tab shows only for people whose role may act on devices. **Erase** also need
 ## The actions
 
 - **Refresh Details** gets the latest apps, storage and settings from the device.
-- **Lock**: optionally edit **Message on the Lock Screen** (up to 200 characters) and click **Lock Device**. A Mac shuts down at its next check-in and opens only with a PIN; an iPhone or iPad locks at its next check-in. When Caspian MDM holds the PIN, the result shows the **Unlock PIN** with a copy button.
+- **Lock**: optionally edit **Message on the Lock Screen** (up to 200 characters) and click **Lock Device**. The device locks at its next check-in. When Caspian MDM holds the PIN, the result shows the **Unlock PIN** with a copy button.
 - **Rename** renames the device in Caspian and on the device itself, up to 60 characters.
-- **Restart** and **Shut Down** happen at the device's next check-in. Unsaved work is lost.
+- **Restart** and **Shut Down** happen at the device's next check-in.
 - **Send a Message** shows a message in the Caspian app on the device, up to 500 characters. It needs the Caspian app on the device and is not offered on a personal device.
 - **Re-Send Profiles** sends the device its profiles again, for when one did not apply.
-- **Turn On Screen Sharing** lets IT connect with Screen Sharing on the same network or over VPN. Caspian turns it off after four hours.
-- **Reset the Recovery Lock** sets a new password for starting the device in recovery mode.
+- **Turn On Screen Sharing** turns on Screen Sharing on the Mac. Caspian turns it off after four hours.
+- **Reset the Recovery Lock** sets a new Recovery Lock password on the device.
 - **Delete a Local Account** deletes a local account and its files from the device. The work account stays.
 - **Clear Old Enrollment** helps a device that will not enroll in Caspian MDM again, for example after an erase or reinstall.
 - **Remove From Caspian MDM** stops managing the device and removes its policies. Its files stay, and the device stays in **Devices** under Removed.
@@ -58,6 +58,6 @@ Open the device on **Overview**. Next to **Assigned To**, click **Change**, then
     Caspian sends **Lock**, **Restart**, **Shut Down**, **Rename** and **Erase** through that system; the other actions need Caspian MDM. A device that Caspian only reads is locked and erased in the system that manages it.
   </Accordion>
   <Accordion title="There is no Actions tab">
-    The tab is hidden for roles that may not act on devices, and for a device with no action to offer, such as a Windows PC. A removed device keeps only **Clear Old Enrollment**, where it applies.
+    The tab is hidden for roles that may not act on devices, and for a Windows PC or other device that takes no action. A removed Mac, iPhone or iPad that was in Caspian MDM keeps the tab, with only **Clear Old Enrollment**.
   </Accordion>
 </AccordionGroup>

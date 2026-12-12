@@ -10,7 +10,7 @@ The **Admin on Request** dialog lets people ask for temporary admin rights on th
 One switch turns three things on and off together, for every Mac in Caspian MDM:
 
 - **Admin rights on request**: the person who holds a company Mac asks with a reason and gets admin rights for one hour.
-- **Standard accounts on new Macs**: a Mac set up through Apple Business Manager makes the person's account a standard account, with their name filled in and locked when Caspian knows who the Mac belongs to. Macs already in use keep their accounts as they are.
+- **Standard accounts on new Macs**: a Mac set up through Apple Business Manager makes the person's account a standard account. When Caspian knows who the Mac belongs to, it sends the person's name to Apple's setup with the request to lock it. Macs already in use keep their accounts as they are.
 - **A hidden IT admin account**: `_caspianadmin`, with a password only Caspian holds.
 
 **Device Setup** shows once Caspian MDM is set up; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
@@ -72,9 +72,9 @@ A Mac has one open request or grant at a time, so **Request Admin Rights** is hi
 
 ## The hidden IT admin password
 
-The hidden account `_caspianadmin` never appears on the login window. Caspian changes its password every 30 days and one hour after anyone views it.
+Caspian creates `_caspianadmin` as a hidden account. Caspian changes its password every 30 days and one hour after anyone views it.
 
-To view it, open the Mac in **Devices**, go to its **Actions** tab and click **Show Password**. Type a **Reason**; when the last sign-in is not recent, the button reads **Sign In and Show**. Caspian shows the **Account** and the password, each with a copy button.
+To view it, open the Mac in **Devices**, go to its **Actions** tab and click **Show Password**. Type a **Reason**; when the last sign-in is not recent, the button reads **Sign In and Show**. Caspian shows the **Account** and the password, each with a copy button. Each password can be shown only once: a second request is refused with "That password was already read. Change it to get a new one."
 
 ## Common questions
 
