@@ -67,7 +67,7 @@ Each device installs the apps one at a time, from the top of the list down. Drag
 
 - Click an app's row to open its form, change it and click **Save**.
 - Change the devices straight from the devices menu on the row.
-- Click the bin icon to remove the app. The confirmation, titled with the app's name ("Remove Slack From the List"), offers **Keep It on Devices** (devices keep the app; Caspian stops managing it) or **Delete It From Devices** (Caspian uninstalls the app from every device that got it), then **Remove**. The app's settings go with it.
+- Click the bin icon to remove the app. The confirmation, titled with the app's name ("Remove Slack From the List"), offers **Keep It on Devices** (devices keep the app; Caspian stops managing it) or **Delete It From Devices** (Caspian uninstalls the app from every device that got it; for an App Store app it takes the licences back and the app stays on devices without updates), then **Remove**. The app's settings go with it.
 
 ## App Store apps
 
@@ -77,7 +77,7 @@ Caspian MDM installs App Store apps and does not remove them. When an App Store 
 
 ## App updates
 
-When Caspian has a newer version of an app it installs than the one on a device, it updates the app on that device. Apps that update themselves are left to do so. App updates are for macOS only and need version 0.6.0 or later of the Caspian app on the device; an older version waits until the person quits the app.
+When Caspian has a newer version of an app it installs than the one on a device, it updates the app on that device. Apps that update themselves are left to do so. App updates are for macOS only and need a current Caspian app on the device; an older one waits until the person quits the app.
 
 If the app is closed, the update installs straight away. If the app is open, Caspian follows the workspace's update rules:
 
