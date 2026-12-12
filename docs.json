@@ -38,6 +38,9 @@
         "group": "Devices",
         "pages": [
           "devices/overview",
+          "devices/checks",
+          "devices/groups",
+          "devices/device-actions",
           {
             "group": "MDM",
             "pages": [
@@ -47,6 +50,7 @@
               "devices/mdm/work-account-sign-in",
               "devices/mdm/admin-rights-on-request",
               "devices/mdm/wi-fi",
+              "devices/mdm/os-updates",
               "devices/mdm/apps",
               "devices/mdm/custom-settings"
             ]

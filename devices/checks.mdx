@@ -1,0 +1,84 @@
+---
+title: "Device Controls"
+description: "The security checks every device must pass, such as disk encryption, the firewall and an up-to-date system, and how far Caspian goes when a device fails one."
+---
+
+*Updated 12 December 2026.*
+
+## What it is
+
+**Controls** is the list of checks Caspian runs on every company device. Each check is a state a healthy device is in, for example **Disk needs to be encrypted**, **Firewall needs to be on**, **Antivirus needs to be running** or **Operating system needs to be up to date**. Caspian reads the result from each device and shows how many devices pass.
+
+Each check has a **Mode** that sets how far Caspian goes on a device that fails it:
+
+| Mode | What Caspian does |
+| --- | --- |
+| **Off** | Skips the check: no check, no finding and no message. |
+| **Read** | Checks each device and lists every failing one as a finding, without changing anything. |
+| **Read & Nudge** | As Read, and also reminds the person assigned to each failing device until it complies. |
+| **Read & Enforce** | As Read, and also sets the setting and keeps it set on devices enrolled in Caspian MDM. Other devices are only checked. |
+
+A control is **enforced** when it is on **Read & Enforce**. Read & Nudge is offered only for **Operating system needs to be up to date**; see [OS Updates](/devices/mdm/os-updates). Besides checks, the list can also hold configurations you create, such as a custom profile or script. A configuration is **On** or **Off** and has no finding.
+
+## Why companies turn it on
+
+Auditors for SOC 2 and ISO 27001 ask for proof that devices are encrypted, locked and patched, and cyber insurers ask for security software on every device. Controls gives IT that list in one place, with the devices that fail each check, so a problem shows up before an incident.
+
+Most checks follow CIS Level 1, a widely used security benchmark for macOS.
+
+## What the employee experiences
+
+On **Read**, nothing changes for the person; only IT sees the finding.
+
+On **Read & Nudge**, the person assigned to a failing device gets a message through the workspace's chat app or email, and again at the interval IT chose until the device passes.
+
+On **Read & Enforce**, Caspian MDM sets the setting on the person's Mac, for example turning on the firewall or the screen lock, and keeps it set. Some fixes need the person: FileVault, for example, turns on at the next sign-in. A device outside Caspian MDM is not changed; it is only checked, or nudged if IT chose that.
+
+## What IT does in Caspian
+
+### Open the list
+
+In Caspian, go to **Devices** and open **Controls**. Two cards show **Controls**, how many there are, and **Findings**, the checks that at least one device fails at high or critical severity. Click **Findings** to list only those.
+
+The table shows each control's **Control**, **Platform**, **Type**, **Applies To**, **Mode** and **Status**. The **Status** counts the devices that pass or fail. Use **Search controls**, the **Type** buttons or the filter menu to narrow the list.
+
+### Change a check
+
+<Steps>
+  <Step title="Open the check">
+    Click a row. Its **Settings** tab holds the rules and its **Devices** tab lists every device with its result.
+  </Step>
+  <Step title="Choose the Mode">
+    In **Mode**, pick **Off**, **Read** or **Read & Enforce** (and **Read & Nudge** where offered). **Read & Enforce** needs Caspian MDM; until it is set up, the menu shows what is missing and a button to fix it. Some checks cannot be enforced, because nothing can change them on a device; the menu says so.
+  </Step>
+  <Step title="Choose the devices">
+    In **Applies To**, keep **All Devices** or pick device groups, and add devices or groups under **Except** to leave them out. Excluded devices show as **Excluded** on the **Devices** tab.
+  </Step>
+  <Step title="Decide what happens outside Caspian MDM">
+    On **Read & Enforce**, **Outside Caspian MDM** sets what Caspian does on devices that are not enrolled: **Read** lists them as failing in Findings, **Read & Nudge** also sends their person a message.
+  </Step>
+  <Step title="Save">
+    Click **Save**. **Cancel** drops your changes.
+  </Step>
+</Steps>
+
+### Create your own control
+
+Click **Create Control** (administrators only) to add a custom profile or script as a control of type **Custom**.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="A device shows Pending or Not Checked">
+    A **Pending** device had a fix sent less than a day ago and is not yet a finding. A control that no device has reported on yet waits under **Not Measured Yet**.
+  </Accordion>
+  <Accordion title="Why is Read & Enforce not offered?">
+    Caspian enforces through Caspian MDM, so it must be set up first. Health checks such as free disk space cannot be enforced at all. On Windows, **Read & Enforce** shows **Needs Caspian MDM for Windows**, which is coming soon.
+  </Accordion>
+  <Accordion title="Does Read & Enforce change a device outside Caspian MDM?">
+    No. Caspian only checks it. The control shows how many devices it cannot enforce on, with a **View Devices** link, and you can enroll a device from its row.
+  </Accordion>
+  <Accordion title="A control I expect is missing">
+    A control set to **Off** stays in the list but faded, with no status. Check the filters, as the page remembers them.
+  </Accordion>
+</AccordionGroup>

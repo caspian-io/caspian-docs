@@ -1,0 +1,82 @@
+---
+title: "Device Actions"
+description: "Lock, erase, rename, message and restart a device, show its recovery keys, and change its owner, from one device in Caspian."
+---
+
+*Updated 12 December 2026.*
+
+## What it is
+
+**Device Actions** are the things IT can do to one device from its page in Caspian: lock it, erase it, rename it, send a message, restart it, show a recovery key, clear an old enrollment and more. Each action is a card with a button on the **Actions** tab of the device. Changing the owner is on the **Overview** tab.
+
+Caspian MDM sends the actions to Macs, iPhones and iPads. Caspian does not send them to Windows PCs or other devices, which show no **Actions** tab.
+
+## Why companies use it
+
+A lost laptop, a person who forgot their disk password and a Mac that needs a new name all have the same answer: IT does it in a minute, without touching the device. Every action is recorded in the device's **History**, and showing a key asks for a reason and records who read it.
+
+## What IT does in Caspian
+
+### Open the actions
+
+In Caspian, go to **Devices** and click a device to open it. Click the **Actions** tab. You see the actions that work now first, then **Needs MDM Configured** when the device is not in an MDM yet, then **Remove or Erase**. An action the device cannot take stays on the page, greyed out. Hover over it to read why. The tab is for people who may act on devices; **Erase** also needs permission to erase devices.
+
+### The actions
+
+- **Refresh Details** gets the latest apps, storage and settings from the device.
+- **Lock** locks the device at its next check-in. Click **Lock**, optionally edit **Message on the Lock Screen** and click **Lock Device**. When Caspian MDM sends the lock itself, the dialog shows an **Unlock PIN** with a copy button.
+- **Rename** renames the device in Caspian and on the device itself. The name can be up to 60 characters.
+- **Send a Message** shows a message in the Caspian app on the device, up to 500 characters. It needs the Caspian app on the device and is not offered on a personal device.
+- **Restart** and **Shut Down** do it at the device's next check-in; unsaved work is lost.
+- **Re-Send Profiles** sends the device its profiles again, for when one did not apply.
+- **Turn On Screen Sharing** turns on macOS Screen Sharing so IT can connect on the same network or over VPN. Caspian turns it off after four hours.
+- **Reset the Recovery Lock** sets a new password for starting the device in recovery mode.
+- **Delete a Local Account** deletes a local account and its files from the device. The work account stays.
+- **Clear Old Enrollment** makes Caspian MDM forget the old enrollment of a Mac, iPhone or iPad, so it can enroll fresh. Use it when a device will not enroll again, for example after an erase or reinstall.
+- **Remove From Caspian MDM** stops managing the device and removes its policies. Its files stay, and the device stays in Devices under Removed.
+- **Erase** deletes all data and resets the device to factory settings.
+
+An iPhone or iPad takes only **Lock**, **Restart**, **Shut Down**, **Rename**, **Erase** and **Remove From Caspian MDM**. **Restart**, **Shut Down** and **Rename** need a supervised device. A personal device takes no whole-device action.
+
+### Show a recovery key
+
+When Caspian keeps a key for the device, a card with a **Show** button appears: **Show Recovery Key** (the FileVault key), **Show Password** (the hidden IT account), **Show Recovery Lock Password**, **Show Activation Lock Code** or **Show PIN** (to unlock a locked device).
+
+<Steps>
+  <Step title="Give a reason">
+    Click **Show** and write a **Reason**, for example "Locked out after a password reset".
+  </Step>
+  <Step title="Read the key">
+    Click the button, signing in again if Caspian asks. The key shows once, with a copy button. Caspian records who read it and why. After the hidden IT account's password is read, Caspian changes it an hour later.
+  </Step>
+</Steps>
+
+### Erase or remove a device
+
+**Erase** and **Remove From Caspian MDM** open a dialog in three steps: **Check** (what happens and what Caspian knows about the device), **Confirm** and then the result. In **Confirm**, give a **Reason** and type the device's name. An erase cannot be undone. Removing a device means Caspian can no longer lock or erase it.
+
+### Assign an owner
+
+Open the device and stay on **Overview**. In **Details**, click **Change** next to **Assigned To**, search for a person and pick them, or choose **Shared Device** or **No Owner**. Caspian suggests a person when the device's name contains one.
+
+When a Mac changes hands, Caspian offers **Review Erase** so you can erase it before the new person gets it, or **Later**.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="An action is greyed out">
+    Hover over it. The reason is one of these, for example: the device is not in Caspian MDM yet, it is a personal device, it is managed by another MDM, or it is an iPhone or iPad that is not supervised.
+  </Accordion>
+  <Accordion title="The device is managed by Jamf Pro or Iru">
+    Caspian sends **Lock**, **Restart**, **Shut Down**, **Rename** and **Erase** through that system. For the rest, act in that system. A device that Caspian only reads can only be locked and erased in the system that manages it.
+  </Accordion>
+  <Accordion title="Why does Lock say it happens at the next check-in?">
+    Caspian sends the command to the device and the device carries it out when it next checks in. The dialog shows the status once the lock is sent.
+  </Accordion>
+  <Accordion title="There is no key to show">
+    The key cards appear only for keys Caspian holds for that device. A one-time key that was already read does not show again until Caspian keeps a new one.
+  </Accordion>
+  <Accordion title="Why is there no Actions tab?">
+    The tab is hidden for people who may not act on devices, and for a device with nothing to offer, such as a removed device or a Windows PC.
+  </Accordion>
+</AccordionGroup>
