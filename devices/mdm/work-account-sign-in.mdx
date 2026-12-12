@@ -66,6 +66,8 @@ A workspace uses one identity provider for device sign-in. Saving another provid
 
 With Okta, a new device inside **Applies To** waits during setup until Okta Verify is installed. Devices outside **Applies To**, and the other providers, do not wait.
 
+Once **Sign in at the device** is switched off and saved, or another provider's sign-in replaces it, Caspian no longer requires Okta Verify, Company Portal or XCreds on those devices. An assignment of the app made by an admin stays.
+
 With Microsoft Entra, a Mac that is already set up shows a Registration Required notification; the person registers from it with their work account ([Microsoft guide](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos)). With Google Workspace, the login window shows Google's sign-in page for accounts of the saved **Google Workspace Domain**, and XCreds makes the account at the first sign-in ([XCreds guide](https://twocanoes.com/knowledge-base/xcreds-admin-guide/)).
 
 ## Common questions
