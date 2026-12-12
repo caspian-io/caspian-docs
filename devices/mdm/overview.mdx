@@ -19,7 +19,7 @@ Open a check in **Devices** > **Checks** to see the line **MDM enforcement**:
 | **Off** | Caspian MDM can apply the check, but it is not enforcing it, or Caspian MDM is not set up yet. |
 | **Not available** | Caspian MDM has no profile for this check, so it can only be checked. |
 
-Owners and admins also see a link: **Open MDM settings** when Caspian MDM is set up, or **Set up MDM** when it is not. Both open **Devices** > **MDM**.
+Where Caspian MDM has a profile for the check, owners and admins also see a link: **Open MDM settings** when Caspian MDM is set up, or **Set up MDM** when it is not and no other device source is connected. Both open **Devices** > **MDM**.
 
 ## The MDM page
 
@@ -27,11 +27,11 @@ Go to **Devices** > **MDM**. From top to bottom:
 
 1. **MDM in Use** (or **MDMs in Use**): one line per MDM, Caspian MDM first, with its status. The Caspian MDM line shows **Active**, **Renewal Due** or **Needs Attention** and how many devices are enrolled; clicking it opens its management dialog with **Apple Certificate**, **Apple Business Manager** and **Delete Caspian MDM**. A connected MDM shows **Connected** or **Sync Failed**. **Connect Another** connects one more MDM.
 2. **Enrollment**: **Enroll Devices**, plus **Move Devices to Caspian MDM** when another MDM is connected.
-3. **Security and Updates**: **OS Updates**, and **Checks**, which shows how many checks are enforced and opens the Checks page.
-4. **Device Setup**: **Platform SSO**, **Admin on Request** and **Wi-Fi** (these three for macOS only), **Required Apps** and **Custom Declarations** (see [Custom Declarations](/devices/mdm/custom-settings#custom-declarations)). Each row opens its own dialog.
+3. **Security and Updates**: **OS Updates**, **App Updates** (see [App updates](/devices/mdm/apps#app-updates)), and **Checks**, which shows how many checks are enforced and opens the Checks page.
+4. **Device Setup**: **Platform SSO**, **Admin on Request**, **Wi-Fi**, **Required Apps** and **Custom Declarations** (see [Custom Declarations](/devices/mdm/custom-settings#custom-declarations)), all for macOS. For owners and admins each row opens its own dialog; other roles see the current value.
 5. **Custom Scripts & Profiles**: the profiles and scripts the workspace made itself, with **Create**.
 
-Enrollment, Security and Updates, and Device Setup appear once Caspian MDM is set up. With no MDM connected, the page starts with **No MDM Connected**: pick the MDM the company uses, or click **Set Up Caspian MDM**. When both Caspian MDM and another MDM are in use, the settings apply only to devices that Caspian MDM manages.
+Enrollment, Security and Updates, and Device Setup appear once Caspian MDM is set up. With no MDM connected, the page starts with **No MDM Connected**: pick the MDM the company uses, or click **Set Up Caspian MDM**. With another MDM connected and Caspian MDM not set up, owners and admins see a **Caspian MDM** section with one row, **Move Devices to Caspian MDM**. When both Caspian MDM and another MDM are in use, the settings apply only to devices that Caspian MDM manages.
 
 Only owners and admins connect MDMs, set up Caspian MDM, move devices and change settings. Other roles can read the page.
 
@@ -71,6 +71,6 @@ Only owners and admins connect MDMs, set up Caspian MDM, move devices and change
     No. Devices also come from connected MDMs and from the Caspian app. Caspian MDM is what lets Caspian enforce checks and send settings and apps.
   </Accordion>
   <Accordion title="Why does a check say Off when it is enforced?">
-    **On** needs both: Caspian MDM set up, and the check enforced. Until Caspian MDM is set up, every check reads **Off**.
+    **On** needs both: Caspian MDM set up, and the check enforced. Until Caspian MDM is set up, every check Caspian MDM has a profile for reads **Off**; the others read **Not available**.
   </Accordion>
 </AccordionGroup>
