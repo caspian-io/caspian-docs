@@ -1,6 +1,6 @@
 ---
 title: "Install and Configure Apps on Devices"
-description: "Choose which apps Caspian installs on which devices, the order they install in, and the settings they start with."
+description: "Choose which apps Caspian installs on which devices, the order they install in, the settings they start with, and how they update."
 ---
 
 *Updated 12 December 2026.*
@@ -95,6 +95,22 @@ Put the apps people need first near the top.
   Removing an app also removes the settings you gave it.
 
 Caspian MDM installs Mac App Store apps and does not remove them. When Caspian takes such an app away, it stays on the device.
+
+## App updates
+
+When Caspian has a newer version of an app it installs than the one on a device, it updates the app on that device. Apps that update themselves are left to do so. App updates are for macOS only and need version 0.6.0 or later of the Caspian app on the device; an older version waits until the person quits the app.
+
+If the app is closed, the update installs straight away. If the app is open, Caspian follows the workspace's update rules:
+
+- **Reminders.** When the person is notified, Caspian shows a reminder at most once a day: the app has an update, quitting it installs the update, the date it updates without asking, and how many reminders are left.
+- **Deferrals.** Each reminder the person lets pass counts as one deferral. When all deferrals are used and the last reminder is a day old, Caspian asks the app to quit and installs the update. With no deferrals, it asks the app to quit at once.
+- **Deadline.** From the deadline on, Caspian asks the app to quit even when deferrals are left. The deadline counts in days from when Caspian got the new version, or from when the deadline was set if that was later, so setting a deadline never quits an app at once.
+
+When it is time to update, Caspian asks the app to quit, the same way the person would quit it; when the person is notified, it first shows "*App* is updating now. It quits and the update installs." for 30 seconds. Caspian never forces the app closed. If the app stays open, Caspian asks again an hour later at the earliest. Before the deadline, Caspian holds reminders and quits while the camera or microphone is in use and tries again 5 minutes later, so a call is not interrupted.
+
+With the person not notified, Caspian shows no reminders, so no deferrals are counted: the app updates when the person quits it, at the deadline, or at once when there are no deferrals.
+
+Until someone changes them, the rules are: the person is notified, 3 deferrals, and no deadline.
 
 ## Common questions
 
