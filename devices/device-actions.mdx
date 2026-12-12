@@ -13,7 +13,7 @@ Caspian MDM sends the actions to Macs, iPhones and iPads. Caspian does not send 
 
 ## Why companies use it
 
-A lost laptop, a person who forgot their disk password and a Mac that needs a new name all have the same answer: IT does it in a minute, without touching the device. Every action is recorded in the device's **History**, and showing a key asks for a reason and records who read it.
+A lost laptop, a person who forgot their disk password and a Mac that needs a new name all have the same answer: IT does it from Caspian, without touching the device. Every action is recorded in the device's **History**, and showing a key asks for a reason and records who read it.
 
 ## What IT does in Caspian
 
@@ -27,10 +27,10 @@ In Caspian, go to **Devices** and click a device to open it. Click the **Actions
 - **Lock** locks the device at its next check-in. Click **Lock**, optionally edit **Message on the Lock Screen** and click **Lock Device**. When Caspian MDM sends the lock itself, the dialog shows an **Unlock PIN** with a copy button.
 - **Rename** renames the device in Caspian and on the device itself. The name can be up to 60 characters.
 - **Send a Message** shows a message in the Caspian app on the device, up to 500 characters. It needs the Caspian app on the device and is not offered on a personal device.
-- **Restart** and **Shut Down** do it at the device's next check-in; unsaved work is lost.
+- **Restart** and **Shut Down** do it at the device's next check-in.
 - **Re-Send Profiles** sends the device its profiles again, for when one did not apply.
-- **Turn On Screen Sharing** turns on macOS Screen Sharing so IT can connect on the same network or over VPN. Caspian turns it off after four hours.
-- **Reset the Recovery Lock** sets a new password for starting the device in recovery mode.
+- **Turn On Screen Sharing** turns on Screen Sharing on the Mac. Caspian turns it off after four hours.
+- **Reset the Recovery Lock** sets a new Recovery Lock password on the device.
 - **Delete a Local Account** deletes a local account and its files from the device. The work account stays.
 - **Clear Old Enrollment** makes Caspian MDM forget the old enrollment of a Mac, iPhone or iPad, so it can enroll fresh. Use it when a device will not enroll again, for example after an erase or reinstall.
 - **Remove From Caspian MDM** stops managing the device and removes its policies. Its files stay, and the device stays in Devices under Removed.
@@ -59,7 +59,7 @@ When Caspian keeps a key for the device, a card with a **Show** button appears: 
 
 Open the device and stay on **Overview**. In **Details**, click **Change** next to **Assigned To**, search for a person and pick them, or choose **Shared Device** or **No Owner**. Caspian suggests a person when the device's name contains one.
 
-When a Mac changes hands, Caspian offers **Review Erase** so you can erase it before the new person gets it, or **Later**.
+When a device changes hands, Caspian offers **Review Erase** so you can erase it before the new person gets it, or **Later**.
 
 ## Common questions
 
@@ -77,6 +77,6 @@ When a Mac changes hands, Caspian offers **Review Erase** so you can erase it be
     The key cards appear only for keys Caspian holds for that device. A one-time key that was already read does not show again until Caspian keeps a new one.
   </Accordion>
   <Accordion title="Why is there no Actions tab?">
-    The tab is hidden for people who may not act on devices, and for a device with nothing to offer, such as a removed device or a Windows PC.
+    The tab is hidden for people who may not act on devices, and for a Windows PC or other device that takes no action. A removed Mac, iPhone or iPad that was in Caspian MDM keeps the tab, with only **Clear Old Enrollment**.
   </Accordion>
 </AccordionGroup>

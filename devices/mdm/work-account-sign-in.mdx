@@ -7,7 +7,7 @@ description: "People sign in to their device with their Okta, Microsoft Entra or
 
 ## What it is
 
-With **Platform SSO**, people open their device with the same company account they use for email and apps, instead of a separate local password. The device account is made from the company account the first time the person signs in, and its password stays the same as the company password.
+Work account sign-in is for Macs only. With **Platform SSO**, people open their Mac with the same company account they use for email and apps, instead of a separate local password. The device account is made from the company account the first time the person signs in, and its password stays the same as the company password.
 
 Caspian supports three identity providers. Each uses a sign-in app on the device, which Caspian installs by itself on the same devices:
 
@@ -32,19 +32,19 @@ In Caspian it is the control **Platform SSO** (type **Zero-touch Deployment**) i
 
 ### Okta and Microsoft Entra
 
-On a new device running macOS 26 or later, the person signs in with their company account during the first-start screens, and the device makes their account from it. Their name and account name come from the identity provider.
+On a new device running macOS 26 or later, the person signs in with their company account during the first-start screens, and the device makes their account from it ([Apple: Platform SSO with Automated Device Enrollment](https://support.apple.com/guide/deployment/platform-sso-with-automated-device-enrollment-k9m3yknk3c06/web)).
 
-On a device that is already set up, macOS shows a **Registration Required** notification once the setting reaches it. The person clicks it and signs in with their company account; from then on the device password and the company password are the same.
+On a device that is already set up, the person registers the device from a **Registration Required** notification once the setting reaches it, and signs in with their company account ([Microsoft: Configure Platform SSO for macOS devices](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos)); from then on the device password and the company password are the same.
 
-At the login window, a colleague who has no account on the device yet can sign in with their company account, and the device makes an account for them. With Microsoft Entra, the Entra password also unlocks the disk at start-up on macOS 15 and later.
+Caspian's setting lets a colleague who has no account on the device yet sign in at the login window with their company account, and the device makes an account for them. With Microsoft Entra, Caspian also sets the Entra password to unlock FileVault at start-up ([Apple: Platform SSO for Mac](https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web)).
 
 ### Google Workspace
 
-The device's login window shows Google's sign-in page instead of the usual one, and offers only accounts of the company's Google Workspace domain. The first time someone signs in, XCreds makes their account on the device; after that, the device password follows their Google password. The person can also type their Google address at the login window and the lock screen.
+The device's login window shows Google's sign-in page instead of the usual one, for accounts of the company's **Google Workspace Domain**. The first time someone signs in, XCreds makes their account on the device and keeps its password in step with their Google password ([XCreds admin guide](https://twocanoes.com/knowledge-base/xcreds-admin-guide/)).
 
 ## Set it up in Caspian
 
-Click **Platform SSO** in **Devices**, under **Controls**. Its **Mode** is **Off** or **On**, with its settings under it. You can fill in the settings while it is off; **On** stays unavailable until everything it needs is in place, and the list names what is still missing.
+Click **Platform SSO** in **Devices**, under **Controls**. Its **Mode** is **Off** or **On**, with its settings under it. You can fill in the provider settings while it is off; **On** stays unavailable until everything it needs is in place, and the list names the first thing still missing. **Applies To** opens once **Mode** is **On**.
 
 <Steps>
   <Step title="Choose the identity provider">
@@ -57,28 +57,25 @@ Click **Platform SSO** in **Devices**, under **Controls**. Its **Mode** is **Off
       <Accordion title="Okta: Set Up Okta App">
         Click **Set Up Okta App**, then:
 
-        1. **Add the Okta App**: in the Okta Admin Console, open **Applications**, then **Browse App Catalog**, and add **Platform Single Sign-On for macOS**.
+        1. **Add the Okta App**: in the Okta Admin Console, add the Platform Single Sign-on app from **Browse App Catalog**, as Okta describes in [Add and configure the Platform SSO app](https://help.okta.com/OIE/en-us/content/topics/oda/macos-pw-sync/configure-macos-psso-app.htm).
         2. **Assign the App**: assign it to the people who sign in to company devices.
-        3. **Enter the App Details**: type the **Okta Address** (for example `https://acme.okta.com`) and the **Client ID** from the app's **Authentication** tab, then click **Save**.
+        3. **Enter the App Details**: type the **Okta Address** (for example `https://acme.okta.com`) and the app's **Client ID**, then click **Save**.
 
         The row then reads **Platform Single Sign-On**. Click it to change the details later.
       </Accordion>
       <Accordion title="Google Workspace: Set Up Google OAuth Client">
         Click **Set Up Google OAuth Client**, then:
 
-        1. **Set Up Google Auth Platform**: in the Google Cloud console, open **Google Auth Platform**, then **Branding**, choose **Get Started** and set the **Audience** to **Internal**.
-        2. **Create the Client**: open **Clients**, choose **Create Client**, pick **Web Application** and add `https://twocanoes.com/xcreds-redirect` under **Authorized Redirect URIs**.
+        1. **Set Up Google Auth Platform**: in the Google Cloud console, set up Google Auth Platform for internal users.
+        2. **Create the Client**: create an OAuth client of type Web application with `https://twocanoes.com/xcreds-redirect` as an authorized redirect URI, as Google describes in [Manage OAuth Clients](https://support.google.com/cloud/answer/15549257).
         3. **Enter the Client Details**: type the **Google Workspace Domain** people sign in with, and the **Client ID** and **Client Secret** Google shows once the client is created, then click **Save**.
 
         The row then shows the domain. Caspian keeps the client secret sealed and sends it only to devices. To change the details later, click the row; leave **Client Secret** empty to keep the saved one.
       </Accordion>
     </AccordionGroup>
   </Step>
-  <Step title="Choose the devices">
-    Under **Applies To**, keep **All Devices** or choose one or more device groups or single devices, for example to try it on IT's own devices first. **New Device Group** in the same list makes a group; devices added under **Except** are left out.
-  </Step>
-  <Step title="Turn it on">
-    Set **Mode** to **On** and click **Save**. Caspian sends the sign-in setting and its app to the chosen devices. Changing **Applies To** while it is on applies once you save; setting **Mode** to **Off** takes the setting off the devices again.
+  <Step title="Turn it on and choose the devices">
+    Set **Mode** to **On**. Under **Applies To**, keep **All Devices** or choose one or more device groups or single devices, for example to try it on IT's own devices first. **New Device Group** in the same list makes a group; devices added under **Except** are left out. Click **Save**. Caspian sends the sign-in setting and its app to the chosen devices. Changing **Applies To** while it is on applies once you save; setting **Mode** to **Off** takes the setting off the devices again.
   </Step>
 </Steps>
 
@@ -86,13 +83,13 @@ Click **Platform SSO** in **Devices**, under **Controls**. Its **Mode** is **Off
 
 The device account is tied to the person's company account, so turning that account off at the identity provider is what stops their sign-in, the same step that closes their email and apps.
 
-To take the device back as well, use the offboarding in Caspian. For each device the leaver holds, it offers **Lock**, **Unassign** and **Erase**. By default it locks the device on the last day, with the PIN kept on the device's **Keys** tab, then unassigns it so it shows **Ready for Next Person**.
+To take the device back as well, use the offboarding in Caspian. For each device the leaver holds, it offers **Lock**, **Unassign** and **Erase**. By default it locks the device on the last day, with the PIN on the **Show PIN** card of the device's **Actions** tab, then unassigns it so it shows **Ready for Next Person**.
 
 ## Common questions
 
 <AccordionGroup>
   <Accordion title="On cannot be picked">
-    The list beside **On** names what is missing. It is one of these: Caspian MDM is not set up yet, no identity provider is chosen, the provider is not connected, the **Okta App** or **Google OAuth Client** is not set up, or no devices are chosen.
+    The text beside **On** names the first thing missing: Caspian MDM is not set up yet, no identity provider is chosen, the provider is not connected, or the **Okta App** or **Google OAuth Client** is not set up. When no devices are chosen, the footer says **Choose the devices first.** and **Save** waits.
   </Accordion>
   <Accordion title="Do I have to install Okta Verify, Company Portal or XCreds myself?">
     No. Caspian installs the provider's app on the same devices as the sign-in setting. An assignment of that app you made yourself stays as it is.

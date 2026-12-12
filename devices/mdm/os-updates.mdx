@@ -9,11 +9,13 @@ description: "Keep your company Macs on the latest macOS with an update deadline
 
 **OS Updates** is how Caspian keeps the macOS on your company Macs up to date. It is one control in Caspian, **Operating system needs to be up to date**. You choose how many days a device has after each new macOS release, and how far Caspian goes when a device misses that deadline: only list it, remind the person, or install the update and restart the device.
 
+The control covers macOS and Windows. Its Windows **Mode** offers **Off**, **Read** and **Read & Nudge**; **Read & Enforce** shows **Needs Caspian MDM for Windows**. The deadlines, nudges and installs on this page are for macOS only.
+
 This control is one of the checks on the **Controls** page; see [Device Controls](/devices/checks) for how modes work in general. To install updates yourself, devices need Caspian MDM; start at the [MDM overview](/devices/mdm/overview) if it is not set up yet.
 
 ## Why companies turn it on
 
-Attackers go after holes that an update has already fixed. A Mac that runs last year's macOS is an easy target, and an auditor will ask how you know every device is current. Without a rule, people postpone updates for weeks, and IT has no list of who is behind.
+Attackers go after holes that an update has already fixed. Without a rule, IT has no list of who is behind.
 
 A deadline gives everyone the same clear rule, and Caspian shows you which devices are past it.
 
@@ -23,7 +25,7 @@ What a person sees depends on the mode you choose:
 
 - **Read**: nothing. Caspian only lists a device that misses the deadline as a finding for IT.
 - **Read & Nudge**: Caspian messages the person assigned to the device when an update is due, and again once it is overdue, through the channel set in **Settings › Communication**. The message names the macOS version, the device and the deadline, and it repeats at the interval you choose until the device is up to date. Caspian installs nothing itself.
-- **Read & Enforce**: on a Mac managed by Caspian MDM, the update installs by the deadline. macOS warns the person in the 5 days before it, even through Do Not Disturb in the last 24 hours. At the deadline, open apps quit, the device installs the update and restarts. A Mac that is not enrolled in Caspian MDM, such as a personal laptop, gets the nudge instead.
+- **Read & Enforce**: on a device managed by Caspian MDM, Caspian MDM installs the update and restarts the device at the deadline. A device that is not enrolled in Caspian MDM gets the nudge only when **Outside Caspian MDM** is **Read & Nudge**; on **Read**, the default, it is only listed as a finding.
 
 The deadline follows each device's own time zone.
 
@@ -44,7 +46,10 @@ The deadline follows each device's own time zone.
 
 <Steps>
   <Step title="Pick a mode">
-    In **Mode**, choose **Read**, **Read & Nudge** or **Read & Enforce**. **Off** turns the control off. **Read & Enforce** needs Caspian MDM; until it is set up, the menu shows what is missing and a button to fix it.
+    In the macOS **Mode**, choose **Read**, **Read & Nudge** or **Read & Enforce**. **Off** turns the control off. A second **Mode** row sets Windows. **Read & Enforce** needs Caspian MDM; until it is set up, the menu shows what is missing and a button to fix it.
+  </Step>
+  <Step title="Decide what happens outside Caspian MDM (Read & Enforce)">
+    Beside the **Mode**, **Outside Caspian MDM** sets what Caspian does on a device that is not enrolled: **Read** lists it as failing in Findings, **Read & Nudge** also sends its person the nudge.
   </Step>
   <Step title="Choose the devices">
     In **Applies To**, keep **All Devices** or pick device groups. Add devices or groups under **Except** to leave them out; Caspian leaves every other device alone.
@@ -55,7 +60,7 @@ The deadline follows each device's own time zone.
     On **Read & Enforce**, also choose a **Restart Time**, the hour on each device's clock.
   </Step>
   <Step title="Decide on major upgrades (Read & Enforce)">
-    **Major macOS Upgrades** is **Approve each one first** or **Install automatically**. A major update, such as 26 to 27, can break apps, so by default it waits until you click **Approve** in the control. Minor updates, such as 26.1 to 26.2, never wait.
+    **Major macOS Upgrades** is **Approve each one first** or **Install automatically**. A major update, such as 26 to 27, waits by default until you click **Approve** in the control. Minor updates, such as 26.1 to 26.2, never wait.
   </Step>
   <Step title="Write the nudge (Read & Nudge)">
     Click **Nudge Message** to open **Nudge Settings**. **Send Via** shows the workspace's channel, which you change in **Settings › Communication**. In **Message Text**, write what the person gets; `{version}`, `{device}` and `{deadline}` are filled in for each device. **Reset to Default** brings back Caspian's text. **Reminder Frequency** is **Every day until updated**, **Every 2 days until updated** or **Every week until updated**.
@@ -69,11 +74,11 @@ The deadline follows each device's own time zone.
 
 Click **Advanced** for the rest. **Deadline for Actively Exploited Fixes** and **Deadline for Critical Fixes** give a shorter deadline to releases that fix serious security holes. On **Read & Enforce**, **macOS Beta Versions** can be **Not allowed** (recommended) or **Allowed**.
 
-**Pin One macOS Version** puts every device on one chosen version by one fixed date, instead of each new release. Enter the **Minimum macOS Version** and the **Install Deadline**, at most 90 days out. While a version is pinned, no new major update goes out.
+On **Read & Enforce**, **Pin One macOS Version** puts every device on one chosen version by one fixed date, instead of each new release. Enter the **Minimum macOS Version** and the **Install Deadline**, at most 90 days out. While a version is pinned, no new major update goes out.
 
 ### Follow the devices
 
-On the **Devices** tab, each Mac shows its **Compliance**, its **macOS Version** (and the version it needs, when it is behind) and, on **Read & Nudge**, its last and next **Nudges**. A Mac that is behind but inside its deadline is **Compliant**; past the deadline it is **Failing**. An **Update failed** note shows the reason macOS gave.
+On **Read & Nudge** and **Read & Enforce**, the **Devices** tab shows each Mac's **Compliance**, its **macOS Version** (and the version it needs, when it is behind) and, on **Read & Nudge**, its last and next **Nudges**. A Mac that is behind but inside its deadline is **Compliant**; past the deadline it is **Failing**. An **Update failed** note shows the reason macOS gave.
 
 ## Common questions
 
@@ -82,10 +87,10 @@ On the **Devices** tab, each Mac shows its **Compliance**, its **macOS Version**
     Caspian can only install updates through Caspian MDM. Open the mode menu and use the button beside **Read & Enforce** to set it up. See [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
   </Accordion>
   <Accordion title="Is a Mac in another MDM updated?">
-    No. Caspian does not install updates there. On **Read & Enforce**, a device outside Caspian MDM is nudged instead, and you can enroll it from the device's row.
+    No. Caspian does not install updates there. On **Read & Enforce**, a device outside Caspian MDM is nudged only when **Outside Caspian MDM** is **Read & Nudge**, and you can enroll it with **Enroll to Enforce Instead** on its row.
   </Accordion>
-  <Accordion title="Does the person get a nudge on an enforced Mac?">
-    No. A Mac that Caspian MDM enforces gets macOS's own notifications, so Caspian sends no message there.
+  <Accordion title="Does the person get a nudge on an enforced device?">
+    No. Caspian sends no message to a device that Caspian MDM enforces; Caspian MDM installs the update there.
   </Accordion>
   <Accordion title="A device has no nudge and the table says no person is assigned">
     Caspian messages the person assigned to a device. A device with nobody assigned shows **Not sent, no person assigned**, so nobody receives a message for it.
