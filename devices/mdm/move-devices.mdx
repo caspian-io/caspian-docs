@@ -1,124 +1,106 @@
 ---
 title: "Move devices to Caspian MDM"
-description: "Bring devices over from Jamf Pro, Hexnode, Iru (Kandji), Microsoft Intune or Apple Business without a wipe."
+description: "Move Macs that another MDM manages to Caspian MDM without erasing them."
 ---
 
-## What it is
+*Updated 12 December 2026.*
 
-A device can be in only one MDM at a time. **Move to Caspian MDM** takes devices that another MDM manages today and hands them to Caspian MDM without erasing them, so people keep their files, apps and settings. It works with Apple's own way of moving devices between MDMs, and it moves Macs.
+**Move Devices** takes Macs that another MDM manages and hands them to Caspian MDM without erasing them, so people keep their files, apps and account. A device must leave its old MDM before it can enroll in Caspian MDM; this page explains how each device moves and what to do in the old MDM.
 
-Caspian supports moving from:
-
-| Current MDM | Who removes the device from it |
-| --- | --- |
-| Jamf Pro | Caspian, when the Jamf Pro connection has the right to unmanage computers |
-| Hexnode | Caspian, when the Hexnode connection's API key is allowed to disenroll devices |
-| Iru (formerly Kandji) | Caspian, when the Iru API token has the Delete Device permission |
-| Microsoft Intune | Caspian, through the Microsoft connection, when Caspian's app in Microsoft Entra has the permission to retire devices |
-| Apple Business (Apple's own device management) | Apple Business, when you assign the devices to Caspian |
-| Mosyle, Jamf Now and other MDMs | You, by hand in that MDM; Caspian shows where |
-
-In Caspian, go to **Devices**, open a device that another MDM manages, and on its **Actions** tab click **Move to Caspian MDM**. The dialog is titled **Move** with the device's name **to Caspian MDM**. It needs the Apple Push Certificate first; until then it says **Caspian MDM needs an Apple push certificate first.**, with a **Set Up Caspian MDM** button.
-
-## Why a company turns it on
-
-Moving to a new MDM usually means erasing every device and setting it up again, which costs each person a morning and IT a lot more. A move without a wipe lets a company switch to Caspian MDM while people keep working, one group of devices at a time if it prefers.
+Open it from **Devices** > **MDM** > **Move Devices to Caspian MDM** (shown once another MDM is connected). For one device, click **Enroll** next to a device another MDM manages in **Enroll Devices**; it opens **Move** with the device's name.
 
 ## How a device moves
 
-Caspian picks the way each device moves from what it knows about the device. You never choose it, but the **Check** step shows the devices grouped by it:
+Caspian picks the way from what it knows about each device. The **Check** step groups the devices by it:
 
-- **Moves by Apple Business Deadline**: the device is in Apple Business and runs macOS 26 or later. You assign it to Caspian in Apple Business with a deadline, and Apple moves it, at the latest on that day.
-- **Moves After Apple Business Assignment**: the device is in Apple Business but runs a macOS older than 26, or Apple Business's own device management manages it today. You assign it to Caspian in Apple Business, and the device asks the person to move it.
-- **Moves With One Click on the Device**: the device is not in Apple Business. The old MDM lets go of the device, by Caspian or by you, and the person then installs Caspian's profile with one click.
+- **Moves by Apple Business Deadline**: the device is in Apple Business and runs macOS 26 or later. The admin assigns it to Caspian in Apple Business with a deadline, and Apple moves it, at the latest on that day.
+- **Moves After Apple Business Assignment**: the device is in Apple Business but runs a macOS older than 26, or Apple Business manages it today. The admin assigns it to Caspian in Apple Business.
+- **Moves With One Click on the Device**: the device is not in Apple Business. The old MDM lets go of it first, done by Caspian or by the admin, then the person installs Caspian.
 
-Before a device moves, Caspian records its apps and the security checks it passes. After the move, it compares them, so you see any app that went missing or check that no longer passes.
+Devices that cannot move without erasing are listed under **Needs an Enrollment Link**, with the reason, such as a macOS older than 26 or **Not supervised**.
 
-## What the employee experiences
+Before a device moves, Caspian records its apps and the checks it passes. After the move it compares them and shows any app that went missing or check that no longer passes.
 
-What the person sees on the device depends on the way it moves:
+Apple's guide: [Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web).
+
+## What people see on the device
 
 - **By Apple Business deadline**: a notice from Apple asks the person to move the device to Caspian, and at the deadline a full-screen prompt that cannot be dismissed does it.
 - **After Apple Business assignment**: a Device Enrollment notification appears once, and one click on it moves the device to Caspian.
-- **With one click on the device**: the Caspian app shows **Finish Moving to Caspian**, and the person clicks **Install** next to Caspian in System Settings.
+- **With one click on the device**: the Caspian app shows **Install Caspian MDM**, and the person clicks **Install** next to Caspian in System Settings and enters the device password.
 
-Files, apps and the person's account stay as they were. Settings that came from the old MDM, such as company Wi-Fi, a VPN or certificates, leave with it, so set them up in Caspian first (see below).
+Settings that came from the old MDM, such as Wi-Fi, VPN and certificates, leave with it, and the apps it installed stop updating.
 
-## Move devices in Caspian
+## Move devices
 
-### Before you start
+### Before starting
 
-- [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm), at least the Apple Push Certificate. Devices that move through Apple Business also need the **Apple Business Manager** step.
-- The Caspian app on every device that should move.
-- Company Wi-Fi, VPN and certificates set up in [Custom Settings and Scripts](/devices/mdm/custom-settings), and the apps that matter added to [Install and Configure Apps on Devices](/devices/mdm/apps) (under the control **Required apps need to be installed**), so nothing is lost when the old MDM lets go.
+- [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm), at least the Apple certificate. Devices that move through Apple Business also need Apple Business Manager connected.
+- The Caspian app on every device that should move: only devices with the Caspian app show in the move.
+- Wi-Fi, VPN and certificates set up in [Custom Scripts & Profiles](/devices/mdm/custom-settings), and the apps that matter in [Required Apps](/devices/mdm/apps), so nothing is lost when the old MDM lets go.
 
 <Steps>
-  <Step title="Connect the Current MDM">
-    When Caspian knows no device that another MDM manages, the dialog says **No devices managed by another MDM yet.** Click **Connect an MDM**. Under **MDM in Use**, choose the MDM that manages the devices today.
-
-    - For Jamf Pro, Hexnode, Iru and the other MDMs with a connector, fill in the fields the dialog shows (for example the **Jamf Address**, **Client ID** and **Client Secret** of a Jamf Pro API client) and click **Connect**. Caspian then reads that MDM now and every 4 hours.
-    - For Microsoft Intune, click **Sign In With Microsoft**. A Microsoft admin approves read access to managed devices; there is no token to copy.
-    - For an MDM without a connector, Caspian sees the devices through the Caspian app. Under **List Devices by Serial**, list each device's serial number first.
-
-    The same screen has **Push the Caspian App**: download the **Mac Apple Silicon** or **Mac Intel** installer, add it to the current MDM and assign it to the devices, then each person signs in to the workspace in the browser page that opens.
+  <Step title="Connect the current MDM">
+    When Caspian MDM has no Apple certificate yet, the dialog says **Connect Apple first.**; click **Set Up Caspian MDM**. When Caspian knows no device in another MDM, it says **No devices in another MDM.**; click **Connect an MDM** and connect the MDM that manages the devices today (see [Connect another MDM](/devices/mdm/set-up-caspian-mdm#connect-another-mdm)). For an MDM Caspian cannot read, list each device's serial number under **List Devices by Serial** and click **List Devices**.
   </Step>
-  <Step title="Move the Devices">
-    Open the dialog again (**Move to Caspian MDM** on the device). It walks through these steps:
+  <Step title="Choose the source and the devices">
+    1. **Source**: when more than one MDM manages devices, choose the one to move from.
+    2. **Devices**: under **Devices to Move**, keep all devices or choose device groups. One move takes at most 100 devices; the rest go in the next move.
+    3. **Check**: see the devices grouped by the way they move. For devices under **Needs an Enrollment Link**, click **Email Links** to email each owner an enrollment link; a device without an owner shows **Assign Owner**.
+  </Step>
+  <Step title="Move">
+    The **Move** step shows one screen at a time:
 
-    1. **Source**: when more than one MDM still manages devices, choose the one to move from.
-    2. **Devices**: under **Devices to Move**, keep **All Devices** or choose device groups to move a group first. One move takes at most 100 devices; the rest go in the next move.
-    3. **Check**: see the devices grouped by the way they move. Devices that cannot move without a wipe are listed under **Need Another Way**, with the reason, such as a macOS older than 26 or a device that is not supervised.
-    4. **Move**: the dialog first says what Caspian does by itself, what to check before moving, what to do in the old MDM and what the person sees. Then:
-       - **Save the Recovery Keys**: export each device's FileVault recovery key from the old MDM, as the dialog explains for that MDM, and tick **Recovery keys exported from** the old MDM.
-       - **Assign Device Management to Caspian in Apple Business**: click **Copy Serial Numbers** and **Open Apple Business**. In Apple Business, open **Devices**, then **Inventory**, select the devices, select **Assign Device Management** and choose Caspian. For devices that move by deadline, also select **Add Deadline** and pick a date between 1 and 90 days away. This step only shows when some devices move through Apple Business.
-       - Click **Start Move**.
+    1. What Caspian does by itself, and **Before Moving**: what to set up first.
+    2. **Save the Recovery Keys**: save each device's FileVault recovery key from the old MDM (see the table below), then tick **Recovery keys exported from** the old MDM. Caspian does not start without it.
+    3. **In** the old MDM: what to do there, when the old MDM must let go of the devices.
+    4. **Assign in Apple Business** (only for devices that move through Apple Business): click **Copy Serial Numbers** and **Open Apple Business**. In **Devices** > **Inventory**, select the devices, then **Assign Device Management** > Caspian. For devices that move by deadline, also **Add Deadline**, 1 to 90 days away. Caspian cannot reassign devices in Apple Business.
+    5. **On the Device**: what people see. Click **Start Move**.
 
-    Under **Caspian Takes Over Each Device**, the dialog counts the devices as Apple reassigns them. Click **Done** at any time; the move goes on without the dialog.
+    Under **Caspian Takes Over**, the dialog counts the devices as Apple reassigns them. Click **Done** at any time; the move goes on without the dialog.
   </Step>
   <Step title="Follow the move">
-    Open the dialog again to see every device with its status. A device that needs your help shows **Needs Attention** with what to do, for example to set a new deadline in Apple Business. **Check Again** asks Apple and the old MDM again right away, **Stop** cancels the move of a device that has not moved yet, and **Move More Devices** starts the next group.
-  </Step>
-  <Step title="Disconnect the old MDM">
-    Once every device has moved, you can disconnect the old MDM's connection in Caspian. Disconnecting stops Caspian reading devices from it, so wait until every move is done: disconnecting earlier stops Caspian seeing the devices that still have to move. Microsoft Intune is read through the Microsoft connection.
+    Open **Move Devices** again to see every device with its status. **Check Again** asks Apple and the old MDM again, **Stop** cancels the move of a device that has not moved yet, and **Move More Devices** starts the next group.
   </Step>
 </Steps>
 
-### Let Caspian remove devices from the old MDM
+## Steps in the old MDM
 
-For devices that are not in Apple Business, the old MDM has to let go of the device first. Caspian can do that for you from Jamf Pro, Hexnode, Iru and Microsoft Intune when its connection has the right:
+| Old MDM | Save the recovery key | Remove the device by hand | Let Caspian remove it |
+| --- | --- | --- | --- |
+| Jamf Pro | **Computers** > **Search Inventory**, choose the computer, **Inventory** > **Disk Encryption**, **Show Key** next to **Personal Recovery Key** | Open the computer, **Management** tab, **Remove MDM Profile** | **Settings** > **System** > **API Roles and Clients**: add **Send Computer Unmanage Command** to the API role of the Caspian connection |
+| Hexnode | **Manage** > **Devices**, choose the device, decrypt the **FileVault Recovery Key** under **Device Info** > **Security Info** | **Manage** > **Devices**, choose the device, **Disenroll Device** from the **Actions** list while it is online | **Admin** > **API**: turn on **Enable API Access** and give the API key to the Caspian connection |
+| Iru (Kandji) | Open the device record, **Device Action Menu**, **View FileVault2 recovery key** | Open the device record and delete the device; Iru leaves it without erasing and deletes its history in Iru | **Settings** > **Access**: **Configure** on the API token of the Caspian connection and turn on **Delete Device** |
+| Microsoft Intune | Intune admin center, **Devices** > **All devices**, choose the device, **Monitor** > **Recovery keys**, **Show Recovery Key** | **Devices** > **All devices**, choose the device, **Retire**, which takes effect at the device's next check-in | In Microsoft Entra, Caspian's enterprise application: grant the application permission `DeviceManagementManagedDevices.PrivilegedOperations.All` with admin consent |
+| Mosyle | Save each key first: Mosyle deletes it for good when the device leaves | **Management** > **Devices**, choose the device and remove it from Mosyle | – |
+| Jamf Now | Open the device and copy the key from its **Data Protection** card | Open the device and send **Unenroll Device** | – |
+| Apple Business | Save the FileVault recovery keys Apple Business holds for the devices | **Devices** > **Inventory**, select the devices, **Assign Device Management**, choose Caspian | – |
+| Any other MDM | Save each device's FileVault recovery key | Remove the device from management without erasing it, often called Unenroll, Remove MDM Profile or Retire | – |
 
-- **Jamf Pro**: in **Settings › System › API Roles and Clients**, add the **Send Computer Unmanage Command** privilege to the API role of the Caspian connection. It takes effect without a new client secret.
-- **Hexnode**: in **Admin › API**, turn on **Enable API Access** and give the API key to the Caspian connection.
-- **Iru**: in **Settings › Access**, select **Configure** on the API token of the Caspian connection and turn on the **Delete Device** permission.
-- **Microsoft Intune**: in Microsoft Entra, open Caspian's enterprise application and grant the application permission `DeviceManagementManagedDevices.PrivilegedOperations.All` with admin consent.
-
-For any other MDM, remove each device from it by hand without erasing it, an action often called Unenroll, Remove MDM Profile or Retire. The **Move** step names the exact action for Mosyle, Jamf Now and Apple Business.
+Vendor guides: [Jamf Pro API roles and clients](https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.26.0/API_Roles_and_Clients), [Jamf Pro unmanaging computers](https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.16.0/Unmanaging_Computers), [Hexnode API](https://www.hexnode.com/mobile-device-management/help/does-hexnode-have-apis/), [Hexnode disenroll](https://www.hexnode.com/mobile-device-management/help/disenroll-and-delete-device-from-hexnode-mdm/), [Iru FileVault](https://docs.iru.com/en/endpoint/library/deployment-guides/apple/configure-filevault), [Intune retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire), [Intune retire permission](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-retire), [Jamf Pro disk encryption](https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.23.0/Disk_Encryption_Category), [Hexnode FileVault](https://www.hexnode.com/mobile-device-management/help/how-to-manage-filevault-with-hexnode-mdm/), [Intune FileVault](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-filevault-macos), [Mosyle](https://business.mosyle.com/legal/billing), [Jamf Now unlocking a Mac](https://learn.jamf.com/r/en-US/jamf-now-documentation/Unlocking_a_Mac).
 
 ## Common questions
 
 <AccordionGroup>
   <Accordion title="Is anything erased?">
-    No. On each of the three ways above, files, apps and the person's account stay. Settings, Wi-Fi networks, certificates and apps that the old MDM installed stop being managed by it, and its profiles leave with it.
+    No. Files, apps and the person's account stay. What the old MDM sent, such as its profiles, leaves with it.
   </Accordion>
-  <Accordion title="Why do I have to save the FileVault recovery keys?">
-    The old MDM holds the key that unlocks each device's disk if the person forgets their password. Some MDMs delete the old key as soon as the device leaves. Caspian does not start the move until you confirm the keys are exported.
+  <Accordion title="Why save the FileVault recovery keys?">
+    The old MDM holds the key that unlocks each device's disk. Some MDMs delete it when the device leaves, and Caspian does not make a new key by itself: the saved key stays the one that unlocks the disk.
   </Accordion>
-  <Accordion title="A device does not show in the list">
-    Caspian lists every macOS device that a connected MDM manages. For an MDM Caspian cannot read, list the devices by serial number under **List Devices by Serial** first.
-  </Accordion>
-  <Accordion title="A device is under Need Another Way">
-    Apple moves a device without a wipe only when it is supervised. For the others, **Use a Link** and **Email Enrollment Links** send the person who has the device an enrollment link; a device without an owner shows **Assign Owner** first.
+  <Accordion title="A device does not show in the move">
+    Only devices with the Caspian app show. For an MDM Caspian cannot read, list the devices under **List Devices by Serial** first.
   </Accordion>
   <Accordion title="A device shows Needs Attention">
-    The reason is under the status. The most common are a deadline that passed (set a new one in Apple Business), Apple Business refusing the assignment or not listing the device (assign it to Caspian again), and the old MDM refusing to let go (remove the device there first). Then click **Check Again**.
+    The reason is under the status: a deadline that passed (set a new one in Apple Business), Apple Business not assigning the device or not listing it on Caspian's server (assign it to Caspian again), or the old MDM refusing the removal. Then click **Check Again**.
   </Accordion>
   <Accordion title="Apple Business shows none of the devices yet">
-    Apple can take a while to show a reassignment. Check that the devices are assigned to Caspian in Apple Business, then click **Check Again**.
+    Check that the devices are assigned to Caspian in Apple Business, then click **Check Again**.
   </Accordion>
   <Accordion title="Security tools stopped working after the move">
-    Security tools need privacy permissions and system extensions from the MDM. Until Caspian MDM grants them, those tools stop working, and the **Move** step warns about it. Add the tool's settings in [Custom settings and scripts](/devices/mdm/custom-settings) before you move.
+    Security tools stop working until Caspian MDM grants them Privacy Permissions and System Extensions; the **Move** step warns about it. Add them in [Custom Scripts & Profiles](/devices/mdm/custom-settings) before moving.
   </Accordion>
-  <Accordion title="Can I move Windows or Android devices?">
-    Not with this flow. It moves Macs, through Apple's own way of moving devices between MDMs.
+  <Accordion title="Can Windows or Android devices move?">
+    No. This flow moves Macs only.
   </Accordion>
 </AccordionGroup>

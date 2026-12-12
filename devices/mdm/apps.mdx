@@ -1,121 +1,93 @@
 ---
-title: "Install and Configure Apps on Devices"
-description: "Choose which apps Caspian installs on which Macs, the order they install in, and the settings they start with."
+title: "Required Apps"
+description: "Choose which apps Caspian installs on which devices, the order they install in, and the settings they start with."
 ---
 
 *Updated 12 December 2026.*
 
-## What it is
+**Required Apps** is the list of apps Caspian installs on company devices, new and already in use. Open it at **Devices** > **MDM** > **Device Setup** > **Required Apps**. The row shows how many apps are on the list.
 
-**Install and Configure Apps on Devices** is the list of apps that Caspian installs on your company Macs without anyone lifting a finger. You pick an app, choose which devices get it, and Caspian installs it on new devices as they are set up and on devices that are already in use. You can also give an app its settings, such as the Slack workspace to sign in to or a security tool's license key, so it starts ready to use.
+The list opens once Caspian MDM is set up; start at [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm) if it is not.
 
-The Caspian app is always at the top of the list. Caspian MDM installs it on every company device it manages and puts it back if someone deletes it; it cannot be removed from the list.
+## What is on the list
 
-This page is part of Caspian MDM. Start at the [MDM overview](/devices/mdm/overview) if Caspian MDM is not set up yet.
+The **Caspian** app is always first. Caspian MDM installs it on every company device it manages, and it cannot be removed. Below it come the apps the admin added, in install order. Each row shows the app, the devices that get it and a bin icon to remove it.
 
-<Note>
-Apps are installed on Macs by the Caspian app, on devices managed by Caspian MDM. The list is available once Caspian MDM is set up.
-</Note>
+An app that comes with **Platform SSO**, such as Okta Verify, is not on this list.
 
-## Why companies turn it on
-
-A new hire should be able to open their laptop on the first day and find the tools they need already there. Without a list like this, someone in IT installs the same apps by hand on every device, or people install them themselves and end up with different versions, or none at all.
-
-The list also keeps important apps in place. A security agent or the company's chat app can be marked so that Caspian puts it back if someone removes it.
-
-## What the employee experiences
-
-On a new Mac, the apps on the list start installing as soon as the Caspian app is on the device, one after the other, in the order you set. On a device that is already in use, apps you add later install in the background. An app that is already on the device is left as it is and is not installed again over the person's copy.
-
-If an app's settings are managed by Caspian, the person sees them already filled in and cannot change them. If someone deletes an app that is required, Caspian installs it again. If you allowed people to remove it, Caspian leaves it removed.
-
-## What IT does in Caspian
-
-### Open the list
-
-In Caspian, go to **Devices** and open **Controls**, then click the control **Required apps need to be installed** (type **Apps**). Below its settings, the section **Install and Configure Apps on Devices** shows the Caspian app first, then every app you added, in install order.
-
-### Add an app
+## Add an app
 
 <Steps>
   <Step title="Pick the app">
-    Click **Add App**. Search for the app by name and pick it from the results.
-
-    If the app is not in the results, for example a security agent you downloaded from the vendor's console, click **Upload Installer** instead (see below).
+    Click **Add App**, search for the app and pick it. For a `.pkg` from a vendor's console, such as a security agent, click **Upload Installer** instead (see below).
   </Step>
   <Step title="Choose the devices">
-    In **Install On**, choose **All Devices** or one or more device groups. **New Group…** and **Edit Groups…** let you make or change a group without leaving the form.
+    In **Install On**, choose **All Devices** or one or more device groups.
   </Step>
   <Step title="Decide whether people can remove it">
-    Leave **Users Can Remove** off to keep the app in place: when someone deletes it, Caspian puts it back. Turn it on to install the app once and respect it when someone removes it.
+    With **Users Can Remove** off, Caspian puts the app back when someone deletes it. With it on, people may delete it from the device.
+  </Step>
+  <Step title="Decide whether new devices wait for it">
+    Turn on **Wait During Setup** to keep a new device from Apple Business Manager in Setup Assistant until this app is installed, for at most 30 minutes. Not available for App Store apps.
   </Step>
   <Step title="Add settings, if the app needs them">
-    In **Preference Domain**, enter where the app reads its managed settings. This is usually the app's bundle ID, such as `com.tinyspeck.slackmacgap` for Slack; the app's documentation lists it.
-
-    Then click **Add Setting** for each value. Give the **Setting** name, its **Type** (**Text**, **Number**, **True or false**, **List (JSON)** or **Dictionary (JSON)**) and what it is **Set To**. Leave **App Settings** empty when the app needs none.
+    In **Preference Domain**, enter where the app reads its managed settings, usually its bundle ID, such as `com.tinyspeck.slackmacgap` for Slack. Then click **Add Setting** for each value and fill in **Setting**, **Type** (**Text**, **Number**, **True or false**, **List (JSON)** or **Dictionary (JSON)**) and **Set To**. People on the device cannot change these values. Save stays off while a setting is filled in and the domain is empty.
   </Step>
   <Step title="Save">
-    Click **Save**. The app appears in the list and starts installing on the devices you chose. Drag it to the place you want in the install order.
+    Click **Save**. The app joins the list and installs on the chosen devices.
   </Step>
 </Steps>
 
-### Upload your own installer
+An app that is already on a device is not installed again over the person's copy.
 
-Some apps, such as an endpoint security agent, come as a `.pkg` file from the vendor's own console rather than from a public download.
+## Upload an installer
 
 <Steps>
   <Step title="Upload the package">
-    Click **Add App**, then **Upload Installer**. In **Installer**, choose or drop the `.pkg` file. Caspian uploads it and reads the app's name and version from the package.
+    Click **Add App**, then **Upload Installer**. In **Installer**, choose or drop the `.pkg`. Caspian uploads it and reads the app's name from the package.
   </Step>
   <Step title="Check the name">
     **Name** is how the app reads in Caspian. Change it if the package name is unclear.
   </Step>
   <Step title="Add the vendor's token, if asked">
-    When the package is signed by a security agent vendor that Caspian knows, an extra field asks for the token from that vendor's console. The agent needs it to join your company's account with the vendor.
+    For a package signed by a security agent vendor Caspian knows, an extra field asks for the token from that vendor's console. The agent needs it to join the company's account.
   </Step>
   <Step title="Choose devices and save">
-    Set **Install On** and **Users Can Remove** as for any other app, then click **Save**.
+    Set **Install On** and **Users Can Remove**, then click **Save**.
   </Step>
 </Steps>
 
-### Change the install order
+If the upload says "Storage for installers is not set up in this workspace.", the workspace cannot take uploaded installers yet; contact Caspian support.
 
-Each Mac installs the apps one at a time, from the top of the list down. Drag an app by its handle ("Drag to change the install order") to move it up or down. The new order is saved at once and applies to the next installs on every device.
+## Change the install order
 
-Put the apps people need first near the top.
+Each device installs the apps one at a time, from the top of the list down. Drag an app by its handle ("Drag to change the install order") to move it. The new order saves at once. Put the apps people need first near the top.
 
-### Change or remove an app
+## Change or remove an app
 
-- Click an app's row to open its form and change **Install On**, **Users Can Remove** or its settings, then click **Save**.
-- Use the devices menu on the row to change which devices get it straight from the list.
-- Click the bin icon to remove the app. In **Remove** the app **From the List**, choose:
-  - **Keep It on Devices**: devices that have the app keep it; Caspian stops managing it.
-  - **Delete It From Devices**: Caspian uninstalls the app from every device that got it.
+- Click an app's row to open its form, change it and click **Save**.
+- Change the devices straight from the devices menu on the row.
+- Click the bin icon to remove the app. The confirmation, titled with the app's name ("Remove Slack From the List"), offers **Keep It on Devices** (devices keep the app; Caspian stops managing it) or **Delete It From Devices** (Caspian uninstalls the app from every device that got it), then **Remove**. The app's settings go with it.
 
-  Removing an app also removes the settings you gave it.
+## App Store apps
+
+Mac apps the company holds licences for through Apple's Apps and Books show up as App Store apps once Caspian MDM has the company's App Licenses token. They are added and assigned like any other app, but they go to a device through Caspian MDM rather than the Caspian app, so only devices in Caspian MDM get them.
+
+Caspian MDM installs App Store apps and does not remove them. When an App Store app no longer reaches a Mac, Caspian takes back the licence it gave that Mac; the app stays on the Mac and gets no more updates. A licence that a previous MDM gave a Mac stays on it.
 
 ## Common questions
 
 <AccordionGroup>
-  <Accordion title="Do apps install on devices that are already in use?">
-    Yes. The list applies to new and existing devices alike. A device that already has the app is not given a second copy; Caspian checks for the app before it installs and skips it when it is already there.
-  </Accordion>
-  <Accordion title="An app installs later than expected on a new Mac">
-    Apps install one at a time in the order of the list, so a large app near the top delays the ones under it. Move the apps people need first to the top.
-  </Accordion>
   <Accordion title="Someone deleted an app and it came back">
-    The app is required: **Users Can Remove** is off. Turn it on in the app's form if people may remove it.
+    **Users Can Remove** is off for that app. Turn it on in the app's form if people may delete it.
   </Accordion>
-  <Accordion title="The settings I added do not show in the app">
-    Check the **Preference Domain**. It must match the domain the app reads; most apps use their bundle ID, and the app's documentation lists the one it uses. Save is not possible while a setting is filled in and the domain is empty.
+  <Accordion title="An app installs later than expected on a new device">
+    Apps install one at a time in list order, so a large app near the top delays the ones below it. Move the apps people need first to the top, or turn on **Wait During Setup** for them.
   </Accordion>
-  <Accordion title="An app I expect is missing from the list">
-    The list shows the apps you added here. An app that Caspian installs as part of the **Platform SSO** control, such as Okta Verify, does not appear in this list.
+  <Accordion title="The settings do not show in the app">
+    Check the **Preference Domain**. It must be the domain the app reads; the app's documentation lists it.
   </Accordion>
-  <Accordion title="Why can I not remove the Caspian app?">
-    The Caspian app is how Caspian installs the other apps, runs scripts and reports on the device. Caspian MDM installs it on every company device it manages and puts it back when it is deleted.
-  </Accordion>
-  <Accordion title="The upload says storage for installers is not set up">
-    Your workspace cannot take uploaded installers yet. Contact Caspian support.
+  <Accordion title="Why can the Caspian app not be removed?">
+    Caspian MDM installs it on every company device it manages and puts it back when it is deleted.
   </Accordion>
 </AccordionGroup>

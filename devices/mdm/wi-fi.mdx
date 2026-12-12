@@ -1,67 +1,48 @@
 ---
 title: "Wi-Fi"
-description: "Company devices join the office network by themselves, without anyone typing the Wi-Fi password."
+description: "Company Macs join the office network by themselves, without anyone typing the Wi-Fi password."
 ---
 
-## What it is
+The **Wi-Fi** dialog puts one company network on managed Macs, so they join it without anyone entering the password. Open it in **Devices** > **MDM** > **Device Setup** > **Wi-Fi**; the row shows **On** or **Off**.
 
-**Wi-Fi** puts the company network on company devices. Caspian MDM sends the network name and its password to each device it applies to, and the device joins that network by itself whenever it is in range. Nobody needs to know or type the password, and a new device is on the office network from the first day.
+Caspian MDM sends the network name and password to each Mac the setting applies to, set to join the network by itself ([Apple's Wi-Fi payload](https://developer.apple.com/documentation/devicemanagement/wifi)). The network is one for the whole workspace and uses one shared WPA2 password. **Device Setup** shows once Caspian MDM is set up; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
 
-The company has one such network in Caspian, shared by the whole workspace: a change to its name or password reaches every device it applies to. It is for a network that everyone joins with the same password (WPA2 Personal). Wi-Fi is for Macs and needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
-
-## Why a company turns it on
-
-- IT never reads the Wi-Fi password out to new hires or writes it on a whiteboard.
-- When the password changes, devices get the new one from Caspian instead of everyone asking for it again.
-
-## What the employee experiences
-
-Nothing to do. Once the setting reaches the device, the network shows up as a known network and the device joins it whenever it is in range, without a password prompt. The person never sees the password.
-
-## Set it up in Caspian
-
-In Caspian, go to **Devices** and open **Controls**. **Wi-Fi** is a row of the list, with the type **Network**. Click it to open its settings.
+## Set it up
 
 <Steps>
+  <Step title="Enter the network">
+    Type the **Network Name** (the SSID, up to 32 characters) and the **Password** (8 to 63 characters). Until both are filled in, the switch stays unavailable and says what is missing.
+  </Step>
   <Step title="Turn it on">
-    Set **Mode** to **On**. **On** stays unavailable until the network name and password are filled in.
+    Switch on **Join the company network**.
   </Step>
   <Step title="Choose the devices">
-    Under **Applies To**, keep **All Devices** or choose one or more device groups or single devices, for example to try it on IT's own devices first. Devices added under **Except** are left out.
-  </Step>
-  <Step title="Enter the network">
-    Type the **Network Name**, exactly as the network shows in the Wi-Fi menu, and its **Password**, 8 to 63 characters.
+    Click **Applies To**. Under **Devices**, keep **All Devices** or click **Add** to pick device groups or single devices; **New Device Group** at the bottom of the list makes a group. Devices added under **Except** are left out. The line at the bottom counts the devices it applies to. Click **Back**.
   </Step>
   <Step title="Save">
-    Click **Save**. Caspian MDM sends the network to the chosen devices. The **Devices** tab shows each device's **Status**: **Installed** once the device has the network, **Pending** while it is on its way, **Failed** with the reason on hover, or **Needs Caspian MDM** until the device is enrolled.
+    Click **Save**.
   </Step>
 </Steps>
 
-### Change the network or turn it off
+## Change or turn off
 
-To change the network, open **Wi-Fi** again, change the **Network Name** or **Password** and click **Save**. Caspian never shows a saved password again, so type the password once more with every change of the network, even when only the name changes. The devices it applies to get the new network.
+To change the network, open **Wi-Fi**, change the **Network Name** or **Password** and click **Save**. A saved password is never shown, so type the password again with any change, even when only the name changes.
 
-To take the network off the devices, set **Mode** to **Off** and click **Save**.
+To take the network off the devices, switch off **Join the company network** and click **Save**.
 
 ## Common questions
 
 <AccordionGroup>
-  <Accordion title="On cannot be picked">
-    Fill in the **Network Name** and the **Password** first. Wi-Fi also needs Caspian MDM; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
+  <Accordion title="The switch cannot be turned on">
+    Enter the **Network Name** and **Password** first. The footer names what is missing.
   </Accordion>
-  <Accordion title="A device shows Needs Caspian MDM">
-    Caspian sends the network through Caspian MDM, so the device gets it once it is enrolled. To bring devices over from another MDM, see [Move devices to Caspian MDM](/devices/mdm/move-devices).
+  <Accordion title="Our network signs in with a device certificate (802.1X)">
+    The **Certificates** line shows which certificate networks and CA or SCEP profiles already exist. Click **Set up a network that signs in with a device certificate**; the form opens in a new tab, so the Wi-Fi dialog keeps what is typed.
   </Accordion>
-  <Accordion title="Why do I have to type the password again?">
-    Caspian keeps the password sealed and does not show a saved password in the form. A change of the network sends the name and the password together, so both are needed.
-  </Accordion>
-  <Accordion title="Can I add a second network?">
-    Not here: Wi-Fi holds the one company network. Add another network, such as a warehouse or lab network, as a profile in [Custom Settings and Scripts](/devices/mdm/custom-settings).
-  </Accordion>
-  <Accordion title="Our network signs in with company accounts">
-    This setting covers networks that use one shared password. For a network where each person signs in with their company account (WPA2 Enterprise), describe the network in [Custom Settings and Scripts](/devices/mdm/custom-settings) and Caspian AI drafts the profile.
+  <Accordion title="Can the company add a second network?">
+    Not in this dialog: it holds the one company network. Add another network as a profile under [Custom Scripts & Profiles](/devices/mdm/custom-settings).
   </Accordion>
   <Accordion title="Does it work on Windows devices?">
-    Not yet. Wi-Fi reaches Macs through Caspian MDM.
+    No. Wi-Fi is a macOS setting of Caspian MDM.
   </Accordion>
 </AccordionGroup>

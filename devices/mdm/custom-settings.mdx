@@ -1,108 +1,88 @@
 ---
-title: "Custom Settings and Scripts"
-description: "Send your own configuration profiles and scripts to devices, for anything the built-in settings do not cover."
+title: "Custom Scripts & Profiles"
+description: "Send custom profiles, scripts and declarations to devices, for anything the built-in settings do not cover."
 ---
 
-*Updated 8 December 2026.*
+*Updated 12 December 2026.*
 
-## What it is
+**Custom Scripts & Profiles** holds the profiles and scripts the company made itself, for anything the built-in settings do not cover. It is the last section of **Devices** > **MDM**; **Create** adds one, and clicking a row opens it.
 
-Caspian's built-in settings cover the common needs, such as the screen lock and operating system updates. **Custom Settings and Scripts** is for everything else: a Wi-Fi network, a certificate, a VPN, a security tool's configuration, or a small fix you want every device to run. You add it as one of two things:
+- A **profile** sets device settings through MDM, for example a VPN, a certificate or a security tool's configuration.
+- A **script** runs commands through the Caspian app. Scripts run with full system rights (root on macOS), so they need no MDM.
 
-- A **profile** is a configuration file (a `.mobileconfig` file on Apple devices) that the operating system applies and keeps in place. Caspian MDM installs it, and Caspian signs it before it installs it.
-- A **script** is a short program that the Caspian app runs on each device it reaches. Scripts run with full system rights (root on macOS), so they can change any setting on the device.
+Each row shows the name, who gets it (**No one** when nothing is chosen) and **On**, **Off** or what went wrong. Profiles Caspian makes for its own settings, such as Platform SSO or Wi-Fi, are not listed. Every role can open an item; only owners and admins create and change them, and only an owner or admin can add a script.
 
-You can describe what you need in plain words and let Caspian AI write the profile or script, or upload a file you already have.
-
-This page is part of Caspian MDM. Start at the [MDM overview](/devices/mdm/overview) if Caspian MDM is not set up yet.
-
-## Why companies use it
-
-Every company has a few settings that are its own: the office Wi-Fi, the root certificate of its proxy, the configuration of the security agent it picked. Without a way to push them, someone sets them up by hand on each device, and new devices miss them.
-
-Scripts fill the gaps that profiles cannot, for example renaming a device to match a naming scheme, removing an old tool, or checking a setting and fixing it when it drifts.
-
-## What the employee experiences
-
-Profiles arrive in the background. The setting simply works: the device joins the Wi-Fi, trusts the certificate, or the app starts with its configuration. Unless you allow it, people cannot remove a profile from their device.
-
-Scripts also run in the background, at the moments you choose. A script you make available in Self-Service appears on the person's **Devices** page in the Caspian app, where they run it with one click, for example "Fix Slow Wi-Fi".
-
-## What IT does in Caspian
-
-### Open the list
-
-In Caspian, go to **Devices** and open **Controls**. The profiles and scripts you added are rows with the type **Custom**; the **Applies To** column says where each one goes:
-
-- **Off**: it is switched off and goes nowhere.
-- **Not Assigned**: no devices are chosen yet.
-- Otherwise the devices it goes to and, once devices are in scope, on how many it is installed, such as "All Devices, installed on 41 of 43 devices".
-
-Profiles and settings that Caspian makes for its own features, and those a device policy makes, are not in this list.
-
-### Add a profile or a script
+## Create a profile or script
 
 <Steps>
   <Step title="Start">
-    On **Controls**, click **Create Control**. Under **General**, choose **Create From Scratch** ("Describe the setting or script, and Caspian AI writes it.") or **Start From a File**.
+    Click **Create**. In the **New Script or Profile** dialog, describe what is needed, for example "everyone gets the office VPN", and Caspian AI writes a draft. Or click **Upload Setting or Script** to start from a file: a `.mobileconfig` profile or a script (`.sh`, `.zsh`, `.bash`, `.py` or `.ps1`).
   </Step>
-  <Step title="Name it and pick the system">
-    Fill in the **Name** and an optional **Description**. For **Create From Scratch**, pick the **Platform**: **macOS** (**Windows** shows **Coming Soon**). Click **Next**.
+  <Step title="Read and change the draft">
+    The draft shows on the right, as **Options** or as the **File**. Ask for changes in the chat. Fill in any field marked **Required**, such as a password; passwords are typed there and never go to Caspian AI. Click **Next**.
   </Step>
-  <Step title="Describe it, or upload a file">
-    Under **Configuration**, describe what you need in the message box, for example "Office Wi-Fi for every device". Caspian AI writes a draft and asks for anything it is missing, such as the Wi-Fi password. Ask for changes with a new message; **Clear Draft** starts over.
+  <Step title="Name it and choose who gets it">
+    Fill in **Name** and an optional **Description**. In **Applies To**, keep **All Devices** or pick device groups or single devices.
 
-    With **Start From a File**, choose a profile (`.mobileconfig`) or a script (`.sh`, `.zsh` or `.bash`) instead. Caspian reads it and shows **Valid** when it can use it.
+    For a profile: **Except** lists devices that never get it, even in a group; **Try It First On** sends it to a few users first; **If a Device Leaves** is **Remove the configuration** or **Keep the configuration**.
 
-    For a script, **Runs** sets when it runs: **Once**, **Daily** or **At Startup**. Read what the draft sets or runs, then click **Next**.
-  </Step>
-  <Step title="Choose who gets it">
-    Under **Applies To**, keep **All Devices** or choose device groups or single devices. **Except** lists devices that never get it, even when they are in a group above. A script cannot have exceptions yet.
+    For a script: **Run** is **Once**, **Every day** or **When a device starts**; **If It Fails** is **Only report it** or **Try again later**.
   </Step>
   <Step title="Create">
-    Check the **Summary** and click **Create Control**. It goes live at once on the devices in **Applies To**.
+    Click **Create Profile** or **Create Script** (**Create All** for more than one), then confirm. It goes live at once on the devices in **Applies To**.
   </Step>
 </Steps>
 
-Only Owners and Admins can add a script.
+Without Caspian MDM a profile is still created for every device and installs once Caspian MDM is set up. **Download Profile** gives the file, without passwords, to install through another MDM. A script saved before any device has the Caspian app runs when one checks in; **Install the Caspian App** adds it to devices.
 
-### Change, pause or remove an item
+## Change, pause or remove an item
 
-Click a row to open the item. From there you can:
+Click a row to open it. From there:
 
 - turn it **On** or **Off** with the switch beside its name;
 - change who gets it under **Applies To**; each change saves at once;
-- click **Edit** to change a script, or the profile's definition, including uploading a new file;
-- see earlier **Versions** and **Restore** one;
-- click **Remove Profile** or **Remove Script** to take it away.
+- click **Edit** (on the **Profile Definition** of a profile, beside the name of a script) to change it;
+- open **Versions** and **Restore** an earlier one;
+- click **Remove Profile** or **Remove Script**.
 
-A script has a few more options:
+A profile that waits for Caspian MDM shows **Waiting for Caspian MDM**, with **Set Up Caspian MDM**.
 
-- **Run Now** runs it straight away on the devices you choose, without waiting for its next trigger. It works once a device in **Applies To** has the Caspian app and got the script.
+A script has more:
+
+- **Run Now** runs it straight away on chosen devices. It is off while the script is **Off**.
 - **Triggers** sets when it runs: **On a schedule**, **When a device enrols**, **When a device starts**, **When someone signs in**, **When a device goes online**, **When a policy check fails**, **Keep it enforced** or **From a workflow step**.
-- **Runs** shows each run per device with its result (**Passed**, **Fixed**, **Check failed**, **Fix failed**), and **Run Again on This Device** for a single device.
-- **Self-Service** makes it **Available in Self-Service** with a **Title** and **Description**, so people can run it themselves from the Devices page.
-- A script can have a **Check** part, which runs first and changes nothing, and a **Fix** part, which runs only when the check fails. The check then runs again to confirm.
+- **Runs** lists each run per device with its result (**Passed**, **Fixed**, **Check failed**, **Fix failed**) and **Run Again on This Device**.
+- **Self-Service**: turn on **Available in Self-Service** and give a **Title** and optional **Description**; employees then run it with one click from the Devices page.
+- A script with a **Check** and a **Fix**: Check runs first and changes nothing; Fix runs only when Check fails, then Check runs again to confirm.
+
+## Custom Declarations
+
+**Custom Declarations** sends declarations, Apple's JSON format for settings a managed device applies and keeps up to date by itself ([Apple: declarative device management](https://support.apple.com/guide/deployment/intro-to-declarative-device-management-depb1bab77f8/web)). Open it at **Devices** > **MDM** > **Device Setup** > **Custom Declarations** (owners and admins). Caspian MDM sends each declaration to every Mac it manages.
+
+The list shows each declaration's **Type**, **Identifier** and when and by whom it was **Added**.
+
+<Steps>
+  <Step title="Add a declaration">
+    Click **Add Declaration**. Paste one JSON object with `Type`, `Identifier` and `Payload`, or click **Upload File** for a `.json` file under 1 MB. **Accepted types** lists the types Caspian takes:
+    `com.apple.configuration.app.settings`, `com.apple.configuration.diskmanagement.settings`, `com.apple.configuration.passcode.settings`, `com.apple.configuration.softwareupdate.enforcement.specific` and `com.apple.configuration.softwareupdate.settings`.
+  </Step>
+  <Step title="Save">
+    Click **Add**. Caspian checks the declaration against Apple's schema and names each field that does not match.
+  </Step>
+</Steps>
+
+The **Identifier** takes letters, digits, dots, hyphens and underscores, at most 64 characters, must be unique in the workspace and cannot start with `com.caspian.`. **Remove** on a row takes the declaration off every device Caspian MDM manages.
 
 ## Common questions
 
 <AccordionGroup>
-  <Accordion title="Can I add a profile before Caspian MDM is set up?">
-    Yes. Caspian saves it for every device and installs it once Caspian MDM is set up. Until then, **Download Profile** gives you the file to install through another MDM. The item shows **Waiting for Caspian MDM**, with a **Set Up Caspian MDM** link.
-  </Accordion>
-  <Accordion title="A script was saved but has not run anywhere">
-    Scripts are run by the Caspian app. When no device has the app yet, the script waits and runs when a device checks in. Use **Install the Caspian App** to add it to devices.
-  </Accordion>
-  <Accordion title="A script set to run when a device enrols did not run on older devices">
-    That trigger runs once on each new device, as soon as the Caspian app is set up on it. A device enrolled before the trigger was switched on never runs it. Use **Run Now** for devices you already have.
-  </Accordion>
-  <Accordion title="Does a script run as the signed-in person?">
-    No. The Caspian app runs scripts as the system (root on macOS), so a script can change any setting on the device. Running as the signed-in person is not available.
-  </Accordion>
-  <Accordion title='The save was refused with "Fill in the required fields"'>
+  <Accordion title='The save was refused with "Fill in the required fields."'>
     The draft needs a value that is still empty, such as a password. Caspian marks the field in the draft; fill it in and save again.
   </Accordion>
-  <Accordion title="How do I undo a change?">
-    Open the item, go to **Versions** and click **Restore** on the version you want back.
+  <Accordion title="A script was saved but has not run anywhere">
+    The Caspian app runs scripts. Until a device has it, the script waits and runs when a device checks in.
+  </Accordion>
+  <Accordion title="How is a change undone?">
+    Open the item, go to **Versions** and click **Restore** on the version to bring back.
   </Accordion>
 </AccordionGroup>
