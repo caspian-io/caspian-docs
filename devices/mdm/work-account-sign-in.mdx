@@ -5,7 +5,7 @@ description: "People sign in to their device with their Okta, Microsoft Entra or
 
 ## What it is
 
-With **Work Account Sign-In**, people open their device with the same company account they use for email and apps, instead of a separate local password. The device account is made from the company account the first time the person signs in, and its password stays the same as the company password.
+With **Platform SSO**, people open their device with the same company account they use for email and apps, instead of a separate local password. The device account is made from the company account the first time the person signs in, and its password stays the same as the company password.
 
 Caspian supports three identity providers. Each uses a sign-in app on the device, which Caspian installs by itself on the same devices:
 
@@ -17,7 +17,7 @@ Caspian supports three identity providers. Each uses a sign-in app on the device
 
 A workspace uses one identity provider for device sign-in at a time. A device can take only one sign-in setup, so choosing another provider later turns the previous one off.
 
-The section is on the **Zero-Touch Deployment & Onboarding** page of **Devices › MDM**. It needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
+In Caspian it is the control **Platform SSO** (type **Zero-touch Deployment**) in **Devices**, under **Controls**. It needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
 
 ## Why a company turns it on
 
@@ -42,7 +42,7 @@ The device's login window shows Google's sign-in page instead of the usual one, 
 
 ## Set it up in Caspian
 
-The section has an **On** switch at the top and its settings under it. You can fill in the settings while the switch is off; the switch stays unavailable until everything it needs is in place, and its tooltip names what is still missing.
+Click **Platform SSO** in **Devices**, under **Controls**. Its **Mode** is **Off** or **On**, with its settings under it. You can fill in the settings while it is off; **On** stays unavailable until everything it needs is in place, and the list names what is still missing.
 
 <Steps>
   <Step title="Choose the identity provider">
@@ -73,10 +73,10 @@ The section has an **On** switch at the top and its settings under it. You can f
     </AccordionGroup>
   </Step>
   <Step title="Choose the devices">
-    Under **Devices**, keep **All Devices** or choose one or more device groups, for example to try it on IT's own devices first. **New Group…** and **Edit Groups…** in the same list make and change groups.
+    Under **Applies To**, keep **All Devices** or choose one or more device groups or single devices, for example to try it on IT's own devices first. **New Device Group** in the same list makes a group; devices added under **Except** are left out.
   </Step>
   <Step title="Turn it on">
-    Turn on **On**. Caspian sends the sign-in setting and its app to the chosen devices. Changing **Devices** while it is on applies right away; turning **On** off takes the setting off the devices again.
+    Set **Mode** to **On** and click **Save**. Caspian sends the sign-in setting and its app to the chosen devices. Changing **Applies To** while it is on applies once you save; setting **Mode** to **Off** takes the setting off the devices again.
   </Step>
 </Steps>
 
@@ -89,8 +89,8 @@ To take the device back as well, use the offboarding in Caspian. For each device
 ## Common questions
 
 <AccordionGroup>
-  <Accordion title="The On switch is greyed out">
-    Hover over it: the tooltip names what is missing. It is one of these: Caspian MDM is not set up yet, no identity provider is chosen, the provider is not connected, the **Okta App** or **Google OAuth Client** is not set up, or no devices are chosen.
+  <Accordion title="On cannot be picked">
+    The list beside **On** names what is missing. It is one of these: Caspian MDM is not set up yet, no identity provider is chosen, the provider is not connected, the **Okta App** or **Google OAuth Client** is not set up, or no devices are chosen.
   </Accordion>
   <Accordion title="Do I have to install Okta Verify, Company Portal or XCreds myself?">
     No. Caspian installs the provider's app on the same devices as the sign-in setting. An assignment of that app you made yourself stays as it is.

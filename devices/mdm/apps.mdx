@@ -33,7 +33,7 @@ If an app's settings are managed by Caspian, the person sees them already filled
 
 ### Open the list
 
-In Caspian, go to **Devices** and open **MDM**. In the left column, choose **Application Management**. The section **Install and Configure Apps on Devices** shows the Caspian app first, then every app you added, in install order.
+In Caspian, go to **Devices** and open **Controls**, then click the control **Required apps need to be installed** (type **Apps**). Below its settings, the section **Install and Configure Apps on Devices** shows the Caspian app first, then every app you added, in install order.
 
 ### Add an app
 
@@ -110,7 +110,7 @@ Put the apps people need first near the top.
     Check the **Preference Domain**. It must match the domain the app reads; most apps use their bundle ID, and the app's documentation lists the one it uses. Save is not possible while a setting is filled in and the domain is empty.
   </Accordion>
   <Accordion title="An app I expect is missing from the list">
-    The list shows the apps you added here. An app that Caspian installs as part of Work Account Sign-In, such as Okta Verify, does not appear in this list.
+    The list shows the apps you added here. An app that Caspian installs as part of the **Platform SSO** control, such as Okta Verify, does not appear in this list.
   </Accordion>
   <Accordion title="Why can I not remove the Caspian app?">
     The Caspian app is how Caspian installs the other apps, runs scripts and reports on the device. Caspian MDM installs it on every company device it manages and puts it back when it is deleted.

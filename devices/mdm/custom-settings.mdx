@@ -32,7 +32,7 @@ Scripts also run in the background, at the moments you choose. A script you make
 
 ### Open the list
 
-In Caspian, go to **Devices** and open **MDM**. In the left column, choose **Device Management & Configuration**. The section **Custom Settings and Scripts** lists the profiles and scripts you added, each with one line that says where it goes:
+In Caspian, go to **Devices** and open **Controls**. The profiles and scripts you added are rows with the type **Custom**; the **Applies To** column says where each one goes:
 
 - **Off**: it is switched off and goes nowhere.
 - **Not Assigned**: no devices are chosen yet.
@@ -44,34 +44,23 @@ Profiles and settings that Caspian makes for its own features, and those a devic
 
 <Steps>
   <Step title="Start">
-    Click **Add Setting or Script**. Caspian asks **What should this setting or script do?**
+    On **Controls**, click **Create Control**. Under **General**, choose **Create From Scratch** ("Describe the setting or script, and Caspian AI writes it.") or **Start From a File**.
+  </Step>
+  <Step title="Name it and pick the system">
+    Fill in the **Name** and an optional **Description**. For **Create From Scratch**, pick the **Platform**: **macOS** (**Windows** shows **Coming Soon**). Click **Next**.
   </Step>
   <Step title="Describe it, or upload a file">
-    Describe what you need in the message box, for example "Everyone in the identity provider gets the office Wi-Fi, and the device connects to it by itself". Caspian AI writes a draft and asks for anything it is missing, such as the Wi-Fi password. You can ask for changes in the same chat.
+    Under **Configuration**, describe what you need in the message box, for example "Office Wi-Fi for every device". Caspian AI writes a draft and asks for anything it is missing, such as the Wi-Fi password. Ask for changes with a new message; **Clear Draft** starts over.
 
-    To start from a file you already have, click **Upload Setting or Script** and choose a profile (`.mobileconfig`) or a script (`.sh`, `.zsh`, `.bash`, `.py` or `.ps1`). Caspian reads it and shows the same draft.
-  </Step>
-  <Step title="Check the draft">
-    Read what the draft sets or runs. When it is ready, click **Next**.
-  </Step>
-  <Step title="Choose who gets a profile">
-    For a profile, fill in:
+    With **Start From a File**, choose a profile (`.mobileconfig`) or a script (`.sh`, `.zsh` or `.bash`) instead. Caspian reads it and shows **Valid** when it can use it.
 
-    - **Name** and an optional **Description**.
-    - **Applies To**: **All Devices** ("Every device Caspian manages."), device groups, single devices, people or groups of people.
-    - **Except**: devices or people that never get it, even when they are in a group above.
-    - **Try It First On**: switch it on and add a few users to roll it out to them first, and to the rest later.
-    - **If a Device Leaves**: **Remove the configuration** or **Keep the configuration**.
-    - **Users Can Remove It**: whether people may remove the profile. For an uploaded file, the file decides this.
+    For a script, **Runs** sets when it runs: **Once**, **Daily** or **At Startup**. Read what the draft sets or runs, then click **Next**.
   </Step>
-  <Step title="Choose who gets a script, and when">
-    For a script, fill in **Name**, **Description** and **Applies To**, then:
-
-    - **Run**: **Once**, **Every day** or **When a device starts**.
-    - **If It Fails**: **Only report it** or **Try again later**.
+  <Step title="Choose who gets it">
+    Under **Applies To**, keep **All Devices** or choose device groups or single devices. **Except** lists devices that never get it, even when they are in a group above. A script cannot have exceptions yet.
   </Step>
   <Step title="Create">
-    Click **Create Configuration** for a profile, or **Create Script** for a script. Caspian says how many devices it reaches and asks you to confirm, because it goes live at once.
+    Check the **Summary** and click **Create Control**. It goes live at once on the devices in **Applies To**.
   </Step>
 </Steps>
 

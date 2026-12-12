@@ -11,7 +11,7 @@ Apple decides which MDM may manage a company's Apple devices. Before Caspian MDM
 2. **Apple Business.** The company's Apple Business account hands the devices the company bought to Caspian MDM. Caspian connects to it with a token you download from Apple Business.
 3. **Caspian as the default for new devices.** A setting in Apple Business that sends every new device to Caspian MDM.
 
-You set up all three in the **Set Up Caspian MDM** section, on the **Caspian MDM** page of **Devices › MDM**. The section shows them as three numbered steps; a step turns into a check mark once Caspian has stored what it needs.
+You set them up in the **Caspian MDM** dialog. On the **Devices** page, click **Configure Caspian MDM** at the top (it reads **Caspian MDM Configured** once set up) and pick **macOS**. The dialog has two steps, **Apple Certificate** and **Apple Business Manager (Optional)**; making Caspian the default for new devices is the last part of the second step. A step turns into a check mark once Caspian has stored what it needs.
 
 ## Why a company turns it on
 
@@ -19,7 +19,7 @@ Once these steps are done, a new device that the company bought through Apple Bu
 
 ## What the employee experiences
 
-Nothing changes for people while you set this up. Once it is done, a new device shows during its first-start screens that it is managed by the company, joins Caspian MDM and then receives what IT set on the other MDM pages, such as [work account sign-in](/devices/mdm/work-account-sign-in) and [apps](/devices/mdm/apps).
+Nothing changes for people while you set this up. Once it is done, a new device shows during its first-start screens that it is managed by the company, joins Caspian MDM and then receives what IT set in the other controls, such as [work account sign-in](/devices/mdm/work-account-sign-in) and [apps](/devices/mdm/apps).
 
 ## Set it up in Caspian
 
@@ -31,18 +31,16 @@ Nothing changes for people while you set this up. Once it is done, a new device 
 
 <Steps>
   <Step title="Connect the Apple Push Certificate">
-    In **Set Up Caspian MDM**, next to **Connect the Apple Push Certificate**, click **Connect**. The dialog has three steps:
+    In the **Apple Certificate** step of the **Caspian MDM** dialog, work through three steps:
 
     1. **Download Caspian's Request**: click **Download** to save Caspian's certificate request.
     2. **Create the Certificate at Apple**: click **Open Apple**, sign in with the shared IT Apple Account, click **Create a Certificate**, upload Caspian's request and download the certificate Apple makes.
     3. **Upload the Certificate**: drop the `.pem` file Apple gave you on the upload area, or browse for it.
 
-    Caspian shows **Connected to Apple** and the date the certificate runs until. Click **Done**.
+    Caspian shows **Connected to Apple**. Click **Next**.
   </Step>
   <Step title="Connect Apple Business">
-    Next to **Connect Apple Business**, click **Connect**. This step stays unavailable until the push certificate is connected.
-
-    On **Download the Key**, click **Download Key** to save Caspian's key, then click **Open Apple Business** and do the following there:
+    The **Apple Business Manager (Optional)** step stays unavailable until the push certificate is connected. In it, under **Download Caspian's Key**, click **Download Key** to save Caspian's key, then under **Add Caspian in Apple Business** click **Open Apple Business** and do the following there:
 
     1. Open **Devices**, then **Management Services**.
     2. Click **Add** (**Get Started** when there is no service yet), choose **Connect external device management**, then click **Continue**.
@@ -50,33 +48,33 @@ Nothing changes for people while you set this up. Once it is done, a new device 
     4. Click **Upload Certificate**, choose Caspian's key, then click **Next**.
     5. Click **Download Service Token**, then **Done**.
 
-    Back in Caspian, click **Continue**, then drop the `.p7m` file Apple Business downloaded on the upload area, or browse for it. The step shows a check mark and the date the token is valid until.
+    Back in Caspian, under **Upload the Service Token**, drop the `.p7m` file Apple Business downloaded on the upload area, or browse for it. The step shows a check mark.
   </Step>
-  <Step title="Make Caspian the Default for New Devices">
-    Click **Open Apple Business**. In Apple Business, open **Devices**, then **Management Services**, then **Default Device Assignment**, and choose Caspian.
+  <Step title="Make Caspian MDM the Default for New Devices (Optional)">
+    In Apple Business, open **Devices**, then **Management Services**, select **Default Device Assignment** and choose Caspian for each device type.
 
-    Apple Business does not tell Caspian which service is the default, so this step never shows a check mark in Caspian. Once it is set in Apple Business, it is done.
+    Apple Business does not tell Caspian which service is the default, so Caspian cannot confirm this part. Once it is set in Apple Business, it is done.
   </Step>
 </Steps>
 
 <Note>
-  Caspian checks Apple Business for new devices about once an hour and gives each new device on Caspian's service its setup profile by itself, so it joins Caspian MDM at its first start. Devices that were already in Apple Business before you connected it are not changed; to bring those over, use [Move Devices to Caspian MDM](/devices/mdm/move-devices).
+  Caspian checks Apple Business for new devices about once an hour and gives each new device on Caspian's service its setup profile by itself, so it joins Caspian MDM at its first start. Devices that were already in Apple Business before you connected it are not changed; to bring those over, use [Move devices to Caspian MDM](/devices/mdm/move-devices).
 </Note>
 
 ## Renew the certificate and the token
 
-Apple's push certificate and the Apple Business token each have an end date, which Caspian shows under their step as **Valid until** a date. Once a step is done, its button reads **Renew**:
+Apple's push certificate and the Apple Business token each have an end date, which Caspian shows as **Expires** (the certificate) and **Token Expires** (Apple Business) in the **Caspian MDM** dialog, under **macOS**. Each has a button there:
 
-- **Apple Push Certificate**: click **Renew**, sign in at Apple with the same Apple Account that created the certificate, click **Renew** next to the certificate, upload Caspian's request and upload the new certificate. Renewing with a different Apple Account makes a new certificate instead, and devices added before then have to be added again.
-- **Apple Business**: click **Renew**. In Apple Business, open **Devices**, then **Management Services**, select Caspian, click **⋯**, then **Download Token**, and upload the new token in Caspian.
+- **Apple Certificate**: click **Renew**, sign in at Apple with the same Apple Account that created the certificate, click **Renew** next to the certificate, upload Caspian's request and upload the new certificate. Renewing with a different Apple Account makes a new certificate instead, and devices added before then have to be added again.
+- **Apple Business Manager**: click **Renew Token**. In Apple Business, open **Devices**, then **Management Services**, select Caspian, click **⋯**, then **Download Token**, and upload the new token in Caspian.
 
 ## Remove Caspian MDM
 
-At the bottom of the section, **Remove Caspian MDM** takes the workspace back to the state before it was set up.
+In the **Caspian MDM** dialog, under **macOS**, the group **Delete Caspian MDM** takes the workspace back to the state before it was set up. Click **Delete**. The dialog has three steps:
 
-1. Click **Remove Caspian MDM**. While Caspian MDM still manages devices, the dialog names how many and asks you to stop managing each of them first, so no device is left with Caspian's profiles and apps on it. Open each device in **Devices** and use **Remove From Caspian MDM**; the device keeps its files.
-2. When no device is managed any more, click **Remove Caspian MDM** in the dialog. Caspian removes the Apple Push Certificate, the Apple Business token, Admin Rights on Request and the Caspian MDM server, and takes Caspian's setup profile off the devices assigned to Caspian in Apple Business. Device rules stay.
-3. One step is left in Apple Business, which Caspian cannot do for you: open **Devices**, then **Management Services**, select Caspian, then click **Remove Service**. **Open Apple Business** in the dialog takes you there.
+1. **Remove Caspian from N devices.** While Caspian MDM still manages devices, the dialog lists them. Click **Remove From Devices**: each device deletes Caspian's settings, policies and the apps Caspian installed, and keeps its files and personal apps. A device that does not answer keeps Caspian until it answers or is erased; **Skip devices that do not answer** continues without it.
+2. **Remove Caspian in Apple Business.** This step cannot be done from Caspian: **Open Apple Business**, open **Devices**, then **Management Services**, select Caspian, then click **Remove Service**, and click **Next** once that is done. When Apple Business was never connected, there is nothing to do.
+3. **Delete the Caspian MDM setup.** Click **Delete MDM Setup**. Caspian deletes the Apple Push Certificate, the Apple Business token and the enrollment links. Recovery keys, Activation Lock codes and policies stay, so setup can start again at any time.
 
 ## Common questions
 
@@ -85,18 +83,18 @@ At the bottom of the section, **Remove Caspian MDM** takes the workspace back to
     No. Apple issues it for free to any Apple Account. It takes about five minutes.
   </Accordion>
   <Accordion title="Do I need Apple Business?">
-    Apple Business is what lets new devices set themselves up at their first start and lets devices move from another MDM without a wipe. Caspian MDM works with only the push certificate too: devices that are not in Apple Business can join with an enrollment link from **Add Devices** on the Devices page.
+    Apple Business is what lets new devices set themselves up at their first start and lets devices move from another MDM without a wipe. Caspian MDM works with only the push certificate too: devices that are not in Apple Business can join with an enrollment link, from **Enroll in Caspian MDM** on the device's **Actions** tab.
   </Accordion>
-  <Accordion title="Connect Apple Business is greyed out">
-    It needs the Apple Push Certificate first. Finish **Connect the Apple Push Certificate**, then try again.
+  <Accordion title="Apple Business Manager is greyed out">
+    It needs the Apple Push Certificate first. Finish the **Apple Certificate** step, then try again.
   </Accordion>
-  <Accordion title="The third step never shows a check mark">
+  <Accordion title="Making Caspian the default never shows a check mark">
     That is expected. Apple Business does not tell Caspian which service is the default for new devices. Check **Default Device Assignment** in Apple Business to see the current choice.
   </Accordion>
   <Accordion title="A new device did not join Caspian MDM at its first start">
-    Check that the device is in Apple Business and assigned to Caspian under **Default Device Assignment**. Caspian looks for new devices about once an hour, so a device switched on right after it appeared in Apple Business may need a little time. A device that already went through its first-start screens has to be erased and set up again to pick up a setup profile, or it can join with an enrollment link from **Add Devices**.
+    Check that the device is in Apple Business and assigned to Caspian under **Default Device Assignment**. Caspian looks for new devices about once an hour, so a device switched on right after it appeared in Apple Business may need a little time. A device that already went through its first-start screens has to be erased and set up again to pick up a setup profile, or it can join with an enrollment link, from **Enroll in Caspian MDM** on the device's **Actions** tab.
   </Accordion>
-  <Accordion title="Remove Caspian MDM is not allowed">
-    Caspian MDM still manages one or more devices. Open each device in **Devices** and use **Remove From Caspian MDM**, then remove Caspian MDM.
+  <Accordion title="Delete Caspian MDM waits on devices">
+    Caspian MDM still manages one or more devices. Click **Remove From Devices** in the first step and wait until they are gone; a device that does not answer can be skipped with **Skip devices that do not answer**.
   </Accordion>
 </AccordionGroup>

@@ -7,14 +7,14 @@ description: "Give new Macs standard accounts, keep a hidden IT admin account on
 
 ## What it is
 
-Admin Rights on Request is one setting in Caspian MDM that turns on three things together. People on new Macs get a standard account instead of an administrator account, so they cannot install risky software or switch off security settings by themselves. Caspian keeps its own hidden IT admin account on every company Mac it manages, with a password that only Caspian holds and changes on a schedule. And when someone really needs admin rights, they ask in the Caspian app, with a reason, and get them for one hour.
+Admin Rights on Request is one control in Caspian MDM, named **Admin on Request** in Caspian, that turns on three things together. People on new Macs get a standard account instead of an administrator account, so they cannot install risky software or switch off security settings by themselves. Caspian keeps its own hidden IT admin account on every company Mac it manages, with a password that only Caspian holds and changes on a schedule. And when someone really needs admin rights, they ask in the Caspian app, with a reason, and get them for one hour.
 
 The three parts are switched on and off as one, so they can never drift apart: there is never a hidden admin without admin on request, or standard accounts without a way to get rights back when the work needs it.
 
 This page is part of Caspian MDM. Start at the [MDM overview](/devices/mdm/overview) if Caspian MDM is not set up yet.
 
 <Note>
-Admin Rights on Request works on Macs managed by Caspian MDM. It needs Caspian MDM to be set up first; until then the switch stays off and its tooltip says so.
+Admin Rights on Request works on Macs managed by Caspian MDM. It needs Caspian MDM to be set up first; until then **On** cannot be picked and the list says what is missing.
 </Note>
 
 ## Why companies turn it on
@@ -79,11 +79,11 @@ A Mac can have only one open request or grant at a time. A personal Mac, or a Ma
 ### Turn it on
 
 <Steps>
-  <Step title="Open the MDM settings">
-    In Caspian, go to **Devices** and open **MDM**. In the left column, choose **Zero-Touch Deployment & Onboarding**.
+  <Step title="Open the control">
+    In Caspian, go to **Devices** and open **Controls**. **Admin on Request** is a row of the list, with the type **Zero-touch Deployment**: "1 hour of admin rights, asked in the Caspian app, and a hidden IT admin on each device in Caspian MDM." Click it.
   </Step>
   <Step title="Switch it on">
-    Under **Admin Rights on Request**, turn on the **On** switch: "A hidden IT admin on each company computer, standard accounts at setup, and admin rights on request." The change saves at once.
+    Set **Mode** to **On**. **Applies To** reads **All Devices in Caspian MDM**: it is one workspace setting. Click **Save**.
 
     If Apple Business Manager is not connected yet, Caspian saves the setting and says that new devices get it once the server token is uploaded.
   </Step>
@@ -97,7 +97,7 @@ A Mac can have only one open request or grant at a time. A personal Mac, or a Ma
 
 ### Approve or deny a request
 
-When IT approves each request, a new request appears for your Owners and Admins in **Requests** in the sidebar, and as a task titled **Approve admin rights for** the person **on** the device.
+When IT approves each request, a new request appears for your Owners and Admins in **Requests** in the sidebar, titled "<person> asks for Admin Rights on <device>".
 
 <Steps>
   <Step title="Open the request">
@@ -134,8 +134,8 @@ Only Owners and Admins can see the password. Caspian records who viewed it and w
   <Accordion title="Does turning this on take admin rights away from people today?">
     No. Standard accounts only come with a new setup through Apple Business Manager. People on Macs that are already in use keep the account type they have. The hidden IT admin account and admin on request do apply to those Macs.
   </Accordion>
-  <Accordion title="The switch is greyed out">
-    Admin Rights on Request needs Caspian MDM. Hover over the switch to see what is missing, then finish the setup on the **Caspian MDM** page of MDM.
+  <Accordion title="On cannot be picked">
+    Admin Rights on Request needs Caspian MDM. Open the **Mode** list to see what is missing, then finish the setup in the **Caspian MDM** dialog (see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm)).
   </Accordion>
   <Accordion title="A person does not see Request Admin Rights">
     The button appears only while the setting is on, on a company Mac that has the Caspian app and that the person holds. It is hidden while the person already has a request waiting or rights that have not ended. A personal Mac never gets admin rights through Caspian.
