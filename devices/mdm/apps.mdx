@@ -1,20 +1,20 @@
 ---
 title: "Install and Configure Apps on Devices"
-description: "Choose which apps Caspian installs on which Macs, the order they install in, and the settings they start with."
+description: "Choose which apps Caspian installs on which devices, the order they install in, and the settings they start with."
 ---
 
 *Updated 12 December 2026.*
 
 ## What it is
 
-**Install and Configure Apps on Devices** is the list of apps that Caspian installs on your company Macs without anyone lifting a finger. You pick an app, choose which devices get it, and Caspian installs it on new devices as they are set up and on devices that are already in use. You can also give an app its settings, such as the Slack workspace to sign in to or a security tool's license key, so it starts ready to use.
+**Install and Configure Apps on Devices** is the list of apps that Caspian installs on company Macs without anyone lifting a finger. It is for macOS only. You pick an app, choose which devices get it, and Caspian installs it on new devices as they are set up and on devices that are already in use. You can also give an app its settings, such as the Slack workspace to sign in to or a security tool's license key, so it starts ready to use.
 
 The Caspian app is always at the top of the list. Caspian MDM installs it on every company device it manages and puts it back if someone deletes it; it cannot be removed from the list.
 
 This page is part of Caspian MDM. Start at the [MDM overview](/devices/mdm/overview) if Caspian MDM is not set up yet.
 
 <Note>
-Apps are installed on Macs by the Caspian app, on devices managed by Caspian MDM. The list is available once Caspian MDM is set up.
+The Caspian app installs most apps on the list, on devices managed by Caspian MDM. Apps from the Mac App Store are installed by Caspian MDM itself. The list is available once Caspian MDM is set up.
 </Note>
 
 ## Why companies turn it on
@@ -27,7 +27,7 @@ The list also keeps important apps in place. A security agent or the company's c
 
 On a new Mac, the apps on the list start installing as soon as the Caspian app is on the device, one after the other, in the order you set. On a device that is already in use, apps you add later install in the background. An app that is already on the device is left as it is and is not installed again over the person's copy.
 
-If an app's settings are managed by Caspian, the person sees them already filled in and cannot change them. If someone deletes an app that is required, Caspian installs it again. If you allowed people to remove it, Caspian leaves it removed.
+If you gave an app settings, it starts with them. If someone deletes an app that is required, Caspian installs it again. If you allowed people to remove it, Caspian leaves it removed.
 
 ## What IT does in Caspian
 
@@ -94,6 +94,8 @@ Put the apps people need first near the top.
 
   Removing an app also removes the settings you gave it.
 
+Caspian MDM cannot remove an app from the Mac App Store: macOS has no command for that. When Caspian takes such an app away, it stays on the device and gets no more updates.
+
 ## Common questions
 
 <AccordionGroup>
@@ -113,7 +115,7 @@ Put the apps people need first near the top.
     The list shows the apps you added here. An app that Caspian installs as part of the **Platform SSO** control, such as Okta Verify, does not appear in this list.
   </Accordion>
   <Accordion title="Why can I not remove the Caspian app?">
-    The Caspian app is how Caspian installs the other apps, runs scripts and reports on the device. Caspian MDM installs it on every company device it manages and puts it back when it is deleted.
+    The Caspian app is how Caspian installs most other apps, runs scripts and reports on the device. Caspian MDM installs it on every company device it manages and puts it back when it is deleted.
   </Accordion>
   <Accordion title="The upload says storage for installers is not set up">
     Your workspace cannot take uploaded installers yet. Contact Caspian support.

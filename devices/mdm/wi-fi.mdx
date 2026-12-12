@@ -3,11 +3,13 @@ title: "Wi-Fi"
 description: "Company devices join the office network by themselves, without anyone typing the Wi-Fi password."
 ---
 
+*Updated 12 December 2026.*
+
 ## What it is
 
-**Wi-Fi** puts the company network on company devices. Caspian MDM sends the network name and its password to each device it applies to, and the device joins that network by itself whenever it is in range. Nobody needs to know or type the password, and a new device is on the office network from the first day.
+**Wi-Fi** puts the company network on company devices. Caspian MDM sends the network name and its password to each device it applies to, and the device joins that network by itself whenever it is in range. Nobody needs to type the password, and a new device is on the office network from the first day.
 
-The company has one such network in Caspian, shared by the whole workspace: a change to its name or password reaches every device it applies to. It is for a network that everyone joins with the same password (WPA2 Personal). Wi-Fi is for Macs and needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
+The company has one such network in Caspian, shared by the whole workspace: a change to its name or password reaches every device it applies to. It is for a network that everyone joins with the same password (WPA2 Personal). Wi-Fi is for macOS only and needs Caspian MDM first; see [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm).
 
 ## Why a company turns it on
 
@@ -16,21 +18,21 @@ The company has one such network in Caspian, shared by the whole workspace: a ch
 
 ## What the employee experiences
 
-Nothing to do. Once the setting reaches the device, the network shows up as a known network and the device joins it whenever it is in range, without a password prompt. The person never sees the password.
+Nothing to do. Caspian sends the network with Apple's Auto Join setting on, so the device joins it whenever it is in range without asking the person; see Apple's [Wi-Fi device management settings](https://support.apple.com/guide/deployment/dep168e876c9/web).
 
 ## Set it up in Caspian
 
 In Caspian, go to **Devices** and open **Controls**. **Wi-Fi** is a row of the list, with the type **Network**. Click it to open its settings.
 
 <Steps>
+  <Step title="Enter the network">
+    Type the **Network Name**, exactly as the network shows in the Wi-Fi menu, and its **Password**, 8 to 63 characters.
+  </Step>
   <Step title="Turn it on">
     Set **Mode** to **On**. **On** stays unavailable until the network name and password are filled in.
   </Step>
   <Step title="Choose the devices">
     Under **Applies To**, keep **All Devices** or choose one or more device groups or single devices, for example to try it on IT's own devices first. Devices added under **Except** are left out.
-  </Step>
-  <Step title="Enter the network">
-    Type the **Network Name**, exactly as the network shows in the Wi-Fi menu, and its **Password**, 8 to 63 characters.
   </Step>
   <Step title="Save">
     Click **Save**. Caspian MDM sends the network to the chosen devices. The **Devices** tab shows each device's **Status**: **Installed** once the device has the network, **Pending** while it is on its way, **Failed** with the reason on hover, or **Needs Caspian MDM** until the device is enrolled.
@@ -56,12 +58,12 @@ To take the network off the devices, set **Mode** to **Off** and click **Save**.
     Caspian keeps the password sealed and does not show a saved password in the form. A change of the network sends the name and the password together, so both are needed.
   </Accordion>
   <Accordion title="Can I add a second network?">
-    Not here: Wi-Fi holds the one company network. Add another network, such as a warehouse or lab network, as a profile in [Custom Settings and Scripts](/devices/mdm/custom-settings).
+    Not here: Wi-Fi holds the one company network. Add another network, such as a warehouse or lab network, as a control of the type **Custom** (see [Custom settings and scripts](/devices/mdm/custom-settings)).
   </Accordion>
   <Accordion title="Our network signs in with company accounts">
-    This setting covers networks that use one shared password. For a network where each person signs in with their company account (WPA2 Enterprise), describe the network in [Custom Settings and Scripts](/devices/mdm/custom-settings) and Caspian AI drafts the profile.
+    This setting covers networks that use one shared password. For a network where each person signs in with their company account (WPA2 Enterprise), describe the network in a new **Custom** control and Caspian AI drafts the profile (see [Custom settings and scripts](/devices/mdm/custom-settings)).
   </Accordion>
   <Accordion title="Does it work on Windows devices?">
-    Not yet. Wi-Fi reaches Macs through Caspian MDM.
+    Not yet. Wi-Fi is for macOS only.
   </Accordion>
 </AccordionGroup>
