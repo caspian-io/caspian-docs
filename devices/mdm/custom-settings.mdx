@@ -5,18 +5,18 @@ description: "Send custom profiles, scripts and declarations to devices, for any
 
 *Updated 12 December 2026.*
 
-**Custom Scripts & Profiles** holds the profiles and scripts the company made itself, for anything the built-in settings do not cover. It is the last section of **Devices** > **MDM**; **Create** adds one, and clicking a row opens it.
+**Custom Scripts & Profiles** holds the profiles and scripts the company made itself, for anything the built-in settings do not cover. It is a section of its own on **Devices** > **MDM**, and it shows without Caspian MDM too; **Create** adds one, and clicking a row opens it.
 
 - A **profile** sets device settings through MDM, for example a VPN, a certificate or a security tool's configuration.
 - A **script** runs commands through the Caspian app. Scripts run with full system rights (root on macOS), so they need no MDM.
 
-Each row shows the name, who gets it (**No one** when nothing is chosen) and **On**, **Off** or what went wrong. Profiles Caspian makes for its own settings, such as Platform SSO or Wi-Fi, are not listed. Every role can open an item; only owners and admins create and change them, and only an owner or admin can add a script.
+Each row shows the name, who gets it (**No one** when nothing is chosen) and **On**, **Off** or what went wrong. Profiles Caspian makes for its own settings, such as Platform SSO or Wi-Fi, are not listed. Owners and admins open, create and change these items, scripts included. Members cannot open them.
 
 ## Create a profile or script
 
 <Steps>
   <Step title="Start">
-    Click **Create**. In the **New Script or Profile** dialog, describe what is needed, for example "everyone gets the office VPN", and Caspian AI writes a draft. Or click **Upload Setting or Script** to start from a file: a `.mobileconfig` profile or a script (`.sh`, `.zsh`, `.bash`, `.py` or `.ps1`).
+    Click **Create**. In the **New Script or Profile** dialog, describe what is needed, for example "everyone gets the office VPN", and Caspian AI writes a draft. Or click **Upload Setting or Script** to start from a file: a `.mobileconfig` profile or a script (`.sh`, `.zsh` or `.bash`, or `.ps1` for Windows).
   </Step>
   <Step title="Read and change the draft">
     The draft shows on the right, as **Options** or as the **File**. Ask for changes in the chat. Fill in any field marked **Required**, such as a password; passwords are typed there and never go to Caspian AI. Click **Next**.
@@ -29,7 +29,7 @@ Each row shows the name, who gets it (**No one** when nothing is chosen) and **O
     For a script: **Run** is **Once**, **Every day** or **When a device starts**; **If It Fails** is **Only report it** or **Try again later**.
   </Step>
   <Step title="Create">
-    Click **Create Profile** or **Create Script** (**Create All** for more than one), then confirm. It goes live at once on the devices in **Applies To**.
+    Click **Create Profile** or **Create Script** (**Create All** for more than one), then confirm. Without Caspian MDM, a set of profiles only is created straight from the first screen. It goes live at once on the devices in **Applies To**.
   </Step>
 </Steps>
 
@@ -52,7 +52,7 @@ A script has more:
 - **Run Now** runs it straight away on chosen devices. It is off while the script is **Off**.
 - **Triggers** sets when it runs: **On a schedule**, **When a device enrols**, **When a device starts**, **When someone signs in**, **When a device goes online**, **When a policy check fails**, **Keep it enforced** or **From a workflow step**.
 - **Runs** lists each run per device with its result (**Passed**, **Fixed**, **Check failed**, **Fix failed**) and **Run Again on This Device**.
-- **Self-Service**: turn on **Available in Self-Service** and give a **Title** and optional **Description**; employees then run it with one click from the **Devices** page of the Caspian app.
+- **Self-Service** (macOS scripts only): turn on **Available in Self-Service** and give a **Title** and optional **Description**; employees then run it with one click from the **Devices** page of the Caspian app.
 - A script with a **Check** and a **Fix**: Check runs first and changes nothing; Fix runs only when Check fails, then Check runs again to confirm.
 
 ## Custom Declarations
@@ -63,7 +63,7 @@ The list shows each declaration's **Type**, **Identifier** and when and by whom 
 
 <Steps>
   <Step title="Add a declaration">
-    Click **Add Declaration**. Paste one JSON object with `Type`, `Identifier` and `Payload`, or click **Upload File** for a `.json` file under 1 MB. **Accepted types** lists the types Caspian takes:
+    Click **Add Declaration**. Paste one JSON object with `Type`, `Identifier` and `Payload`, or click **Upload File** for a `.json` file. A declaration is at most 64 KB. **Accepted types** lists the types Caspian takes:
     `com.apple.configuration.app.settings`, `com.apple.configuration.diskmanagement.settings`, `com.apple.configuration.passcode.settings`, `com.apple.configuration.softwareupdate.enforcement.specific` and `com.apple.configuration.softwareupdate.settings`.
   </Step>
   <Step title="Save">
@@ -71,7 +71,7 @@ The list shows each declaration's **Type**, **Identifier** and when and by whom 
   </Step>
 </Steps>
 
-The **Identifier** takes letters, digits, dots, hyphens and underscores, at most 64 characters, must be unique in the workspace and cannot start with `com.caspian.`. **Remove** on a row takes the declaration off every device Caspian MDM manages.
+The **Identifier** starts with a letter or digit, takes letters, digits, dots, hyphens and underscores, at most 64 characters, must be unique in the workspace and cannot start with `com.caspian.`. **Remove** on a row takes the declaration off every Mac Caspian MDM manages.
 
 ## Common questions
 
