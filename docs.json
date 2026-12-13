@@ -32,7 +32,7 @@
       },
       {
         "group": "Access",
-        "pages": ["access/overview"]
+        "pages": ["access/overview", "access/default-apps", "access/agent-instructions"]
       },
       {
         "group": "Devices",

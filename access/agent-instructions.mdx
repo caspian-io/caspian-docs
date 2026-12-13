@@ -1,0 +1,30 @@
+---
+title: "Agent Instructions"
+description: "Tell whoever gives or removes an app what exactly to do: a role, a seat, a team, or a step before removal."
+---
+
+*Updated 13 December 2026.*
+
+## What it is
+
+Every **Give Access** and **Remove Access** dialog in **Access Management** has one optional field, **Agent Instructions**. That covers **Apps** (**Provision** and **Revoke**), the cells of the **Access Matrix** and [Default Apps](/access/default-apps).
+
+**Agent Instructions** is free text for whoever does the work. For example:
+
+- Giving access: "admin role", "Pro seat", "add to the Design team".
+- Removing access: "transfer repositories to Ana first".
+
+Left empty, the person gets the app's standard member access, such as **Team Member** in 1Password or **Member** in GitHub.
+
+## Who does the work
+
+**Done By** is set once per app, not per assignment. It is one of:
+
+- **The Caspian agent**, through the app's integration or a browser agent on an admin's device.
+- **A person**, the app's owner or an IT admin, who gets a task.
+
+Removing access still needs a human approval before it happens.
+
+## When two rules disagree
+
+When two rules give one person the same app with different Agent Instructions, the latest one wins.
