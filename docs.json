@@ -32,7 +32,7 @@
       },
       {
         "group": "Access",
-        "pages": ["access/overview", "access/default-apps", "access/agent-instructions"]
+        "pages": ["access/overview", "access/access-matrix", "access/default-apps", "access/agent-instructions"]
       },
       {
         "group": "Users",
