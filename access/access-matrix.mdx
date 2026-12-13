@@ -7,25 +7,59 @@ description: "See which groups and people have which app, which access the rules
 
 ## What it is
 
-The **Access Matrix** shows groups against apps. Each row is a group from the identity provider, the HR tool or Caspian. Open a group to see its people.
+The **Access Matrix** shows groups against apps.
+
+- **Rows** are groups. **Everyone** is always on top. Below it come the groups of **Users** › **Groups**: from the identity provider, the HR tool, or made in Caspian. See [User Groups](/users/groups). A person in no group gets a row of their own at the bottom.
+- **Columns** are all apps Caspian knows about.
 
 ## Read a cell
 
 A badge such as **5/7** means 5 of the group's 7 people have the app. The **#** / **%** toggle switches between the count and the percentage.
 
-- **Green:** covered by rules. The group has a rule, so everyone who joins the group gets the app. People already in the group get it per person with **Give Access**. See [Default Apps](/access/default-apps).
+The legend above the grid gives the two colors:
+
+- **Green:** covered by rules. The group has a rule for the app.
 - **Grey:** not covered by rules.
 
-## Read a person
+Click a cell to see who has the app and who does not, and to give or remove access. A cell nobody uses shows its badge only on hover.
 
-In an open group, a person's check is green when any group's rule, or a personal rule, gives the app. It is grey when no rule does. Hovering over the check shows which rule gives the app.
+## Open a group
 
-## Find access outside the rules
+Click the people count next to a group's name to show its people, one per row. A person's check is green when any group's rule, or a personal rule, gives the app. It is grey when no rule does. Hovering over the check shows which rule gives the app. Click the count again to close the group.
 
-Choose **Filter** › **Outside Rules** to show only access that no rule gives. To take it away, use **Remove Access**. The dialog has an optional [Agent Instructions](/access/agent-instructions) field for whoever does the work.
+## Arrange the grid
+
+- **Move to Front:** in an app's column menu. The app becomes the first column.
+- **Move to Top:** in a group's **…** menu. The group comes right under **Everyone**.
+
+The order is saved for everyone in the workspace. **Everyone** cannot be moved.
+
+## Hide a group
+
+**Hide** in a group's **…** menu hides the group, as in **Users** › **Groups**. It asks first. The group leaves the Access Matrix and every list but **Users** › **Groups**, and its access rules are removed. App accounts stay. See [Hide a group](/users/groups#hide-a-group) for what changes and how to show the group again. **Everyone** cannot be hidden.
+
+## Filter
+
+**Filter** narrows the grid. The filters stay on the next visit.
+
+- **Access:** **Outside Rules** shows only access that no rule gives. **Missing Access** shows people a rule should give an app to who do not have it yet. **Needs Attention** shows cells that need a look.
+- **Person**, and directory fields such as **Department**, **Job Title**, **Location**, **Employee Type** and **Status**.
+- **Group** and **Group Source**.
+- **App**, **App Category**, **App Owner** and **Connection**.
+
+Only filters with values in the workspace show. To take away access outside the rules, use **Remove Access**. The dialog has an optional [Agent Instructions](/access/agent-instructions) field for whoever does the work.
 
 ## Who counts as having an app
 
-A person has an app when they signed in to it with the work account, or when Caspian saw the app in the browser or on the laptop.
+A person has an app when:
 
-Google Workspace only shows people who once connected an app to Google. For everyone else, use **Clean Up** on the app.
+- they signed in to it with the work account, or
+- Caspian saw them use it on a laptop.
+
+Microsoft Entra and Okta count only sign-ins within a set number of days. The (i) next to the **#** / **%** toggle shows the window and links to the setting.
+
+Google Workspace keeps counting anyone who once connected an app to their Google account, even after they stopped using it. **Clean Up** on the app resets that count.
+
+## Default App for joiners
+
+Click a group's cell, then **Default App?**, to make the app a **Default App** for that group. A cell of **Everyone** or of an empty group opens it at once. Everyone who joins the group from then on gets the app. People already in the group do not get it from the rule: the dialog lists them, and **Give Access** gives the app to each one. **Remove Default App** removes the rule; nobody loses access. See [Default Apps](/access/default-apps).
