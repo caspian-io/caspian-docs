@@ -1,0 +1,53 @@
+---
+title: "User Groups"
+description: "Groups of people from the identity provider and HR tools, or made in Caspian by hand or by rule, and what hiding a group does."
+---
+
+*Updated 13 December 2026.*
+
+## What it is
+
+A **user group** is a named set of people. Access rules give apps to groups: each group is a row in the **Access Matrix**, and onboarding and **Default Apps** pick groups too. Caspian shows the groups on the **Groups** tab of **Users**.
+
+There are three kinds of group:
+
+- **Everyone** comes first and holds every person in the connected identity providers. It opens read-only: it cannot be changed, hidden or deleted.
+- **Synced groups** come straight from a connected system, such as Google Workspace, Microsoft Entra, Okta or an HR tool like HiBob. Their logo shows next to the name. The system keeps their members: change them there, and Caspian follows on the next sync. They open read-only.
+- **Caspian groups** are made in Caspian, with people picked by hand, a rule, or both. They show no logo.
+
+Groups are for Owners and Admins.
+
+## Rule groups
+
+A Caspian group can fill itself from a **Condition**: one or more rules on what the identity provider and HR tools say about each person, such as **Department is Engineering** or **Job Title is not Intern**. The fields offered are the ones the connected systems actually hold for people (for example Department, Job Title, Location, Manager, Employee Type, Organizational Unit, and a person's directory groups), each with the logo of the system it comes from. Rules are joined by **And** or **Or**.
+
+When people sync from the identity provider or an HR tool, Caspian checks the condition again: a person who now matches joins the group, and one who no longer matches leaves it. The group's access rules then give or take back access as they do for any group change.
+
+People added by hand stay in the group whatever the condition says. A group with no condition holds only the people added by hand.
+
+### Create a group
+
+<Steps>
+  <Step title="Start the group">
+    In **Users**, open the **Groups** tab, click **Create Group** and type a unique **Name**.
+  </Step>
+  <Step title="Add a condition, people, or both">
+    Click **Add Rule** to build the condition, or **Add Users** to pick people by hand. The **Users** list shows who is in the group before you save.
+  </Step>
+  <Step title="Save">
+    Click **Create Group**. Open the group again later to change it, or click **Delete Group**.
+  </Step>
+</Steps>
+
+## Hide a group
+
+A group that is not useful in Caspian, such as a synced mailing group, can be hidden from its dialog with **Hide Group**. **Everyone** cannot be hidden.
+
+A hidden group:
+
+- stays at the bottom of **Users** › **Groups**, greyed out, so it can be shown again;
+- no longer appears anywhere else: not in the Access Matrix, onboarding, Default Apps or group pickers.
+
+Hiding a group removes its access rules: the group's Access Matrix row and the Default Apps given to that group stop existing. Nobody loses an account in an app. Access the group used to give is then outside the rules for each person no other group or rule covers: the Access Matrix counts those people under **Users Without a Rule**, and the Access report under **Outside the rules**.
+
+**Show Group** brings the group back everywhere, without its old rules. Add new rules in the Access Matrix if the group needs them.

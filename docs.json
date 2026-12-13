@@ -35,6 +35,10 @@
         "pages": ["access/overview", "access/default-apps", "access/agent-instructions"]
       },
       {
+        "group": "Users",
+        "pages": ["users/groups"]
+      },
+      {
         "group": "Devices",
         "pages": [
           "devices/overview",
