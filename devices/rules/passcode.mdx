@@ -1,0 +1,31 @@
+---
+title: "Screen needs to lock when idle"
+description: "Why a device must lock its screen within 15 idle minutes, and how to set it."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A device left open on a desk, a train or in a cafe can be read or used by anyone who walks past. A screen that locks by itself after a short idle time, and asks for the password straight away, closes that gap without the person having to remember. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+**On a Mac**
+
+1. Open **System Settings › Lock Screen**.
+2. Set **Start Screen Saver when inactive** and **Turn display off when inactive** to 15 minutes or less.
+3. Set **Require password after screen saver begins or display is turned off** to **Immediately** or **After 5 seconds**.
+4. Open **System Settings › Desktop & Dock › Hot Corners** and make sure no corner is set to **Disable Screen Saver**.
+
+**On Windows**
+
+1. Open **Settings › Accounts › Sign-in options** and set a PIN or password.
+
+On a Mac enrolled in Caspian MDM, IT can set this rule to **Read & Enforce**, and Caspian MDM sets the screen lock for you. See [Device Controls](/devices/checks).
+
+## How Caspian checks it
+
+Caspian checks that the device has a password, locks its screen within 15 idle minutes, asks for the password within 5 seconds and has no hot corner that turns the lock off.
+
+See all rules in [Device Rules](/devices/rules/overview).

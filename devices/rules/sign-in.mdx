@@ -1,0 +1,23 @@
+---
+title: "Sign-in window needs to be locked down"
+description: "Why the Mac sign-in window must ask for a name and password and offer no other way in."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Someone who picks up a Mac starts at the sign-in window. A password hint, a guest account or automatic sign-in can give them a way in without the real password. Locking the window down means only a real account with its password opens the Mac. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › Lock Screen**. Set **Login window shows** to **Name and password**, and turn off **Show password hints**.
+2. Open **System Settings › Users & Groups**. Set **Automatically log in as** to **Off**.
+3. In **Users & Groups**, click the **Info** button next to **Guest User** and turn off **Allow guests to log in to this computer**.
+4. A password hint stored on an account, the root account, a leftover Guest folder and unlocking another person's session need an administrator in Terminal or the company's MDM. Ask IT if the rule still fails.
+
+## How Caspian checks it
+
+Caspian checks that the sign-in window asks for a name and a password, that no account has a password hint, that guest, root and automatic sign-in are off and that nobody can unlock another person's session.
+
+See all rules in [Device Rules](/devices/rules/overview).

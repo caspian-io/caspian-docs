@@ -1,0 +1,22 @@
+---
+title: "Clock needs to stay in sync"
+description: "Why a Mac must set its clock from a trusted time server."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Logs from different systems only line up during an incident if every clock is right. A wrong clock also breaks one-time codes, sign-ins and secure websites. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › General › Date & Time**.
+2. Turn on **Set time and date automatically**.
+3. Leave **Source** on the server IT names; macOS uses `time.apple.com` unless IT set another one.
+
+## How Caspian checks it
+
+Caspian checks that automatic time is on, that the time service runs and that the clock follows the approved time server.
+
+See all rules in [Device Rules](/devices/rules/overview).

@@ -1,0 +1,21 @@
+---
+title: "Bonjour advertising needs to be off"
+description: "Why a Mac should not announce its services to everyone on the network."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Bonjour advertising tells every device on the same Wi-Fi which services your Mac runs. That gives a stranger a map of what to try. The check behind this rule comes from the CIS Benchmark for macOS, Level 2.
+
+## How to fix it yourself
+
+1. There is no switch in System Settings. An administrator runs this in Terminal: `sudo defaults write /Library/Preferences/com.apple.mDNSResponder.plist NoMulticastAdvertisements -bool true`.
+2. Restart the Mac. Ask IT if you are not an administrator.
+
+## How Caspian checks it
+
+Caspian checks that multicast advertising of Bonjour services is off.
+
+See all rules in [Device Rules](/devices/rules/overview).

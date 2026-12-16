@@ -1,0 +1,21 @@
+---
+title: "Device needs to sleep soon after use"
+description: "Why a MacBook with Apple silicon must sleep soon after it is left alone on battery."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A laptop left open stays readable until it sleeps. Short sleep times on battery limit how long an unattended Mac shows its screen. The check behind this rule comes from the CIS Benchmark for macOS, Level 2.
+
+## How to fix it yourself
+
+1. Open **System Settings › Lock Screen** and set **Turn display off on battery when inactive** to 10 minutes or less.
+2. For the system to sleep after 15 minutes, an administrator runs `sudo pmset -a sleep 15` in Terminal. Ask IT if you are not an administrator.
+
+## How Caspian checks it
+
+On a MacBook with Apple silicon, Caspian checks that the display sleeps within 10 minutes and the system within 15 minutes on battery.
+
+See all rules in [Device Rules](/devices/rules/overview).

@@ -1,0 +1,21 @@
+---
+title: "Apps need to be signed"
+description: "Why every app in the Applications folders must be signed by its developer and checked by Apple."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A signature shows who made an app and that nobody changed it since. An unsigned app, one changed after signing or one with a revoked certificate can be malware.
+
+## How to fix it yourself
+
+1. Remove each app Caspian names: drag it from **Applications** to the Trash.
+2. If you need the app, install it again from the developer's site or the App Store.
+
+## How Caspian checks it
+
+Caspian asks Gatekeeper about every app in /Applications and ~/Applications and names each one it rejects: not signed, signed ad hoc, changed after signing, certificate revoked or not notarized.
+
+See all rules in [Device Rules](/devices/rules/overview).

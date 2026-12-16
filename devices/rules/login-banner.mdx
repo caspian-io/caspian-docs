@@ -1,0 +1,22 @@
+---
+title: "Sign-in window needs to show a notice"
+description: "Why the Mac sign-in window shows the company's legal notice."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A notice at the sign-in window tells anyone who picks up the Mac that it belongs to the company and that its use is monitored. Some companies need it for legal reasons. The check behind this rule comes from the CIS Benchmark for macOS, Level 2.
+
+## How to fix it yourself
+
+1. Ask IT for the company's notice text.
+2. An administrator saves it as `PolicyBanner.rtf` in the `/Library/Security` folder of the Mac.
+3. The notice shows at the next sign-in.
+
+## How Caspian checks it
+
+Caspian checks that a banner file exists for the sign-in window, never what it says.
+
+See all rules in [Device Rules](/devices/rules/overview).

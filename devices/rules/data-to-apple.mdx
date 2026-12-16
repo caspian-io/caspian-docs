@@ -1,0 +1,23 @@
+---
+title: "Data sent to Apple needs to be off"
+description: "Why diagnostics, voice recordings, search data and personalised ads send nothing to Apple from company Macs."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Diagnostics, Siri recordings and search improvement data can include file names, text and other details from your work. Turning this sharing off means less company information leaves the device. Showing the location icon in the menu bar tells you when the system uses your location. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › Privacy & Security › Analytics & Improvements** and turn off **Share Mac Analytics**, **Improve Siri & Dictation** and **Improve Assistive Voice Features**.
+2. Open **System Settings › Privacy & Security › Apple Advertising** and turn off **Personalized Ads**.
+3. Open **System Settings › Spotlight** and turn off **Help Apple Improve Search**.
+4. Open **System Settings › Privacy & Security › Location Services**, click **Details** next to **System Services** and turn on **Show location icon in menu bar when System Services request your location**.
+
+## How Caspian checks it
+
+Caspian checks that diagnostics, Siri and dictation improvement, voice recordings, search improvement and personalised ads send nothing to Apple and that the location icon shows in the menu bar.
+
+See all rules in [Device Rules](/devices/rules/overview).

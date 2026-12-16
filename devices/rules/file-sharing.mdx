@@ -1,0 +1,22 @@
+---
+title: "File sharing needs to be off"
+description: "Why file, printer, internet and Bluetooth sharing stay off on company Macs."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Each sharing service makes the Mac hand something to others: its files, its printer, its internet connection. On a shared network, that is company data or access that strangers can reach. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › General › Sharing**.
+2. Turn off **File Sharing**, **Printer Sharing**, **Internet Sharing** and **Bluetooth Sharing**.
+3. The built-in web server and NFS server have no switch in System Settings. An administrator turns them off in Terminal with `sudo launchctl disable system/org.apache.httpd` and `sudo launchctl disable system/com.apple.nfsd`. Ask IT if you are not an administrator.
+
+## How Caspian checks it
+
+Caspian checks that file, printer, internet and Bluetooth sharing, guest access to shared folders and the built-in web and NFS servers are off.
+
+See all rules in [Device Rules](/devices/rules/overview).

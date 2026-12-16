@@ -1,0 +1,24 @@
+---
+title: "Built-in apps need safe settings"
+description: "Why Safari, Terminal and Finder need their safety settings on."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Small settings in built-in apps make attacks easier to spot: Safari warns about fake sites, Terminal hides typed passwords from other apps, and Finder shows real file extensions so a file posing as a document stands out. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. In Safari, open **Settings**. On **General**, turn off **Open "safe" files after downloading**. On **Security**, turn on **Warn when visiting a fraudulent website**. On **Privacy**, turn on **Prevent cross-site tracking** and **Allow privacy-preserving measurement of ad effectiveness**. On **Advanced**, turn on **Show full website address**.
+2. In Safari, choose **View › Show Status Bar**.
+3. In Terminal, choose **Terminal › Secure Keyboard Entry**.
+4. In Finder, open **Finder › Settings › Advanced** and turn on **Show all filename extensions**.
+5. Open **System Settings › Control Center** and set **Wi-Fi** and **Bluetooth** to show in the menu bar.
+
+## How Caspian checks it
+
+Caspian checks the safety settings of Safari and Terminal, that Finder shows file extensions and that the Wi-Fi and Bluetooth menus show in the menu bar. Safari's settings are checked only on devices with MDM.
+
+See all rules in [Device Rules](/devices/rules/overview).

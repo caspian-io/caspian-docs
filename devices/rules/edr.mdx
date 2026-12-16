@@ -1,0 +1,23 @@
+---
+title: "Antivirus needs to be running"
+description: "Why every device needs a security agent such as CrowdStrike, SentinelOne or Microsoft Defender running."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A security agent spots and stops malware and break-ins early, often before anyone notices. Cyber insurers and SOC 2 auditors expect one on every device. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Install the security agent your company uses. Ask IT if you do not know which one.
+2. If it is installed, restart the device so the agent starts again.
+3. On a Mac, allow the agent in **System Settings › General › Login Items & Extensions › Endpoint Security Extensions**.
+4. Still failing the next day? Ask IT.
+
+## How Caspian checks it
+
+Caspian looks for a known security agent such as SentinelOne, CrowdStrike or Microsoft Defender for Endpoint among the installed apps or running services and, on macOS, checks that the built-in XProtect malware protection is installed.
+
+See all rules in [Device Rules](/devices/rules/overview).
