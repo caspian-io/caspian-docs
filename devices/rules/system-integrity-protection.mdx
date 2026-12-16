@@ -1,0 +1,22 @@
+---
+title: "System protections need to be on"
+description: "Why System Integrity Protection, Gatekeeper and the other built-in macOS protections stay on."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+System Integrity Protection locks the system files so malware cannot change them, and Gatekeeper opens only apps Apple has checked. With them off, malware can quietly change the system or pose as a normal download. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › Privacy & Security**, and under **Security** set **Allow applications from** to **App Store & Known Developers**.
+2. To turn System Integrity Protection back on: restart into Recovery (hold the power button), open Terminal from **Utilities**, run `csrutil enable`, then restart.
+3. App integrity checks, the sealed system volume, Secure Boot at Full Security and safe folder permissions need an administrator. Ask IT if the rule still fails.
+
+## How Caspian checks it
+
+Caspian checks that System Integrity Protection, Gatekeeper, app integrity checks, the sealed system volume and Secure Boot at Full Security are on and that home, application and system folders keep safe permissions.
+
+See all rules in [Device Rules](/devices/rules/overview).

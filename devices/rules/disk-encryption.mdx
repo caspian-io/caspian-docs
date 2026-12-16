@@ -1,0 +1,31 @@
+---
+title: "Disk needs to be encrypted"
+description: "Why every company device must have FileVault or BitLocker on, and how to turn it on."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A laptop gets lost or stolen sooner or later. Without disk encryption, anyone who takes the disk out, or starts the device from another drive, can read every file on it, including company documents, mail and saved sign-ins. FileVault on a Mac and BitLocker on Windows scramble the whole disk, so the data is useless without the password. SOC 2 and ISO 27001 audits ask for it. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+**On a Mac**
+
+1. Open **System Settings › Privacy & Security › FileVault** and click **Turn On**.
+2. Follow the prompts, and keep the recovery key the way your IT team asks.
+3. Encrypt any external drive you use for work: in Finder, Control-click the drive and choose **Encrypt**.
+4. If you back up with Time Machine, use an encrypted backup disk: in **System Settings › General › Time Machine**, add the disk with **Encrypt Backup** turned on.
+
+**On Windows**
+
+1. Open **Settings › Privacy & security › Device encryption** (BitLocker) and turn it on.
+
+FileVault is already on and the rule still fails? Then the company's MDM does not yet keep it on. You cannot change this yourself; ask IT.
+
+## How Caspian checks it
+
+Caspian checks that FileVault or BitLocker encrypts the whole disk and, on macOS, that external drives and Time Machine backups are encrypted. On devices with MDM it also checks that FileVault cannot be turned off.
+
+See all rules in [Device Rules](/devices/rules/overview).

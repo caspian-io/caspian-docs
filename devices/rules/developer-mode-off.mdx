@@ -1,0 +1,20 @@
+---
+title: "Developer mode needs to be off"
+description: "Why developer tools access stays off on company Macs."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+With developer mode on, a program can attach a debugger to other programs, and read or change what they do, without an administrator password.
+
+## How to fix it yourself
+
+1. Ask IT, or as an administrator run `DevToolsSecurity -disable` in Terminal.
+
+## How Caspian checks it
+
+Caspian checks that the device reports developer tools access as off.
+
+See all rules in [Device Rules](/devices/rules/overview).

@@ -1,0 +1,21 @@
+---
+title: "Claude Code and Codex need to ask before they act"
+description: "Why AI coding tools must ask before they run commands or change files."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+An AI coding tool that skips its permission prompts can delete files, leak secrets or push code without anyone checking. On a laptop with company data, a person should approve what it does.
+
+## How to fix it yourself
+
+1. In `~/.claude/settings.json`, remove `"defaultMode": "bypassPermissions"`.
+2. In `~/.codex/config.toml`, set `approval_policy` to `"on-request"` and remove `sandbox_mode = "danger-full-access"`.
+
+## How Caspian checks it
+
+Caspian checks each user's Claude Code and Codex settings on the device: Claude Code must not skip its permission prompts and Codex must not run without approval or with full disk access.
+
+See all rules in [Device Rules](/devices/rules/overview).

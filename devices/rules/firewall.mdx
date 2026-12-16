@@ -1,0 +1,30 @@
+---
+title: "Firewall needs to be on"
+description: "Why every laptop needs its firewall and stealth mode on, and how to turn them on."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+On a shared network, such as an office, hotel or cafe Wi-Fi, other devices can try to connect to yours. The built-in firewall refuses connections your device did not ask for, and stealth mode on a Mac stops it from answering probes, so it stays invisible. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+**On a Mac**
+
+1. Open **System Settings › Network › Firewall** and turn on **Firewall**.
+2. Click **Options** and turn on **Enable stealth mode**.
+
+**On Windows**
+
+1. Open **Settings › Privacy & security › Windows Security › Firewall & network protection**.
+2. Turn the firewall on for each network type.
+
+On a Mac enrolled in Caspian MDM, IT can set this rule to **Read & Enforce**, and Caspian MDM turns the firewall on and keeps it on. See [Device Controls](/devices/checks).
+
+## How Caspian checks it
+
+Caspian checks that the built-in firewall is on and, on macOS, that its stealth mode is on too.
+
+See all rules in [Device Rules](/devices/rules/overview).

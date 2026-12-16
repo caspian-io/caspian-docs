@@ -1,0 +1,87 @@
+---
+title: "Device Rules"
+description: "Every rule Caspian checks on company devices, with why it matters and how to fix a device that fails it."
+---
+
+*Updated 16 December 2026.*
+
+A rule is a state a healthy device is in, such as **Disk needs to be encrypted** or **Firewall needs to be on**. Caspian checks each device against the rules that are on for it and shows the ones it fails. Each page below says why the rule matters, how to fix a failing device and what Caspian checks.
+
+For how IT turns rules on and chooses what Caspian does with a failing device, see [Device Controls](/devices/checks).
+
+## Data Protection
+
+- [Admin changes need a password every time](/devices/rules/admin-password): System-wide settings ask for an administrator password and that sudo asks for the password every time and logs per terminal.
+- [Admin rights need a password](/devices/rules/sudo-needs-password): Caspian asks sudo, as the signed-in person and without running anything as administrator, whether any rule lets them skip the password.
+- [Apple Intelligence needs to stay on the device](/devices/rules/apple-intelligence): Siri, writing tools, the summaries in Mail, Notes and Safari, smart replies and outside AI services are off and that dictation runs on the device.
+- [Data sent to Apple needs to be off](/devices/rules/data-to-apple): Diagnostics, Siri and dictation improvement, voice recordings, search improvement and personalised ads send nothing to Apple and that the location icon shows in the menu bar.
+- [Device needs to sleep soon after use](/devices/rules/sleep-settings): On a MacBook with Apple silicon, Caspian checks that the display sleeps within 10 minutes and the system within 15 minutes on battery.
+- [Disk needs to be encrypted](/devices/rules/disk-encryption): FileVault or BitLocker encrypts the whole disk and, on macOS, that external drives and Time Machine backups are encrypted.
+- [iCloud Desktop and Documents sync needs to be off](/devices/rules/icloud-sync): Caspian checks the iCloud Desktop and Documents restriction on devices in MDM; a device without MDM shows as needing MDM.
+- [Location Services need to be on](/devices/rules/location-services): Location Services are on.
+- [Password manager needs to be installed](/devices/rules/password-manager): Caspian checks the apps on the device for a password manager such as 1Password, Bitwarden, Dashlane, Keeper, LastPass or Proton Pass.
+- [Passwords and keys stay out of shell files](/devices/rules/no-secrets-in-shell): Caspian reads the shell startup files, such as .zshrc and .bash_profile, and its own environment, and counts the secrets in them.
+- [Passwords need to be strong](/devices/rules/passwords): The password policy on the device asks for at least 15 characters, a new password within 365 days, none of the last 24 again and a lockout after 5 wrong tries.
+- [Screen needs to lock when idle](/devices/rules/passcode): The device has a password, locks its screen within 15 idle minutes, asks for the password within 5 seconds and has no hot corner that turns the lock off.
+- [Sign-in window needs to be locked down](/devices/rules/sign-in): The sign-in window asks for a name and a password, that no account has a password hint, that guest, root and automatic sign-in are off and that nobody can unlock another person's session.
+- [Time Machine needs to back up automatically](/devices/rules/time-machine-backup): Automatic backups are on in Time Machine, not that a backup disk is connected.
+- [Touch ID needs a fingerprint](/devices/rules/touch-id): The person signed in to the Caspian app has a fingerprint enrolled.
+
+## Accounts
+
+- [Automatic login needs to be off](/devices/rules/auto-login-off): Automatic login is off in the sign-in window.
+- [Guest account needs to be off](/devices/rules/guest-account-off): The guest user is off; a device that sets nothing keeps macOS's own default, which is off.
+- [Only the person using this device can be an admin](/devices/rules/only-company-admins): Caspian checks the admin accounts on the device, including hidden accounts with a normal user ID, against the account of the person the device is assigned to and Caspian's managed admin.
+- [Sign-in window needs to show a notice](/devices/rules/login-banner): A banner file exists for the sign-in window, never what it says.
+
+## Network
+
+- [Bonjour advertising needs to be off](/devices/rules/bonjour-advertising): Multicast advertising of Bonjour services is off.
+- [Clock needs to stay in sync](/devices/rules/time-sync): Automatic time is on, that the time service runs and that the clock follows the approved time server.
+- [Content caching needs to be off](/devices/rules/content-caching-off): Content caching is off in the sharing settings.
+- [File sharing needs to be off](/devices/rules/file-sharing): File, printer, internet and Bluetooth sharing, guest access to shared folders and the built-in web and NFS servers are off.
+- [Firewall needs to be on](/devices/rules/firewall): The built-in firewall is on and, on macOS, that its stealth mode is on too.
+- [Internet sharing needs to be off](/devices/rules/internet-sharing-off): Internet Sharing is off on the device.
+- [Media sharing needs to be off](/devices/rules/media-sharing): Home sharing and public media sharing are off, from what the device reports or, in MDM, from the restriction.
+- [Nearby sharing needs to be off](/devices/rules/nearby-sharing): AirDrop and AirPlay Receiver are off.
+- [Remote access needs to be off](/devices/rules/remote-access): Screen sharing, remote login, remote management, remote Apple events, Power Nap and wake for network access are off.
+
+## Software
+
+- [Antivirus needs to be running](/devices/rules/edr): Caspian looks for a known security agent such as SentinelOne, CrowdStrike or Microsoft Defender for Endpoint among the installed apps or running services and, on macOS, checks that the built-in XProtect malware protection is installed.
+- [Apps need to be free of known exploits](/devices/rules/no-exploited-flaws): Caspian checks the system and every app against the list of security holes attackers already use.
+- [Apps need to be reviewed](/devices/rules/every-app-decided): Every installed app is approved or blocked in Apps.
+- [Apps need to be signed](/devices/rules/signed-apps): Caspian asks Gatekeeper about every app in /Applications and ~/Applications and names each one it rejects: not signed, signed ad hoc, changed after signing, certificate revoked or not notarized.
+- [Apps need to be updated](/devices/rules/apps-current): Every app it can see runs its newest release, within the days allowed to update.
+- [Automatic updates need to be on](/devices/rules/automatic-updates-on): The device checks for updates, downloads them, installs macOS updates and installs critical updates, all automatically.
+- [Blocked apps are not used](/devices/rules/no-blocked-app): Caspian checks by bundle id that no app on the group's blocked list, and no app blocked in Apps, is installed or running.
+- [Browsers need safe browsing on](/devices/rules/safe-browsing): Safe Browsing is not turned off in Chrome, Edge and Brave, and that HTTPS-Only mode is on in Firefox.
+- [Browsers need to be up to date](/devices/rules/browsers-current): Each chosen browser runs its newest release, within the days allowed to update.
+- [Built-in apps need safe settings](/devices/rules/app-settings): Caspian checks the safety settings of Safari and Terminal, that Finder shows file extensions and that the Wi-Fi and Bluetooth menus show in the menu bar.
+- [Developer mode needs to be off](/devices/rules/developer-mode-off): The device reports developer tools access as off.
+- [Gatekeeper needs to be on](/devices/rules/gatekeeper): Gatekeeper is on, as the Caspian app reads it without admin rights.
+- [Operating system needs to be up to date](/devices/rules/os-current): The system is a supported version and runs its newest release within the days allowed and, on macOS, that system, security and app updates download and install automatically.
+- [Required apps need to be installed](/devices/rules/no-config-drift): Every app the company requires is still installed.
+- [Risky browser extensions need to be removed](/devices/rules/no-risky-extensions): Caspian checks the extensions of every browser profile on the device against its list of extensions known to be malicious and the group's own list of extension ids.
+- [Security agent needs to be approved](/devices/rules/security-agent-approved): No known security agent on the device still waits for its system extension to be allowed.
+- [Security events need to be logged](/devices/rules/security-logging): The audit service runs, keeps its logs for the required time with only root allowed to read them, keeps the install log for 365 days and logs every sudo command.
+- [System protections need to be on](/devices/rules/system-integrity-protection): System Integrity Protection, Gatekeeper, app integrity checks, the sealed system volume and Secure Boot at Full Security are on and that home, application and system folders keep safe permissions.
+
+## AI
+
+- [Blocked AI apps need to be removed](/devices/rules/no-blocked-ai-app): No app blocked in Apps and filed under AI is installed on the device.
+- [Claude Code and Codex need to ask before they act](/devices/rules/ai-tools-ask-before-acting): Caspian checks each user's Claude Code and Codex settings on the device: Claude Code must not skip its permission prompts and Codex must not run without approval or with full disk access.
+- [Local AI model servers need to stay on this device](/devices/rules/local-model-servers): Caspian checks whether an Ollama, LM Studio or llama.cpp server on the device accepts connections from other devices.
+
+## Device Health
+
+- [Battery needs to be healthy](/devices/rules/battery-health): Caspian checks the battery's capacity and charge cycles against the setting's limits.
+- [Device needs to be managed](/devices/rules/device-managed): The device is enrolled in an MDM, from the Mac itself or from an MDM connected to Caspian.
+- [Device needs to check in daily](/devices/rules/check-in): The device reported to Caspian within the days allowed.
+- [Device needs to restart now and then](/devices/rules/recent-restart): Caspian checks when the device last started up against the days allowed.
+- [Disk needs enough free space](/devices/rules/storage-headroom): The disk keeps the free space the setting asks for.
+- [Find My needs to be on](/devices/rules/find-my): Find My is on for the Mac, as the Caspian app reads it without admin rights.
+
+## Other
+
+- [Required profiles need to be installed](/devices/rules/required-profiles): Each profile the group requires, by its identifier, is installed on the Mac.

@@ -1,0 +1,21 @@
+---
+title: "Security events need to be logged"
+description: "Why a Mac must keep a protected record of security events and admin commands."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+After an incident, logs are how you find out what happened. Without the audit service, or with logs others can change, there is nothing to prove it. SOC 2 and ISO 27001 audits ask for it. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. System Settings has no switch for this. IT sets it from the command line or with the company's MDM, so ask IT if the rule fails.
+2. What IT turns on: the audit service (`auditd`) with its retention and root-only file permissions, a 365-day install log, and logging of every `sudo` command.
+
+## How Caspian checks it
+
+Caspian checks that the audit service runs, keeps its logs for the required time with only root allowed to read them, keeps the install log for 365 days and logs every sudo command.
+
+See all rules in [Device Rules](/devices/rules/overview).

@@ -1,0 +1,21 @@
+---
+title: "Security agent needs to be approved"
+description: "Why a security agent such as SentinelOne or CrowdStrike must be allowed in System Settings."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A security agent can only spot and stop threats once macOS allows its system extension. Until then it is installed but does nothing.
+
+## How to fix it yourself
+
+1. Open **System Settings › General › Login Items & Extensions**.
+2. Under **Endpoint Security Extensions**, allow the security agent.
+
+## How Caspian checks it
+
+Caspian checks that no known security agent on the device still waits for its system extension to be allowed.
+
+See all rules in [Device Rules](/devices/rules/overview).

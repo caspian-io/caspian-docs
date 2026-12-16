@@ -1,0 +1,31 @@
+---
+title: "Operating system needs to be up to date"
+description: "Why every device must run a supported system and install its security updates in time."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Most attacks use security holes that an update has already fixed. A device that is behind on updates stays open to them, and an unsupported system gets no fixes at all. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+**On a Mac**
+
+1. Open **System Settings › General › Software Update** and install the waiting update, then restart.
+2. On the same page, click the **Info** button next to **Automatic updates** and turn everything on: checking, downloading, installing macOS updates, app updates and security responses.
+3. A Mac older than macOS 15 needs an upgrade. Ask IT if the Mac cannot install it.
+
+**On Windows**
+
+1. Open **Settings › Windows Update**, click **Check for updates** and install them.
+2. Restart when asked.
+
+IT chooses how many days a device has after each release and whether Caspian reminds the person or, with Caspian MDM, installs the update. See [OS Updates](/devices/mdm/os-updates).
+
+## How Caspian checks it
+
+Caspian checks that the system is a supported version and runs its newest release within the days allowed and, on macOS, that system, security and app updates download and install automatically.
+
+See all rules in [Device Rules](/devices/rules/overview).

@@ -1,0 +1,21 @@
+---
+title: "Local AI model servers need to stay on this device"
+description: "Why an AI model server such as Ollama or LM Studio must only answer the device it runs on."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+A model server open to the network lets anyone on the office or cafe Wi-Fi use it, and the models and data on it.
+
+## How to fix it yourself
+
+1. In Ollama or LM Studio, turn off network access, or set `OLLAMA_HOST=127.0.0.1` for Ollama.
+2. Or quit the server when you do not use it.
+
+## How Caspian checks it
+
+Caspian checks whether an Ollama, LM Studio or llama.cpp server on the device accepts connections from other devices.
+
+See all rules in [Device Rules](/devices/rules/overview).

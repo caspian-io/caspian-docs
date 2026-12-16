@@ -1,0 +1,23 @@
+---
+title: "Remote access needs to be off"
+description: "Why Screen Sharing, Remote Login and other remote services stay off on company Macs."
+---
+
+*Updated 16 December 2026.*
+
+## Why it matters
+
+Screen Sharing, Remote Login (SSH), Remote Management and Remote Apple Events let someone control the Mac over the network. If an attacker finds the Mac on a network, each one is a door to try. Power Nap and Wake for network access keep the Mac reachable while it sleeps. The checks behind this rule come from the CIS Benchmark for macOS, Level 1.
+
+## How to fix it yourself
+
+1. Open **System Settings › General › Sharing**.
+2. Turn off **Screen Sharing**, **Remote Login**, **Remote Management** and **Remote Apple Events**.
+3. Open **System Settings › Energy** (on a laptop: **Battery › Options**).
+4. Turn off **Power Nap** and **Wake for network access**.
+
+## How Caspian checks it
+
+Caspian checks that screen sharing, remote login, remote management, remote Apple events, Power Nap and wake for network access are off.
+
+See all rules in [Device Rules](/devices/rules/overview).
