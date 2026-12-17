@@ -11,7 +11,7 @@ A Mac can be in only one MDM at a time. To move a Mac from Addigy to Caspian MDM
 
 - **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
 - **Rebuild what Addigy installs.** When a Mac leaves Addigy's MDM, the Device Settings Addigy installed go away, and so do the apps and software Addigy deployed. Add the Wi-Fi, VPN, certificates, settings and apps in Caspian first. See [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
-- **Export the FileVault recovery keys.** Open each Mac in Addigy and save its recovery key and Activation Lock bypass code somewhere safe. Once a Mac is in Caspian MDM, Caspian keeps a new key.
+- **Export the FileVault recovery keys.** In Addigy, go to **Devices**, select **Tools › Device Codes**, enter the Mac's serial number and select **Add**. Save its FileVault key and Activation Lock bypass code somewhere safe. Once a Mac is in Caspian MDM, Caspian keeps a new key.
 - **Tell people what they will see.** They get a notice on their Mac, or an email with a link, and a few clicks to make.
 
 ## Macs in Apple Business
@@ -27,7 +27,7 @@ Apple Business can move these Macs without erasing them ([Apple: Migrate devices
 3. Select **Add Deadline** and pick a date. It must be more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian too.
 4. Select **Continue**, then **Confirm**.
 
-See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
 
 After the move, remove the Addigy agent too. See the last question below.
 
@@ -45,9 +45,9 @@ An older Mac cannot switch MDM in Apple Business without being erased.
 
 ## Macs not in Apple Business
 
-1. In Addigy, go to **Devices** and open the options for the Mac.
+1. In Addigy, go to **Devices** and click the arrow at the start of the Mac's row to open its options.
 2. Select **Remove Device**.
-3. Choose **Remove MDM Profile**. This takes the Mac out of Addigy's MDM and removes the Device Settings Addigy installed. The Addigy agent stays on the Mac.
+3. Choose **Remove MDM Profile**. This takes the Mac out of Addigy's MDM and removes the Device Settings Addigy installed. The Addigy agent stays on the Mac. Do not choose **Delete Activation Lock Codes**, so you keep the bypass code.
 4. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**.
 5. Send the link to the person. They open it on that Mac and follow the steps. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
 

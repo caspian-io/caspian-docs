@@ -37,18 +37,20 @@ The person sees a notice on their Mac and can move earlier. At the deadline, mac
 2. In Apple Business, select the Mac in **Devices › Inventory**, select **Assign Device Management** and choose Caspian ([Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web)).
 3. Back up what the person needs, then erase the Mac. It joins Caspian like a new Mac.
 
-For a Mac that joined through Apple Business, JumpCloud says its management profile cannot be removed in System Settings ([JumpCloud: Un-enroll Mac computers](https://jumpcloud.com/support/un-enroll-devices-from-mdm)). Remove it as the next section shows.
+For a Mac that joined through Apple Business, JumpCloud says it cannot be removed from JumpCloud in System Settings ([JumpCloud: Un-enroll Mac computers](https://jumpcloud.com/support/un-enroll-devices-from-mdm)). Remove it as the next section shows.
 
 ## Macs not in Apple Business
 
-JumpCloud has no button for this in the Admin Portal. You remove the Mac from JumpCloud MDM in one of two ways, and neither erases it ([JumpCloud: Un-enroll Mac computers](https://jumpcloud.com/support/un-enroll-devices-from-mdm)).
+JumpCloud has no separate unenroll button in the Admin Portal. You remove the Mac from JumpCloud MDM in one of the ways below ([JumpCloud: Un-enroll Mac computers](https://jumpcloud.com/support/un-enroll-devices-from-mdm)). None of them erases the Mac.
+
+**Delete the device in JumpCloud, if you no longer use JumpCloud on that Mac.** This removes the Mac from JumpCloud MDM and also removes the JumpCloud agent. It works for any Mac, also one that joined through Apple Business. In the Admin Portal, go to **Device Management › Devices**, select the Mac and delete it ([JumpCloud: Install or uninstall the agent](https://jumpcloud.com/support/install-the-agent)).
 
 **On the Mac, for a Mac that was enrolled by its user.** This does not work for a Mac that joined through Apple Business.
 
 1. On the Mac, an admin opens **System Settings › Privacy & Security › Profiles**.
 2. Select the **MDM Enrollment Profile** and click the minus button.
 
-**With the JumpCloud API, for any Mac.**
+**With the JumpCloud API, for any Mac, to keep the JumpCloud agent.**
 
 1. Get your MDM ID with a GET request to `/api/v2/applemdms`.
 2. In the Admin Portal, go to **Device Management › Devices › Devices**, select the Mac, open **Insights**, and copy the **JumpCloud MDM ID** under **Device Info**.
@@ -67,7 +69,7 @@ Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, cl
 
 - In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
 - In JumpCloud, the Mac no longer shows as enrolled in MDM.
-- Removing a Mac from MDM leaves the JumpCloud agent and the Mac's record in place. If you no longer use JumpCloud on that Mac, remove the agent as the last question below shows.
+- If you removed the Mac from MDM on the Mac or with the API, the JumpCloud agent and the Mac's record stay in place. If you no longer use JumpCloud on that Mac, remove the agent as the last question below shows.
 
 ## Common questions
 

@@ -10,7 +10,7 @@ A Mac can be in only one MDM at a time. To move a Mac from Hexnode UEM to Caspia
 ## Before you start
 
 - **Set up Caspian MDM first.** Connect Caspian to Apple, and connect Apple Business if your company uses it. See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
-- **Rebuild in Caspian what Hexnode installs.** When a Mac is disenrolled, Hexnode removes the configurations and policies it pushed, such as Wi-Fi, restrictions and the apps it manages ([Hexnode: Disenroll and delete a device](https://www.hexnode.com/mobile-device-management/help/disenroll-and-delete-device-from-hexnode-uem/)). Add them in Caspian first, for example [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
+- **Rebuild in Caspian what Hexnode installs.** When a device is disenrolled, Hexnode removes the configurations and restrictions it pushed, such as Wi-Fi, and the apps it manages can go too ([Hexnode: Disenroll and delete a device](https://www.hexnode.com/mobile-device-management/help/disenroll-and-delete-device-from-hexnode-uem/)). Add them in Caspian first, for example [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
 - **Export the FileVault recovery keys.** In the Hexnode portal, open the **Manage** tab, select the Mac, go to **Device Info › Security Info**, find **FileVault Recovery Key**, select **Decrypt FileVault Recovery Key**, choose the method and select **Decrypt** ([Hexnode: Fetch the FileVault recovery key](https://www.hexnode.com/mobile-device-management/help/fetch-filevault-recovery-key-hexnode-uem/)). Hexnode shows a key only if it saved one for that Mac.
 - **Save what you need from Hexnode.** Disenrolling removes the Mac's data from the Hexnode server, so export any reports you want first.
 - **Tell people what they will see**: a notice on their Mac, or an email with a link, and a few clicks.
@@ -48,15 +48,15 @@ Use **Disenroll Device**. It ends management without erasing the Mac. Do not fac
 
 Hexnode removes its configurations from the Mac and stops managing it. The person's own files stay. The Mac must be online for this to finish.
 
-If the Mac is offline, already reset, or the disenroll stays **Pending**, select **Actions › Device Control › Mark as Disenrolled**. This frees the license, but Hexnode no longer talks to the Mac, so remove the management profile on the Mac in **System Settings › Privacy & Security › Profiles**.
+If the Mac is offline, already reset, or the disenroll stays **Pending**, select **Actions › Device Control › Mark as Disenrolled** ([Hexnode: Disenroll and delete a device](https://www.hexnode.com/mobile-device-management/help/disenroll-and-delete-device-from-hexnode-uem/)). This frees the license, but Hexnode no longer talks to the Mac, so remove Hexnode's profile on the Mac yourself in **System Settings › Privacy & Security › Profiles**.
 
 Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
 
 ## Check it worked
 
 - In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
-- In Hexnode, the Mac no longer shows under **Manage › Devices**. Disenrolled Macs are listed under **Reports › Disenrolled devices**.
-- Hexnode keeps no active record of a disenrolled Mac to clean up. A record is only left for Macs that were added in advance and never enrolled. For those, select **Actions › Device Control › Delete Device**.
+- In Hexnode, the Mac no longer shows under **Manage › Devices**. Disenrolled Macs are listed under **Reports › Device Reports › Disenrolled devices**.
+- Disenrolling removes the Mac's data from Hexnode, so there is no record to clean up. **Delete Device** is only for Macs that were added in advance and never enrolled: select them and select **Actions › Device Control › Delete Device** ([Hexnode: Disenroll and delete a device](https://www.hexnode.com/mobile-device-management/help/disenroll-and-delete-device-from-hexnode-uem/)).
 
 ## Common questions
 
@@ -71,7 +71,7 @@ Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, cl
     Yes. Select a few Macs at a time in Apple Business, or disenroll a few Macs in Hexnode and send the link to those people. Hexnode and Caspian keep working for their own Macs in the meantime.
   </Accordion>
   <Accordion title="What happens to FileVault and Activation Lock?">
-    Export the FileVault recovery keys from Hexnode before you move. Once a Mac is in Caspian MDM, Caspian keeps a new key. The old key may stop working once the Hexnode profile is removed, so keep it only as a fallback. Turn off Activation Lock before a Mac is erased.
+    Export the FileVault recovery keys from Hexnode before you move. Once a Mac is in Caspian MDM, Caspian keeps a new key. Turn off Activation Lock before a Mac is erased.
   </Accordion>
   <Accordion title="Hexnode still shows the Mac as Agent Removed. Why?">
     If someone deletes the Hexnode app or profile on the Mac, Hexnode only marks it **Agent Removed**. The Mac still counts in Hexnode until you run **Disenroll Device** or **Mark as Disenrolled** in the portal.

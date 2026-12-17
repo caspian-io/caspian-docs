@@ -10,8 +10,8 @@ A Mac can be in only one MDM at a time, so it leaves Fleet first and then joins 
 ## Before you start
 
 - **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
-- **Rebuild what Fleet installs.** When MDM is off for a Mac, Fleet no longer enforces its macOS settings or sends its update reminders ([Fleet: Enroll hosts](https://fleetdm.com/guides/enroll-hosts)). Add your Wi-Fi, VPN, apps and settings in Caspian first, so people keep working.
-- **Export the FileVault recovery keys.** In Fleet, open each host and save its disk encryption key. Look on the host's **Host details** page.
+- **Rebuild what Fleet installs.** When MDM is turned off for a Mac, the settings Fleet sent to it through MDM are no longer enforced. Add your Wi-Fi, VPN, apps and settings in Caspian first, so people keep working.
+- **Export the FileVault recovery keys.** In Fleet, go to **Hosts** and open the Mac. On the **Host details** page, select **Actions › Show disk encryption key** and save the key ([Fleet: Enforce disk encryption](https://fleetdm.com/guides/enforce-disk-encryption)). Fleet cannot show the key after you delete the host.
 - **Tell people** what they will see: a notice on their Mac, or an email with a link, and a few clicks.
 
 ## Macs in Apple Business
@@ -24,10 +24,10 @@ The Mac must have joined Fleet through Apple Business when it was first set up.
 
 In Apple Business, go to **Devices › Inventory** and select the Macs. Select **Assign Device Management** and choose Caspian. Select **Add Deadline** and pick a date: more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian MDM too. Select **Continue**, then **Confirm** ([Apple: Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web)).
 
-Until the deadline, the person sees a notice and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+Until the deadline, the person sees a notice and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
 
 <Warning>
-  Do not use **Release from Apple Business** in Fleet for this. It cannot be undone. Assigning the Mac to Caspian in Apple Business is enough.
+  Do not use **Release from Apple Business** in Fleet for this. It removes the Mac from your Apple Business account and cannot be undone ([Fleet: Apple MDM setup](https://fleetdm.com/guides/apple-mdm-setup)). Assigning the Mac to Caspian in Apple Business is enough.
 </Warning>
 
 ### Older macOS
@@ -41,7 +41,7 @@ Until the deadline, the person sees a notice and can move earlier. At the deadli
 1. In Fleet, go to **Hosts** and open the host.
 2. Select **Actions**, then **Turn off MDM**.
 
-Fleet turns off MDM for the Mac and keeps the host in Fleet. Files stay ([Fleet: Enroll hosts](https://fleetdm.com/guides/enroll-hosts)). The Mac must be enrolled in MDM, and Fleet must be able to reach it.
+Fleet turns off MDM for the Mac and keeps the host in Fleet. Files stay ([Fleet: Enroll hosts](https://fleetdm.com/guides/enroll-hosts)). If the Mac is offline, Fleet sends the command when it is back online.
 
 <Warning>
   Do not use **Actions › Wipe**. It erases the Mac. Do not only delete the host in Fleet: that does not unenroll the Mac.

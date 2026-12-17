@@ -11,7 +11,7 @@ A Mac can be in only one MDM at a time. To move a Mac from Jamf Pro to Caspian M
 
 - **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
 - **Rebuild what Jamf Pro installs.** When a Mac leaves Jamf Pro, the configuration profiles and policies that Jamf Pro put on it go away, and so do the apps it installed. Add the Wi-Fi, VPN, certificates, settings and apps in Caspian first. See [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
-- **Export the FileVault recovery keys.** In Jamf Pro, open the computer, go to the **Inventory** tab, select **Disk Encryption** and select **Show Key**. Save the keys somewhere safe. Once a Mac is in Caspian MDM, Caspian keeps a new key.
+- **Export the FileVault recovery keys.** In Jamf Pro, open the computer, go to the **Inventory** tab, select **Disk Encryption** and select **Show Key** ([Jamf: Disk Encryption category](https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Disk_Encryption_Category)). Save the keys somewhere safe. Once a Mac is in Caspian MDM, Caspian keeps a new key.
 - **Tell people what they will see.** They get a notice on their Mac, or an email with a link, and a few clicks to make.
 
 ## Macs in Apple Business
@@ -27,7 +27,7 @@ Apple Business can move these Macs without erasing them ([Apple: Migrate devices
 3. Select **Add Deadline** and pick a date. It must be more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian too.
 4. Select **Continue**, then **Confirm**.
 
-See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
 
 ### Older macOS
 
@@ -60,7 +60,7 @@ Removing the profile stops Jamf Pro managing the Mac and removes what Jamf Pro i
 
 - In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
 - In Jamf Pro, the Mac no longer shows as managed.
-- Jamf Pro keeps the computer record after you unmanage it. To keep it for history, open the record, go to **Inventory › General**, select **Edit**, clear **Allow Jamf Pro to perform management tasks** and select **Save**. To remove it, delete the computer from Jamf Pro. Do this only after the MDM profile is gone and the recovery keys are saved ([Jamf: Unmanaging and removing devices](https://support.jamf.com/en/articles/11016567-unmanaging-and-removing-devices-from-jamf-pro)).
+- Jamf Pro keeps the computer record after you unmanage it. To keep it for history, open the record, go to **Inventory › General**, select **Edit**, clear **Allow Jamf Pro to perform management tasks** and select **Save**. To remove it, delete the computer from Jamf Pro. Do this only after you have unmanaged the Mac and saved the recovery keys ([Jamf: Unmanaging and removing devices](https://support.jamf.com/en/articles/11016567-unmanaging-and-removing-devices-from-jamf-pro)).
 - If a Mac will not move to Caspian through Apple Business, check that it is not still assigned to Jamf Pro in **Devices › Inventory**.
 
 ## Common questions

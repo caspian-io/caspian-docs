@@ -45,7 +45,7 @@ Use **Retire**, which keeps the person's files. Do not use **Wipe**, which erase
 2. Select the Mac.
 3. Select **Remove data › Retire**, then select **Yes** ([Microsoft: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)).
 
-Retire runs the next time the Mac checks in with Intune. It removes the Intune management profile, the settings, Wi-Fi and VPN profiles and certificates that Intune installed. The person's own files stay.
+Retire runs the next time the Mac checks in with Intune. It ends Intune management and removes the Wi-Fi and VPN settings and certificates that Intune installed. Intune settings are no longer enforced. The person's own files stay.
 
 Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**. The person opens it in a browser on that Mac. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
 
@@ -54,7 +54,7 @@ Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, cl
 - In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
 - In Intune, the Mac is gone from **Devices › All devices**, or no longer reports as managed.
 - If Intune still lists the Mac, select it and then **Delete**. On a Mac, Delete runs a Retire ([Microsoft: Delete](https://learn.microsoft.com/en-us/intune/device-management/actions/delete)). The Mac must not be one you still want Intune to manage.
-- Intune also keeps a record of the Mac in Microsoft Entra ID. Remove it there if you want your device list clean.
+- Retire does not remove the Mac's record in Microsoft Entra ID. Remove it there if you want your device list clean ([Microsoft: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)).
 
 ## Common questions
 

@@ -8,19 +8,19 @@ description: "Move Macs from Rippling Device Management to Caspian MDM, in Apple
 A Mac can be in only one MDM at a time, so it leaves Rippling first and then joins Caspian. This guide shows the steps in Rippling's screens as far as Rippling publishes them. For the big picture, see [Move your Macs to Caspian MDM](/devices/mdm/migrate).
 
 <Note>
-  Rippling does not publish a step-by-step guide for removing a Mac from its device management. Where this page says to remove a Mac from Rippling, look for the device in Rippling's **Devices** list, or ask Rippling support how to unenroll it without erasing it.
+  Rippling does not publish a step-by-step guide for removing a Mac from its device management. Where this page says to remove a Mac from Rippling, find the Mac in Rippling's device management, or ask Rippling support how to unenroll it without erasing it.
 </Note>
 
 ## Before you start
 
 - **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
 - **Rebuild what Rippling installs.** Removing a Mac from Rippling removes the settings, policies and apps Rippling installed. Add your Wi-Fi, VPN, apps and settings in Caspian first, so people keep working.
-- **Export the FileVault recovery keys.** Rippling keeps them on the Mac's device page, and only people with the right permission can see them. Open each Mac's device page in Rippling and save the key.
+- **Export the FileVault recovery keys.** Save each Mac's FileVault recovery key from Rippling. If you cannot find where Rippling shows it, ask Rippling support before you move the Mac.
 - **Tell people** what they will see: a notice on their Mac, or an email with a link, and a few clicks.
 
 ## Macs in Apple Business
 
-Rippling's server sits in Apple Business under **Devices › Management Services**, with the name given when Rippling was connected. Rippling connects to Apple Business so that Macs set up through it join Rippling by themselves ([Rippling: Top 10 questions for our Rippling IT experts](https://www.rippling.com/blog/top-ten-questions-for-our-rippling-it-experts)).
+Rippling's server sits in Apple Business under **Devices › Management Services**, with the name given when Rippling was connected. Rippling connects to Apple Business so that Macs set up through it join Rippling by themselves, also after they are erased ([Rippling: Top 10 questions for our Rippling IT experts](https://www.rippling.com/blog/top-ten-questions-for-our-rippling-it-experts)).
 
 ### macOS 26 or later
 
@@ -28,7 +28,7 @@ The Mac must have joined Rippling through Apple Business when it was first set u
 
 In Apple Business, go to **Devices › Inventory** and select the Macs. Select **Assign Device Management** and choose Caspian. Select **Add Deadline** and pick a date: more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian MDM too. Select **Continue**, then **Confirm** ([Apple: Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web)).
 
-Until the deadline, the person sees a notice and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+Until the deadline, the person sees a notice and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
 
 ### Older macOS
 
@@ -40,8 +40,8 @@ Do this in this order. A Mac that is still assigned to Rippling in Apple Busines
 
 ## Macs not in Apple Business
 
-1. Find the Mac in Rippling's **Devices** list and remove it from device management **without** erasing it. Rippling does not publish the exact button name, so ask Rippling support if you cannot find it.
-2. Do not choose **Wipe**, **Lock** or **Archive** for a Mac you want to keep using. These are for lost, stolen or retired devices.
+1. Find the Mac in Rippling's device management and remove it from management **without** erasing it. Rippling does not publish the exact button name, so ask Rippling support if you cannot find it.
+2. Do not choose a wipe or erase action for a Mac you want to keep using. It erases the Mac.
 3. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**.
 4. Send the link to the person. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
 

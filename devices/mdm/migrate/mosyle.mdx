@@ -11,7 +11,7 @@ A Mac can be in only one MDM at a time. To move a Mac from Mosyle to Caspian MDM
 
 - **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
 - **Rebuild what Mosyle installs.** When a Mac leaves Mosyle, the profiles Mosyle put on it go away, and so do the apps it installed. Add the Wi-Fi, VPN, certificates, settings and apps in Caspian first. See [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
-- **Export the FileVault recovery keys.** Mosyle keeps them in its device details for each Mac. Open the Mac in Mosyle and save its personal recovery key and Activation Lock bypass code somewhere safe. Once a Mac is in Caspian MDM, Caspian keeps a new key.
+- **Export the FileVault recovery keys.** Mosyle stores each Mac's FileVault personal recovery key, if it was saved to Mosyle, and its Activation Lock bypass code ([Mosyle: Privacy Policy](https://business.mosyle.com/legal/privacy)). Open the Mac in Mosyle and save both somewhere safe before you remove it. Once a Mac is in Caspian MDM, Caspian keeps a new key.
 - **Tell people what they will see.** They get a notice on their Mac, or an email with a link, and a few clicks to make.
 
 ## Macs in Apple Business
@@ -27,7 +27,7 @@ Apple Business can move these Macs without erasing them ([Apple: Migrate devices
 3. Select **Add Deadline** and pick a date. It must be more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian too.
 4. Select **Continue**, then **Confirm**.
 
-See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
 
 ### Older macOS
 
@@ -54,7 +54,7 @@ An older Mac cannot switch MDM in Apple Business without being erased.
   Do not use a wipe or erase action in Mosyle. It erases the Mac. Removing the Mac from Mosyle does not.
 </Warning>
 
-Removing the Mac stops Mosyle managing it and removes what Mosyle installed. Files stay. In Mosyle Manager, the same list is under **Devices (Bulk Operations)**. Mosyle bills a Mac for the whole month in which it is removed, so remove it before you enroll its replacement.
+Removing the Mac stops Mosyle managing it and removes what Mosyle installed. Files stay. Mosyle bills a Mac for the whole month in which it is removed ([Mosyle: Billing Policy](https://business.mosyle.com/legal/billing)).
 
 ## Check it worked
 
