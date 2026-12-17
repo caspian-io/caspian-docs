@@ -1,0 +1,75 @@
+---
+title: "Move from SimpleMDM to Caspian MDM"
+description: "Move Macs from SimpleMDM to Caspian MDM, in Apple Business or with the enrollment link."
+---
+
+*Updated 17 December 2026.*
+
+A Mac can be in only one MDM at a time, so it leaves SimpleMDM first and then joins Caspian. This guide shows the steps in SimpleMDM's own screens. For the big picture, see [Move your Macs to Caspian MDM](/devices/mdm/migrate).
+
+## Before you start
+
+- **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
+- **Rebuild what SimpleMDM installs.** Removing a Mac from SimpleMDM removes the enrollment profile, the configuration profiles and the apps SimpleMDM installed ([SimpleMDM: Unenroll device](https://simplemdm.pdq.com/hc/en-us/articles/51406637948571-Device-Action-Unenroll-device)). Add your Wi-Fi, VPN, apps and settings in Caspian first, so people keep working.
+- **Export the FileVault recovery keys.** In SimpleMDM, go to **Devices**, search for the Mac and open it. On the **Info** tab, look under **Security** for **FDE Recovery Key**. Save the keys you need. Keys of removed Macs are on the **Deleted Device Details** page ([SimpleMDM: Device Information](https://simplemdm.pdq.com/hc/en-us/articles/9355306542107-Device-Information)).
+- **Tell people** what they will see: a notice on their Mac, or an email with a link, and a few clicks.
+
+## Macs in Apple Business
+
+SimpleMDM's server sits in Apple Business under **Devices › Management Services**. It has the name you gave it when you connected SimpleMDM, for example "SimpleMDM". Macs added with Apple Configurator may sit in a server with a different name.
+
+### macOS 26 or later
+
+The Mac must have joined SimpleMDM through Apple Business when it was first set up.
+
+In Apple Business, go to **Devices › Inventory** and select the Macs. Select **Assign Device Management** and choose Caspian. Select **Add Deadline** and pick a date: more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian MDM too. Select **Continue**, then **Confirm** ([Apple: Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web)).
+
+Until the deadline, the person sees a notice and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. Files and apps stay.
+
+### Older macOS
+
+1. In SimpleMDM, open the Mac. Select **Actions**, then **Unenroll**, then **Unenroll** again to confirm.
+2. In Apple Business, go to **Devices › Inventory**, select the Mac, select **Assign Device Management** and choose Caspian.
+3. Back up what the person needs, then erase the Mac. It joins Caspian like a new Mac.
+
+SimpleMDM advises to unassign or release the Mac in Apple Business first, then delete its record in SimpleMDM, then erase it ([SimpleMDM: How do I remove a device from MDM?](https://simplemdm.pdq.com/hc/en-us/articles/9355259743387-How-do-I-remove-a-device-from-MDM)). Assigning it to Caspian does the first part.
+
+## Macs not in Apple Business
+
+1. In SimpleMDM, go to **Devices** and open the Mac.
+2. Select **Actions**, then **Unenroll**.
+3. Leave **Unassign directly assigned profiles** as it is, unless you want those links removed too.
+4. Select **Unenroll** to confirm ([SimpleMDM: Unenroll device](https://simplemdm.pdq.com/hc/en-us/articles/51406637948571-Device-Action-Unenroll-device)).
+
+The Mac must be online. If it is offline, SimpleMDM sends the command when it next connects. SimpleMDM removes its profiles and uninstalls the SimpleMDM Agent. Files stay.
+
+<Warning>
+  Do not use **Wipe**. It erases the Mac.
+</Warning>
+
+Then, in Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**. Send it to the person. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
+
+## Check it worked
+
+- In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says "Apple Business" or "Link".
+- In SimpleMDM, the Mac no longer checks in. SimpleMDM keeps the record, marked as unenrolled. You can leave it, or select **Actions**, then **Remove**, to delete it. Keep it until you have saved the FileVault key.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do people keep their files?">
+    Yes, when the Mac moves with an Apple Business deadline or with the enrollment link. Only a Mac on an older macOS that moves through Apple Business is erased.
+  </Accordion>
+  <Accordion title="What if someone ignores the notice?">
+    At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian.
+  </Accordion>
+  <Accordion title="Can we move Macs in batches?">
+    Yes. Select a few Macs at a time in Apple Business, or send the link to a few people at a time. SimpleMDM keeps working for the Macs still in it.
+  </Accordion>
+  <Accordion title="What happens to FileVault and Activation Lock?">
+    Export the FileVault recovery key, and the Activation Lock bypass code if you need one, from SimpleMDM before you move. Once a Mac is in Caspian MDM, Caspian keeps a new recovery key.
+  </Accordion>
+  <Accordion title="A Mac in Apple Business keeps trying to join SimpleMDM">
+    A Mac still assigned to SimpleMDM in Apple Business is asked to join it again at the next setup or network connection. Assign it to Caspian in Apple Business.
+  </Accordion>
+</AccordionGroup>
