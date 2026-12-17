@@ -1,0 +1,34 @@
+---
+title: "Built-in apps need safe settings"
+description: "Built-in apps use safe settings, so fake websites and disguised files are easier to spot."
+---
+
+*macOS only.*
+
+## What it means
+
+The apps built into macOS use their safe settings. Safari warns about fraudulent websites, does not open downloads by itself, blocks cross-site tracking and shows the full website address. Terminal uses secure keyboard entry and, on macOS 15, Finder shows file extensions and the Wi-Fi and Bluetooth menus show in the menu bar. Safari's settings are checked only on Macs with an MDM.
+
+## Why it matters
+
+A file called invoice.pdf.app looks like a PDF when extensions are hidden. A short address hides a fake website. These settings make tricks like that easy to spot.
+
+## How Caspian checks
+
+Caspian checks the safety settings of Safari and Terminal, that Finder shows file extensions and that the Wi-Fi and Bluetooth menus show in the menu bar. Safari's settings are checked only on devices with MDM.
+
+## How to fix
+
+**In short:** Turn on the safety settings of the built-in apps.
+
+### On a Mac
+
+1. Send Safari's and Terminal's settings as a configuration profile from the company's MDM. Caspian reads Safari's only from a profile, and may only see Terminal's when a profile sets it.
+2. In Finder, open **Finder › Settings › Advanced** and turn on **Show all filename extensions**.
+3. In Terminal, choose **Terminal › Secure Keyboard Entry**.
+4. Open **System Settings › Control Center** and set **Wi-Fi** and **Bluetooth** to **Show in Menu Bar**.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

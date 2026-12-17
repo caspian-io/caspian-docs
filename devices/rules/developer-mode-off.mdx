@@ -1,0 +1,36 @@
+---
+title: "Developer mode needs to be off"
+description: "Developer mode is off, so a program cannot spy on other programs without an admin password."
+---
+
+*macOS only.*
+
+## What it means
+
+Developer tools access on the Mac is off, so a program needs an administrator password before it can attach a debugger to another program.
+
+## Why it matters
+
+A debugger can read and change what another program holds in memory, such as passwords and session tokens. With developer mode on, any program the person runs can do that.
+
+## How Caspian checks
+
+Caspian checks that the device reports developer tools access as off.
+
+## How to fix
+
+**In short:** Turn off developer mode on the device.
+
+### On the Mac
+
+1. Open Terminal as an administrator and run `DevToolsSecurity -disable`. It turns developer tools access off.
+2. On a developer's Mac that needs it, accept the exception for that device instead.
+
+## What the person using the device does
+
+1. Tell IT. This needs an administrator.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

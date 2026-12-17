@@ -1,0 +1,36 @@
+---
+title: "Required profiles need to be installed"
+description: "The configuration profiles the company requires stay installed, so their Wi-Fi, VPN and security settings are never missing."
+---
+
+*macOS only.*
+
+## What it means
+
+Every configuration profile the group requires, by its identifier, is installed on the Mac. IT lists the profiles in the rule's settings on the group.
+
+## Why it matters
+
+Wi-Fi, VPN and security settings often come in a profile. When one is missing, the Mac lacks them without anyone noticing.
+
+## How Caspian checks
+
+Caspian checks that each profile the group requires, by its identifier, is installed on the Mac.
+
+## How to fix
+
+**In short:** Install the missing profile on the device.
+
+### On the Mac
+
+1. Send the profile through the company's MDM, which installs it by itself.
+2. Without an MDM, send the person the profile file. They open it, then install it in **System Settings › General › Device Management**.
+
+## What the person using the device does
+
+1. Open the profile file from IT, then install it in **System Settings › General › Device Management**.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

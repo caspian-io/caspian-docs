@@ -1,0 +1,41 @@
+---
+title: "Security events need to be logged"
+description: "The device keeps a record of security events, so it is clear what happened after an incident."
+---
+
+*macOS only.*
+
+## What it means
+
+The Mac's audit service runs and keeps its logs for the required time, only the administrator account can read them, the install log is kept for 365 days and every administrator command typed in Terminal is logged.
+
+## Why it matters
+
+After a break-in, these logs show what happened, when and through which account. Without them, IT cannot tell what an attacker did.
+
+## How Caspian checks
+
+Caspian checks that the audit service runs, keeps its logs for the required time with only root allowed to read them, keeps the install log for 365 days and logs every sudo command.
+
+## How to fix
+
+**In short:** Turn on security logging on the device and keep the logs long enough.
+
+### On a Mac
+
+1. System Settings has no switch for this, so an administrator sets it in Terminal, or IT sends a script through the company's MDM.
+2. Create the audit settings file when it is missing: `sudo cp /etc/security/audit_control.example /etc/security/audit_control`.
+3. Start the audit service now and at every start-up: `sudo launchctl enable system/com.apple.auditd`, then `sudo launchctl bootstrap system /System/Library/LaunchDaemons/com.apple.auditd.plist` and `sudo audit -i`.
+4. Lock down its files so only the administrator account reads them: `sudo chown -R root:wheel /var/audit /etc/security/audit_control`, then `sudo chmod 700 /var/audit`, `sudo chmod 440 /var/audit/*` and `sudo chmod 440 /etc/security/audit_control`.
+5. Keep the logs: in `/etc/security/audit_control`, set `expire-after:30d` on macOS 26 or `expire-after:60d OR 5G` on macOS 15, then run `sudo audit -s` to load it.
+6. Keep the install log for a year: in `/etc/asl/com.apple.install`, end the `install.log` line with `ttl=365`.
+7. Log every sudo command: run `sudo visudo -f /etc/sudoers.d/caspian` and add the line `Defaults log_allowed`.
+
+## What the person using the device does
+
+1. Tell IT. This needs an administrator.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

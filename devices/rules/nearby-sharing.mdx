@@ -1,0 +1,32 @@
+---
+title: "Nearby sharing needs to be off"
+description: "Sharing with nearby devices stays off, so strangers cannot push files onto the device."
+---
+
+*macOS only.*
+
+## What it means
+
+AirDrop and AirPlay Receiver are off on the Mac, so other devices nearby cannot send it files or put their screen on it.
+
+## Why it matters
+
+With AirDrop open, a stranger in the same room can push files or images onto the Mac. AirPlay Receiver lets nearby devices take over the screen.
+
+## How Caspian checks
+
+Caspian checks that AirDrop and AirPlay Receiver are off.
+
+## How to fix
+
+**In short:** Turn off sharing with nearby devices.
+
+### On a Mac
+
+1. Send the AirDrop and AirPlay Receiver restrictions as a configuration profile from the company's MDM. Caspian reads only that profile, so on a Mac without an MDM it does not check this rule.
+2. Setting **AirDrop** to **No One** by hand in **System Settings › General › AirDrop & Handoff** protects the Mac, but does not change the result in Caspian.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

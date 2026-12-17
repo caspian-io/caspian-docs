@@ -1,0 +1,32 @@
+---
+title: "Apple Intelligence needs to stay on the device"
+description: "AI features stay on the device, so no company text goes to an outside AI service."
+---
+
+*macOS only.*
+
+## What it means
+
+Apple Intelligence keeps company text on the Mac. Siri, Writing Tools, the summaries in Mail, Notes and Safari, smart replies in Mail and outside AI services such as ChatGPT are off, and dictation runs on the Mac only.
+
+## Why it matters
+
+These features can send what the person writes or reads to Apple or an outside AI service. Company text then leaves the device, which a company may not allow.
+
+## How Caspian checks
+
+Caspian checks that Siri, writing tools, the summaries in Mail, Notes and Safari, smart replies and outside AI services are off and that dictation runs on the device.
+
+## How to fix
+
+**In short:** Turn off the AI features that can send company text off the device.
+
+### On a Mac
+
+1. Send the Apple Intelligence restrictions as a configuration profile from the company's MDM. Every check of this rule reads that profile, so on a Mac without an MDM Caspian does not check it.
+2. Turning the features off by hand in **System Settings › Apple Intelligence & Siri** does not change the result in Caspian.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

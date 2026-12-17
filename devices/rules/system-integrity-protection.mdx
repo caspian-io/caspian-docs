@@ -1,0 +1,38 @@
+---
+title: "System protections need to be on"
+description: "The protections built into the system stay on, so malware cannot quietly take over the device."
+---
+
+*macOS only.*
+
+## What it means
+
+The protections built into macOS are on: System Integrity Protection, Gatekeeper, the app integrity checks, the sealed system volume and Secure Boot at Full Security. Home folders, the Applications folder and system folders may not be writable by everyone.
+
+## Why it matters
+
+These protections stop malware from changing macOS itself or hiding inside it. With one of them off, an attacker who gets in once can stay unnoticed and survive a restart.
+
+## How Caspian checks
+
+Caspian checks that System Integrity Protection, Gatekeeper, app integrity checks, the sealed system volume and Secure Boot at Full Security are on and that home, application and system folders keep safe permissions.
+
+## How to fix
+
+**In short:** Turn the system protections back on and make system folders private again.
+
+### On a Mac
+
+1. Turn Gatekeeper on: open **System Settings › Privacy & Security** and under **Security** set **Allow applications from** to **App Store & Known Developers**.
+2. Turn System Integrity Protection and Full Security back on: shut the Mac down, hold the power button until **Options** appears and open it. In **Utilities › Terminal**, type `csrutil enable`, which turns System Integrity Protection back on. For Full Security, open **Utilities › Startup Security Utility**, choose the disk and pick **Full Security**. Then restart.
+3. Fix folder permissions in Terminal as an administrator. For a home folder, `sudo chmod 700 /Users/<name>` lets only its owner open it. For an app that everyone can change, `sudo chmod -R o-w /Applications/<App>.app` takes that right away.
+4. Send a configuration profile from the company's MDM that keeps Gatekeeper on. For this rule, Caspian counts Gatekeeper only when such a profile sets it.
+
+## What the person using the device does
+
+1. Tell IT. This needs an administrator.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

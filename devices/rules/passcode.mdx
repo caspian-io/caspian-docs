@@ -1,0 +1,38 @@
+---
+title: "Screen needs to lock when idle"
+description: "The screen locks soon after the device is left alone, so nobody can use it while its owner is away."
+---
+
+## What it means
+
+The device has a password, starts its screen saver after at most 15 idle minutes (20 on macOS 15) and asks for the password within 5 seconds after it starts. No hot corner may keep the screen from locking.
+
+## Why it matters
+
+An unlocked laptop on a desk, in a train or at a café gives anyone who walks by the person's email, files and company apps.
+
+## How Caspian checks
+
+Caspian checks that the device has a password, locks its screen within 15 idle minutes, asks for the password within 5 seconds and has no hot corner that turns the lock off.
+
+## How to fix
+
+**In short:** Set the screen to lock within 15 idle minutes and ask for the password at once.
+
+### On a Mac
+
+1. Send the setting to the Mac as a configuration profile from the company's MDM. The Mac then keeps it set and the person cannot turn it off. Caspian may only see the screen saver settings when a profile sets them.
+2. On a single Mac, open **System Settings › Lock Screen** and set **Start Screen Saver when inactive** to 15 minutes or less.
+3. Set **Require password after screen saver begins or display is turned off** to **Immediately** or 5 seconds.
+4. Open **System Settings › Desktop & Dock › Hot Corners** and remove any corner set to **Disable Screen Saver**.
+
+### On Windows
+
+1. Open **Settings › Accounts › Sign-in options** and set a password or PIN.
+2. Under **Additional settings**, set **If you've been away, when should Windows require you to sign in again?** to **When PC wakes up from sleep**.
+3. Open **Settings › System › Power & battery** and let the screen turn off after 15 minutes or less.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

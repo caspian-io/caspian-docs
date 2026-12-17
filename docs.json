@@ -8,7 +8,10 @@
     "dark": "#292524"
   },
   "background": {
-    "color": { "light": "#FCFCFB", "dark": "#0A0A0A" }
+    "color": {
+      "light": "#FCFCFB",
+      "dark": "#0A0A0A"
+    }
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -45,6 +48,47 @@
           "devices/checks",
           "devices/groups",
           "devices/device-actions",
+          {
+            "group": "Device Rules",
+            "pages": [
+              "devices/rules",
+              "devices/rules/disk-encryption",
+              "devices/rules/passcode",
+              "devices/rules/passwords",
+              "devices/rules/firewall",
+              "devices/rules/system-integrity-protection",
+              "devices/rules/edr",
+              "devices/rules/sign-in",
+              "devices/rules/admin-password",
+              "devices/rules/nearby-sharing",
+              "devices/rules/remote-access",
+              "devices/rules/file-sharing",
+              "devices/rules/apple-intelligence",
+              "devices/rules/data-to-apple",
+              "devices/rules/app-settings",
+              "devices/rules/security-logging",
+              "devices/rules/time-sync",
+              "devices/rules/os-current",
+              "devices/rules/browsers-current",
+              "devices/rules/sudo-needs-password",
+              "devices/rules/no-secrets-in-shell",
+              "devices/rules/safe-browsing",
+              "devices/rules/apps-current",
+              "devices/rules/recent-restart",
+              "devices/rules/password-manager",
+              "devices/rules/developer-mode-off",
+              "devices/rules/touch-id",
+              "devices/rules/no-config-drift",
+              "devices/rules/no-blocked-app",
+              "devices/rules/every-app-decided",
+              "devices/rules/no-risky-extensions",
+              "devices/rules/device-managed",
+              "devices/rules/gatekeeper",
+              "devices/rules/find-my",
+              "devices/rules/signed-apps",
+              "devices/rules/required-profiles"
+            ]
+          },
           {
             "group": "MDM",
             "pages": [

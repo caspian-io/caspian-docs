@@ -1,0 +1,43 @@
+---
+title: "Browsers need safe browsing on"
+description: "Browsers keep their protection against bad websites on, so one wrong click does not hand over a password."
+---
+
+*macOS only.*
+
+## What it means
+
+Chrome, Edge and Brave have their protection against phishing and malware sites on (Safe Browsing, or SmartScreen in Edge), and Firefox has HTTPS-Only Mode on, so it opens sites only over a secure connection. When IT sets these through a browser policy, the policy counts instead of the person's own setting.
+
+## Why it matters
+
+One click on a fake sign-in page can hand over a password. The browser's warning stops that click at the right moment.
+
+## How Caspian checks
+
+Caspian checks that Safe Browsing is not turned off in Chrome, Edge and Brave, and that HTTPS-Only mode is on in Firefox. A setting IT manages wins over the person's own.
+
+## How to fix
+
+**In short:** Turn the browser protection Caspian names back on.
+
+### In Chrome or Brave
+
+1. Open the browser's **Settings › Privacy and security › Security** and choose **Standard protection** or **Enhanced protection**.
+
+### In Edge
+
+1. Open **Settings › Privacy, search, and services › Security** and turn on **Microsoft Defender SmartScreen**.
+
+### In Firefox
+
+1. Open **Settings › Privacy & Security** and under **HTTPS-Only Mode** choose **Enable HTTPS-Only Mode in all windows**.
+
+### For every device
+
+1. IT can also turn these on through the browser's managed policy from the company's MDM.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

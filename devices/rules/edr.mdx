@@ -1,0 +1,39 @@
+---
+title: "Antivirus needs to be running"
+description: "Security software runs on the device, so malware and break-ins are stopped early."
+---
+
+## What it means
+
+A known security agent runs on the device, such as SentinelOne, CrowdStrike or Microsoft Defender for Endpoint. Caspian looks for it among the installed apps and running services. On a Mac, Caspian also checks that Apple's built-in malware scan, XProtect, is on.
+
+## Why it matters
+
+A security agent spots malware and break-ins and lets the security team stop them early. Without one, an attack on the device goes unseen.
+
+## How Caspian checks
+
+Caspian looks for a known security agent such as SentinelOne, CrowdStrike or Microsoft Defender for Endpoint among the installed apps or running services and, on macOS, checks that the built-in XProtect malware protection is installed.
+
+## How to fix
+
+**In short:** Install the company's security software on the device.
+
+### On every device
+
+1. Install the company's security agent, for example as a required app in Caspian or through the company's MDM.
+2. On a Mac, approve its system extension and give it Full Disk Access when macOS asks.
+3. Open the agent once to check that it runs.
+
+### If XProtect is off on a Mac
+
+1. Restart the Mac. If Caspian still lists it the next day, reinstall the current macOS update, which brings XProtect back.
+
+## What the person using the device does
+
+1. Restart the device so the security agent starts again. If Caspian still lists the device the next day, tell IT.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

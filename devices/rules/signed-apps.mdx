@@ -1,0 +1,32 @@
+---
+title: "Apps need to be signed"
+description: "Every app is signed by its developer and checked by Apple, so a changed or unknown app stands out."
+---
+
+*macOS only.*
+
+## What it means
+
+Every app in the Applications folders is signed by its developer and checked by Apple. Caspian asks Gatekeeper about each app in /Applications and ~/Applications and names each one it rejects: not signed, signed ad hoc, changed after signing, with a revoked certificate or not notarized.
+
+## Why it matters
+
+An unsigned or changed app has nobody known behind it, or was altered after its developer shipped it, which is how malware often hides.
+
+## How Caspian checks
+
+Caspian asks Gatekeeper about every app in /Applications and ~/Applications and names each one it rejects: not signed, signed ad hoc, changed after signing, certificate revoked or not notarized.
+
+## How to fix
+
+**In short:** Remove or reinstall the apps Caspian names.
+
+### On the Mac
+
+1. Drag each app Caspian names from Applications to the Trash.
+2. If the app is still needed, download it again from its developer's website or the App Store.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

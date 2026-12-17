@@ -1,0 +1,35 @@
+---
+title: "Firewall needs to be on"
+description: "The device refuses connections it did not ask for, so nobody on the same Wi-Fi can reach it."
+---
+
+## What it means
+
+The device's built-in firewall is on. On a Mac its stealth mode is on too, so the Mac does not answer probes from the network.
+
+## Why it matters
+
+Without the firewall, any program on the device that listens on the network can be reached by others on the same Wi-Fi, such as in a hotel, an airport or a shared office.
+
+## How Caspian checks
+
+Caspian checks that the built-in firewall is on and, on macOS, that its stealth mode is on too.
+
+## How to fix
+
+**In short:** Turn on the firewall on the device.
+
+### On a Mac
+
+1. Open **System Settings › Network › Firewall** and turn it on.
+2. Click **Options** and turn on **Enable stealth mode**.
+3. Send the setting to the Mac as a configuration profile from the company's MDM. The Mac then keeps it set and the person cannot turn it off.
+
+### On Windows
+
+1. Open **Settings › Privacy & security › Windows Security › Firewall & network protection** and turn the firewall on for every network.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

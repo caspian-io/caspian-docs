@@ -1,0 +1,32 @@
+---
+title: "Clock needs to stay in sync"
+description: "The device clock stays correct, so logs line up and sign-ins keep working."
+---
+
+*macOS only.*
+
+## What it means
+
+The Mac sets its date and time automatically from Apple's time server, time.apple.com, and the time service runs.
+
+## Why it matters
+
+Sign-ins with a work account fail when the clock is off by a few minutes, and logs from different devices no longer line up after an incident.
+
+## How Caspian checks
+
+Caspian checks that automatic time is on, that the time service runs and that the clock follows the approved time server.
+
+## How to fix
+
+**In short:** Turn on automatic date and time on the device.
+
+### On a Mac
+
+1. Send time.apple.com as the time server, with automatic time on, in a configuration profile from the company's MDM. Caspian reads the time server only from that profile.
+2. On the Mac, check that **Set time and date automatically** is on in **System Settings › General › Date & Time**.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

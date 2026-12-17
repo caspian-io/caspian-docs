@@ -1,0 +1,34 @@
+---
+title: "Data sent to Apple needs to be off"
+description: "The device sends no usage data to Apple, so less company information leaves it."
+---
+
+*macOS only.*
+
+## What it means
+
+The Mac sends no usage data to Apple: diagnostics, Siri and dictation improvement, voice recordings, search improvement and personalized ads are off. The location icon shows in the menu bar, so the person sees when an app uses their location.
+
+## Why it matters
+
+Usage reports and recordings can carry names, file names and pieces of company work. Turning them off keeps that information on the Mac.
+
+## How Caspian checks
+
+Caspian checks that diagnostics, Siri and dictation improvement, voice recordings, search improvement and personalised ads send nothing to Apple and that the location icon shows in the menu bar.
+
+## How to fix
+
+**In short:** Stop sharing usage data with Apple and show the location icon in the menu bar.
+
+### On a Mac
+
+1. Open **System Settings › Privacy & Security › Analytics & Improvements** and turn everything off.
+2. Open **System Settings › Privacy & Security › Apple Advertising** and turn off **Personalized Ads**.
+3. Open **System Settings › Privacy & Security › Location Services**, click **Details** next to **System Services** and turn on **Show location icon in menu bar when System Services request your location**.
+4. Send the setting to the Mac as a configuration profile from the company's MDM. The Mac then keeps it set and the person cannot turn it off. Diagnostics and personalized ads only pass with that profile, and Caspian may only see the other settings when a profile sets them.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

@@ -1,0 +1,37 @@
+---
+title: "File sharing needs to be off"
+description: "The device does not share its files or connection, so others on the same network cannot reach them."
+---
+
+*macOS only.*
+
+## What it means
+
+The Mac shares nothing with the network: File Sharing, Printer Sharing, Internet Sharing and Bluetooth Sharing are off, guests cannot open shared folders, and the built-in web server and NFS file server do not run.
+
+## Why it matters
+
+A shared folder or service lets others on the same network read files on the Mac or use its connection, often without the person knowing it is on.
+
+## How Caspian checks
+
+Caspian checks that file, printer, internet and Bluetooth sharing, guest access to shared folders and the built-in web and NFS servers are off.
+
+## How to fix
+
+**In short:** Turn off every sharing service on the device.
+
+### On a Mac
+
+1. Open **System Settings › General › Sharing** and turn off **File Sharing**, **Printer Sharing**, **Internet Sharing** and **Bluetooth Sharing**.
+2. If the web server or NFS still runs, turn them off as an administrator in Terminal: `sudo launchctl disable system/org.apache.httpd` stops the web server and `sudo launchctl disable system/com.apple.nfsd` stops NFS. Restart the Mac.
+3. Internet Sharing only counts as off when a configuration profile from the company's MDM keeps it off.
+
+## What the person using the device does
+
+1. Turn off the sharing services in **System Settings › General › Sharing**. Bluetooth Sharing needs no admin rights; for the others, tell IT if the Mac asks for an administrator.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

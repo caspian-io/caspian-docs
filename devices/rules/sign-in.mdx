@@ -1,0 +1,36 @@
+---
+title: "Sign-in window needs to be locked down"
+description: "The device only opens with a real account and password, so whoever picks it up cannot get in."
+---
+
+*macOS only.*
+
+## What it means
+
+The Mac's sign-in window asks for both a name and a password, no account has a password hint, guest access, the root account and automatic sign-in are off, and nobody can unlock another person's session.
+
+## Why it matters
+
+Each of these is a way into the Mac without the person's password: a guest account, a hint that gives the password away, or a Mac that signs in by itself after a restart.
+
+## How Caspian checks
+
+Caspian checks that the sign-in window asks for a name and a password, that no account has a password hint, that guest, root and automatic sign-in are off and that nobody can unlock another person's session.
+
+## How to fix
+
+**In short:** Make sign-in ask for a name and password, with no guest account, automatic sign-in or password hint.
+
+### On a Mac
+
+1. Open **System Settings › Users & Groups**. Turn off **Guest User** and set **Automatically log in as** to **Off**.
+2. Open **System Settings › Lock Screen**, set **Login window shows** to **Name and password** and turn off **Show password hints**.
+3. Remove a password hint by changing the password without one: **System Settings › Users & Groups**, the info button next to the account, then **Change Password** with the hint left empty.
+4. Turn off the root account in **Directory Utility** (search for it in Spotlight): **Edit › Disable Root User**.
+5. Delete a leftover guest folder as an administrator in Terminal: `sudo rm -rf /Users/Guest` removes it.
+6. Send the setting to the Mac as a configuration profile from the company's MDM. The Mac then keeps it set and the person cannot turn it off. Caspian may only see some of these settings, such as guest access and automatic sign-in, when a profile sets them.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

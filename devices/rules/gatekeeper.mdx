@@ -1,0 +1,33 @@
+---
+title: "Gatekeeper needs to be on"
+description: "Gatekeeper stays on, so a download posing as a normal app cannot open unnoticed."
+---
+
+*macOS only.*
+
+## What it means
+
+Gatekeeper is on. It is the macOS guard that opens only apps from the App Store or from identified developers that Apple checked. The Caspian app reads it without admin rights.
+
+## Why it matters
+
+With Gatekeeper off, any download can open, including malware that poses as a normal app.
+
+## How Caspian checks
+
+Caspian checks that Gatekeeper is on, as the Caspian app reads it without admin rights.
+
+## How to fix
+
+**In short:** Allow apps only from the App Store and known developers.
+
+### On the Mac
+
+1. Open **System Settings › Privacy & Security**.
+2. Under **Security**, set **Allow applications from** to **App Store & Known Developers**.
+3. Gatekeeper can also be kept on with a configuration profile from the company's MDM.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)
