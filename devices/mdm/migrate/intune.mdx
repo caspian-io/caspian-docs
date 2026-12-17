@@ -1,0 +1,77 @@
+---
+title: "Move from Microsoft Intune to Caspian MDM"
+description: "Move Macs from Microsoft Intune to Caspian MDM without erasing them, using Apple Business or the Caspian enrollment link."
+---
+
+*Updated 17 December 2026.*
+
+A Mac can be in only one MDM at a time. To move a Mac from Microsoft Intune to Caspian MDM, it leaves Intune first and then joins Caspian. This guide shows the steps in the Microsoft Intune admin center and in Apple Business. For the three ways a Mac can move, see [Move your Macs to Caspian MDM](/devices/mdm/migrate).
+
+## Before you start
+
+- **Set up Caspian MDM first.** Connect Caspian to Apple, and connect Apple Business if your company uses it. See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
+- **Rebuild in Caspian what Intune installs.** When a Mac leaves Intune, the Wi-Fi and VPN settings, certificates, configuration policies and the apps Intune manages go with it ([Microsoft: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)). Add them in Caspian first, for example [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
+- **Export the FileVault recovery keys.** In the Intune admin center, go to **Devices › All devices**, select the Mac, then **Monitor › Recovery keys**, and select **Show Recovery Key** ([Microsoft: FileVault with Intune](https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/encrypt-filevault-macos)). You can only see keys for Macs marked as **Corporate** in Intune.
+- **Tell people what they will see**: a notice on their Mac, or an email with a link, and a few clicks.
+
+## Macs in Apple Business
+
+In Apple Business, Intune appears as a device management service. Go to **Devices › Management Services**. It has the name you gave it when you connected Intune. To see which Macs are assigned to it, go to **Devices › Inventory**.
+
+In the Intune admin center, the same list is under **Devices › Enrollment**, on the **Apple** tab, under **Enrollment program tokens**. Select the token, then **Devices** ([Microsoft: Set up a macOS token](https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-macos-token)).
+
+### macOS 26 or later
+
+This works for Macs that joined Intune through Apple Business when they were first set up. Nothing is erased ([Apple: Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web)).
+
+1. In Apple Business, go to **Devices › Inventory** and select the Macs.
+2. Select **Assign Device Management** and choose Caspian.
+3. Select **Add Deadline** and pick a date: more than 1 day and less than 90 days away. If you use apps bought in volume, pick at most 30 days, and move the content token to Caspian too.
+4. Select **Continue**, then **Confirm**.
+
+The person sees a notice on their Mac and can move earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian.
+
+### Older macOS
+
+1. Remove the Mac from Intune. Follow the steps in the next section.
+2. In Apple Business, select the Mac in **Devices › Inventory**, select **Assign Device Management** and choose Caspian ([Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web)).
+3. Back up what the person needs, then erase the Mac. It joins Caspian like a new Mac.
+
+## Macs not in Apple Business
+
+Use **Retire**, which keeps the person's files. Do not use **Wipe**, which erases the Mac.
+
+1. In the [Microsoft Intune admin center](https://intune.microsoft.com), go to **Devices › All devices**.
+2. Select the Mac.
+3. Select **Remove data › Retire**, then select **Yes** ([Microsoft: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)).
+
+Retire runs the next time the Mac checks in with Intune. It ends Intune management and removes the Wi-Fi and VPN settings and certificates that Intune installed. Intune settings are no longer enforced. The person's own files stay.
+
+Then send the Caspian enrollment link. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**. The person opens it in a browser on that Mac. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
+
+## Check it worked
+
+- In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
+- In Intune, the Mac is gone from **Devices › All devices**, or no longer reports as managed.
+- If Intune still lists the Mac, select it and then **Delete**. On a Mac, Delete runs a Retire ([Microsoft: Delete](https://learn.microsoft.com/en-us/intune/device-management/actions/delete)). The Mac must not be one you still want Intune to manage.
+- Retire does not remove the Mac's record in Microsoft Entra ID. Remove it there if you want your device list clean ([Microsoft: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)).
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do people keep their files?">
+    Yes, with an Apple Business deadline or the enrollment link. Retire removes only what Intune installed. Only a Mac on an older macOS that moves through Apple Business is erased.
+  </Accordion>
+  <Accordion title="What if someone ignores the notice?">
+    At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian.
+  </Accordion>
+  <Accordion title="Can we move Macs in batches?">
+    Yes. Select a few Macs at a time in Apple Business, or retire a few Macs at a time and send the link to those people. Intune and Caspian keep working for their own Macs in the meantime.
+  </Accordion>
+  <Accordion title="What happens to FileVault and Activation Lock?">
+    Export the FileVault recovery keys from Intune before you move. Once a Mac is in Caspian MDM, Caspian keeps a new key. Turn off Activation Lock before a Mac is erased.
+  </Accordion>
+  <Accordion title="Do I need to delete the token in Intune?">
+    Not to move the Macs. Deleting a token needs every Mac, every enrollment policy and the default policy to be removed from it first, and removing Macs from the token removes them from Intune management ([Microsoft: Set up a macOS token](https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-macos-token)). Do it once all your Macs have moved.
+  </Accordion>
+</AccordionGroup>

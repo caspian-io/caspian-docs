@@ -94,7 +94,22 @@
             "pages": [
               "devices/mdm/overview",
               "devices/mdm/set-up-caspian-mdm",
-              "devices/mdm/move-devices",
+              {
+                "group": "Move to Caspian MDM",
+                "pages": [
+                  "devices/mdm/migrate/index",
+                  "devices/mdm/migrate/jamf-pro",
+                  "devices/mdm/migrate/iru",
+                  "devices/mdm/migrate/intune",
+                  "devices/mdm/migrate/jumpcloud",
+                  "devices/mdm/migrate/hexnode",
+                  "devices/mdm/migrate/simplemdm",
+                  "devices/mdm/migrate/fleet",
+                  "devices/mdm/migrate/rippling",
+                  "devices/mdm/migrate/mosyle",
+                  "devices/mdm/migrate/addigy"
+                ]
+              },
               "devices/mdm/work-account-sign-in",
               "devices/mdm/admin-rights-on-request",
               "devices/mdm/wi-fi",
@@ -119,6 +134,9 @@
       }
     ]
   },
+  "redirects": [
+    { "source": "/devices/mdm/move-devices", "destination": "/devices/mdm/migrate" }
+  ],
   "navbar": {
     "links": [
       { "label": "Support", "href": "mailto:support@getcaspian.io" },
