@@ -1,77 +1,76 @@
 ---
-title: "Caspian MDM"
-description: "What Caspian MDM is, where each part lives in Devices, and where to start."
+title: "MDM"
+description: "What MDM does for device checks, and how the MDM page under Devices is laid out."
 ---
 
 *Updated 12 December 2026.*
 
-## What Caspian MDM is
+Checks only read devices; MDM is what lets Caspian set a check's setting on a device. Caspian enforces a check only on devices enrolled in Caspian MDM. A device that another MDM manages is still checked, but Caspian cannot enforce a check through that MDM's connection.
 
-An MDM (mobile device management) is the service a company uses to look after its own devices from a distance. Once a device is managed, IT can send it settings, install apps, check that it is encrypted and up to date, and lock or erase it when it is lost, all without touching the device itself.
+Caspian MDM, the other MDMs the workspace connects, and the settings Caspian MDM sends all live in **Devices** > **MDM**.
 
-Caspian MDM is that service, built into Caspian. It works with Apple's own device management, so Apple has to know about Caspian before it lets Caspian manage the company's devices. After that, the devices show up in Caspian's **Devices** list next to the people, apps and access that Caspian already knows about, and everything IT sets in **Controls** goes to them by itself.
+## MDM enforcement in a check
 
-## Why a company turns it on
+Open a check in **Devices** > **Checks** to see the line **MDM enforcement**:
 
-- Company devices bought through Apple Business Manager and assigned to Caspian MDM there enroll in Caspian MDM during setup, so IT no longer prepares each one by hand.
-- People sign in to their device with the same company account they use for email and apps.
-- Caspian installs the chosen apps on new and existing devices, and people on new devices ask for admin rights in the Caspian app instead of keeping them all the time.
-- Devices that another MDM manages today can come over to Caspian without a wipe.
-
-## Where it lives
-
-Caspian MDM has no page of its own. Everything sits on the **Devices** page:
-
-| Where | What it covers |
+| Status | Meaning |
 | --- | --- |
-| **Configure Caspian MDM** at the top of **Devices** (it reads **Caspian MDM Configured** once set up) | Connect Apple, set up Apple Business, renew them, and delete Caspian MDM. |
-| **Controls** under Devices: **Platform SSO**, **Admin on Request** and **Wi-Fi** (macOS only) | How new devices sign in, which rights people get, and the company network. |
-| **Controls**: **Required apps need to be installed** | Apps Caspian installs on the chosen devices, new and already in use. |
-| **Controls**: **Create Control** | Settings and scripts that go to devices beyond the built-in ones. |
-| A control's **Devices** tab: **Enroll in Caspian MDM** beside a device another MDM manages | Bring a device over from another MDM. |
+| **On** | Caspian MDM is set up and enforces the check on the devices it manages. |
+| **Off** | Caspian MDM can apply the check, but it is not enforcing it, or Caspian MDM is not set up yet. |
+| **Not available** | Caspian MDM has no profile for this check, so it can only be checked. |
 
-<Note>
-  Until the Apple Push Certificate is connected, the controls that need Caspian MDM cannot be turned **On**, and the list says what is missing.
-</Note>
+Where Caspian MDM has a profile for the check, owners and admins also see a link: **Open MDM settings** when Caspian MDM is set up, or **Set up MDM** when it is not and no other device source is connected. Both open **Devices** > **MDM**.
 
-## Where to start
+## The MDM page
 
-Start with **Configure Caspian MDM** at the top of **Devices**. If another MDM manages the devices today, move them next. The controls can be set up in any order after that.
+Go to **Devices** > **MDM**. From top to bottom:
+
+1. **MDM in Use** (or **MDMs in Use**): one line per MDM, Caspian MDM first, with its status. The Caspian MDM line shows **Active**, **Renewal Due** or **Needs Attention** and how many devices are enrolled; clicking it opens its management dialog with **Apple Certificate**, **Apple Business Manager** and **Delete Caspian MDM**. A connected MDM shows **Connected** or **Sync Failed**. **Connect Another** connects one more MDM.
+2. **Enrollment**: **Enroll Devices**, plus **Move Devices to Caspian MDM** when another MDM is connected.
+3. **Security and Updates**: **OS Updates**, **App Updates** (see [App updates](/devices/mdm/apps#app-updates)), and **Checks**, which shows how many checks are enforced and opens the Checks page.
+4. **Device Setup**: **Platform SSO**, **Admin on Request**, **Wi-Fi**, **Required Apps** and **Custom Declarations** (see [Custom Declarations](/devices/mdm/custom-settings#custom-declarations)), all for macOS. For owners and admins each row opens its own dialog.
+5. **Custom Scripts & Profiles**: the profiles and scripts the workspace made itself, with **Create**.
+
+Enrollment, Security and Updates, and Device Setup appear once Caspian MDM is set up. With no MDM connected, the page starts with **No MDM Connected**: pick the MDM the company uses, or click **Set Up Caspian MDM**. With another MDM connected and Caspian MDM not set up, owners and admins see a **Caspian MDM** section with one row, **Move Devices to Caspian MDM**. When both Caspian MDM and another MDM are in use, the settings apply only to devices that Caspian MDM manages.
+
+Only owners and admins connect MDMs, set up Caspian MDM, move devices and change settings. The page loads only for a role that holds the **Change Apps, Access and People** permission; for any other role it shows **MDM could not be loaded**.
+
+## Guides
 
 <CardGroup cols={2}>
   <Card title="Set up Caspian MDM" href="/devices/mdm/set-up-caspian-mdm">
-    Connect the Apple Push Certificate and Apple Business, and make Caspian the default for new devices.
+    Connect Apple and enroll devices.
   </Card>
   <Card title="Move devices to Caspian MDM" href="/devices/mdm/move-devices">
-    Bring devices over from Jamf Pro, Hexnode, Iru (Kandji), Microsoft Intune or Apple Business without a wipe.
+    Bring devices over from another MDM.
   </Card>
-  <Card title="Work account sign-in" href="/devices/mdm/work-account-sign-in">
-    People sign in to their device with their Okta, Microsoft Entra or Google Workspace account.
+  <Card title="Platform SSO" href="/devices/mdm/work-account-sign-in">
+    People sign in to a device with their work account.
   </Card>
-  <Card title="Admin rights on request" href="/devices/mdm/admin-rights-on-request">
-    New devices start with a standard account, and people ask for admin rights in the Caspian app when they need them.
+  <Card title="Admin on Request" href="/devices/mdm/admin-rights-on-request">
+    People ask for temporary admin rights on a device.
   </Card>
-  <Card title="Install and configure apps on devices" href="/devices/mdm/apps">
-    Caspian installs the chosen apps on new and existing devices, with the settings they start with.
+  <Card title="Wi-Fi" href="/devices/mdm/wi-fi">
+    Managed devices join the company network.
   </Card>
-  <Card title="Custom settings and scripts" href="/devices/mdm/custom-settings">
-    Send a Wi-Fi network, a certificate, a security tool or a script to devices.
+  <Card title="OS Updates" href="/devices/mdm/os-updates">
+    Keep devices on a current operating system.
+  </Card>
+  <Card title="Required Apps" href="/devices/mdm/apps">
+    Apps Caspian installs on the chosen devices.
+  </Card>
+  <Card title="Custom Scripts & Profiles" href="/devices/mdm/custom-settings">
+    Profiles and scripts for anything the built-in settings do not cover.
   </Card>
 </CardGroup>
 
 ## Common questions
 
 <AccordionGroup>
-  <Accordion title="Do I need Caspian MDM to see devices in Caspian?">
-    No. Caspian also reads devices from other MDMs it connects to and from the Caspian app on each device. Caspian MDM is what lets Caspian send settings and apps to devices and set up new ones by itself.
+  <Accordion title="Does Caspian need Caspian MDM to see devices?">
+    No. Devices also come from connected MDMs and from the Caspian app. Caspian MDM is what lets Caspian enforce checks and send settings and apps.
   </Accordion>
-  <Accordion title="Can a device be in two MDMs at once?">
-    No. A device can be in only one MDM, so a device that another MDM manages has to leave it before Caspian MDM can manage it. A [move](/devices/mdm/move-devices) does that without a wipe.
-  </Accordion>
-  <Accordion title="Who can change these settings?">
-    Only owners and admins of the Caspian workspace.
-  </Accordion>
-  <Accordion title="Can I stop using Caspian MDM later?">
-    Yes. In the **Caspian MDM** dialog, click **Delete** under **Delete Caspian MDM**. See [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm#remove-caspian-mdm) for what it removes and the one step left in Apple Business.
+  <Accordion title="Why does a check say Off when it is enforced?">
+    **On** needs both: Caspian MDM set up, and the check enforced. Until Caspian MDM is set up, every check Caspian MDM has a profile for reads **Off**; the others read **Not available**.
   </Accordion>
 </AccordionGroup>

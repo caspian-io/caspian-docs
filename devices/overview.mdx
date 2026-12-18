@@ -1,16 +1,37 @@
 ---
 title: "Devices"
-description: "How Caspian shows company devices and their posture."
+description: "The list of every company device Caspian knows, with its owner, MDM and findings."
 ---
 
-Devices lists the devices Caspian detects, with owner, platform and posture. They come from connected device management tools such as Kandji, JumpCloud, SimpleMDM and Fleet, and from the Caspian endpoint agent.
+*Updated 12 December 2026.*
 
-On the Devices page you can:
+**Devices** lists every device Caspian knows about, from every source: Caspian MDM, the Caspian app, connected MDMs such as Jamf Pro, Iru, Microsoft Intune, SimpleMDM, Fleet, JumpCloud and Hexnode, Google and the identity provider. Under **Devices** in the sidebar sit two more pages: [Checks](/devices/checks) and [MDM](/devices/mdm/overview).
 
-- see each device's owner and platform;
-- check whether devices meet the posture policies set for the workspace;
-- see policy violations and notify the device owner.
+## The list
 
-Employees see their own laptop under Home, with the checks it needs to pass and a step to fix each one.
+Owners and admins see two cards on top: **Devices**, how many there are, and **Findings**; click **Findings** to list only devices with findings. Devices with findings come first.
 
-Caspian can also manage company devices itself. See [Caspian MDM](/devices/mdm/overview).
+The table shows each device with **Assigned To**, **MDM** (a dash when the device is not enrolled), **Serial Number**, **Groups** and **Findings**. Use **Search devices** and the filter menu to narrow it, for example by **Progress**, **Assigned To**, **MDM** (where **Not Enrolled** lists devices in no MDM), **Operating System**, **Last Check-In** or **Status** (**Active** or **Removed**). The page remembers the filters, and **Save Current Filters…** keeps a set under a name in **Saved Searches**. **Load More Devices** reads the next part of a long list.
+
+**Connect Device** adds a device, by installing the Caspian app by hand or deploying it through an MDM. Next to **Devices**, the **Groups** tab holds the device groups; see [Device Groups](/devices/groups).
+
+## A device
+
+Click a device to open it. Its tabs:
+
+- **Overview**: the device's findings, then **Details** such as **Assigned To**, **Model**, **Serial Number** and **Managed By**.
+- **Actions** (for roles that may act on devices): lock, erase, rename and more. See [Device Actions](/devices/device-actions).
+- **Checks** (owners and admins): how the device does on each check.
+- **Apps**: the apps on the device.
+- **History**: what happened on the device.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="The list is empty">
+    A device shows up once the Caspian app runs on it and is connected to the workspace, or once a connected MDM reports it. When a source reported no devices or failed to sync, the page says so.
+  </Accordion>
+  <Accordion title="A removed device is missing">
+    The list shows active devices by default. Pick **Removed** under **Status** in the filter menu.
+  </Accordion>
+</AccordionGroup>
