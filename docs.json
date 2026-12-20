@@ -115,7 +115,7 @@
       },
       {
         "group": "Security & privacy",
-        "pages": ["security/overview"]
+        "pages": ["security/overview", "browser-extension"]
       }
     ]
   },
