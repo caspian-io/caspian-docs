@@ -11,13 +11,13 @@ The Caspian browser extension runs in the work browser of a company computer. Th
 
 The extension does two things:
 
-- **Work app usage.** It passes what it sees in the browser to the Caspian app on the same computer. The Caspian app works out which of the company's work apps are used with a work account, and for how many minutes a day.
+- **Work app usage.** It passes what it sees in the browser to the Caspian app on the same computer. The Caspian app works out which of the company's work apps are used with a work account, and on which days. It never reports how long.
 - **Browser security checks.** Clicking the Caspian icon shows whether the browser is secure, with the checks the company's IT team set, for example the browser up to date, Safe Browsing on and no extensions the company blocked. When something needs attention, it shows the one action that fixes it.
 
 ## What it collects
 
 - The site and page path of pages visited in normal windows, never the part of the address after "?".
-- Which tab is active, how long a tab has focus, and whether the computer is idle.
+- Which tab is active and whether the computer is idle, so the Caspian app can tell that a work app was really used that day.
 - Response codes of pages and sign-in requests, for example a 401 or 403 that means signed out.
 - The names of cookies, never their values, to notice a sign-in to or a sign-out from a work app.
 - At a sign-in, only the domain of the account email, for example example.com. The extension reads this only when the company turns the account readers on.
@@ -33,7 +33,7 @@ The extension downloads no code. Both account readers are part of the package, a
 
 ## Where the data goes
 
-Everything the extension sees goes first to the Caspian app on the same computer, and to nothing else. The Caspian app works out on the computer which work apps were used. Only day totals per work app leave the computer: the minutes a day per work app used with a work account, and which apps were used. Web addresses, page titles and anything about personal accounts never leave the computer.
+Everything the extension sees goes first to the Caspian app on the same computer, and to nothing else. The Caspian app works out on the computer which work apps were used. Only one thing leaves the computer: which work apps were used with a work account, on which days. How long an app was used, web addresses, page titles and anything about personal accounts never leave the computer.
 
 The extension makes one other request: it reads Google's public list of Chrome versions, without cookies or personal data, for the "browser up to date" check.
 
