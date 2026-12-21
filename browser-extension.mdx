@@ -1,0 +1,53 @@
+---
+title: "Caspian browser extension"
+description: "What the Caspian browser extension does on a work computer, what it reads, what it never reads, and where the data goes."
+---
+
+*Updated 21 December 2026, for version 0.2.0.*
+
+## What it is
+
+The Caspian browser extension runs in the work browser of a company computer. The company's IT team installs it through the Caspian app, the device service on managed computers, so the company can see which work apps are in use. There is nothing to sign in to and nothing to set up.
+
+The extension does two things:
+
+- **Work app usage.** It passes what it sees in the browser to the Caspian app on the same computer. The Caspian app works out which of the company's work apps are used with a work account, and on which days. It never reports how long.
+- **Browser security checks.** Clicking the Caspian icon shows whether the browser is secure, with the checks the company's IT team set, for example the browser up to date, Safe Browsing on and no extensions the company blocked. When something needs attention, it shows the one action that fixes it.
+
+## What it collects
+
+- The site and page path of pages visited in normal windows, never the part of the address after "?".
+- Which tab is active and whether the computer is idle, so the Caspian app can tell that a work app was really used that day.
+- Response codes of pages and sign-in requests, for example a 401 or 403 that means signed out.
+- The names of cookies, never their values, to notice a sign-in to or a sign-out from a work app.
+- At a sign-in, only the domain of the account email, for example example.com. The extension reads this only when the company turns the account readers on.
+
+## What it never collects
+
+- Page content, page titles, passwords, full email addresses or cookie values.
+- Request or response headers and bodies, or the browser history.
+- Anything from incognito or private windows. Those tabs produce no event at all.
+- Usage of personal accounts. The Caspian app drops it on the computer.
+
+The extension downloads no code. Both account readers are part of the package, and the Caspian app sends it data only.
+
+## Where the data goes
+
+Everything the extension sees goes first to the Caspian app on the same computer, and to nothing else. The Caspian app works out on the computer which work apps were used. Only one thing leaves the computer: which work apps were used with a work account, on which days. How long an app was used, web addresses, page titles and anything about personal accounts never leave the computer.
+
+The extension makes one other request: it reads Google's public list of Chrome versions, without cookies or personal data, for the "browser up to date" check.
+
+## Who controls it
+
+The company's IT team manages the extension through browser policy, so it cannot be removed from the browser by the person using the computer. In Caspian, a workspace can turn off app usage, or turn off the account readers that read the domain of the account email at a sign-in.
+
+## Supported browsers
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Brave, when the company's browser policy applies to it
+
+## Questions
+
+For privacy questions or deletion requests, write to [hello@getcaspian.io](mailto:hello@getcaspian.io). The full privacy policy is at [getcaspian.io/privacy](https://getcaspian.io/privacy). For data storage and security, see [Security and data](/security/overview).
