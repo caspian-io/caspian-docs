@@ -1,85 +1,53 @@
 ---
-title: "The Caspian browser extension"
-description: "What the Caspian extension in your browser does, what it checks, what it keeps and what it never keeps."
+title: "Caspian browser extension"
+description: "What the Caspian browser extension does on a work computer, what it reads, what it never reads, and where the data goes."
 ---
+
+*Updated 21 December 2026, for version 0.2.0.*
 
 ## What it is
 
-The Caspian extension is a small add-on in your web browser. Your company adds it for you, together with the Caspian app. You don't need to sign in to it or set anything up.
+The Caspian browser extension runs in the work browser of a company computer. The company's IT team installs it through the Caspian app, the device service on managed computers, so the company can see which work apps are in use. There is nothing to sign in to and nothing to set up.
 
-It does two things:
+The extension does two things:
 
-- It keeps your browser secure. It checks a few browser settings your company's IT team asks for, and tells you when one needs a fix.
-- It notes which of your company's work apps you use, such as Slack or Figma.
+- **Work app usage.** It passes what it sees in the browser to the Caspian app on the same computer. The Caspian app works out which of the company's work apps are used with a work account, and for how many minutes a day.
+- **Browser security checks.** Clicking the Caspian icon shows whether the browser is secure, with the checks the company's IT team set, for example the browser up to date, Safe Browsing on and no extensions the company blocked. When something needs attention, it shows the one action that fixes it.
 
-## Why it exists
+## What it collects
 
-Your company pays for a license for every work app each person can use. The extension helps your company's IT and finance teams see which work apps are used, so every license matches what people need. Nobody keeps paying for an app nobody uses, and nobody misses an app they need.
+- The site and page path of pages visited in normal windows, never the part of the address after "?".
+- Which tab is active, how long a tab has focus, and whether the computer is idle.
+- Response codes of pages and sign-in requests, for example a 401 or 403 that means signed out.
+- The names of cookies, never their values, to notice a sign-in to or a sign-out from a work app.
+- At a sign-in, only the domain of the account email, for example example.com. The extension reads this only when the company turns the account readers on.
 
-It also helps keep the browser you work in secure.
+## What it never collects
 
-## What it checks
+- Page content, page titles, passwords, full email addresses or cookie values.
+- Request or response headers and bodies, or the browser history.
+- Anything from incognito or private windows. Those tabs produce no event at all.
+- Usage of personal accounts. The Caspian app drops it on the computer.
 
-The extension runs only the browser checks your IT team turned on. These can be:
+The extension downloads no code. Both account readers are part of the package, and the Caspian app sends it data only.
 
-| Check | What it means | What you do if it fails |
-| --- | --- | --- |
-| **Chrome up to date** | Your browser has the latest security fixes. | Restart Chrome to update. |
-| **Safe Browsing on** | Chrome's built-in warning for fake and harmful websites is on. | Turn on Safe Browsing. |
-| **No blocked extensions** | You have no browser add-on your company has blocked. | Remove the add-on it names. |
+## Where the data goes
 
-If your IT team turned none of these on, the extension shows no checks.
+Everything the extension sees goes first to the Caspian app on the same computer, and to nothing else. The Caspian app works out on the computer which work apps were used. Only day totals per work app leave the computer: the minutes a day per work app used with a work account, and which apps were used. Web addresses, page titles and anything about personal accounts never leave the computer.
 
-## What it keeps
+The extension makes one other request: it reads Google's public list of Chrome versions, without cookies or personal data, for the "browser up to date" check.
 
-The extension keeps something only for the apps on your company's app list. For each of those apps, it keeps:
+## Who controls it
 
-- **The app**, such as Slack or Figma, and which company space in it you used, such as Acme's Slack.
-- **Minutes per day** you used the app, counted only while its tab is in front and you are at your computer.
-- **Whether it was your work account.** Only minutes with your work account count.
-- **The day** you used it, never the time of day.
+The company's IT team manages the extension through browser policy, so it cannot be removed from the browser by the person using the computer. In Caspian, a workspace can turn off app usage, or turn off the account readers that read the domain of the account email at a sign-in.
 
-It also tells your IT team whether each browser check passes, whether the extension itself works, and how often a blocked app was opened.
+## Supported browsers
 
-Your company decides whether app use is counted at all. Records are deleted after 13 months at most.
-
-## What it never keeps
-
-- What is on a page: text, pictures, page titles, mail or messages. It never reads them.
-- The full addresses of the pages you visit.
-- Anything about a website that is not on your company's app list. The extension drops it on the spot, inside your browser, and nothing about it leaves your computer.
-- What you type. It never reads it.
-- Your browsing history. It never reads it.
-- Your passwords, or what is stored in your cookies (small files websites keep in your browser). It never reads them.
-- Anything you do in incognito (private) windows.
-- Apps you use with a personal account, even in a separate Chrome window where you are signed in as yourself.
-
-## Incognito windows
-
-Nothing is measured in incognito windows. Chrome keeps the extension off there unless you turn it on yourself. If you do, and you open the extension in an incognito window, it shows **Caspian is asleep**: "Nothing is measured in incognito windows."
-
-A blocked app stays blocked in an incognito window when the extension is on there.
-
-## Blocked apps
-
-Your IT team can block an app for the whole company. When you open a blocked app, you see a page that says the app is blocked at your company, often with IT's reason.
-
-If you need the app, click **Request access**. The page then shows **Access requested**. IT answers the request in Caspian. Once access is granted, the app opens again.
-
-## See it in Chrome
-
-1. Click the puzzle piece icon at the top right of Chrome.
-2. Click the pin next to **Caspian**, so its icon stays in the toolbar.
-3. Click the Caspian icon.
-
-On the left are three buttons:
-
-- **Protection** (the shield) shows a big shield. A green shield with **Browser secure** means all checks pass. An amber shield with, for example, **1 thing to fix** means a check needs you. The checks are listed below it, each with what to do.
-- **Apps** (the grid) shows the work apps you used lately, newest first, with when you last used each one, such as "Used today" or "Used 2 weeks ago". It never shows minutes.
-- **Help** (the question mark) opens this page.
-
-The extension works the same in every Chrome window, whether you are signed in to Chrome for work or as yourself. It never shows an error. If something is wrong on its side, your IT team hears about it.
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Brave, when the company's browser policy applies to it
 
 ## Questions
 
-Ask your company's IT team. They decide which checks run, which apps are blocked and whether app use is counted.
+For privacy questions or deletion requests, write to [hello@getcaspian.io](mailto:hello@getcaspian.io). The full privacy policy is at [getcaspian.io/privacy](https://getcaspian.io/privacy). For data storage and security, see [Security and data](/security/overview).
