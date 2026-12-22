@@ -1,0 +1,51 @@
+---
+title: "Asana"
+description: "Connect Asana to Caspian to see who has an Asana account, who is a guest and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "plan", "workspace"]} />
+
+## Connect Asana
+
+You need to be an **admin** of your company's organization in Asana.
+
+<Steps>
+  <Step title="Open Asana in Caspian">
+    Go to **Integrations**, click **Asana**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Asana">
+    Asana opens in a new window. Sign in with your work email, so Caspian reads the organization of your company.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow**. Caspian reads the people and teams in Asana. It does not read tasks.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Asana › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops reading Asana and deletes its access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Asana shows Reconnect">
+    Caspian lost its access, for example because the person who connected Asana left the organization. Click **Reconnect** and sign in as an admin. Your data stays.
+  </Accordion>
+  <Accordion title="Someone never accepted the invitation">
+    Asana does not tell Caspian whether an invitation was accepted. The person shows as an active account from the moment of the invitation.
+  </Accordion>
+  <Accordion title="A person, team or license is missing">
+    New people and teams show after the next read, within three hours. A private team shows only when the person who connected Asana can see it. Licenses show on a paid Asana plan; the free plan has none.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/asana/logo.png" />
