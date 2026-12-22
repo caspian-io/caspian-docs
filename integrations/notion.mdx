@@ -1,0 +1,66 @@
+---
+title: "Notion"
+description: "Connect Notion to Caspian to see who has a Notion account and which accounts belong to people who left."
+---
+
+## What you get
+
+- Everyone in your Notion workspace, next to the other apps each person has
+- Notion accounts that belong to nobody in your company
+- Notion on the list when someone leaves, so no account stays behind
+
+Caspian only reads from Notion. It never changes anything in Notion.
+
+## Connect Notion
+
+You need to be a **workspace owner** in Notion. Someone else is? Click **Copy Invite Link** in step 1 and send them the link.
+
+<Steps>
+  <Step title="Open Notion in Caspian">
+    Go to **Integrations**, click **Notion**, then **Connect**.
+
+    <Frame>
+      <img src="/images/notion/notion-connect.png" alt="The Notion dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Notion">
+    Notion opens in a new window. Choose the workspace of your company at the top right.
+  </Step>
+  <Step title="Allow access">
+    Notion asks which pages Caspian may see. Choose one page, for example an empty one, and click **Allow access**. Caspian needs no other page to read your members.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes.
+
+## What Caspian reads
+
+| From Notion | Where you see it |
+| --- | --- |
+| Name and email of every member | **Applications › Notion › Users**, and on each person |
+| Name of the workspace | The Notion dialog under **Integrations** |
+| Free or paid plan | **Applications › Notion** |
+
+Caspian reads Notion right after you connect, and every three hours after that.
+
+**Notion does not share** guests, the role of a member, who can open a page, or when someone last used Notion. Caspian leaves these empty.
+
+## Disconnect
+
+Go to **Integrations**, click **Notion**, then **Disconnect**. Caspian stops reading Notion and deletes its access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Notion shows Reconnect">
+    Caspian lost its access, for example because the person who connected Notion left the workspace. Click **Reconnect** and sign in as a workspace owner. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows members, not guests. A new member shows after the next read, within three hours.
+  </Accordion>
+  <Accordion title="An account has no person">
+    The email in Notion is not the email of anyone in your company. Check if it is a private address or an old account.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
