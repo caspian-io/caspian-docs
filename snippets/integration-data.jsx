@@ -1,5 +1,5 @@
-// Every kind of data an app integration can give Caspian, the same list on every integration page.
-// A page only names what its app gives: <IntegrationData reads={["accounts", "plan"]} />
+// The kinds of data an app integration can give Caspian, in one order for every integration page.
+// A page names what its app gives and shows only those cards: <IntegrationData reads={["accounts", "plan"]} />
 export const IntegrationData = ({ reads = [], writes = [] }) => {
   const kinds = [
     { key: "accounts", name: "Accounts", text: "Everyone with an account, by name and email" },
@@ -12,36 +12,22 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
     { key: "plan", name: "Plan", text: "The plan your company is on" },
     { key: "workspace", name: "Workspace", text: "The workspace that is connected" },
   ]
+  const actionsOf = (kind) => [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
   return (
-    <div className="not-prose grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-6">
-      {kinds.map((kind) => {
-        const actions = [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
-        const on = actions.length > 0
-        return (
-          <div
-            key={kind.key}
-            className={
-              on
-                ? "flex flex-col gap-2 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
-                : "flex flex-col gap-2 rounded-xl border border-dashed border-gray-200 dark:border-gray-800 p-4"
-            }
-          >
-            <div className="flex items-center justify-between gap-2 h-5">
-              <span className={on ? "text-sm font-semibold text-gray-900 dark:text-gray-100" : "text-sm font-semibold text-gray-500 dark:text-gray-400"}>{kind.name}</span>
-              {on ? (
-                <span className="flex gap-1">
-                  {actions.map((action) => (
-                    <span key={action} className="rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-900 dark:text-gray-100">{action}</span>
-                  ))}
-                </span>
-              ) : (
-                <span className="text-xs text-gray-500 dark:text-gray-400">Not available</span>
-              )}
-            </div>
-            <div className={on ? "text-sm text-gray-600 dark:text-gray-400" : "text-sm text-gray-500 dark:text-gray-400"}>{kind.text}</div>
+    <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+      {kinds.filter((kind) => actionsOf(kind).length > 0).map((kind) => (
+        <div key={kind.key} className="flex flex-col gap-2 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+          <div className="flex items-center justify-between gap-2 h-5">
+            <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{kind.name}</span>
+            <span className="flex gap-1">
+              {actionsOf(kind).map((action) => (
+                <span key={action} className="rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-900 dark:text-gray-100">{action}</span>
+              ))}
+            </span>
           </div>
-        )
-      })}
+          <div className="text-sm text-gray-600 dark:text-gray-400">{kind.text}</div>
+        </div>
+      ))}
     </div>
   )
 }
