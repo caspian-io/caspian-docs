@@ -1,0 +1,53 @@
+---
+title: "GitLab"
+description: "Connect GitLab to Caspian to see who has a GitLab account, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} />
+
+This page is about GitLab.com.
+
+## Connect GitLab
+
+You need to be an **Owner** of your company's top-level group in GitLab.
+
+<Steps>
+  <Step title="Open GitLab in Caspian">
+    Go to **Integrations**, click **GitLab**, then **Connect**.
+  </Step>
+  <Step title="Sign in to GitLab">
+    GitLab opens in a new window. Sign in with the account that is Owner of the group.
+  </Step>
+  <Step title="Allow access">
+    Click **Authorize**. Caspian then reads the group and every subgroup and project in it.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › GitLab › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops reading GitLab and deletes its access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="An account has no person">
+    GitLab gives an email only when someone made it public, or when your company owns the account. Without an email, Caspian often cannot know whose account it is. The person can choose a **Public email** in their GitLab profile. Caspian finds them at the next read, within three hours.
+  </Accordion>
+  <Accordion title="Someone has another role in GitLab">
+    In GitLab a person can have a different role in each group and project. Caspian shows the highest one.
+  </Accordion>
+  <Accordion title="GitLab shows Reconnect">
+    Caspian lost its access, for example because the person who connected GitLab left the group. Click **Reconnect** and sign in as an Owner of the group. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gitlab/logo.png" />
