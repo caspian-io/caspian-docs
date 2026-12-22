@@ -3,13 +3,13 @@ title: "Notion"
 description: "Connect Notion to Caspian to see who has a Notion account and which accounts belong to people who left."
 ---
 
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
 ## What you get
 
-- Everyone in your Notion workspace, next to the other apps each person has
-- Notion accounts that belong to nobody in your company
-- Notion on the list when someone leaves, so no account stays behind
+<IntegrationData reads={["accounts", "licenses", "plan", "workspace"]} />
 
-Caspian only reads from Notion. It never changes anything in Notion.
+Caspian only reads. It never changes anything in Notion. It reads right after you connect, and every three hours after that.
 
 ## Connect Notion
 
@@ -31,19 +31,7 @@ You need to be a **workspace owner** in Notion. Someone else is? Click **Copy In
   </Step>
 </Steps>
 
-Your members show in Caspian within a few minutes.
-
-## What Caspian reads
-
-| From Notion | Where you see it |
-| --- | --- |
-| Name and email of every member | **Applications › Notion › Users**, and on each person |
-| Name of the workspace | The Notion dialog under **Integrations** |
-| Free or paid plan | **Applications › Notion** |
-
-Caspian reads Notion right after you connect, and every three hours after that.
-
-**Notion does not share** guests, the role of a member, who can open a page, or when someone last used Notion. Caspian leaves these empty.
+Your members show in Caspian within a few minutes, under **Applications › Notion › Users** and on each person.
 
 ## Disconnect
 
