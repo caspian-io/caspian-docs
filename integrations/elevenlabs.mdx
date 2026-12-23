@@ -1,0 +1,54 @@
+---
+title: "ElevenLabs"
+description: "Connect ElevenLabs to Caspian to see who has an ElevenLabs account, which seat each one takes and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "plan", "workspace"]} />
+
+## Connect ElevenLabs
+
+This works on every ElevenLabs plan, also Free. Create the key as a **workspace admin**.
+
+<Steps>
+  <Step title="Create a key">
+    In ElevenLabs, open [API keys](https://elevenlabs.io/app/developers/api-keys) and click **Create Key**. Name it Caspian and leave **Restrict Key** on. Under **Administration**, set **User** and **Workspace Members Read** to **Access**. Leave the rest on **No Access**. Click **Create Key** and copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **ElevenLabs**. Paste the key, which starts with `sk_`, under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › ElevenLabs › Users** and on each person. Caspian never reads voices, audio or agents.
+
+## Disconnect
+
+Go to **Integrations**, click **ElevenLabs**, then **Disconnect**. Caspian stops reading ElevenLabs. Users seen only through ElevenLabs disappear from Caspian. Nothing changes in ElevenLabs itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="ElevenLabs shows Reconnect">
+    The key was deleted, or the person who made it left the workspace. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian says the key may not list the members">
+    The key lacks a permission. Create a new one with **Workspace Members Read** on **Access**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    ElevenLabs does not give Caspian open invitations. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **ElevenLabs**, then **Sync now**.
+  </Accordion>
+  <Accordion title="The key is refused">
+    A workspace with data residency, for example in the EU, has its own address. Caspian cannot connect it yet. Write to us if you have one.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in ElevenLabs is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/elevenlabs/logo.png" />
