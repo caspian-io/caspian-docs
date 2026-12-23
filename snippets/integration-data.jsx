@@ -11,6 +11,13 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
     { key: "last-used", name: "Last used", text: "When each account was last active" },
     { key: "plan", name: "Plan", text: "The plan your company is on" },
     { key: "workspace", name: "Workspace", text: "The workspace that is connected" },
+    { key: "people", name: "People", text: "Everyone in your company, with work email and job title" },
+    { key: "hires", name: "Hires", text: "Everyone you hired, and for which job" },
+    { key: "departments", name: "Departments", text: "The department or team of each person" },
+    { key: "managers", name: "Managers", text: "Who each person reports to" },
+    { key: "hiring-managers", name: "Hiring managers", text: "Who the hire will work for" },
+    { key: "start-dates", name: "Start dates", text: "The first day of each new hire" },
+    { key: "last-days", name: "Last days", text: "The last day of each person who leaves" },
   ]
   const actionsOf = (kind) => [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
   return (
