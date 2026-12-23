@@ -1,0 +1,51 @@
+---
+title: "Webflow"
+description: "Connect Webflow to Caspian to see who is in your Webflow workspace, which role each person has and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} />
+
+## Connect Webflow
+
+You need **Webflow Enterprise** and to be an **Admin** of the workspace. On other plans, Webflow does not let an app read who is in a workspace.
+
+<Steps>
+  <Step title="Create a token">
+    In [Webflow](https://webflow.com/dashboard), open the workspace and go to **Apps & integrations**, then **Manage**. Under **Workspace API access**, click **Generate API token**, name it Caspian and give it read access to the workspace, its members and its activity. Click **Generate token** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Webflow**. Paste the token under **Workspace API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Webflow › Users** and on each person. Caspian never reads your sites, pages or form entries.
+
+## Disconnect
+
+Go to **Integrations**, click **Webflow**, then **Disconnect**. Caspian stops reading Webflow. Users seen only through Webflow disappear from Caspian. Nothing changes in Webflow itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Webflow shows Reconnect">
+    Someone deleted the token, or it expired: Webflow ends a token that nobody used for 365 days. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="There is no Workspace API access in Webflow">
+    Your workspace is not on Webflow Enterprise, or you are not an admin of it.
+  </Accordion>
+  <Accordion title="No last sign-in shows">
+    The token may not read the activity of the workspace. Create a new token with that access and click **Reconnect**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Webflow is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/webflow/logo.png" />
