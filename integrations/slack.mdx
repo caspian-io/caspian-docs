@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "workspace"]} />
 
 Caspian never reads messages.
 
@@ -28,7 +28,7 @@ You need to be a **Workspace Owner** or **Admin** in Slack.
     Slack opens in a new window. Choose the workspace of your company at the top right.
   </Step>
   <Step title="Allow access">
-    Click **Allow**. Caspian also asks to read the plan of your workspace. You can leave that out with **Edit permissions**: everything else keeps working, only the plan stays empty.
+    Click **Allow**. Caspian also asks to read the plan of your workspace. You can leave that out with **Edit permissions**: everything else keeps working.
   </Step>
 </Steps>
 
@@ -41,9 +41,6 @@ Go to **Integrations**, click **Slack**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="The plan is missing">
-    The connection is from before Caspian could read the plan, or the plan was left out when Slack was connected. Click **Reconnect** and sign in to Slack again to add it.
-  </Accordion>
   <Accordion title="Who has a paid seat is missing">
     Slack only gives this with a right that can also change accounts. Caspian does not ask for that right. In Slack you find it under **Manage members**, in the column **Billing status**.
   </Accordion>
