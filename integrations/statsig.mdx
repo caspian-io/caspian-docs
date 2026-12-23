@@ -1,0 +1,48 @@
+---
+title: "Statsig"
+description: "Connect Statsig to Caspian to see who is in your project and what role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Statsig
+
+You need to be an **admin** of the project in Statsig.
+
+<Steps>
+  <Step title="Create a key">
+    In the [Statsig console](https://console.statsig.com/), choose your company's project. Open **Settings › Keys & Environments** and click **Generate New Key**. Choose the type **Console** and leave **Make Read Only** off: a read-only key does not show Caspian your members. Copy the key. It starts with `console-`.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Statsig**. Paste the key under **Console API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Statsig › Users** and on each person. The key could also make changes in Statsig, but Caspian only reads with it. It never reads gates, experiments, metrics or events.
+
+## Disconnect
+
+Go to **Integrations**, click **Statsig**, then **Disconnect**. Caspian stops reading Statsig. Users seen only through Statsig disappear from Caspian. Nothing changes in Statsig itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian asks for a key with Make Read Only turned off">
+    Statsig shows a read-only key no members, or only the person who made it. Create a new key with **Make Read Only** off, click **Reconnect** and paste it. Caspian also asks this when you are the only member of the project: invite a colleague first.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in Statsig is not in the list yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Statsig**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Your people are in more than one project">
+    A key belongs to one project. Connect the project your people are in.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/statsig/logo.png" />

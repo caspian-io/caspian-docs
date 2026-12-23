@@ -1,0 +1,54 @@
+---
+title: "Microsoft Teams"
+description: "Connect Microsoft Teams to Caspian, so people can ask for access to apps in a chat and approvers can answer there."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+
+## What you get
+
+- People ask Caspian for access to an app in Microsoft Teams.
+- Approvers get the request in Microsoft Teams and answer it there.
+
+## Connect Microsoft Teams
+
+You need to be a **Global Administrator** in Microsoft 365.
+
+<Steps>
+  <Step title="Open Microsoft Teams in Caspian">
+    Go to **Integrations**, click **Microsoft Teams**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Microsoft opens in a new tab. Choose your Global Administrator account.
+  </Step>
+  <Step title="Accept the permissions">
+    Click **Accept**. Caspian adds its app to the Teams apps of your company. Until you roll it out, it only answers testers.
+  </Step>
+</Steps>
+
+## Try it out, then roll it out
+
+1. Under **Try It Out First**, click **Open in Teams** and ask Caspian for access to an app. **Send Test Request** sends you an example of a request, which changes nothing.
+2. Under **Roll Out to the Whole Team**, choose **Pilot Group** with the people and groups who start, or **Everyone**. Then click **Roll Out**.
+
+## Disconnect
+
+Go to **Integrations**, click **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says your tenant blocked automatic publishing">
+    Your company does not let apps add themselves to Teams. Click **Download the package** in the message. In the Teams admin center, go to **Teams apps › Manage apps**, click **Upload new app** and choose the package.
+  </Accordion>
+  <Accordion title="Microsoft did not allow the install">
+    The account you signed in with is not a Global Administrator. Click **Connect** again and choose an account that is.
+  </Accordion>
+  <Accordion title="Somebody gets no answer">
+    Until you choose **Everyone**, Caspian only answers testers and the pilot group.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/microsoft-teams/logo.svg" />

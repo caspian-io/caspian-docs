@@ -1,6 +1,6 @@
 ---
 title: "Bitwarden"
-description: "Connect Bitwarden to Caspian to see who is in your Bitwarden organization, with which role, and who has not joined yet."
+description: "Connect Bitwarden to Caspian to see who is in your Bitwarden organization, and with which role."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -37,7 +37,7 @@ Go to **Integrations**, click **Bitwarden**, then **Disconnect**. Caspian stops 
   <Accordion title="Bitwarden does not accept the key">
     Check that the client_id starts with `organization.`. A personal API key, which starts with `user.`, does not work. A key also stops when an Owner rotates it.
   </Accordion>
-  <Accordion title="Someone who accepted still shows as invited">
+  <Accordion title="Someone who accepted the invitation is missing">
     An Owner or Admin has to confirm them first, in the **Admin Console › Members**.
   </Accordion>
   <Accordion title="There is no API key">

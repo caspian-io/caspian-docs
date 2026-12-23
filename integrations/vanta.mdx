@@ -1,0 +1,50 @@
+---
+title: "Vanta"
+description: "Connect Vanta to Caspian to read your frameworks and controls."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+
+## What you get
+
+Caspian reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
+
+## Connect Vanta
+
+You need to be an **Admin** in Vanta, and an owner or admin of your Caspian workspace.
+
+<Steps>
+  <Step title="Create an app in Vanta">
+    In Vanta, open **Settings › Developer Console** and click **Create**. Choose **Manage Vanta** as the type and name it Caspian. Give it read access only (`vanta-api.all:read`).
+  </Step>
+  <Step title="Create a secret">
+    Click **Generate client secret** and copy it. Copy the client ID too.
+  </Step>
+  <Step title="Fill both in in Caspian">
+    Go to **Integrations** and click **Vanta**. Paste the **Client ID** and **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Caspian reads Vanta at once, and then every six hours.
+
+## Disconnect
+
+Go to **Integrations**, click **Vanta**, then **Disconnect**. Nothing changes in Vanta itself, so delete the app there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Vanta refuses the credentials">
+    Copy the client ID and secret again. If you no longer have the secret, generate a new one in the **Developer Console**.
+  </Accordion>
+  <Accordion title="Vanta refuses the scope">
+    The app is not of the type **Manage Vanta** or has no read access. Create a new app as described above.
+  </Accordion>
+  <Accordion title="The last import failed">
+    Click **Try again**. What Caspian read before stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/vanta/logo.png" />

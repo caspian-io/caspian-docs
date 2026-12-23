@@ -1,0 +1,60 @@
+---
+title: "New Relic"
+description: "Connect New Relic to Caspian to see who has a New Relic account, which user type they have, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "licenses", "last-used", "workspace"]} />
+
+The seat is the user type in New Relic: Full platform, Core or Basic. Caspian never reads metrics, logs or dashboards.
+
+## Connect New Relic
+
+You need to be in the **Admin** group in New Relic. Every plan works.
+
+<Steps>
+  <Step title="Create a user key in New Relic">
+    In New Relic, open **Administration › API Keys** and click **Create a key**. As key type, choose **User**. Name it Caspian, click **Create a key** and copy the key. It starts with `NRAK-`.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **New Relic**. Under **Region**, choose `api.eu.newrelic.com` if your New Relic opens at `one.eu.newrelic.com`, and `api.newrelic.com` if not. Paste the key under **User key**, then click **Connect**.
+
+    <Frame>
+      <img src="/images/new-relic/new-relic-connect.png" alt="The New Relic dialog in Caspian with the fields Region and User key" />
+    </Frame>
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › New Relic › Users** and on each person. The key belongs to one New Relic organization.
+
+## Disconnect
+
+Go to **Integrations**, click **New Relic**, then **Disconnect**. Caspian stops reading New Relic. Users seen only through New Relic disappear from Caspian. Nothing changes in New Relic itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="New Relic does not accept the key">
+    Check the region first: a key of one region does not work in the other. Then check that it is a **User** key, which starts with `NRAK-`, and not a license key.
+  </Accordion>
+  <Accordion title="Caspian cannot read the users">
+    The person who made the key is not in the **Admin** group. Ask somebody in that group to make a key, and connect again with that one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation yet is left out until they do. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **New Relic**, then **Sync now**.
+  </Accordion>
+  <Accordion title="New Relic shows Reconnect">
+    The key no longer works, for example because it was deleted or because the person who made it left New Relic. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in New Relic is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/new-relic/logo.png" />

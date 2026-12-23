@@ -1,0 +1,59 @@
+---
+title: "Fleet"
+description: "Connect Fleet to Caspian to see every device it manages, the apps on it and who uses it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["devices", "software", "disk-encryption"]} />
+
+Caspian never runs queries or scripts through Fleet.
+
+## Connect Fleet
+
+You need to be an **admin** in Fleet. The Fleet server must have a public `https` address, because Caspian reads it from the internet.
+
+<Steps>
+  <Step title="Add an API-only user">
+    In Fleet, open **Settings › Users**, click **Add user** and choose **API-only user**. Name it Caspian. The role **Observer** is enough to read. Choose **Maintainer** only if you also want to add Mac settings to Fleet from Caspian.
+  </Step>
+  <Step title="Copy the API token">
+    Fleet shows the token once. Copy it.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Fleet**. Paste the address of your Fleet server under **Fleet URL**, for example `https://fleet.example.com`, and the token under **API Token**. Click **Connect**.
+  </Step>
+</Steps>
+
+Your devices show in Caspian within a few minutes, under **Devices**. After that Caspian reads Fleet every four hours.
+
+## Disconnect
+
+Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes its copy of the token and stops reading Fleet. Devices seen only through Fleet move to **Removed** and come back when you connect it again. Nothing changes in Fleet itself, so delete the API-only user there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Fleet does not accept the token">
+    Check that you copied the token of the API-only user, and that the user still has at least the role Observer. If you limited the user to some API endpoints, allow the ones for hosts and for its own account.
+  </Accordion>
+  <Accordion title="Caspian cannot reach Fleet">
+    Open the address in a browser outside your company network. It must start with `https` and answer without a VPN.
+  </Accordion>
+  <Accordion title="A device is missing">
+    Check in Fleet that the host is enrolled and that the API-only user may see its team or fleet. A new device shows after the next read, within four hours. To read now, go to **Integrations**, click **Fleet**, then **Sync now**.
+  </Accordion>
+  <Accordion title="A device has no owner">
+    Caspian takes the owner from the email address Fleet has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
+  </Accordion>
+  <Accordion title="Fleet shows Reconnect or a failed sync">
+    Caspian can no longer read Fleet, usually because the token was deleted together with its user. Click **Reconnect** and paste a new one. Your devices and their history stay.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/fleet/logo.svg" />

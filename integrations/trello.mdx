@@ -1,0 +1,56 @@
+---
+title: "Trello"
+description: "Connect Trello to Caspian to see who in your company uses it and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+Trello belongs to Atlassian, and only your Atlassian organization knows the email of everyone who uses it. So you connect that organization. Caspian shows people with an email on your company's domain. It does not show people from outside, or who is in which board or Trello workspace.
+
+## Before you start
+
+Your company's domain must be verified in Atlassian, and the accounts on it claimed. Without that, Atlassian does not say who uses Trello. See [Atlassian's guide](https://support.atlassian.com/user-management/docs/verify-a-domain-to-manage-accounts/).
+
+## Connect Trello
+
+You need to be an **organization admin** in Atlassian.
+
+<Steps>
+  <Step title="Create a key">
+    Open [Atlassian Administration](https://admin.atlassian.com/) and choose your organization. Go to **Organization settings › API keys** and click **Create API key**. Choose **API key with scopes** and add **read:accounts:admin** and **read:orgs:admin**. Atlassian then shows the key and the **Organization ID**. Copy both: the key shows only once.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Trello**. Paste the key under **API key** and the ID under **Organization ID**, then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Trello › Users** and on each person. Caspian only reads. It never sees boards or cards, and never changes anything in Atlassian.
+
+The key works for a year at most. Create a new one and connect again before it ends.
+
+## Disconnect
+
+Go to **Integrations**, click **Trello**, then **Disconnect**. Caspian stops reading Trello. Users seen only through Trello disappear from Caspian. Nothing changes in Atlassian, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the organization has no managed accounts">
+    Verify your domain in Atlassian Administration and claim the accounts on it, then click **Sync now** on Trello in **Integrations**.
+  </Accordion>
+  <Accordion title="Atlassian does not accept the key">
+    The key has ended, was deleted, or misses a scope. Create a new one with **read:accounts:admin** and **read:orgs:admin**. Check that the **Organization ID** is the one Atlassian showed with that key.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows accounts on your verified domain that have Trello. Someone who uses Trello with a private address does not show.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/trello/logo.svg" />
