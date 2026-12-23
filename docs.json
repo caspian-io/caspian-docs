@@ -104,6 +104,7 @@
           "integrations/render",
           "integrations/replit",
           "integrations/sage-hr",
+          "integrations/salesforce",
           "integrations/sanity",
           "integrations/sentry",
           "integrations/simplemdm",
