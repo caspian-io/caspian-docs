@@ -1,6 +1,6 @@
 ---
 title: "GitHub"
-description: "Connect GitHub to Caspian to see who has a GitHub account, who is an owner and who works with you from outside your organization."
+description: "Connect GitHub to Caspian to see who has a GitHub account and who works with you from outside your organization."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "workspace"]} />
 
 This page is about GitHub.com. GitHub on your own server does not connect.
 
@@ -46,6 +46,9 @@ Go to **Integrations**, click **GitHub**, then **Disconnect**. Caspian stops rea
   </Accordion>
   <Accordion title="An account shows Not linked">
     GitHub gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. If you know, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="Accounts we linked before show Not linked">
+    Link them once more. The quickest way is the Caspian chat: ask **Link the GitHub accounts to users**, check the names and confirm them all at once.
   </Accordion>
   <Accordion title="We have more than one organization">
     Caspian reads the organization you chose when you connected.
