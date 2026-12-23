@@ -3,7 +3,7 @@ title: "Workable"
 description: "Connect Workable to Caspian so that every hire in Workable gets their IT set up before their first day."
 ---
 
-*Updated 28 November 2026.*
+*Updated 23 December 2026.*
 
 ## Overview
 
@@ -32,21 +32,13 @@ The integration only reads from Workable. Caspian never changes anything in Work
   </Step>
   <Step title="Paste the token and the subdomain">
     Paste the token under **API token**. Under **Subdomain**, type the first part of your Workable address: `acme` for `acme.workable.com`. If your start dates are in a candidate custom date field, type the name of that field under **Start date field** (optional; see [Start dates](#start-dates)). Click **Connect**.
-
-    <Frame>
-      <img src="/images/workable/connect-form.png" alt="The Workable dialog in Caspian with API token, Subdomain and Start date field" />
-    </Frame>
   </Step>
   <Step title="Connected">
     Caspian checks the token with one read from Workable before it saves the connection, then shows Workable as connected and reads the hires for the first time.
-
-    <Frame>
-      <img src="/images/workable/workable-connected.png" alt="Workable connected in Caspian" />
-    </Frame>
   </Step>
 </Steps>
 
-The token and subdomain go straight from the browser to Caspian's credential vault. No admin access in Workable? Click **Copy Invite Link** in the dialog and send the link to someone in HR who can connect it.
+The token and subdomain go straight from the browser to Caspian's credential vault.
 
 ## What Caspian reads, and how often
 
@@ -61,7 +53,7 @@ Caspian reads candidates in the **Hired** stage who are not disqualified. For ea
 
 Caspian does not keep the candidate's email address; it only notes that one is on file. It does not read or keep resumes, phone numbers, addresses, or answers to application questions other than the start date field. From an offer it reads only the start date, never the salary or other offer terms.
 
-**How often:** Caspian reads Workable every hour, and right away when you click **Sync now** in the connection's menu. It looks at hires updated in the last 180 days, and keeps those whose start date is still ahead or at most 30 days past.
+**How often:** Caspian reads Workable every hour, and right away when you click the **Workable sync** label at the top of **Users › Onboardings**. It looks at hires updated in the last 180 days, and keeps those whose start date is still ahead or at most 30 days past.
 
 A candidate who is disqualified or moved out of **Hired** drops out on the next read, and the onboarding Caspian opened for them is withdrawn.
 
@@ -77,20 +69,21 @@ Workable has no built-in start date field. Caspian looks for one in this order:
 
 If none of them has a date, the hire still appears in Caspian, as "Offer accepted" with no start date, instead of a guessed first day. To fix that, add a start date to the offer, or add a candidate custom date field for it in Workable and fill it in.
 
-## Set up a workflow in Caspian
+## Turn on onboardings from Workable
 
-Connecting Workable does not change anything on its own. You decide what happens for a new hire in Caspian's **Lifecycle** workflows.
+Connecting Workable does not change anything on its own. To let its hires start onboardings:
 
-1. In Caspian, open **Lifecycle** and open the onboarding workflow.
-2. Under **Trigger**, choose **Workable**. An onboarding starts for everyone hired in Workable, on their start date when Workable has one.
-3. Add the steps, for example: create the person's account in the identity provider, order their laptop and add them to the right groups; the **Access** rules give them their apps.
-4. Click **Publish**. Each hire then starts their own run, which you follow under **Lifecycle › Runs**.
+1. In Caspian, open **Users › Onboardings**, click **Start Now** if you see it, and click the **Settings** tab.
+2. Under **HR System**, choose **Workable**. Under **Who**, keep **Every hire**.
+3. Add the groups and default apps every new hire gets, under **Automatic Groups** and **Default Apps**.
+
+Each hire then shows under **Onboardings** with their job and start date.
 
 Workable is a recruiting system, so it only starts onboardings. Leavers and department changes come from your HR system or identity provider.
 
 ## Disconnect
 
-In Caspian, open **Integrations › Workable**, open the connection's menu and click **Disconnect**. To stop access from Workable's side too, revoke the token in Workable under the profile menu › **Integrations**. To delete the hires Caspian read from Workable, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Caspian stops reading Workable and forgets the hires and onboardings it read from it. To stop access from Workable's side too, revoke the token in Workable under the profile menu › **Integrations**.
 
 ## Troubleshooting
 
@@ -102,7 +95,7 @@ In Caspian, open **Integrations › Workable**, open the connection's menu and c
     Workable has no start date of its own. Add the start date to the offer, or use a candidate custom date field and type its name under **Start date field**. See [Start dates](#start-dates).
   </Accordion>
   <Accordion title="A hire who was just moved to Hired does not show">
-    Caspian reads Workable every hour. Click **Sync now** to read it right away. A hire whose start date is more than 30 days past does not show.
+    Caspian reads Workable every hour. Click the **Workable sync** label on **Users › Onboardings** to read it right away. A hire whose start date is more than 30 days past does not show.
   </Accordion>
   <Accordion title="The first read is slow">
     Workable allows an API token 10 calls every 10 seconds. Caspian spaces its calls and waits when Workable asks it to, so a large first read can take a few minutes. Nothing needs to be done.

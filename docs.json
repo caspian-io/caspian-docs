@@ -61,6 +61,7 @@
           "integrations/hibob",
           "integrations/hubspot",
           "integrations/hugging-face",
+          "integrations/intercom",
           "integrations/jetbrains",
           "integrations/jira",
           "integrations/langsmith",
