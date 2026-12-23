@@ -1,0 +1,56 @@
+---
+title: "Remote"
+description: "Connect Remote to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in Remote.
+
+## Connect Remote
+
+You need to be a **company admin** or the **company owner** in Remote.
+
+<Steps>
+  <Step title="Create a token in Remote">
+    Open [Company settings › Integrations & APIs](https://employ.remote.com/dashboard/company-settings/integrations). On the **Remote API** card, click **Generate API token**. Name it Caspian and choose **Read only**. Accept the terms and create the token. Remote describes this in [its article on tokens](https://developer.remote.com/docs/authorization-for-customers).
+  </Step>
+  <Step title="Copy the token">
+    It starts with `ra_live_`. A token that starts with `ra_test_` comes from the Remote sandbox and reads only test data.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Remote**. Paste the token in **API token** and click **Connect**.
+
+    <Frame>
+      <img src="/images/remote/remote-connect.png" alt="The Remote dialog in Caspian with the API token field and the Connect button" />
+    </Frame>
+  </Step>
+</Steps>
+
+When it worked, the Remote dialog in Caspian shows a **Disconnect** button. Caspian reads Remote right away, and then every 6 hours.
+
+To see your new hires, choose Remote as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Remote** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+## Disconnect
+
+Go to **Integrations**, click **Remote**, then **Disconnect**. Caspian stops reading Remote and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Remote itself. To end the token too, open **Company settings › Integrations & APIs** in Remote, click the three dots next to the token and choose **Revoke token**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Remote shows Reconnect">
+    The token no longer works, for example because it was revoked or because the person who made it no longer has the rights. Create a new token, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Remote every 6 hours. To read now, open **Users › Onboardings** and click the **Remote sync** label at the top. You see that label once Remote is chosen under **HR System**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/remote/logo.png" />

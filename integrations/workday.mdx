@@ -1,0 +1,103 @@
+---
+title: "Workday"
+description: "Connect Workday to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in Workday.
+
+## Connect Workday
+
+You need to be a **security administrator** in Workday. You make a user that can only read, and give Caspian access as that user. If you also want offboardings, make [the leave dates report](#add-last-days) before you connect. Open each Workday task below by typing its name in the search bar.
+
+<Steps>
+  <Step title="Create the user">
+    Run **Create Integration System User**. Name it Caspian and tick **Do Not Allow UI Sessions**. Run **Create Security Group**, choose **Integration System Security Group (Unconstrained)**, name it Caspian too and add the user to the group.
+  </Step>
+  <Step title="Let the group read">
+    Run **Maintain Permissions for Security Group** and give the group **View Only** on these four. **Get Only** is not enough.
+
+    - Worker Data: Public Worker Reports
+    - Worker Data: Service Dates
+    - View: Supervisory Organization
+    - Reports: Organization
+
+    Then run **Activate Pending Security Policy Changes**.
+  </Step>
+  <Step title="Register Caspian">
+    Run **Register API Client for Integrations**. Name it Caspian, tick **Non-Expiring Refresh Tokens** and choose the scopes **Staffing** and **Organizations and Roles**. Copy the client ID and the client secret. Workday shows the secret only once.
+  </Step>
+  <Step title="Create the refresh token">
+    Run **View API Clients** and open the tab **API Clients for Integrations**. In the related actions menu of Caspian, choose **API Client › Manage Refresh Tokens for Integrations**. Choose the user from the first step, tick **Generate New Refresh Token** and copy the token.
+  </Step>
+  <Step title="Find the host and the tenant">
+    At the top of **View API Clients** is the **Token Endpoint**, for example `https://wd2-impl-services1.workday.com/ccx/oauth2/acme/token`. The host is `wd2-impl-services1.workday.com`. The tenant is the word before `/token`, here `acme`.
+  </Step>
+  <Step title="Fill in the form in Caspian">
+    Go to **Integrations** and click **Workday**. Fill in **Client ID**, **Client secret**, **Refresh token**, **Token endpoint host** and **Tenant name**. If you made the report, paste its address in **Leave dates report**. Click **Connect**.
+
+    <Frame>
+      <img src="/images/workday/workday-connect.png" alt="The Workday dialog in Caspian with the fields for the host, tenant, client, refresh token and leave dates report" />
+    </Frame>
+  </Step>
+</Steps>
+
+When it worked, the Workday dialog in Caspian shows a **Disconnect** button. Caspian reads Workday right away, and then every 6 hours.
+
+To see your new hires, choose Workday as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Workday** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day if you made [the leave dates report](#add-last-days). Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+### Add last days
+
+Workday gives the last day of people who leave only through a report. Without it, nobody shows under **Offboardings**. Do these steps after the first five above.
+
+<Steps>
+  <Step title="Give more access">
+    Give the group from above **View Only** on **Worker Data: Current Staffing Information** and **Worker Data: Terminations** too, and run **Activate Pending Security Policy Changes**. Add the scope **Tenant Non-Configurable** to the API client.
+  </Step>
+  <Step title="Create the report">
+    Run **Create Custom Report**. Choose the type **Advanced**, tick **Enable As Web Service** and take all workers, active and terminated. Add these three columns:
+
+    - Workday ID
+    - Termination Date
+    - Termination Date Recent or Future for Worker, with the XML alias `Pending_Termination_Date`
+
+    Share the report with the user you made for Caspian.
+  </Step>
+  <Step title="Paste its address in Caspian">
+    In the related actions menu of the report, choose **Web Service › View URLs** and copy the **JSON** address. Paste it in **Leave dates report** in the Workday dialog in Caspian. If Workday is connected already, [disconnect](#disconnect) it and connect again with all values.
+  </Step>
+</Steps>
+
+## Disconnect
+
+Go to **Integrations**, click **Workday**, then **Disconnect**. Caspian stops reading Workday and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Workday itself. To end the access too, delete the refresh token or the API client in Workday.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Workday rejects the values">
+    Check the host first: only the part between `https://` and the next `/`. Then check that the refresh token was made for the client you registered in the third step.
+  </Accordion>
+  <Accordion title="Nobody shows, or people are missing">
+    Check that the group is **Unconstrained**, that the four permissions are **View Only** and that you ran **Activate Pending Security Policy Changes**.
+  </Accordion>
+  <Accordion title="People who leave are missing">
+    Workday gives the last day only through [the leave dates report](#add-last-days). Check that its address is filled in, that it has all three columns and that it is shared with the user you made.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Workday every 6 hours. To read now, open **Users › Onboardings** and click the **Workday sync** label at the top. You see that label once Workday is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="Workday shows Reconnect">
+    The refresh token or the client no longer works. Create a new refresh token, click **Reconnect** and fill in all fields again. Without the client secret, register a new client first.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/workday/logo.png" />
