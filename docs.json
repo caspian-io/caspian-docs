@@ -55,7 +55,6 @@
           "integrations/personio",
           "integrations/recruitee",
           "integrations/remote",
-          "integrations/rippling",
           "integrations/sage-hr",
           "integrations/sentry",
           "integrations/slack",
