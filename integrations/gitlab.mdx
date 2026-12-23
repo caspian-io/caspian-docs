@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "resources", "last-used", "plan", "workspace"]} />
 
 This page is about GitLab.com.
 
@@ -36,16 +36,19 @@ Your people show in Caspian within a few minutes, under **Applications › GitLa
 
 ## Disconnect
 
-Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops reading GitLab and deletes its access.
+Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops reading GitLab. Users seen only through GitLab disappear from Caspian. Nothing changes in GitLab itself.
 
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="An account has no person">
-    GitLab gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. The person can choose a **Public email** in their GitLab profile. Caspian finds them at the next read, within three hours.
+  <Accordion title="An account shows Not linked">
+    GitLab gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. If you know it, click **Link to user** at the end of the row and choose the person. Or the person chooses a **Public email** in their GitLab profile: Caspian finds them at the next read, within three hours.
+  </Accordion>
+  <Accordion title="The plan is missing">
+    GitLab shows the plan and who takes a paid seat only to an Owner of the top-level group. Click **Disconnect**, then connect GitLab again as an Owner.
   </Accordion>
   <Accordion title="Someone has another role in GitLab">
-    In GitLab a person can have a different role in each group and project. Caspian shows the highest one.
+    In GitLab a person can have a different role in each group and project. Caspian shows the highest one first.
   </Accordion>
   <Accordion title="GitLab shows Reconnect">
     Caspian lost its access, for example because the person who connected GitLab left the group. Click **Reconnect** and sign in as an Owner of the group. Your data stays.
