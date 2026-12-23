@@ -36,6 +36,7 @@
           "integrations/1password",
           "integrations/anthropic",
           "integrations/asana",
+          "integrations/calendly",
           "integrations/clickup",
           "integrations/confluence",
           "integrations/cursor",
