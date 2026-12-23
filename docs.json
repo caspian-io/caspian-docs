@@ -43,7 +43,6 @@
           "integrations/devin",
           "integrations/elevenlabs",
           "integrations/figma",
-          "integrations/github",
           "integrations/github-copilot",
           "integrations/gitlab",
           "integrations/grafana-cloud",
