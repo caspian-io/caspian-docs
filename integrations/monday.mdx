@@ -1,0 +1,50 @@
+---
+title: "monday.com"
+description: "Connect monday.com to Caspian to see who has a monday.com account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+## Connect monday.com
+
+You need to be an **admin** of the monday.com account.
+
+<Steps>
+  <Step title="Copy your token">
+    In [monday.com](https://auth.monday.com/login), click your avatar at the top right and choose **Developers**. Choose **API token** at the left, click **Show**, then **Copy**.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **monday.com**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › monday.com › Users** and on each person. Caspian never reads boards, items or updates.
+
+Each person has one token, without an end date. If you regenerate it in monday.com, paste the new one in Caspian too.
+
+## Disconnect
+
+Go to **Integrations**, click **monday.com**, then **Disconnect**. Caspian stops reading monday.com. Users seen only through monday.com disappear from Caspian. Nothing changes in monday.com itself, so regenerate the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="monday.com shows Reconnect">
+    The token was regenerated, or its person was deactivated. Copy the token of an admin, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian asks for the token of an admin">
+    The token belongs to someone who is not an admin. Ask an admin to copy theirs.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in monday.com is not the email of anyone in your company, for example a guest or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/monday/logo.png" />
