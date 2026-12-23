@@ -50,8 +50,8 @@
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
-          "integrations/trello",
           "integrations/teamleader-orbit",
+          "integrations/trello",
           "integrations/vercel",
           "integrations/workable"
         ]
