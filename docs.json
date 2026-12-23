@@ -49,6 +49,7 @@
           "integrations/greenhouse",
           "integrations/hibob",
           "integrations/hubspot",
+          "integrations/intercom",
           "integrations/jira",
           "integrations/notion",
           "integrations/officient",

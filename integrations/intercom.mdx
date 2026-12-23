@@ -1,0 +1,53 @@
+---
+title: "Intercom"
+description: "Connect Intercom to Caspian to see which teammates have an account, with which role, and who has a Full seat."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
+
+Caspian reads your teammates only. It never sees your contacts, conversations or tickets.
+
+## Connect Intercom
+
+You need to be a teammate who may **manage teammates** in Intercom.
+
+<Steps>
+  <Step title="Open Intercom in Caspian">
+    Go to **Integrations**, click **Intercom**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Intercom">
+    Intercom opens in a new window. Is your workspace in Europe or Australia? Choose that region on the sign-in page and sign in with your email and password. Google sign-in works for the United States only.
+  </Step>
+  <Step title="Allow access">
+    Choose the workspace of your company at the top and click **Authorize access**. Intercom asks for one thing: **View teams and teammates**.
+  </Step>
+</Steps>
+
+Teammates show in Caspian within a few minutes, under **Applications › Intercom › Users** and on each person. Caspian only reads and never changes anything in Intercom.
+
+## Disconnect
+
+Go to **Integrations**, click **Intercom**, then **Disconnect**. Caspian stops reading Intercom. Users seen only through Intercom disappear from Caspian. Nothing changes in Intercom itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation yet does not show: Intercom does not share open invitations. A new teammate shows after the next read, within three hours. To read now, go to **Integrations**, click **Intercom**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone has no role">
+    Intercom shares a role only for teammates who were given one. Permissions set one by one do not show in Caspian.
+  </Accordion>
+  <Accordion title="Someone shows no seat">
+    Intercom only says who has a Full seat. A teammate with a Lite or Collaborator seat shows without one.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/intercom/logo.png" />
