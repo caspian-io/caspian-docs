@@ -34,10 +34,13 @@
         "pages": [
           "integrations/overview",
           "integrations/1password",
+          "integrations/anthropic",
           "integrations/asana",
           "integrations/clickup",
           "integrations/confluence",
           "integrations/cursor",
+          "integrations/datadog",
+          "integrations/figma",
           "integrations/gitlab",
           "integrations/hibob",
           "integrations/hubspot",

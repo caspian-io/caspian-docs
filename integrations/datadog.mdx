@@ -1,0 +1,56 @@
+---
+title: "Datadog"
+description: "Connect Datadog to Caspian to see who has a Datadog account, when they last signed in, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used"]} />
+
+Caspian never reads logs, metrics or dashboards.
+
+## Connect Datadog
+
+You need to be an **admin** in Datadog. Every plan works.
+
+<Steps>
+  <Step title="Copy an API key">
+    In Datadog, open **Organization Settings › API Keys**. Create a key, name it Caspian and copy it.
+  </Step>
+  <Step title="Create an application key">
+    Open **Organization Settings › Application Keys**, create a key with the same name and copy it.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Datadog**. Paste both keys. Under **Site**, choose the address of your Datadog without `app.`: for `app.datadoghq.eu` that is `datadoghq.eu`. Click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Datadog › Users** and on each person. The two keys belong to one Datadog organization.
+
+## Disconnect
+
+Go to **Integrations**, click **Datadog**, then **Disconnect**. Caspian stops reading Datadog. Users seen only through Datadog disappear from Caspian. Nothing changes in Datadog itself, so delete both keys there if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Datadog does not accept the keys">
+    Check the site first: keys of one site do not work on another. Then check that the API key and the application key are each in their own field.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows active users, not invitations nobody accepted and not deactivated users. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Datadog**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Datadog shows Reconnect">
+    Caspian can no longer read Datadog, for example because a key was deleted, or because the person who made the application key was deactivated. Paste new keys and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Datadog is not the email of anyone in your company, for example a service account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/datadog/logo.png" />

@@ -1,0 +1,64 @@
+---
+title: "Claude"
+description: "Connect Claude to Caspian to see who has a Claude account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+This page is about Claude Enterprise and the Claude Console. Claude Team cannot be connected: it has no admin keys.
+
+## Connect Claude
+
+Claude connects with an admin key. In the Claude Console, any **admin** can make one. In Claude Enterprise, only the **primary owner** can.
+
+<Tabs>
+  <Tab title="Claude Console">
+    <Steps>
+      <Step title="Create a key">
+        Open [Admin keys](https://platform.claude.com/keys/admin-keys) in the Claude Console and create an admin key.
+      </Step>
+      <Step title="Paste it in Caspian">
+        Go to **Integrations** and click **Claude**. Paste the key, which starts with `sk-ant-admin01-`, under **Admin key**, then click **Connect**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Claude Enterprise">
+    <Steps>
+      <Step title="Create a key">
+        Open [Organization settings › API](https://claude.ai/admin-settings/api-access) in Claude and click **Create key**. Select **read:members** and **write:members**. You cannot add these to the key later.
+      </Step>
+      <Step title="Paste it in Caspian">
+        Go to **Integrations** and click **Claude**. Paste the key, which starts with `sk-ant-api01-`, under **Admin key**, then click **Connect**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Your members show in Caspian within a few minutes, under **Applications › Claude › Users** and on each person. Caspian never reads chats and cannot use Claude with this key.
+
+## Disconnect
+
+Go to **Integrations**, click **Claude**, then **Disconnect**. Caspian stops reading Claude. Users seen only through Claude disappear from Caspian. Nothing changes in Claude itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Claude does not accept the key">
+    Check that it is an admin key and not a key to use Claude models. In Claude Enterprise, create a new key with **read:members** and **write:members**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Claude**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Claude is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/anthropic/logo.svg" />
