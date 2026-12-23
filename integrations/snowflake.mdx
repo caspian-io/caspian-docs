@@ -1,0 +1,70 @@
+---
+title: "Snowflake"
+description: "Connect Snowflake to Caspian to see who is in your Snowflake account, with which roles, when they last signed in and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+## Connect Snowflake
+
+You need the role **ACCOUNTADMIN** in Snowflake.
+
+<Steps>
+  <Step title="Create a user for Caspian">
+    In [Snowflake](https://app.snowflake.com/), open a SQL worksheet and run these lines. They create a user that sees who your users are and cannot open your data. Its token works only from Caspian's own address, `18.159.182.148`. That is the only address Caspian calls Snowflake from. The rule holds for this user alone, so an address list for your whole account stays as it is.
+
+    ```sql
+    USE ROLE ACCOUNTADMIN;
+    CREATE ROLE CASPIAN_READER;
+    GRANT MONITOR USER ON ACCOUNT TO ROLE CASPIAN_READER;
+    CREATE USER CASPIAN TYPE = SERVICE DEFAULT_ROLE = CASPIAN_READER;
+    GRANT ROLE CASPIAN_READER TO USER CASPIAN;
+    CREATE NETWORK POLICY CASPIAN ALLOWED_IP_LIST = ('18.159.182.148');
+    ALTER USER CASPIAN SET NETWORK_POLICY = CASPIAN;
+    ALTER USER CASPIAN ADD PROGRAMMATIC ACCESS TOKEN CASPIAN ROLE_RESTRICTION = 'CASPIAN_READER' DAYS_TO_EXPIRY = 365;
+    ```
+  </Step>
+  <Step title="Copy the token">
+    Copy **token_secret** from the last result. Snowflake shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    In Snowflake, open the account menu and click **View account details**. Copy the **Account identifier**, for example `acme-prod01`. In Caspian, go to **Integrations** and click **Snowflake**. Paste the **Token** and the **Account identifier**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Snowflake › Users** and on each person. The roles are the ones granted to the user directly, not the roles that come with another role. Caspian never reads your tables. One connection reads one account.
+
+The token stops after one year. Before that day, run only the last line again with another token name, for example `CASPIAN_2`, and connect again.
+
+## Disconnect
+
+Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops reading Snowflake. Users seen only through Snowflake disappear from Caspian. Nothing changes in Snowflake itself, so run `DROP USER CASPIAN;`, `DROP NETWORK POLICY CASPIAN;` and `DROP ROLE CASPIAN_READER;` there if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Snowflake shows Reconnect">
+    The token expired, or someone removed it or the user CASPIAN. Run the last line again with another token name, click **Reconnect** and paste the new token. Your data stays.
+  </Accordion>
+  <Accordion title="Snowflake refuses the token">
+    Check that the network policy of the user CASPIAN allows `18.159.182.148`, and that the **Account identifier** is the one from **View account details**, with the hyphen.
+  </Accordion>
+  <Accordion title="Caspian asks for MONITOR USER">
+    The role of the token may not see the users. Run `GRANT MONITOR USER ON ACCOUNT TO ROLE CASPIAN_READER;` as ACCOUNTADMIN and connect again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A disabled user has no access and is not listed, and neither is a service user, because it is a program. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Snowflake**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Snowflake is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/snowflake/logo.png" />
