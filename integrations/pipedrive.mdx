@@ -1,0 +1,58 @@
+---
+title: "Pipedrive"
+description: "Connect Pipedrive to Caspian to see who has a Pipedrive account, with which permission sets, and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian reads the users of your company only. It never sees your deals, contacts or emails.
+
+## Connect Pipedrive
+
+<Note>These steps come from the documentation of Pipedrive. They have not been tried with a real token yet.</Note>
+
+You need the **Account settings** permission set in Pipedrive.
+
+<Steps>
+  <Step title="Copy the API token">
+    In Pipedrive, open the account menu at the top right, then **Personal preferences › API**. Copy your personal API token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Pipedrive**. Paste the token under **API token** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Pipedrive › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Pipedrive**, then **Disconnect**. Caspian stops reading Pipedrive. Users seen only through Pipedrive disappear from Caspian. Nothing changes in Pipedrive, so make a new token there if the old one must stop working.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="There is no API tab in Personal preferences">
+    Your permission set does not allow API tokens. An administrator can allow them in Pipedrive under **Manage users › Permission sets**.
+  </Accordion>
+  <Accordion title="Roles stay empty">
+    The token belongs to someone who may not see the permission sets. Connect again with the token of someone with **Account settings**.
+  </Accordion>
+  <Accordion title="Pipedrive does not accept the token">
+    A token stops when its owner makes a new one or is deactivated. Copy the current token and connect again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Pipedrive**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Pipedrive is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/pipedrive/logo.png" />

@@ -1,0 +1,48 @@
+---
+title: "LaunchDarkly"
+description: "Connect LaunchDarkly to Caspian to see who is in your LaunchDarkly account, when they were last active and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+## Connect LaunchDarkly
+
+You need to be an **Admin** of your LaunchDarkly account.
+
+<Steps>
+  <Step title="Create a token">
+    In [LaunchDarkly](https://app.launchdarkly.com/), click the gear to open **Organization settings**, then **Authorization**. Click **Create token**, name it Caspian and choose the role **Reader**. On Enterprise, tick **This is a service token**, so the token keeps working when you leave. Click **Save token** and copy the token. LaunchDarkly shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **LaunchDarkly**. Paste the token, which starts with `api-`, under **Access token**. Under **Region**, choose `app.eu.launchdarkly.com` if you open LaunchDarkly at that address, otherwise `app.launchdarkly.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › LaunchDarkly › Users** and on each person. Caspian never reads flags, segments or targeting.
+
+## Disconnect
+
+Go to **Integrations**, click **LaunchDarkly**, then **Disconnect**. Caspian stops reading LaunchDarkly. Users seen only through LaunchDarkly disappear from Caspian. Nothing changes in LaunchDarkly itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="LaunchDarkly shows Reconnect">
+    The token expired, someone deleted it, or the person who made it left the account. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows every member of the account, also with an open invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **LaunchDarkly**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in LaunchDarkly is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/launchdarkly/logo.png" />

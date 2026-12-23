@@ -1,0 +1,58 @@
+---
+title: "Help Scout"
+description: "Connect Help Scout to Caspian to see who has a Help Scout account, with which role, and when they last visited."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian reads your users only. It never sees your customers or conversations.
+
+## Connect Help Scout
+
+<Note>These steps come from the documentation of Help Scout. They have not been tried with a real key yet.</Note>
+
+You need to be the **Account Owner** or an **Administrator**, on a paid plan of Help Scout.
+
+<Steps>
+  <Step title="Make an app">
+    In Help Scout, open your profile at the top right, then **My Apps**. Click **Create My App**, name it Caspian and enter `https://app.getcaspian.io` as the redirection URL. Help Scout asks for one but does not use it here.
+  </Step>
+  <Step title="Copy the ID and the secret">
+    Copy the **App ID** and the **App Secret** of the new app.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Help Scout**. Paste the **App ID** and the **App Secret** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Help Scout › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Help Scout**, then **Disconnect**. Caspian stops reading Help Scout. Users seen only through Help Scout disappear from Caspian. To end the access in Help Scout too, delete the app under **My Apps**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Help Scout does not accept the app">
+    The app stops when it is deleted, or when the person who made it leaves. Make a new one and connect again.
+  </Accordion>
+  <Accordion title="A new user who has not accepted yet shows as a normal user">
+    Help Scout does not tell Caspian who still has to accept an invitation.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Help Scout**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Help Scout is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/helpscout/logo.png" />

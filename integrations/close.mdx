@@ -1,0 +1,54 @@
+---
+title: "Close"
+description: "Connect Close to Caspian to see who has an account in your Close organization."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>
+  This integration is new. It is built from Close's documentation and has not been tried on a real Close organization yet. Does something look wrong? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian reads your users only. It never reads leads, contacts, calls or emails.
+
+## Connect Close
+
+You need to be an **Admin** in Close.
+
+<Steps>
+  <Step title="Create a key in Close">
+    Open **Settings**, then **Developer**, then **API Keys**, and create a key. Choose **Read only** and copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Close**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Close › Users** and on each person. Caspian only reads and never changes anything in Close.
+
+## Disconnect
+
+Go to **Integrations**, click **Close**, then **Disconnect**. Caspian stops reading Close. Users seen only through Close disappear from Caspian. Nothing changes in Close itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Close shows Reconnect">
+    The key was deleted, or the person who made it left Close. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who left your Close organization or was removed from it does not show. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Close**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Close is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/close/logo.png" />

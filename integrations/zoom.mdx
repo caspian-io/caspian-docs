@@ -1,0 +1,56 @@
+---
+title: "Zoom"
+description: "Connect Zoom to Caspian to see who has a Zoom account, who holds a paid license and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+
+Caspian never reads meetings, recordings or chats.
+
+## Connect Zoom
+
+You need to be the **owner** or an **admin** of the Zoom account. Caspian connects through a small app that you make in Zoom, for your own account only.
+
+<Steps>
+  <Step title="Make an app in Zoom">
+    Open [Create an app](https://marketplace.zoom.us/develop/create) in the Zoom App Marketplace, choose **Server to server OAuth app** and name it Caspian. Fill in the company name and the contact under **Information**.
+  </Step>
+  <Step title="Give it two permissions">
+    Under **Scopes**, add `user:read:list_users:admin` and `user:read:user:admin`: with them, Caspian can only read users. Then open **Activation** and activate the app.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Open **App Credentials** in Zoom. In Caspian, go to **Integrations** and click **Zoom**. Paste the **Account ID**, the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Zoom › Users** and on each person. A user with a paid license shows as **Licensed**. A Basic user has no seat.
+
+## Disconnect
+
+Go to **Integrations**, click **Zoom**, then **Disconnect**. Caspian stops reading Zoom. Users seen only through Zoom disappear from Caspian. Nothing changes in Zoom itself, so deactivate the app there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Zoom shows Reconnect">
+    The app was deactivated, its secret was renewed, or the person who made it is no longer an owner or admin in Zoom. Check the app in the Zoom App Marketplace, click **Reconnect** and paste the three values again. Your data stays.
+  </Accordion>
+  <Accordion title="Last used is a few days old">
+    Zoom updates the last sign-in at most once every three days.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Zoom**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Zoom is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/zoom/logo.png" />

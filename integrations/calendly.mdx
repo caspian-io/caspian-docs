@@ -1,0 +1,53 @@
+---
+title: "Calendly"
+description: "Connect Calendly to Caspian to see who has a Calendly account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+Caspian never reads meetings, contacts or calendars.
+
+## Connect Calendly
+
+You need an account in your company's **Calendly organization**. Any role works.
+
+<Steps>
+  <Step title="Open Calendly in Caspian">
+    Go to **Integrations**, click **Calendly**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Calendly opens in a new window. Sign in and click **Approve**. Caspian asks to read your organization and its users, and nothing else.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Calendly › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Calendly**, then **Disconnect**. Caspian stops reading Calendly. Users seen only through Calendly disappear from Caspian. Nothing changes in Calendly itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Calendly shows Reconnect">
+    Caspian lost its access, for example because the person who connected Calendly left the organization. Click **Reconnect** and sign in with an account that is still in it. Your data stays.
+  </Accordion>
+  <Accordion title="Only one person shows">
+    The account that connected is in a Calendly organization of its own. Click **Reconnect** and sign in with an account from your company's organization.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in Calendly has no account yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Calendly**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Calendly is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/calendly/logo.jpg" />

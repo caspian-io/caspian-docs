@@ -1,0 +1,58 @@
+---
+title: "Cloudflare"
+description: "Connect Cloudflare to Caspian to see who is a member of your Cloudflare account, with which roles, and which members left the company."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian never reads domains, traffic or settings.
+
+## Connect Cloudflare
+
+You need to be a **Super Administrator** of your company's Cloudflare account.
+
+<Steps>
+  <Step title="Create a token">
+    Open [Account API tokens](https://dash.cloudflare.com/?to=/:account/api-tokens) in Cloudflare and choose your company's account. Click **Create Token**, then **Start from scratch**. Name it Caspian, tick **Read** for **Account Settings** and choose **No expiration**.
+  </Step>
+  <Step title="Copy it">
+    Click **Review token**, then **Create token**, and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Cloudflare**. Paste the token under **Account API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Cloudflare › Users** and on each person. A role that someone has through a group counts too. The token belongs to the account, so it keeps working when the person who made it leaves.
+
+One connection reads one account. With several accounts, connect the one your company uses.
+
+## Disconnect
+
+Go to **Integrations**, click **Cloudflare**, then **Disconnect**. Caspian stops reading Cloudflare. Users seen only through Cloudflare disappear from Caspian. Nothing changes in Cloudflare itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Cloudflare does not accept the token">
+    Check that it is an **account** token, with **Account Settings** on **Read**. A token from your own profile that reaches several accounts does not work.
+  </Accordion>
+  <Accordion title="Cloudflare shows Reconnect">
+    The token expired, or someone deleted it. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows everyone on the Members page in Cloudflare, also with an open invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cloudflare**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Cloudflare is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/cloudflare/logo.png" />

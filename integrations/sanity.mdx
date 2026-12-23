@@ -1,0 +1,56 @@
+---
+title: "Sanity"
+description: "Connect Sanity to Caspian to see who has a Sanity account, when they were last active, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian never reads content, datasets or media.
+
+## Connect Sanity
+
+You need to be an **administrator** of the Sanity organization. The Free plan works.
+
+<Steps>
+  <Step title="Open the organization's tokens">
+    Go to [sanity.io/manage](https://www.sanity.io/manage) and click **Manage** next to your organization. Open **API**, then **Tokens**, and click **Add API token**.
+  </Step>
+  <Step title="Create the token">
+    Name it Caspian and choose **No expiration**. Under **Organization permissions**, turn on **Manage Access** and set it to **Viewer**. Leave everything else off and click **Add token**. Copy the token, Sanity shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Sanity**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Sanity › Users** and on each person. The token belongs to one Sanity organization and covers all its projects.
+
+## Disconnect
+
+Go to **Integrations**, click **Sanity**, then **Disconnect**. Caspian stops reading Sanity. Users seen only through Sanity disappear from Caspian. Nothing changes in Sanity itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Sanity does not accept the token">
+    Check where the token was made. A token from inside one project cannot see everyone. Create it in the organization, with **Manage Access** on **Viewer**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sanity**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Sanity shows Reconnect">
+    Caspian can no longer read Sanity, for example because the token was deleted or has expired. Paste a new token and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Sanity is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sanity/logo.png" />
