@@ -1,0 +1,63 @@
+---
+title: "Okta"
+description: "Connect Okta to Caspian to see who has which app, who signs in, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups", "last-used"]} />
+
+Caspian also finds the apps in Okta and who has each one. It only reads, unless you allow a change as described below.
+
+## Connect Okta
+
+You need to be a **Super Administrator** in Okta, and an owner or admin of your Caspian workspace.
+
+<Steps>
+  <Step title="Create an app in Okta">
+    In the Okta Admin Console, go to **Applications › Applications** and click **Create App Integration**. Choose **API Services**, click **Next**, name it Caspian and click **Save**.
+  </Step>
+  <Step title="Let it read">
+    On the tab **Okta API Scopes**, click **Grant** for `okta.apps.read`, `okta.users.read`, `okta.logs.read`, `okta.groups.read`, `okta.roles.read`, `okta.policies.read` and `okta.domains.read`. On the tab **Admin roles**, assign **Read-Only Administrator**.
+  </Step>
+  <Step title="Fill it in in Caspian">
+    Go to **Integrations** and click **Okta**. Enter your **Okta domain**, such as `acme.okta.com`, and copy the **Client ID** and **Client secret** from the tab **General** of the app. Click **Connect**.
+  </Step>
+</Steps>
+
+Your people, groups and apps show in Caspian within a few minutes. If your app uses a public key instead of a client secret, paste the private key as JWK under **Client secret**.
+
+## Let Caspian make changes
+
+This is optional.
+
+- **Add people to Okta groups and create users:** also grant `okta.groups.manage` and `okta.users.manage`, and assign **Group Administrator**
+- **Device trust:** grant `okta.policies.manage`. In **Security › Device integrations**, tab **Management attestation**, add **Okta CA** to the trusted certificate authorities
+
+## Disconnect
+
+Go to **Integrations**, click **Okta**, then **Disconnect**. Caspian stops reading Okta and deletes the client secret. Nothing changes in Okta itself, so deactivate the app there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the domain">
+    Use the address where your company signs in to Okta, such as `acme.okta.com`, not your own custom domain.
+  </Accordion>
+  <Accordion title="Caspian asks for a scope">
+    The app in Okta misses that scope. Click **Grant** next to it on the tab **Okta API Scopes**. The next read fills in what was missing.
+  </Accordion>
+  <Accordion title="Okta shows Reconnect">
+    The client secret was changed or the app was deactivated. Click **Reconnect** and fill in the new one. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian reads Okta every four hours. To read now, go to **Integrations**, click **Okta**, then **Sync now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/okta/logo.svg" />
