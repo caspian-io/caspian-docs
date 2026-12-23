@@ -1,0 +1,56 @@
+---
+title: "Sentry"
+description: "Connect Sentry to Caspian to see who has a Sentry account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+This page is about sentry.io, in both the EU and the US region. Sentry on your own server is not supported.
+
+## Connect Sentry
+
+Sentry connects with a personal token. Its creator can have any role in your Sentry organization, except **Billing**.
+
+<Steps>
+  <Step title="Create a token in Sentry">
+    Open [User settings › Personal tokens](https://sentry.io/settings/account/api/auth-tokens/) and create a token. Set **Organization**, **Member**, **Team** and **Project** to **Read**.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Sentry**. Paste the token, which starts with `sntryu_`, under **Auth token**, then click **Connect**.
+    <Frame>
+      <img src="/images/sentry/sentry-connect.png" alt="The Sentry dialog in Caspian with the field for the token" />
+    </Frame>
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Sentry › Users** and on each person. The token reads every Sentry organization that its creator belongs to.
+
+## Disconnect
+
+Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops reading Sentry. Users seen only through Sentry disappear from Caspian. Nothing changes in Sentry itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Sentry does not accept the token">
+    Create a new token, and check that **Organization**, **Member**, **Team** and **Project** are all set to **Read**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sentry**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Sentry shows Reconnect">
+    Caspian can no longer read Sentry. For example, the token was deleted, or its creator has the role Billing. Paste a new token, from someone with any role except Billing, and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Sentry is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sentry/logo.png" />
