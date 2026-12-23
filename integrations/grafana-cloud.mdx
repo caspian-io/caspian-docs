@@ -1,0 +1,51 @@
+---
+title: "Grafana Cloud"
+description: "Connect Grafana Cloud to Caspian to see who is in your Grafana stack, when they were last active and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+## Connect Grafana Cloud
+
+You need to be an **Admin** of your Grafana Cloud stack. Self-hosted Grafana cannot connect.
+
+<Steps>
+  <Step title="Create a service account">
+    Open your stack. Under **Administration › Users and access**, open **Service accounts** and click **Add service account**. Name it Caspian. Under **Role**, open **User administration** and choose only **Reader (organizational)**: with it, Caspian can list users and nothing else. Click **Create**.
+  </Step>
+  <Step title="Create a token">
+    In the service account, click **Add service account token**. Leave it without an expiry date, click **Generate token** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Grafana Cloud**. Paste the token, which starts with `glsa_`, under **Token**. Under **Stack name**, type the part of your stack's address before `.grafana.net`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Grafana Cloud › Users** and on each person. Caspian never reads dashboards, metrics or logs. One connection reads one stack.
+
+## Disconnect
+
+Go to **Integrations**, click **Grafana Cloud**, then **Disconnect**. Caspian stops reading Grafana Cloud. Users seen only through Grafana Cloud disappear from Caspian. Nothing changes in Grafana Cloud itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Grafana Cloud shows Reconnect">
+    The token expired, or someone deleted the service account. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows the users of the stack. Someone who was invited but never opened the stack may not be in it yet. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Grafana Cloud**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Grafana Cloud is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/grafana-cloud/logo.png" />
