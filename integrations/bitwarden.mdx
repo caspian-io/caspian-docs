@@ -1,0 +1,55 @@
+---
+title: "Bitwarden"
+description: "Connect Bitwarden to Caspian to see who is in your Bitwarden organization, with which role, and who has not joined yet."
+---
+
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles"]} />
+
+Caspian reads the members of the organization only. It never sees passwords or anything else in a vault.
+
+## Connect Bitwarden
+
+<Note>These steps come from the documentation of Bitwarden. They have not been tried with a real key yet.</Note>
+
+You need to be an **Owner** of a **Teams** or **Enterprise** organization on bitwarden.com or bitwarden.eu. An organization on your own server cannot be connected.
+
+<Steps>
+  <Step title="Copy the API key">
+    In the Bitwarden web app, open the **Admin Console**, then **Settings › Organization info**. Click **View API key** and enter your master password.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Bitwarden**. Paste the **client_id**, which starts with `organization.`, and the **client_secret** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Bitwarden › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Bitwarden**, then **Disconnect**. Caspian stops reading Bitwarden. Users seen only through Bitwarden disappear from Caspian. Nothing changes in Bitwarden, so click **Rotate API key** there if the old key must stop working.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Bitwarden does not accept the key">
+    Check that the client_id starts with `organization.`. A personal API key, which starts with `user.`, does not work. A key also stops when an Owner rotates it.
+  </Accordion>
+  <Accordion title="Someone who accepted still shows as invited">
+    An Owner or Admin has to confirm them first, in the **Admin Console › Members**.
+  </Accordion>
+  <Accordion title="There is no API key">
+    The Free and Families plans have none.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Bitwarden**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Bitwarden is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).

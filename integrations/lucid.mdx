@@ -1,0 +1,55 @@
+---
+title: "Lucid"
+description: "Connect Lucid to Caspian to see who has an account for Lucidchart and Lucidspark, with which admin roles, and whose account is off."
+---
+
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian reads the users of your account only. It never sees your documents or boards.
+
+## Connect Lucid
+
+<Note>These steps come from the documentation of Lucid. They have not been tried with a real key yet.</Note>
+
+You need to be the **account owner** or an **account admin**, on a Team or Enterprise plan of Lucid.
+
+<Steps>
+  <Step title="Make an API key">
+    Open [lucid.app/developer](https://lucid.app/developer#/apikeys) and click **Create API key**. Name it Caspian and give it only the grant **AccountAdmin**. Copy the key: Lucid shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Lucid**. Paste the key under **API key** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Lucid › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Lucid**, then **Disconnect**. Caspian stops reading Lucid. Users seen only through Lucid disappear from Caspian. To end the access in Lucid too, delete the key on the same page.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not list users">
+    The key misses the grant **AccountAdmin**, or its owner is no account admin. Make a new key and connect again.
+  </Accordion>
+  <Accordion title="Lucid does not accept the key">
+    A key stops on its end date, when it is deleted, and when its owner leaves. Make a new key and connect again.
+  </Accordion>
+  <Accordion title="Someone shows no role">
+    Lucid only names admin roles. Everyone else has none.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Lucid**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Lucid is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
