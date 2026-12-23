@@ -14,11 +14,11 @@ Caspian does not keep pay or private details such as home addresses, and never c
 
 ## Connect Sage HR
 
-You need to be an **admin** in Sage HR.
+You need to be an **admin** in Sage HR. The key works as long as you stay admin.
 
 <Steps>
   <Step title="Turn on the API in Sage HR">
-    Click your name at the top right and open **Settings › Integrations › API**. Turn on **Enable API access** and copy the key. Sage describes this in [its help article](https://support.sage.hr/en/articles/3246469-how-does-sage-hr-api-work).
+    Click your name at the top right and open **Settings › Integrations › API**. Turn on **Enable API access** and copy the key. If it is on already, only copy the key: turning it off and on makes a new one. Sage describes this in [its help article](https://support.sage.hr/en/articles/3246469-how-does-sage-hr-api-work).
   </Step>
   <Step title="Open Sage HR in Caspian">
     Go to **Integrations** and click **Sage HR**.
@@ -32,13 +32,13 @@ You need to be an **admin** in Sage HR.
   </Step>
 </Steps>
 
-When it worked, the Sage HR dialog shows a **Disconnect** button. Caspian reads Sage HR right away, and then every 6 hours.
+When it worked, the Sage HR dialog in Caspian shows a **Disconnect** button. Caspian reads Sage HR right away, and then every 6 hours.
 
-Connecting starts nothing yet. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Sage HR** under **HR System**. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. People who already work with you, or already left, do not show there.
+To see your new hires, choose Sage HR as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Sage HR** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
 
 ## Disconnect
 
-Go to **Integrations**, click **Sage HR**, then **Disconnect**. Caspian stops reading Sage HR and removes the people it read, with the onboardings and offboardings that came from them. Ones started by hand stay. Nothing changes in Sage HR itself. To end the key too, turn off **Enable API access** in Sage HR. Other tools that use this API then stop too.
+Go to **Integrations**, click **Sage HR**, then **Disconnect**. Caspian stops reading Sage HR and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Sage HR itself. To end the key too, turn off **Enable API access** in Sage HR. Other tools that use this API then stop too.
 
 ## Something wrong?
 
@@ -47,10 +47,10 @@ Go to **Integrations**, click **Sage HR**, then **Disconnect**. Caspian stops re
     A new Sage HR account that still shows example people hides it. Choose **Start Fresh** in Sage HR first. If you see no settings at all, you are not an admin.
   </Accordion>
   <Accordion title="Sage HR shows Reconnect">
-    The key no longer works. This happens when the admin it belongs to is no longer an admin, or when someone turned the API off and on, which makes a new key. Copy the current key, click **Reconnect** and paste it.
+    The key no longer works. This happens when the admin it belongs to is no longer an admin, or when someone turned the API off and on. Let an admin open **Settings › Integrations › API** and copy the key shown there. Click **Reconnect** and paste it.
   </Accordion>
   <Accordion title="A new hire is missing">
-    Caspian reads Sage HR every 6 hours. To read now, open **Users › Onboardings** and click the **Sage HR sync** label at the top. You see it once Sage HR is chosen under **HR System**.
+    Caspian reads Sage HR every 6 hours. To read now, open **Users › Onboardings** and click the **Sage HR sync** label at the top. You see that label once Sage HR is chosen under **HR System**.
   </Accordion>
 </AccordionGroup>
 

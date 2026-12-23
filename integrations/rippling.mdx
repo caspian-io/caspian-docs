@@ -35,7 +35,7 @@ You need to be an **admin** in Rippling who may manage API tokens. Let the admin
     Rippling explains the screen in [its article on API tokens](https://developer.rippling.com/documentation/rippling-platform/developer/api-tokens).
   </Step>
   <Step title="Copy the token">
-    Copy it right away. Rippling shows it only once.
+    Create the token and copy it right away. Rippling shows it only once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Rippling**. Paste the token in **API token** and click **Connect**.
@@ -46,13 +46,13 @@ You need to be an **admin** in Rippling who may manage API tokens. Let the admin
   </Step>
 </Steps>
 
-When it worked, the Rippling dialog shows a **Disconnect** button. Caspian reads Rippling right away, and then every night.
+When it worked, the Rippling dialog in Caspian shows a **Disconnect** button. Caspian reads Rippling right away, and then every night.
 
-Connecting starts nothing yet. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Rippling** under **HR System**. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. People who already work with you, or already left, do not show there.
+To see your new hires, choose Rippling as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Rippling** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
 
 ## Disconnect
 
-Go to **Integrations**, click **Rippling**, then **Disconnect**. Caspian stops reading Rippling and removes the people it read, with the onboardings and offboardings that came from them. Ones started by hand stay. Nothing changes in Rippling itself. To end the token too, revoke it in Rippling under **Developer › API credentials**.
+Go to **Integrations**, click **Rippling**, then **Disconnect**. Caspian stops reading Rippling and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Rippling itself. To end the token too, revoke it in Rippling under **Developer › API credentials**.
 
 ## Something wrong?
 
@@ -61,10 +61,10 @@ Go to **Integrations**, click **Rippling**, then **Disconnect**. Caspian stops r
     Rippling ends a token when the person who made it leaves, or when nobody used it for 30 days. Let another admin create a new token, click **Reconnect** and paste it.
   </Accordion>
   <Accordion title="A new hire is missing">
-    Caspian reads Rippling every night. To read now, open **Users › Onboardings** and click the **Rippling sync** label at the top. You see it once Rippling is chosen under **HR System**.
+    Caspian reads Rippling every night. To read now, open **Users › Onboardings** and click the **Rippling sync** label at the top. You see that label once Rippling is chosen under **HR System**.
   </Accordion>
   <Accordion title="Details are missing">
-    Open the token in Rippling and check that all eight scopes are ticked. If you cannot tick one, you may not see that data yourself: let an admin who can create the token.
+    Open the token in Rippling and check that all eight scopes are ticked. If you cannot tick one, you do not have that right yourself. Ask an admin who has it to create the token.
   </Accordion>
 </AccordionGroup>
 
