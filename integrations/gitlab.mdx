@@ -1,0 +1,54 @@
+---
+title: "GitLab"
+description: "Connect GitLab to Caspian to see who has a GitLab account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "resources", "workspace"]} />
+
+This page is about GitLab.com.
+
+## Connect GitLab
+
+You need to be an **Owner** of your company's top-level group in GitLab.
+
+<Steps>
+  <Step title="Open GitLab in Caspian">
+    Go to **Integrations**, click **GitLab**, keep **GitLab.com** and click **Connect**.
+
+    <Frame>
+      <img src="/images/gitlab/gitlab-connect.png" alt="The GitLab dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to GitLab">
+    GitLab opens in a new window. Sign in with the account that is Owner of the group.
+  </Step>
+  <Step title="Allow access">
+    Click **Authorize**. This button also shows the name of the Caspian app. Caspian then reads the group and every subgroup and project in it.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › GitLab › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops reading GitLab. Users seen only through GitLab disappear from Caspian. Nothing changes in GitLab itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="An account shows Not linked">
+    GitLab gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. It also happens when nobody in **Users** has the email GitLab gives. If you know whose account it is, click **Link to user** at the end of the row and choose the person. Or the person chooses a **Public email** in their GitLab profile: Caspian finds them at the next read, within three hours.
+  </Accordion>
+  <Accordion title="GitLab shows Reconnect">
+    Caspian lost its access, for example because the person who connected GitLab left the group. Click **Reconnect** and sign in as an Owner of the group. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gitlab/logo.png" />
