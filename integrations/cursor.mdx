@@ -1,0 +1,56 @@
+---
+title: "Cursor"
+description: "Connect Cursor to Caspian to see who is in your Cursor team, when they last used it, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used"]} />
+
+Caspian never reads code or chats.
+
+## Connect Cursor
+
+You need the **Enterprise** plan of Cursor, and you need to be a **team admin**.
+
+<Steps>
+  <Step title="Create a key in Cursor">
+    Open [API Keys](https://cursor.com/dashboard/api-keys) in the Cursor dashboard, choose the **Team** tab and click **New API Key**. Name it Caspian. Give it permission to view members, and to view usage and spend.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Cursor**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your team shows in Caspian within a few minutes, under **Applications › Cursor › Users** and on each person. One key is one Cursor team.
+
+## Disconnect
+
+Go to **Integrations**, click **Cursor**, then **Disconnect**. Caspian stops reading Cursor. Users seen only through Cursor disappear from Caspian. Nothing changes in Cursor itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Cursor does not accept the key">
+    Check that it is a key of the **Team** tab, not a personal key, and that it may view members.
+  </Accordion>
+  <Accordion title="Last used is empty">
+    Cursor only tells who was active in the last 30 days. Is it empty for everyone? Then the key may not view usage. Create a new key that may.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cursor**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Cursor shows Reconnect">
+    Caspian can no longer read Cursor, for example because the key was deleted or has expired. Paste a new key and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Cursor is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/cursor/logo.png" />
