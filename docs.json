@@ -100,6 +100,7 @@
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
           "integrations/vanta",
+          "integrations/trello",
           "integrations/vercel",
           "integrations/workable",
           "integrations/workday",
