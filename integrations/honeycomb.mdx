@@ -1,0 +1,51 @@
+---
+title: "Honeycomb"
+description: "Connect Honeycomb to Caspian to see who is in your Honeycomb team, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Honeycomb
+
+You need to be a **Team Owner** in Honeycomb.
+
+<Steps>
+  <Step title="Create a key">
+    In [Honeycomb](https://ui.honeycomb.io/), open **Account**, then **Team Settings**, then **API Keys**, and click **Create Management API Key**. Name it Caspian, set **Users** to **Read** and leave everything else off. Click **Create** and copy the **Key ID** and the **Key Secret**. Honeycomb shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Honeycomb**. Under **API address**, type `api.honeycomb.io`, or `api.eu1.honeycomb.io` for a team in the EU. Paste the **Key ID** and the **Key Secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Honeycomb › Users** and on each person. Honeycomb gives only email addresses, so Caspian takes the names from your company's directory. Caspian never reads events, queries or boards. One key reads one team.
+
+## Disconnect
+
+Go to **Integrations**, click **Honeycomb**, then **Disconnect**. Caspian stops reading Honeycomb. Users seen only through Honeycomb disappear from Caspian. Nothing changes in Honeycomb itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Honeycomb does not accept the key">
+    Check the **API address** first: a key of a team in the EU works only with `api.eu1.honeycomb.io`. Then check that it is a management key with **Users** on **Read**, and that you pasted both the Key ID and the Key Secret.
+  </Accordion>
+  <Accordion title="Honeycomb shows Reconnect">
+    Someone disabled or deleted the key. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation shows after they accept. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Honeycomb**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Honeycomb is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/honeycomb/logo.svg" />

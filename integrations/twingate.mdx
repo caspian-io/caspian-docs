@@ -1,0 +1,51 @@
+---
+title: "Twingate"
+description: "Connect Twingate to Caspian to see who is in your Twingate network, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Twingate
+
+You need to be an **Admin** of your Twingate network.
+
+<Steps>
+  <Step title="Create a token">
+    In the Twingate Admin Console, open **Settings**, then **API**, and click **Generate Token**. Label it Caspian, choose the permission level **Read only** and leave **Allowed Ranges** empty. Copy the token. Twingate shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Twingate**. Under **Network address**, type the address of your Admin Console, such as `acme.twingate.com`. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Twingate › Users** and on each person. Someone with an open invitation shows as invited, and someone you disabled shows as suspended. Caspian never reads resources, connectors or traffic. One token reads one network.
+
+## Disconnect
+
+Go to **Integrations**, click **Twingate**, then **Disconnect**. Caspian stops reading Twingate. Users seen only through Twingate disappear from Caspian. Nothing changes in Twingate itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Twingate does not accept the token">
+    Check that the **Network address** is the one you see in the Admin Console. If you filled in **Allowed Ranges**, Twingate refuses every other address: create a token with that field empty.
+  </Accordion>
+  <Accordion title="Twingate shows Reconnect">
+    Someone revoked the token. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Twingate**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Twingate is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/twingate/logo.png" />
