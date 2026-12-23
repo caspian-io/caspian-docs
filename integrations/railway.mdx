@@ -1,0 +1,58 @@
+---
+title: "Railway"
+description: "Connect Railway to Caspian to see who is in your Railway workspace and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+## Connect Railway
+
+You need to be an **Admin** of your Railway workspace.
+
+<Steps>
+  <Step title="Create a token">
+    In [Railway](https://railway.com/account/tokens), open **Account settings**, then **Tokens**. Name the token Caspian, choose your workspace instead of **No workspace** and click **Create**. Copy the token. Railway shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Railway**. Paste the token under **Workspace token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Railway › Users** and on each person. One connection reads one workspace.
+
+<Note>
+  Railway has no token that can only read: a workspace token can do what an Admin can. Caspian uses it only to read the members, and never reads projects, variables or logs.
+</Note>
+
+## Disconnect
+
+Go to **Integrations**, click **Railway**, then **Disconnect**. Caspian stops reading Railway. Users seen only through Railway disappear from Caspian. Nothing changes in Railway itself, so delete the token there.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Railway shows Reconnect">
+    Someone deleted the token, or it no longer reaches the workspace. Create a new token for the same workspace, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian says the token reaches more than one workspace">
+    The token was made with **No workspace**. Create a new one, choose your workspace and connect again.
+  </Accordion>
+  <Accordion title="Railway hides the members">
+    Your workspace requires two-factor authentication, and the person who made the token has not turned it on. Turn it on in Railway and connect again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows the members of the workspace. Someone with an open invitation, or who was invited to one project only, may not be in it. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Railway**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Railway is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/railway/logo.svg" />
