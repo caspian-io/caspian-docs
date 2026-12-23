@@ -1,0 +1,70 @@
+---
+title: "Ashby"
+description: "Connect Ashby to Caspian so that everyone you hire gets an onboarding with their start date."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["hires", "departments", "hiring-managers", "start-dates"]} />
+
+Caspian does not keep resumes, feedback, scorecards or pay, and never changes anything in Ashby.
+
+## Connect Ashby
+
+You need to be an **admin** in Ashby.
+
+<Steps>
+  <Step title="Create an API key in Ashby">
+    Open [Admin › API Keys](https://app.ashbyhq.com/admin/api/keys) and make a new key. Name it Caspian.
+  </Step>
+  <Step title="Tick the permissions">
+    Give the key **read** on these five modules:
+
+    - Candidates
+    - Jobs
+    - Offers
+    - Hiring Process
+    - Organization
+
+    Tick no write permission and leave non-offer private fields off. If you hire for confidential jobs, also tick the option that lets the key read them. Ashby explains the modules in [its article on API keys](https://developers.ashbyhq.com/reference/authentication).
+  </Step>
+  <Step title="Copy the key">
+    Create the key and copy it right away. Ashby shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Ashby**. Paste the key in **API key** and click **Connect**.
+
+    <Frame>
+      <img src="/images/ashby/ashby-connect.png" alt="The Ashby dialog in Caspian with the API key field and the Connect button" />
+    </Frame>
+  </Step>
+</Steps>
+
+When it worked, the Ashby dialog in Caspian shows a **Disconnect** button. Caspian reads Ashby right away, and then every hour.
+
+To see your new hires, choose Ashby as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Ashby** under **HR System**. It saves by itself. New hires then show there with their start date, not people who started before the day you connected. Ashby does not know who leaves, so offboardings cannot come from it.
+
+## Disconnect
+
+Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops reading Ashby and removes the hires it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Ashby itself. To end the key too, delete it in Ashby under **Admin › API Keys**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Ashby shows Reconnect">
+    The key no longer works, for example because it was deleted. Create a new key with the same permissions, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="A hire is missing">
+    Caspian shows candidates marked as hired, until 30 days after their start date. A hire on a confidential job shows only if the key may read confidential jobs. Caspian reads Ashby every hour. To read now, open **Users › Onboardings** and click the **Ashby sync** label at the top.
+  </Accordion>
+  <Accordion title="A hire shows without a start date">
+    Caspian takes the date from the accepted offer in Ashby. Fill it in there. Caspian picks it up at the next read.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/ashby/logo.png" />
