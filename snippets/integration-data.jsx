@@ -5,7 +5,7 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
     { key: "accounts", name: "Accounts", text: "Everyone with an account, by name and email" },
     { key: "guests", name: "Guests", text: "People from outside your company" },
     { key: "roles", name: "Roles", text: "Who is an admin and who is a member" },
-    { key: "licenses", name: "Licenses", text: "The seat each account uses" },
+    { key: "licenses", name: "Seats", text: "The seat each account uses" },
     { key: "groups", name: "Groups", text: "Teams and who is in them" },
     { key: "resources", name: "Resources", text: "Projects, repos or pages, and who can open them" },
     { key: "last-used", name: "Last used", text: "When each account was last active" },
