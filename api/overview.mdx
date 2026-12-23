@@ -1,0 +1,57 @@
+---
+title: "API"
+description: "Use the Caspian REST API with workspace API keys or OAuth 2.0 client credentials."
+---
+
+Caspian provides a public REST API at `https://app.getcaspian.io/api/v1`. You can read access events, point-in-time access, grants and your device inventory, and trigger device actions from your own scripts or workflows.
+
+The OpenAPI 3.1 specification is published at:
+
+```text
+https://app.getcaspian.io/api/v1/openapi.json
+```
+
+## Authentication
+
+Workspace Owners and Admins can create and revoke API keys in Caspian under **Settings → API**.
+
+- **API key:** send the key in the `Authorization` header as `Authorization: Bearer csp_...`. Each key reaches one workspace.
+- **OAuth 2.0 client credentials:** tools that expect OAuth can exchange a key for a one-hour bearer token (`cspat_...`) at `POST /api/v1/oauth/token`. Send the key ID (`ak_...`, shown in Settings) as `client_id` and the key secret as `client_secret`, using HTTP Basic auth or form fields. Revoking the key stops its tokens immediately.
+
+## Scopes
+
+Choose one or more scopes when you create a key:
+
+| Scope | What it allows |
+| --- | --- |
+| `access:read` | Read access events, point-in-time access and grant history |
+| `devices:read` | Read devices, hardware details, compliance checks, installed apps and profiles |
+| `devices:write` | Send device actions (re-send profiles and update inventory) |
+
+Calls outside a key's scopes return `403` (`forbidden`).
+
+## Endpoints
+
+| Method and path | Scope | Purpose |
+| --- | --- | --- |
+| `GET /api/v1/openapi.json` | None | Download the OpenAPI 3.1 document |
+| `POST /api/v1/oauth/token` | Key credentials | Exchange an API key for a one-hour bearer token |
+| `GET /api/v1/events` | `access:read` | Page through the append-only access event log |
+| `GET /api/v1/events/{id}` | `access:read` | Read one access event |
+| `GET /api/v1/access` | `access:read` | Read point-in-time access for the workspace |
+| `GET /api/v1/grants` | `access:read` | List current access grants |
+| `GET /api/v1/grants/{id}/versions` | `access:read` | Read version history for one grant |
+| `GET /api/v1/devices` | `devices:read` | List devices in the workspace |
+| `GET /api/v1/devices/{id}` | `devices:read` | Read one device |
+| `POST /api/v1/devices/{id}/actions` | `devices:write` | Trigger a supported device action |
+
+## Paging, caching and rate limits
+
+- **Paging:** events carry a gapless per-workspace sequence number (`seq`). Page forward with `after=<next_cursor>` until `has_more` is false, or page newest first with `before=<seq>`. `head_seq` shows the latest event in the workspace.
+- **Caching:** list responses include a weak `ETag`. Send it back as `If-None-Match` to get `304 Not Modified` when nothing new has arrived.
+- **Rate limits:** 600 requests per minute per key, with bursts up to 100. Requests over the limit return `429` with a `Retry-After` header.
+
+## Related
+
+- [Webhooks and SIEM](/api/webhooks) for real-time event push.
+- [Connect AI assistants (MCP)](/ai-assistants/connect-mcp) for natural-language queries over `https://app.getcaspian.io/mcp`.
