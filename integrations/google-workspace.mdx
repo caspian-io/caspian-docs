@@ -1,0 +1,61 @@
+---
+title: "Google Workspace"
+description: "Connect Google Workspace to Caspian to see your people, your groups and the apps people sign in to with Google."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "groups", "last-used"]} />
+
+Caspian also sees which apps people sign in to with their Google account, and what those apps may do. Caspian never reads mail, files or calendars.
+
+## Connect Google Workspace
+
+You need to be a **super administrator** in Google Workspace.
+
+<Steps>
+  <Step title="Open Google Workspace in Caspian">
+    Go to **Integrations**, click **Google Workspace**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Google">
+    Google opens in a new window. Choose your super administrator account.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow**. If Google shows checkboxes, leave all of them on: Caspian needs each one.
+  </Step>
+</Steps>
+
+Your people show in Caspian under **Users**. The first time can take several minutes. After that, Caspian reads Google Workspace every four hours.
+
+Connecting changes nothing in Google Workspace. When Caspian needs to change something later, for example to create an account, it asks for that permission first.
+
+## Disconnect
+
+Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian stops reading Google Workspace. Nothing changes in Google Workspace itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Google says access is blocked">
+    Your Google Workspace blocks apps that no administrator has allowed. A super administrator can allow Caspian:
+
+    1. In the Google Admin console, open **Security › Access and data control › API controls**, then **Manage Third-Party App Access**.
+    2. Click **Configure new app** and search for the client ID that Caspian shows.
+    3. Keep the top organizational unit selected, choose **Trusted** and click **Finish**.
+
+    Then connect again in Caspian.
+  </Accordion>
+  <Accordion title="Google Workspace shows Reconnect">
+    The sign-in no longer works, for example because the person who connected it left or is no longer an administrator. Click **Reconnect** and sign in as a super administrator. Your data stays.
+  </Accordion>
+  <Accordion title="Somebody new is missing">
+    Caspian reads Google Workspace every four hours. To read it now, go to **Integrations**, click **Google Workspace**, then **Sync now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/google-workspace/logo.svg" />
