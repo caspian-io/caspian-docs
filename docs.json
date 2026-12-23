@@ -45,6 +45,7 @@
           "integrations/jira",
           "integrations/notion",
           "integrations/pagerduty",
+          "integrations/pipedrive",
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
