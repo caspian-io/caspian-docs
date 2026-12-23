@@ -133,6 +133,7 @@
           "integrations/twingate",
           "integrations/vanta",
           "integrations/vercel",
+          "integrations/webex",
           "integrations/workable",
           "integrations/workday",
           "integrations/zendesk",
