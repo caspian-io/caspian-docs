@@ -47,6 +47,7 @@
           "integrations/jira",
           "integrations/notion",
           "integrations/recruitee",
+          "integrations/sanity",
           "integrations/sentry",
           "integrations/slack",
           "integrations/vercel",
