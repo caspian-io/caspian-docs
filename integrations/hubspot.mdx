@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "workspace"]} />
 
 ## Connect HubSpot
 
@@ -34,7 +34,7 @@ Your people show in Caspian within a few minutes, under **Applications › HubSp
 
 ## Disconnect
 
-Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops reading HubSpot. No user changes in HubSpot itself.
+Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops reading HubSpot. Users seen only through HubSpot disappear from Caspian. Nothing changes in HubSpot itself.
 
 ## Something wrong?
 
@@ -44,6 +44,9 @@ Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops re
   </Accordion>
   <Accordion title="Caspian shows people who are invited or deactivated in HubSpot">
     HubSpot's user list names them like everyone else, so Caspian counts them as people with an account. Remove a deactivated user in HubSpot, and they leave the list in Caspian after the next sync.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in HubSpot is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
 
