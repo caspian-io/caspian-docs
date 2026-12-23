@@ -61,6 +61,8 @@
           "integrations/github",
           "integrations/github-copilot",
           "integrations/gitlab",
+          "integrations/google-chat",
+          "integrations/google-workspace",
           "integrations/grafana-cloud",
           "integrations/greenhouse",
           "integrations/helpscout",
