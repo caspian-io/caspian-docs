@@ -1,6 +1,6 @@
 ---
 title: "Jira"
-description: "Connect Jira to Caspian to see who can use Jira, who is an admin and who takes a paid seat."
+description: "Connect Jira to Caspian to see who can use Jira and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "workspace"]} />
+
+Atlassian hides the email of most people, so an account can show with only a name.
 
 This page is about Jira Cloud. Jira on your own server does not connect.
 
@@ -52,9 +54,6 @@ Go to **Integrations**, click **Jira**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="Someone never accepted the invitation">
     Atlassian does not tell Caspian whether an invitation was accepted. The person can show in the list from the moment of the invitation.
-  </Accordion>
-  <Accordion title="Nobody has a license">
-    Licenses show on a paid Jira plan. The Free plan has none.
   </Accordion>
 </AccordionGroup>
 
