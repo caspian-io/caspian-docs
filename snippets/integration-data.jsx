@@ -18,9 +18,6 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
     { key: "hiring-managers", name: "Hiring managers", text: "Who the hire will work for" },
     { key: "start-dates", name: "Start dates", text: "The first day of each new hire" },
     { key: "last-days", name: "Last days", text: "The last day of each person who leaves" },
-    { key: "devices", name: "Devices", text: "Every device with its model, system version and last check-in" },
-    { key: "software", name: "Software", text: "The apps installed on each device" },
-    { key: "disk-encryption", name: "Disk encryption", text: "Whether the disk of each device is encrypted" },
   ]
   const actionsOf = (kind) => [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
   return (
