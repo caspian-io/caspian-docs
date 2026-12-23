@@ -1,0 +1,59 @@
+---
+title: "Auth0"
+description: "Connect Auth0 to Caspian to see who can sign in to the company's own apps and with which roles."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used"]} writes={["roles"]} />
+
+Caspian gives or takes back a role only when you ask. It never changes applications or sign-in settings.
+
+## Connect Auth0
+
+You need to be an **admin** of the Auth0 tenant.
+
+<Steps>
+  <Step title="Create an application in Auth0">
+    Open [Auth0](https://manage.auth0.com/) and go to **Applications › Applications**. Click **Create Application**, choose **Machine to Machine Applications** and click **Create**.
+  </Step>
+  <Step title="Give it access">
+    Choose **Auth0 Management API** and tick **read:users** and **read:roles**. To give and take back roles from Caspian, also tick **create:role_members** and **delete:role_members**. Click **Authorize**.
+  </Step>
+  <Step title="Fill it in in Caspian">
+    Go to **Integrations** and click **Auth0**. Copy the **Domain**, **Client ID** and **Client Secret** from the **Settings** tab of the application. The **Audience** is `https://<domain>/api/v2/`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Everyone in the tenant shows in Caspian within a few minutes, under **Applications › Auth0 › Users** and on each person. A connection reads one tenant.
+
+## Disconnect
+
+Go to **Integrations**, click **Auth0**, then **Disconnect**. Caspian stops reading Auth0. Nothing changes in Auth0 itself, so delete the application there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Auth0 does not accept the connection">
+    Check that the domain is the one on the **Settings** tab, such as `acme.eu.auth0.com`, and that the audience ends with `/api/v2/`.
+  </Accordion>
+  <Accordion title="Caspian says a permission is missing">
+    In Auth0, open **Applications › APIs › Auth0 Management API** and find the application under **Machine to Machine Applications**. Tick the permission that Caspian names and save.
+  </Accordion>
+  <Accordion title="Nobody shows up">
+    Auth0 lists at most 1000 users. Caspian shows no list for a larger tenant, because part of a list would look complete.
+  </Accordion>
+  <Accordion title="An Auth0 admin is missing">
+    Caspian lists the people who sign in to the company's own apps. Auth0 does not tell who can open its dashboard.
+  </Accordion>
+  <Accordion title="Auth0 shows Reconnect">
+    Caspian can no longer read Auth0, for example because the client secret was changed. Fill in the new one and click **Reconnect**. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/auth0/logo.svg" />
