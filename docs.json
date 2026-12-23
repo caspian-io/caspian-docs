@@ -94,12 +94,14 @@
           "integrations/sanity",
           "integrations/sentry",
           "integrations/slack",
+          "integrations/smartsheet",
           "integrations/supabase",
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
           "integrations/vercel",
           "integrations/workable",
           "integrations/workday",
+          "integrations/wrike",
           "integrations/zoom"
         ]
       },
