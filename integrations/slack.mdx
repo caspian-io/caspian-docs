@@ -1,0 +1,63 @@
+---
+title: "Slack"
+description: "Connect Slack to Caspian to see who has a Slack account, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+Caspian never reads messages.
+
+## Connect Slack
+
+You need to be a **Workspace Owner** or **Admin** in Slack.
+
+<Steps>
+  <Step title="Open Slack in Caspian">
+    Go to **Integrations**, click **Slack**, then **Connect**. The switch **Caspian in Slack** is for the Caspian bot. You do not need it to connect.
+
+    <Frame>
+      <img src="/images/slack/slack-connect.png" alt="The Slack dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Slack">
+    Slack opens in a new window. Choose the workspace of your company at the top right.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow**. Caspian also asks to read the plan of your workspace. You can leave that out with **Edit permissions**: everything else keeps working, only the plan stays empty.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Slack › Users** and on each person. One connection is one Slack workspace.
+
+## Disconnect
+
+Go to **Integrations**, click **Slack**, then **Disconnect**. Caspian stops reading Slack. Users seen only through Slack disappear from Caspian. Nothing changes in Slack itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="The plan is missing">
+    The connection is from before Caspian could read the plan, or the plan was left out when Slack was connected. Click **Reconnect** and sign in to Slack again to add it.
+  </Accordion>
+  <Accordion title="Who has a paid seat is missing">
+    Slack only gives this with a right that can also change accounts. Caspian does not ask for that right. In Slack you find it under **Manage members**, in the column **Billing status**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows members and guests of the connected workspace, not bots and not people of another company in a shared channel. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Slack**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Slack is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="Slack shows Reconnect">
+    Caspian lost its access, for example because the person who connected Slack left the workspace. Click **Reconnect** and sign in as a Workspace Owner or Admin. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/slack/logo.svg" />
