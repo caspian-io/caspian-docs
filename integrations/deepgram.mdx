@@ -1,0 +1,48 @@
+---
+title: "Deepgram"
+description: "Connect Deepgram to Caspian to see who is in your project, what role each person has and which invitations are still open."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Deepgram
+
+Create the key as an **owner** or **admin** of the project.
+
+<Steps>
+  <Step title="Create a key">
+    In the [Deepgram console](https://console.deepgram.com/), choose your company's project at the top. Open **API keys** and click **Create a new API key**. Name it Caspian, open **Advanced** and choose the role **Admin**: Deepgram shows the members to no lower role. Click **Create key** and copy it now, because Deepgram shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Deepgram**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Deepgram › Users** and on each person. Caspian never reads audio, transcripts or usage.
+
+## Disconnect
+
+Go to **Integrations**, click **Deepgram**, then **Disconnect**. Caspian stops reading Deepgram. Users seen only through Deepgram disappear from Caspian. Nothing changes in Deepgram itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not list the members">
+    The key has too low a role. Create a new one with the role **Admin**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The key has expired or was deleted. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Your people are in more than one project">
+    A key belongs to one project. Connect the project your people are in.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/deepgram/logo.png" />

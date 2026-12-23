@@ -1,0 +1,56 @@
+---
+title: "LangSmith"
+description: "Connect LangSmith to Caspian to see who is in your organization, what role each person has and which invitations are still open."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+## Connect LangSmith
+
+This works on LangSmith Cloud. Create the key as an **organization admin**. Each region has its own API address:
+
+| Address bar in LangSmith | API address |
+| --- | --- |
+| `smith.langchain.com` | `api.smith.langchain.com` |
+| `eu.smith.langchain.com` | `eu.api.smith.langchain.com` |
+| `apac.smith.langchain.com` | `apac.api.smith.langchain.com` |
+| `aws.smith.langchain.com` | `aws.api.smith.langchain.com` |
+| `azure.smith.langchain.com` | `azure.api.smith.langchain.com` |
+
+<Steps>
+  <Step title="Create a service key">
+    In LangSmith, switch to your company's organization and open **Settings**, then **API Keys**. Click **API Key**, name it Caspian, and choose **Service Key** and **Full Organization**. If LangSmith asks for a role, **Organization Viewer** is enough. Click **Create API Key** and copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **LangSmith**. Fill in the **API address** of your region, without `https://`. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › LangSmith › Users** and on each person. Caspian never reads traces, datasets or prompts.
+
+## Disconnect
+
+Go to **Integrations**, click **LangSmith**, then **Disconnect**. Caspian stops reading LangSmith. Users seen only through LangSmith disappear from Caspian. Nothing changes in LangSmith itself, so delete the service key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says LangSmith does not let the key read the organization">
+    The key is for one workspace, has expired or was deleted. Create a new service key for the **Full Organization**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="LangSmith refuses a key that you just made">
+    The API address is that of another region. Look at the address bar in LangSmith and use the address from the table above.
+  </Accordion>
+  <Accordion title="You run LangSmith on your own server">
+    Caspian connects to LangSmith Cloud only.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/langsmith/logo.png" />

@@ -31,7 +31,7 @@
       },
       {
         "group": "Integrations",
-        "pages": ["integrations/overview", "integrations/elevenlabs", "integrations/hibob", "integrations/hugging-face", "integrations/make", "integrations/n8n", "integrations/notion", "integrations/recruitee", "integrations/workable"]
+        "pages": ["integrations/overview", "integrations/braintrust", "integrations/deepgram", "integrations/elevenlabs", "integrations/hibob", "integrations/hugging-face", "integrations/langsmith", "integrations/make", "integrations/n8n", "integrations/notion", "integrations/openrouter", "integrations/recruitee", "integrations/workable"]
       },
       {
         "group": "Access",

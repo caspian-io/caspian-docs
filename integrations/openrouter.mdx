@@ -1,0 +1,45 @@
+---
+title: "OpenRouter"
+description: "Connect OpenRouter to Caspian to see who is in your organization and what role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect OpenRouter
+
+This works for an OpenRouter organization, not for a personal account. Create the key as an **organization admin**.
+
+<Steps>
+  <Step title="Create a key">
+    In OpenRouter, switch to your company's organization and open [Management API Keys](https://openrouter.ai/settings/management-keys). Click **New key**, name it Caspian and choose **Custom**. Set **Organization members** and **Organization settings** to **Read Only** and leave the rest on **None**. Copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **OpenRouter**. Paste the key under **Management key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › OpenRouter › Users** and on each person. Caspian never reads prompts, activity or billing.
+
+## Disconnect
+
+Go to **Integrations**, click **OpenRouter**, then **Disconnect**. Caspian stops reading OpenRouter. Users seen only through OpenRouter disappear from Caspian. Nothing changes in OpenRouter itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not read the organization">
+    The key lacks a permission, or it is for one workspace. Create a new one for the organization with **Organization members** and **Organization settings** on **Read Only**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The key has expired or was deleted. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/openrouter/logo.png" />
