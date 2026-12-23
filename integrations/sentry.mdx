@@ -1,6 +1,6 @@
 ---
 title: "Sentry"
-description: "Connect Sentry to Caspian to see who has a Sentry account, with which role, and which accounts belong to people who left."
+description: "Connect Sentry to Caspian to see who has a Sentry account and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
 
 This page is about sentry.io, in both the EU and the US region. Sentry on your own server is not supported.
 
@@ -32,7 +32,7 @@ Your members show in Caspian within a few minutes, under **Applications › Sent
 
 ## Disconnect
 
-Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops reading Sentry. You can then delete the token in Sentry.
+Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops reading Sentry. Users seen only through Sentry disappear from Caspian. Nothing changes in Sentry itself, so delete the token there if you no longer need it.
 
 ## Something wrong?
 
@@ -44,7 +44,10 @@ Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops rea
     Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sentry**, then **Sync now**.
   </Accordion>
   <Accordion title="Sentry shows Reconnect">
-    Caspian can no longer read Sentry. The token was deleted, or its creator left an organization or got the role Billing. Paste a new token and click **Reconnect**. Your data stays.
+    Caspian can no longer read Sentry. The token was deleted, or its creator left your organization or got the role Billing. Paste a new token and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Sentry is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
 
