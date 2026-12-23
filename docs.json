@@ -45,10 +45,15 @@
           "integrations/hibob",
           "integrations/hubspot",
           "integrations/jira",
+          "integrations/neon",
+          "integrations/netlify",
           "integrations/notion",
+          "integrations/posthog",
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
+          "integrations/supabase",
+          "integrations/teamleader-orbit",
           "integrations/vercel",
           "integrations/workable"
         ]

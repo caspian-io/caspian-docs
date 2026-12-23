@@ -1,0 +1,50 @@
+---
+title: "Netlify"
+description: "Connect Netlify to Caspian to see who is in your Netlify team, when they were last active, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+Caspian never reads projects or their settings.
+
+## Connect Netlify
+
+You need to be an **Owner** of your company's team in Netlify.
+
+<Steps>
+  <Step title="Create a token in Netlify">
+    Open [Personal access tokens](https://app.netlify.com/user/applications/personal). Name the token Caspian and choose how long it works. If your team signs in with single sign-on, also allow access to your SAML-based team. Generate the token and copy it.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Netlify**. Paste the token under **Personal access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Netlify › Users** and on each person. Caspian reads every team the person who made the token owns, and no other team.
+
+## Disconnect
+
+Go to **Integrations**, click **Netlify**, then **Disconnect**. Caspian stops reading Netlify. Users seen only through Netlify disappear from Caspian. Nothing changes in Netlify itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Netlify shows Reconnect">
+    Caspian can no longer read Netlify, for example because the token was deleted, its end date passed, or the person who made it reset their Netlify password. Create a new token, paste it and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    People who only push code, whom Netlify calls Git contributors, have no Netlify account and do not show. Someone who has not accepted the invitation shows after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Netlify**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Netlify is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/netlify/logo.png" />

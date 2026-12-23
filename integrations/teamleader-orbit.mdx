@@ -1,0 +1,53 @@
+---
+title: "Teamleader Orbit"
+description: "Connect Teamleader Orbit to Caspian to see who has an Orbit account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+Caspian never reads projects, hours or customers.
+
+## Connect Teamleader Orbit
+
+You need to be an **administrator** in Orbit. Teamleader first makes a client for your company, so plan a little time for their answer.
+
+<Steps>
+  <Step title="Ask Teamleader for a client">
+    Write to [support.orbit@teamleader.eu](mailto:support.orbit@teamleader.eu) and ask for an API client for Caspian with the scope `users`. Add the return URL that Caspian shows when you go to **Integrations**, click **Teamleader Orbit** and then **Connect**.
+  </Step>
+  <Step title="Fill it in">
+    Back in Caspian, fill in the client ID and the secret Teamleader sent, and the address of your Orbit.
+  </Step>
+  <Step title="Sign in">
+    Sign in to Orbit as an administrator and allow access. An admin account that belongs to no single person keeps working when someone leaves.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Teamleader Orbit › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Teamleader Orbit**, then **Disconnect**. Caspian stops reading Teamleader Orbit. Users seen only through Teamleader Orbit disappear from Caspian. Nothing changes in Teamleader Orbit itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Teamleader Orbit shows Reconnect">
+    Caspian can no longer read Orbit, for example because the person who signed in is no longer an administrator. Click **Reconnect** and sign in again. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows users who can log in, not users who were switched off or deleted in Orbit. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Teamleader Orbit**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Teamleader Orbit is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/teamleader-orbit/logo.png" />
