@@ -1,0 +1,56 @@
+---
+title: "PlanetScale"
+description: "Connect PlanetScale to Caspian to see who is in your PlanetScale organization, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect PlanetScale
+
+You need to be an **Organization Administrator** in PlanetScale.
+
+<Steps>
+  <Step title="Create a service token">
+    In [PlanetScale](https://app.planetscale.com/), open your organization, go to **Settings**, then **Service tokens**, and click **New service token**. Name it Caspian and choose the longest expiration, 90 days. Click **Create service token** and copy the token. PlanetScale shows it once.
+  </Step>
+  <Step title="Let it read the members">
+    Click **Continue to token permissions**. Under **Organization access**, tick only `read_organization` and save. With it, Caspian can list the members and cannot open your databases.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **PlanetScale**. Paste the token, which starts with `pscale_tkn_`, under **Service token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › PlanetScale › Users** and on each person. Caspian never reads databases, branches or queries. One connection reads one organization.
+
+PlanetScale ends every service token after 90 days at most. Create a new token before that day, click **Reconnect** and paste it.
+
+## Disconnect
+
+Go to **Integrations**, click **PlanetScale**, then **Disconnect**. Caspian stops reading PlanetScale. Users seen only through PlanetScale disappear from Caspian. Nothing changes in PlanetScale itself, so delete the service token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="PlanetScale shows Reconnect">
+    The token reached its end date, or someone deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="PlanetScale does not accept the token">
+    Check that the token has `read_organization` under **Organization access**. A token without it cannot list the members.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation shows after they accept. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **PlanetScale**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in PlanetScale is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/planetscale/logo.png" />

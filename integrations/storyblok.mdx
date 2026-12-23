@@ -1,0 +1,53 @@
+---
+title: "Storyblok"
+description: "Connect Storyblok to Caspian to see who works in your Storyblok spaces, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Storyblok
+
+You need to be an **admin of your Storyblok organization**. Without an organization, you need to be the **owner** of your company's spaces.
+
+<Steps>
+  <Step title="Create a token">
+    In Storyblok, open your [account settings](https://app.storyblok.com/#/me/account?tab=token), choose **Personal Access Tokens** and click **Generate New Token**. Name it Caspian and choose **All spaces**. Tick only `collaborators:read`, `orgs:read`, `spaces:read` and `users:read`, and set the expiration date as late as your company allows. Copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Storyblok**. Under **API address**, type the address of your spaces' region: `mapi.storyblok.com` for the EU, `api-us.storyblok.com` for the US, `api-ca.storyblok.com` for Canada or `api-ap.storyblok.com` for Australia. Paste the token under **Personal access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Storyblok › Users** and on each person. With an organization, Caspian reads everyone in it. Without one, Caspian reads the spaces you own in that region, and no space of another company. Caspian never reads stories or assets.
+
+The token expires on the date you chose. Create a new one before that day, click **Reconnect** and paste it.
+
+## Disconnect
+
+Go to **Integrations**, click **Storyblok**, then **Disconnect**. Caspian stops reading Storyblok. Users seen only through Storyblok disappear from Caspian. Nothing changes in Storyblok itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says you own no space">
+    Check the **API address**: each region lists only its own spaces. Then check that the person who made the token owns the spaces, and does not only work in them.
+  </Accordion>
+  <Accordion title="Storyblok shows Reconnect">
+    The token expired, or someone deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Without an organization, people in a space that somebody else owns do not show. Ask that owner to hand the space over to you. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Storyblok**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Storyblok is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/storyblok/logo.png" />
