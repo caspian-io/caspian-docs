@@ -52,6 +52,7 @@
           "integrations/deepgram",
           "integrations/devin",
           "integrations/dialpad",
+          "integrations/dropbox",
           "integrations/elevenlabs",
           "integrations/factorial",
           "integrations/figma",

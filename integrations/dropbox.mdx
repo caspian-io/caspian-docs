@@ -1,0 +1,50 @@
+---
+title: "Dropbox"
+description: "Connect Dropbox to Caspian to see who is in your company's Dropbox team, who is an admin and who uses a license."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
+
+Caspian never opens files or folders, and never changes anything in Dropbox.
+
+## Connect Dropbox
+
+You need to be a **team admin** of your company's Dropbox team (Business, Business Plus, Advanced or Enterprise). A personal Dropbox account cannot connect.
+
+<Steps>
+  <Step title="Open Dropbox in Caspian">
+    Go to **Integrations**, click **Dropbox**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Dropbox opens in a new window. Sign in as a team admin and click **Allow**. Caspian asks to read your team and its members, and nothing else.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Dropbox › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Dropbox**, then **Disconnect**. Caspian stops reading Dropbox. Users seen only through Dropbox disappear from Caspian. Nothing changes in Dropbox itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Dropbox shows Reconnect">
+    Caspian lost its access, for example because the admin who connected Dropbox left the team or is no longer an admin. Click **Reconnect** and sign in as a current team admin. Your data stays.
+  </Accordion>
+  <Accordion title="Connecting fails">
+    The account that signed in is not a team admin, or is a personal Dropbox account. Sign in with a team admin of your company's team.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Dropbox is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/dropbox/logo.png" />
