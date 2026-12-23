@@ -1,0 +1,52 @@
+---
+title: "Toggl 2.0"
+description: "Connect Toggl 2.0 to Caspian to see who has a Toggl account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+## Connect Toggl 2.0
+
+This is for **Toggl 2.0**, which opens at [app.toggl.com](https://app.toggl.com/). The older Toggl Track, at track.toggl.com, is another product: its token does not work here.
+
+You need to be the **organization owner** or an **organization admin**.
+
+<Steps>
+  <Step title="Create a token">
+    In [Toggl](https://app.toggl.com/), click your name at the bottom left, choose **Settings**, then **API token**. Set **Expiry date** as late as possible, click **Generate** and copy the token. Toggl shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Toggl 2.0**. Paste the token, which starts with `toggl_sk_`, under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Toggl 2.0 › Users** and on each person. Caspian never reads projects, tasks or time entries.
+
+Each person has one token. If you refresh it in Toggl, paste the new one in Caspian too.
+
+## Disconnect
+
+Go to **Integrations**, click **Toggl 2.0**, then **Disconnect**. Caspian stops reading Toggl. Users seen only through Toggl disappear from Caspian. Nothing changes in Toggl itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Toggl 2.0 shows Reconnect">
+    The token expired or was refreshed. Generate a new one in Toggl, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian asks for the token of an owner or admin">
+    Toggl gives the whole list of people only to an organization owner or admin. Ask one of them to create the token.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Toggl is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/toggl-2/logo.png" />
