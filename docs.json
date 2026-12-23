@@ -41,6 +41,7 @@
           "integrations/gitlab",
           "integrations/hibob",
           "integrations/hubspot",
+          "integrations/intercom",
           "integrations/jira",
           "integrations/notion",
           "integrations/pagerduty",
