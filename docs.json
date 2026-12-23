@@ -81,6 +81,7 @@
           "integrations/notion",
           "integrations/openrouter",
           "integrations/pagerduty",
+          "integrations/pandadoc",
           "integrations/personio",
           "integrations/pipedrive",
           "integrations/posthog",
