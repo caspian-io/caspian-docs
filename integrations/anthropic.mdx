@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} />
 
 This page is about Claude Enterprise and the Claude Console. Claude Team cannot be connected: it has no admin keys.
 
@@ -24,6 +24,10 @@ Claude connects with an admin key. In the Claude Console, any **admin** can make
       </Step>
       <Step title="Paste it in Caspian">
         Go to **Integrations** and click **Claude**. Paste the key, which starts with `sk-ant-admin01-`, under **Admin key**, then click **Connect**.
+
+        <Frame>
+          <img src="/images/anthropic/anthropic-connect.png" alt="The Claude dialog in Caspian with the Admin key field" />
+        </Frame>
       </Step>
     </Steps>
   </Tab>
@@ -34,6 +38,10 @@ Claude connects with an admin key. In the Claude Console, any **admin** can make
       </Step>
       <Step title="Paste it in Caspian">
         Go to **Integrations** and click **Claude**. Paste the key, which starts with `sk-ant-api01-`, under **Admin key**, then click **Connect**.
+
+        <Frame>
+          <img src="/images/anthropic/anthropic-connect.png" alt="The Claude dialog in Caspian with the Admin key field" />
+        </Frame>
       </Step>
     </Steps>
   </Tab>

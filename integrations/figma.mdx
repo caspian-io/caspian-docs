@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts"]} />
+<IntegrationData reads={["accounts", "roles", "licenses"]} />
 
 Caspian never opens your files and never changes anything in Figma.
 
@@ -25,7 +25,11 @@ You need the **Organization** or **Enterprise** plan of Figma, and you need to b
     Open **Admin › Settings › Access › Authentication**. Under **SCIM Provisioning**, generate an API token and copy it. Figma shows it only once. Under **SAML SSO**, copy the **Tenant ID**.
   </Step>
   <Step title="Paste both in Caspian">
-    Go to **Integrations** and click **Figma**. Paste the token and the Tenant ID, then click **Connect**.
+    Go to **Integrations** and click **Figma**. Paste the token under **API token** and the Tenant ID under **Tenant ID**, then click **Connect**.
+
+    <Frame>
+      <img src="/images/figma/figma-connect.png" alt="The Figma dialog in Caspian with the fields API token and Tenant ID" />
+    </Frame>
   </Step>
 </Steps>
 
