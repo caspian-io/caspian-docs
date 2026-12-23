@@ -1,0 +1,33 @@
+// The kinds of data an app integration can give Caspian, in one order for every integration page.
+// A page names what its app gives and shows only those cards: <IntegrationData reads={["accounts", "plan"]} />
+export const IntegrationData = ({ reads = [], writes = [] }) => {
+  const kinds = [
+    { key: "accounts", name: "Accounts", text: "Everyone with an account, by name and email" },
+    { key: "guests", name: "Guests", text: "People from outside your company" },
+    { key: "roles", name: "Roles", text: "Who is an admin and who is a member" },
+    { key: "licenses", name: "Seats", text: "The seat each account uses" },
+    { key: "groups", name: "Groups", text: "Teams and who is in them" },
+    { key: "resources", name: "Resources", text: "Projects, repos or pages, and who can open them" },
+    { key: "last-used", name: "Last used", text: "When each account was last active" },
+    { key: "plan", name: "Plan", text: "The plan your company is on" },
+    { key: "workspace", name: "Workspace", text: "The workspace that is connected" },
+  ]
+  const actionsOf = (kind) => [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
+  return (
+    <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-3 my-6">
+      {kinds.filter((kind) => actionsOf(kind).length > 0).map((kind) => (
+        <div key={kind.key} className="flex flex-col gap-2 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+          <div className="flex items-center justify-between gap-2 h-5">
+            <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">{kind.name}</span>
+            <span className="flex gap-1">
+              {actionsOf(kind).map((action) => (
+                <span key={action} className="rounded-md bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-900 dark:text-gray-100">{action}</span>
+              ))}
+            </span>
+          </div>
+          <div className="text-sm text-gray-600 dark:text-gray-400">{kind.text}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
