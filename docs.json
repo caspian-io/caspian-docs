@@ -44,6 +44,7 @@
           "integrations/azure-devops",
           "integrations/bitbucket",
           "integrations/bitwarden",
+          "integrations/box",
           "integrations/braintrust",
           "integrations/buildkite",
           "integrations/calendly",
