@@ -42,6 +42,8 @@
           "integrations/datadog",
           "integrations/figma",
           "integrations/gitlab",
+          "integrations/google-chat",
+          "integrations/google-workspace",
           "integrations/hibob",
           "integrations/hubspot",
           "integrations/jira",
