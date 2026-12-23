@@ -1,6 +1,6 @@
 ---
 title: "Confluence"
-description: "Connect Confluence to Caspian to see who can use Confluence, who is a guest and who takes a paid seat."
+description: "Connect Confluence to Caspian to see who can use Confluence and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "licenses", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "workspace"]} />
 
 Atlassian hides the email of almost everyone, so most accounts show only a name.
 
@@ -54,9 +54,6 @@ Go to **Integrations**, click **Confluence**, then **Disconnect**. This also dis
   </Accordion>
   <Accordion title="Someone never accepted the invitation">
     Atlassian does not tell Caspian whether an invitation was accepted. The person can show in the list from the moment of the invitation.
-  </Accordion>
-  <Accordion title="Nobody has a seat">
-    Seats show on a paid Confluence plan. The Free plan has none, and a guest never takes one.
   </Accordion>
 </AccordionGroup>
 

@@ -1,6 +1,6 @@
 ---
 title: "HubSpot"
-description: "Connect HubSpot to Caspian to see who has a HubSpot account, with which role and seat, and which accounts belong to people who left."
+description: "Connect HubSpot to Caspian to see who has a HubSpot account and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
+<IntegrationData reads={["accounts", "workspace"]} />
 
 ## Connect HubSpot
 
@@ -44,9 +44,6 @@ Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops re
   </Accordion>
   <Accordion title="Caspian shows people who are invited or deactivated in HubSpot">
     HubSpot's user list names them like everyone else, so Caspian counts them as people with an account. Remove a deactivated user in HubSpot, and they leave the list in Caspian after the next sync.
-  </Accordion>
-  <Accordion title="Someone has more seats in HubSpot">
-    In HubSpot a person can have a seat in more than one product. Caspian shows one of them, a paid one first.
   </Accordion>
 </AccordionGroup>
 
