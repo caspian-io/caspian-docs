@@ -1,0 +1,48 @@
+---
+title: "Braintrust"
+description: "Connect Braintrust to Caspian to see who is in your organization and in which permission groups each person is."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Braintrust
+
+Create the token as an **organization owner**.
+
+<Steps>
+  <Step title="Create a service token">
+    In Braintrust, open [Service tokens](https://www.braintrust.dev/app/~/configuration/service-tokens) in the settings of your company's organization. Click **Service token**, name it Caspian and assign the permission group **Owners**: Braintrust shows the groups to nobody else. Click **Create** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Braintrust**. Under **API address**, fill in the API URL from **Settings › Data plane**, without `https://`: `api.braintrust.dev` or `api-eu.braintrust.dev`. Paste the token under **Service token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Braintrust › Users** and on each person, with their permission groups as roles. Caspian never reads logs, experiments or datasets.
+
+## Disconnect
+
+Go to **Integrations**, click **Braintrust**, then **Disconnect**. Caspian stops reading Braintrust. Users seen only through Braintrust disappear from Caspian. Nothing changes in Braintrust itself, so delete the service token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the token may not read the people and permission groups">
+    The token is not in the group **Owners**. Create a new one in that group, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Your organization has an API URL of its own">
+    Braintrust runs in your own cloud then. Caspian does not connect to that yet.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The token has expired or was deleted. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/braintrust/logo.png" />

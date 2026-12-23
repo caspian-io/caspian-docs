@@ -1,0 +1,50 @@
+---
+title: "GitHub"
+description: "Connect GitHub to Caspian to see who has a GitHub account and who works with you from outside your organization."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+This page is about GitHub.com. GitHub on your own server does not connect.
+
+## Connect GitHub
+
+You need to be an **owner** of your company's organization in GitHub.
+
+<Steps>
+  <Step title="Install Caspian App in GitHub">
+    Open [Caspian App](https://github.com/apps/caspian-app) in GitHub and click **Install**. Choose your organization, keep **All repositories** and click **Install**.
+  </Step>
+  <Step title="Connect">
+    In Caspian, go to **Integrations**, click **GitHub**, then **Connect**. Sign in to GitHub as an owner, choose the organization and click **Connect** again.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › GitHub › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **GitHub**, then **Disconnect**. Caspian stops reading GitHub. Nothing changes in GitHub itself. To remove Caspian there too, uninstall **Caspian App** in the settings of your organization, under **GitHub Apps**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian App is not installed yet">
+    Connect only works after an owner installed **Caspian App** on the organization. Do step 1 first, then click **Connect** again.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    GitHub gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. If you know, click **Link to user** at the end of the row and choose the person. Did someone change their user name in GitHub? Link them once more.
+  </Accordion>
+  <Accordion title="We have more than one organization">
+    Caspian reads the organization you chose when you connected.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/github/logo.png" />

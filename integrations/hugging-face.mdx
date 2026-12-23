@@ -1,0 +1,48 @@
+---
+title: "Hugging Face"
+description: "Connect Hugging Face to Caspian to see who is in your organization, what role each person has and who is an external collaborator."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+## Connect Hugging Face
+
+This works for every Hugging Face organization, also a free one. Create the token as an **organization admin**.
+
+<Steps>
+  <Step title="Create a token">
+    In Hugging Face, open [Create new Access Token](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=Caspian) and keep **Fine-grained**. Under **Org permissions**, choose only your company's organization and tick **Read access to organizations settings**. Leave the rest off. Click **Create token** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Hugging Face**. Paste the token, which starts with `hf_`, under **Access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Hugging Face › Users**. Caspian never reads models, datasets or Spaces.
+
+## Disconnect
+
+Go to **Integrations**, click **Hugging Face**, then **Disconnect**. Caspian stops reading Hugging Face. Users seen only through Hugging Face disappear from Caspian. Nothing changes in Hugging Face itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Members have no email address">
+    Hugging Face gives addresses only on Team and Enterprise, and only for your organization's own domain. For everyone else, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="Caspian says the token may not list the members">
+    The token lacks a permission, or its owner is not an admin. Create a new one as an admin with **Read access to organizations settings**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Hugging Face does not give Caspian open invitations. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Hugging Face**, then **Sync now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/hugging-face/logo.png" />

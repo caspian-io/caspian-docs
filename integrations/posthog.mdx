@@ -1,0 +1,59 @@
+---
+title: "PostHog"
+description: "Connect PostHog to Caspian to see who has a PostHog account, when they last logged in, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian never reads events, recordings or the people who use your product.
+
+## Connect PostHog
+
+You need to be an **Admin** or **Owner** of your company's organization in PostHog.
+
+<Steps>
+  <Step title="Create a key in PostHog">
+    Open [Settings › Personal API keys](https://app.posthog.com/settings/user-api-keys) and create a personal key. Name it Caspian. Under **Organization & project access**, choose **Organizations** and then only your company's organization: Caspian reads nobody with a key for more than one.
+  </Step>
+  <Step title="Give it two permissions">
+    Set **Organization** to Read and **Organization member** to Read. Leave everything else off. Create the key and copy it: it starts with `phx_`.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **PostHog**. Paste the key under **Personal API key**. Under **Region**, choose `us` when your PostHog is at `us.posthog.com`, or `eu` when it is at `eu.posthog.com`. Click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › PostHog › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **PostHog**, then **Disconnect**. Caspian stops reading PostHog. Users seen only through PostHog disappear from Caspian. Nothing changes in PostHog itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="PostHog does not accept the key">
+    Check the region first: a key of one region does not work in the other. Then check that the key has both permissions.
+  </Accordion>
+  <Accordion title="Caspian says the key reaches more than one organization">
+    Create a new key with only your company's organization chosen, paste it and click **Reconnect**.
+  </Accordion>
+  <Accordion title="PostHog shows Reconnect">
+    Caspian can no longer read PostHog, for example because the key was deleted or the person who made it left the organization. Create a new key, paste it and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in PostHog has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **PostHog**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in PostHog is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/posthog/logo.png" />
