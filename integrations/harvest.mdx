@@ -1,0 +1,53 @@
+---
+title: "Harvest"
+description: "Connect Harvest to Caspian to see who is in your Harvest account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian never reads time entries, projects, rates or invoices.
+
+## Connect Harvest
+
+You need to be an **Administrator** of your Harvest account.
+
+<Steps>
+  <Step title="Create a token">
+    Open [id.getharvest.com/developers](https://id.getharvest.com/developers) and click **Create new personal access token**. Name it Caspian and create it. Harvest then shows the token and, under it, your accounts with an **Account ID** each. Copy the token and the ID of your company's account.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Harvest**. Paste the token under **Personal access token** and the ID under **Account ID**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Harvest › Users** and on each person. Someone you archived in Harvest is not listed.
+
+## Disconnect
+
+Go to **Integrations**, click **Harvest**, then **Disconnect**. Caspian stops reading Harvest. Users seen only through Harvest disappear from Caspian. Nothing changes in Harvest itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Harvest does not accept the token">
+    Check that the **Account ID** is the one of your company, and not of another account you are in.
+  </Accordion>
+  <Accordion title="Harvest shows Reconnect">
+    Someone deleted the token, or the person who made it left Harvest or is no longer an Administrator. Let an Administrator create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows everyone on the **Team** page of Harvest. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Harvest**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Harvest is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/harvest/logo.png" />
