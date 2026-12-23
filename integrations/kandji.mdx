@@ -1,0 +1,59 @@
+---
+title: "Iru (Kandji)"
+description: "Connect Iru to Caspian to see every device it manages, the apps on it and who uses it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["devices", "software", "disk-encryption"]} />
+
+Caspian never reads recovery keys, unlock codes or other secrets.
+
+## Connect Iru
+
+You need to be an **admin** or the **owner** in Iru. Kandji is the earlier name of Iru; both are connected the same way.
+
+<Steps>
+  <Step title="Copy the API URL">
+    In Iru, open the account menu, then **Access**, then the **API tokens** tab. Copy the address behind **Your organization's API URL is**, for example `example.api.kandji.io`.
+  </Step>
+  <Step title="Create a token">
+    Click **Add Token**, name it Caspian and click **Create**. Iru shows the token once, so copy it. Then click **Next** and **Configure**, and allow **Device list**, **Device details** and **Application list**. Under Prism, also allow **Device information**, **FileVault** and **Application firewall** if you see them. Click **Save**.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Iru (Kandji)**. Paste the **API URL** and the **API Token**. Click **Connect**.
+  </Step>
+</Steps>
+
+Your devices show in Caspian within a few minutes, under **Devices**. After that Caspian reads Iru every four hours.
+
+## Disconnect
+
+Go to **Integrations**, click **Iru (Kandji)**, then **Disconnect**. Caspian deletes its copy of the token and stops reading Iru. Devices seen only through Iru move to **Removed** and come back when you connect it again. Nothing changes in Iru itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Iru does not accept the token">
+    Check that the token may read **Device list**, **Device details** and **Application list**. In Iru you can change that later in the **API tokens** tab.
+  </Accordion>
+  <Accordion title="I want Iru to let go of devices that move to Caspian MDM">
+    Give the same token the **Delete Device** permission. See [Move devices to Caspian MDM](/devices/mdm/move-devices).
+  </Accordion>
+  <Accordion title="A device is missing">
+    Check in Iru, under **Devices**, that the device is there. A new device shows after the next read, within four hours. To read now, go to **Integrations**, click **Iru (Kandji)**, then **Sync now**.
+  </Accordion>
+  <Accordion title="A device has no owner">
+    Caspian takes the owner from the email address Iru has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
+  </Accordion>
+  <Accordion title="Iru shows Reconnect or a failed sync">
+    Caspian can no longer read Iru, usually because the token was deleted. Click **Reconnect** and paste a new one. Your devices and their history stay.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/kandji/logo.png" />
