@@ -1,0 +1,59 @@
+---
+title: "GitHub Copilot"
+description: "Connect GitHub Copilot to Caspian to see who has a Copilot seat and when they last used it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used"]} />
+
+Caspian never reads code or chats, and never gives or removes seats.
+
+## Connect GitHub Copilot
+
+You need **Copilot Business** or **Copilot Enterprise**, and you need to be an **owner** of the GitHub organization.
+
+<Steps>
+  <Step title="Create a token in GitHub">
+    Open [New personal access token (classic)](https://github.com/settings/tokens/new?scopes=read:org,user:email&description=Caspian%20Copilot). The permissions **read:org** and **user:email** are already ticked. Choose an expiration and click **Generate token**.
+  </Step>
+  <Step title="Authorize it for single sign-on">
+    Only when your organization uses single sign-on: click **Configure SSO** next to the token and authorize it for the organization.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **GitHub Copilot**. Paste the token under **Token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Everyone with a seat shows in Caspian within a few minutes, under **Applications › GitHub Copilot › Users** and on each person. One token covers every organization you own.
+
+## Disconnect
+
+Go to **Integrations**, click **GitHub Copilot**, then **Disconnect**. Caspian stops reading GitHub Copilot. Nothing changes in GitHub itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="GitHub Copilot does not accept the token">
+    Check that it is a **classic** token, made by an owner of the organization, with **read:org** and **user:email**. A fine-grained token does not work.
+  </Accordion>
+  <Accordion title="Last used is empty">
+    GitHub only tells about the last 90 days. Use in an editor counts only when telemetry is on in that editor.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian lists people with a seat in an organization. Seats that an enterprise gives directly to people are not read yet.
+  </Accordion>
+  <Accordion title="GitHub Copilot shows Reconnect">
+    Caspian can no longer read the seats, for example because the token has expired. Paste a new token and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    GitHub shows an email only when it is public or on a domain your organization verified. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/github-copilot/logo.svg" />
