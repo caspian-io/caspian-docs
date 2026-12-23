@@ -1,0 +1,48 @@
+---
+title: "PagerDuty"
+description: "Connect PagerDuty to Caspian to see who has a PagerDuty account, with which role and license."
+---
+
+import { IntegrationData } from "/snippets/integration-data.jsx"
+import { AppLogo } from "/snippets/app-logo.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "plan", "workspace"]} />
+
+## Connect PagerDuty
+
+You need to be the **Account Owner** or a **Global Admin** in PagerDuty.
+
+<Steps>
+  <Step title="Create a key">
+    In PagerDuty, open **Integrations › API Access Keys** and click **Create New API Key**. Name it Caspian, tick **Read-only API Key** and click **Create Key**. PagerDuty shows the key once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **PagerDuty**. Paste the key under **API key** and choose the **Region**: `api.eu.pagerduty.com` when your PagerDuty address ends in `eu.pagerduty.com`, otherwise `api.pagerduty.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › PagerDuty › Users** and on each person. Caspian only reads. It never sees incidents, schedules or phone numbers.
+
+## Disconnect
+
+Go to **Integrations**, click **PagerDuty**, then **Disconnect**. Caspian stops reading PagerDuty. Users seen only through PagerDuty disappear from Caspian. Nothing changes in PagerDuty, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="PagerDuty does not accept the key">
+    Check the region first: a key works in one region only. Otherwise create a new key under **API Access Keys**. A key from your own profile is not the right one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **PagerDuty**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in PagerDuty is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/pagerduty/logo.png" />

@@ -1,0 +1,51 @@
+---
+title: "JetBrains"
+description: "Connect JetBrains to Caspian to see who holds a JetBrains licence, when they last used it and which licences belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "licenses", "last-used", "workspace"]} />
+
+## Connect JetBrains
+
+You need to be an administrator of your JetBrains organization, with the permissions **Manage licensing and billing** and **View licenses**.
+
+<Steps>
+  <Step title="Copy your Customer ID">
+    In [JetBrains Air](https://air.jetbrains.cloud/), open **Organization**, then **Administration**. Under **Details**, copy the **Customer ID**.
+  </Step>
+  <Step title="Create a token">
+    On the same page, under **JetBrains Account API**, click **Enable API**, then **Generate access token**. Copy the token: JetBrains shows it once. Make it for the whole organization, because a token of one team is not enough.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **JetBrains**. Paste the token under **Access token** and the number under **Customer ID**, then click **Connect**.
+  </Step>
+</Steps>
+
+Everyone with a licence shows in Caspian within a few minutes, under **Applications › JetBrains › Users** and on each person. Caspian never reads code or licence keys.
+
+## Disconnect
+
+Go to **Integrations**, click **JetBrains**, then **Disconnect**. Caspian stops reading JetBrains. Users seen only through JetBrains disappear from Caspian. Nothing changes in JetBrains itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="JetBrains shows Reconnect">
+    The token was revoked, the API was turned off, or the person who made the token no longer has the permission **View licenses**. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who hold a licence. Someone without one, or with AI access from your shared AI credits only, is not in JetBrains' API. A new licence shows after the next read, within three hours. To read now, go to **Integrations**, click **JetBrains**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in JetBrains is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/jetbrains/logo.png" />

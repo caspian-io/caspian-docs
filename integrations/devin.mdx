@@ -1,0 +1,48 @@
+---
+title: "Devin"
+description: "Connect Devin to Caspian to see who has a Devin account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+## Connect Devin
+
+You need to be an **Admin** in Devin.
+
+<Steps>
+  <Step title="Create a key">
+    In [Devin](https://app.devin.ai/), open **Settings** and choose **Devin API**. Click **Provision service user**, name it Caspian and give it the role **Admin**: the role Member may not list members. Choose **Never** as its expiry if Devin offers that. Copy the key. With Devin Enterprise, do this in the Enterprise settings: one key then covers every workspace.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Devin**. Paste the key, which starts with `cog_`, under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Devin › Users** and on each person. Caspian never reads sessions, code or secrets.
+
+## Disconnect
+
+Go to **Integrations**, click **Devin**, then **Disconnect**. Caspian stops reading Devin. Users seen only through Devin disappear from Caspian. Nothing changes in Devin itself, so delete the service user there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Devin shows Reconnect">
+    The key expired, or someone deleted the service user. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation is not in Devin's list yet. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Devin**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Devin is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/devin/logo.png" />
