@@ -133,6 +133,7 @@
           "integrations/snyk",
           "integrations/statsig",
           "integrations/supabase",
+          "integrations/tailscale",
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
           "integrations/trello",
