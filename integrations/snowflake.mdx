@@ -16,7 +16,7 @@ You need the role **ACCOUNTADMIN** in Snowflake.
 
 <Steps>
   <Step title="Create a user for Caspian">
-    In [Snowflake](https://app.snowflake.com/), open a SQL worksheet and run these lines. They create a user that sees who your users are and cannot open your data. Its token works only from Caspian's own address, `18.159.182.148`. That is the only address Caspian calls Snowflake from. The rule holds for this user alone, so an address list for your whole account stays as it is.
+    In [Snowflake](https://app.snowflake.com/), open a SQL worksheet and run these lines. They create a user that sees who your users are and gets no rights on your data. Its token works only from Caspian's own address, `18.159.182.148`. That is the only address Caspian calls Snowflake from. The rule holds for this user alone, so an address list for your whole account stays as it is.
 
     ```sql
     USE ROLE ACCOUNTADMIN;
@@ -51,7 +51,7 @@ Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops 
   <Accordion title="Snowflake shows Reconnect">
     The token expired, or someone removed it or the user CASPIAN. Run the last line again with another token name, click **Reconnect** and paste the new token. Your data stays.
   </Accordion>
-  <Accordion title="Snowflake refuses the token">
+  <Accordion title="Caspian says the credentials are invalid">
     Check that the network policy of the user CASPIAN allows `18.159.182.148`, and that the **Account identifier** is the one from **View account details**, with the hyphen.
   </Accordion>
   <Accordion title="Caspian asks for MONITOR USER">
