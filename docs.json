@@ -59,6 +59,7 @@
           "integrations/github",
           "integrations/github-copilot",
           "integrations/gitlab",
+          "integrations/gong",
           "integrations/grafana-cloud",
           "integrations/greenhouse",
           "integrations/helpscout",

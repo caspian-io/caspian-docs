@@ -1,0 +1,53 @@
+---
+title: "Gong"
+description: "Connect Gong to Caspian to see who has an account and which permission profile they have."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian reads your team members, workspaces and permission profiles only. It never reads calls, transcripts, emails or deals.
+
+## Connect Gong
+
+You need to be a **Tech admin** in Gong. An access key works on every Gong plan.
+
+<Steps>
+  <Step title="Create an access key in Gong">
+    Open **Admin center**, then **Settings**. Under **Ecosystem**, click **API**, then **Get API key**. Give the key a name, leave **TTL (days)** and **Trusted IPs** empty, and click **Get API key**. Copy the access key and the secret: Gong shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Gong**. Paste both under **Access key** and **Access key secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Gong › Users** and on each person. Caspian only reads and never changes anything in Gong.
+
+## Disconnect
+
+Go to **Integrations**, click **Gong**, then **Disconnect**. Caspian stops reading Gong. Users seen only through Gong disappear from Caspian. Nothing changes in Gong itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Gong shows Reconnect">
+    The key was deleted or has expired in Gong. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone who left still shows">
+    Gong never deletes a team member. Someone who leaves becomes inactive there, and shows as suspended in Caspian.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Gong**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Gong is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gong/logo.png" />
