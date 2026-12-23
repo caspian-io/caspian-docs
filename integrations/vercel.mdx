@@ -1,0 +1,53 @@
+---
+title: "Vercel"
+description: "Connect Vercel to Caspian to see who is in your Vercel team and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+Caspian never changes your projects or deployments.
+
+## Connect Vercel
+
+You need to be an **Owner** of your company's team in Vercel.
+
+<Steps>
+  <Step title="Create a token in Vercel">
+    Open [Account Settings › Tokens](https://vercel.com/account/settings/tokens) and create a token. Name it Caspian, choose your company's team under **Scope** and choose how long it works. Copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Vercel**. Paste the token under **Token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Vercel › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Vercel**, then **Disconnect**. Caspian stops reading Vercel. Users seen only through Vercel disappear from Caspian. Nothing changes in Vercel itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Vercel does not accept the token">
+    Create a new token and check that your company's team is chosen under **Scope**.
+  </Accordion>
+  <Accordion title="Vercel shows Reconnect">
+    Caspian can no longer read Vercel, for example because the token was deleted, its end date passed, or the person who made it left the team. Create a new token, paste it and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in Vercel has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Vercel**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Vercel is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/vercel/logo.png" />
