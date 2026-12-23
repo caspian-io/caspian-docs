@@ -81,8 +81,9 @@ Caspian asks Bob for three read-only scopes: `employee_data:read`, `employee_dat
 | Start date | When onboarding runs, for example a week before day one |
 | Lifecycle status, termination date and lifecycle history | Who joins, who leaves, and on which day |
 | Department, title and site names | Bob stores these as list items; Caspian reads the lists to show "Engineering" rather than an id |
+| Your own Bob list fields, only the ones you use in **Automatic Groups** | Which groups a new hire gets |
 
-A personal email is read only for one person at a time, when a workflow step sends that person their first-day account details at home. Caspian does not keep it in its copy of the company's people.
+Caspian checks whether a personal email is on file, but does not keep the address. It reads the address again only when it sends that person their first-day account details.
 
 Caspian does not ask for pay, bank details, address, date of birth, time off or documents.
 
@@ -118,14 +119,14 @@ Data goes one way: from Bob to Caspian. Caspian then acts in the identity provid
 2. On its next read, Caspian sees the change and keeps the previous department.
 3. Every workflow that starts on a department change starts a run, for example to move the person into the new team's groups and apps.
 
-Job title, site and manager changes update the person in Caspian.
+Changes of job title, site, manager or employment type update the person in Caspian. A workflow can start on those too.
 
 ### Leaver
 
 1. HR enters the termination and the last day in Bob.
 2. On its next read, Caspian sees the termination date, also when the last day is still weeks away.
 3. The person appears under **Users › Offboardings** with their last day.
-4. The offboarding removes the person's access in the other apps. Caspian asks a person to approve each removal before it makes it, and logs it.
+4. An admin opens the person there, checks what is removed and when, and clicks **Create Offboarding**. Nothing is removed before that click, and it approves all the removals. Caspian then does each step at its time and logs it.
 
 ## Uninstall
 
