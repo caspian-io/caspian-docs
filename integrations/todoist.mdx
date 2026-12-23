@@ -1,0 +1,45 @@
+---
+title: "Todoist"
+description: "Connect Todoist to Caspian to see who is in your team and what role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+## Connect Todoist
+
+You need to be an **admin** of the team in Todoist.
+
+<Steps>
+  <Step title="Copy your token">
+    In Todoist, open [Settings › Integrations › Developer](https://app.todoist.com/app/settings/integrations/developer) and click **Copy API token**. Do not issue a new token: that stops the old one everywhere it is used.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Todoist**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Todoist › Users** and on each person. Caspian reads every team you are an admin of, and no other team you are in. The token could also make changes in Todoist, but Caspian only reads with it. It never reads tasks, projects or comments.
+
+## Disconnect
+
+Go to **Integrations**, click **Todoist**, then **Disconnect**. Caspian stops reading Todoist. Users seen only through Todoist disappear from Caspian. Nothing changes in Todoist itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Todoist shows Reconnect">
+    The token no longer works. Most often its owner issued a new one, or is no longer an admin of the team. Ask an admin to copy their token, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian reads the people of your team. Someone who uses Todoist on their own, outside the team, is not in the list.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/todoist/logo.png" />

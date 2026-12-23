@@ -1,20 +1,196 @@
 ---
 title: "Integrations overview"
-description: "What integrations are in Caspian and which ones exist."
+description: "Every app Caspian connects to, and the ones that are coming."
 ---
+
+import { AppGrid } from "/snippets/app-grid.jsx"
 
 Integrations connect Caspian to your identity provider, HR system and SaaS apps, so it can read who has access to what. Open Integrations from the sidebar to see every connected source and to add a new one.
 
-Available integrations, by category:
+Click an app for its help page, where there is one. We are building the apps marked **Coming soon**.
 
-- **Identity and security:** [1Password](/integrations/1password), [Auth0](/integrations/auth0), [Bitwarden](/integrations/bitwarden), [Vanta](/integrations/vanta)
-- **HR:** [Ashby](/integrations/ashby), [Deel](/integrations/deel), [Factorial](/integrations/factorial), [Greenhouse](/integrations/greenhouse), [HiBob](/integrations/hibob), [Personio](/integrations/personio), [Recruitee](/integrations/recruitee), [Remote](/integrations/remote), [Sage HR](/integrations/sage-hr), [Workable](/integrations/workable), [Workday](/integrations/workday)
-- **Business apps:** [Aircall](/integrations/aircall), [Asana](/integrations/asana), [Calendly](/integrations/calendly), [ClickUp](/integrations/clickup), [Close](/integrations/close), [Dialpad](/integrations/dialpad), [Figma](/integrations/figma), [Freshdesk](/integrations/freshdesk), [Front](/integrations/front), [Google Chat](/integrations/google-chat), [Help Scout](/integrations/helpscout), [HubSpot](/integrations/hubspot), [Intercom](/integrations/intercom), [Lucid](/integrations/lucid), [Microsoft 365](/integrations/microsoft-365), [Microsoft Teams](/integrations/microsoft-teams), [monday.com](/integrations/monday), [Notion](/integrations/notion), [Pipedrive](/integrations/pipedrive), [Productboard](/integrations/productboard), [Slack](/integrations/slack), [Teamleader Orbit](/integrations/teamleader-orbit), [Toggl 2.0](/integrations/toggl-2), [Trello](/integrations/trello), [Zendesk](/integrations/zendesk), [Zoom](/integrations/zoom)
-- **Developer tools:** [Azure DevOps](/integrations/azure-devops), [Braintrust](/integrations/braintrust), [Cloudflare](/integrations/cloudflare), [Confluence](/integrations/confluence), [GitHub](/integrations/github), [GitLab](/integrations/gitlab), [JetBrains](/integrations/jetbrains), [Jira](/integrations/jira), [LangSmith](/integrations/langsmith), [LaunchDarkly](/integrations/launchdarkly), [Linear](/integrations/linear), [Make](/integrations/make), [MongoDB Atlas](/integrations/mongodb-atlas), [n8n](/integrations/n8n), [Neon](/integrations/neon), [Netlify](/integrations/netlify), [PagerDuty](/integrations/pagerduty), [Postman](/integrations/postman), [Railway](/integrations/railway), [Render](/integrations/render), [Sanity](/integrations/sanity), [Supabase](/integrations/supabase), [Vercel](/integrations/vercel)
-- **Data and observability:** [Datadog](/integrations/datadog), [Grafana Cloud](/integrations/grafana-cloud), [PostHog](/integrations/posthog), [Sentry](/integrations/sentry)
-- **Devices:** [Fleet](/integrations/fleet), [Hexnode](/integrations/hexnode), [Iru (Kandji)](/integrations/kandji), [JumpCloud](/integrations/jumpcloud), [SimpleMDM](/integrations/simplemdm)
-- **AI:** [Claude](/integrations/anthropic), [Cursor](/integrations/cursor), [Deepgram](/integrations/deepgram), [Devin](/integrations/devin), [ElevenLabs](/integrations/elevenlabs), [GitHub Copilot](/integrations/github-copilot), [Hugging Face](/integrations/hugging-face), [Lovable](/integrations/lovable), OpenAI, [OpenRouter](/integrations/openrouter), [Replit](/integrations/replit)
+## AI
 
-[Microsoft Entra](/integrations/microsoft-entra), [Google Workspace](/integrations/google-workspace) and [Okta](/integrations/okta) are connected as identity providers; see [Connect your identity provider](/getting-started/connect-identity-provider).
+<AppGrid apps={[
+  { name: "Claude", logo: "anthropic/logo.png", page: "anthropic" },
+  { name: "Cursor", logo: "cursor/logo.png", page: "cursor" },
+  { name: "Deepgram", logo: "deepgram/logo.png", page: "deepgram" },
+  { name: "Devin", logo: "devin/logo.png", page: "devin" },
+  { name: "ElevenLabs", logo: "elevenlabs/logo.png", page: "elevenlabs" },
+  { name: "Fireflies", logo: "fireflies/logo.png", soon: true },
+  { name: "GitHub Copilot", logo: "github-copilot/logo.svg", page: "github-copilot" },
+  { name: "Hugging Face", logo: "hugging-face/logo.png", page: "hugging-face" },
+  { name: "Lovable", logo: "lovable/logo.png", page: "lovable" },
+  { name: "OpenAI", logo: "openai/logo.png" },
+  { name: "OpenRouter", logo: "openrouter/logo.png", page: "openrouter" },
+  { name: "Replit", logo: "replit/logo.png", page: "replit" },
+]} />
 
-What Caspian can do in each app differs. The page for each integration, where one exists, says what it covers.
+## Work and collaboration
+
+<AppGrid apps={[
+  { name: "Adobe", logo: "adobe/logo.png", soon: true },
+  { name: "Airtable", logo: "airtable/logo.png", soon: true },
+  { name: "Asana", logo: "asana/logo.png", page: "asana" },
+  { name: "Basecamp", logo: "basecamp/logo.png", soon: true },
+  { name: "Box", logo: "box/logo.png", soon: true },
+  { name: "Calendly", logo: "calendly/logo.png", page: "calendly" },
+  { name: "ClickUp", logo: "clickup/logo.png", page: "clickup" },
+  { name: "Clockify", logo: "clockify/logo.png", page: "clockify" },
+  { name: "DocuSign", logo: "docusign/logo.png", soon: true },
+  { name: "Dropbox", logo: "dropbox/logo.png", soon: true },
+  { name: "Figma", logo: "figma/logo.png", page: "figma" },
+  { name: "Google Calendar", logo: "google-calendar/logo.png" },
+  { name: "Google Chat", logo: "google-chat/logo.svg", page: "google-chat" },
+  { name: "Google Drive", logo: "google-drive/logo.png" },
+  { name: "Harvest", logo: "harvest/logo.png", page: "harvest" },
+  { name: "Lucid", logo: "lucid/logo.png", page: "lucid" },
+  { name: "Microsoft 365", logo: "microsoft-365/logo.png", page: "microsoft-365" },
+  { name: "Microsoft Teams", logo: "microsoft-teams/logo.svg", page: "microsoft-teams" },
+  { name: "Miro", logo: "miro/logo.png", soon: true },
+  { name: "monday.com", logo: "monday/logo.png", page: "monday" },
+  { name: "Notion", logo: "notion/logo.png", page: "notion" },
+  { name: "PandaDoc", logo: "pandadoc/logo.png", soon: true },
+  { name: "Productboard", logo: "productboard/logo.png", page: "productboard" },
+  { name: "Slack", logo: "slack/logo.png", page: "slack" },
+  { name: "Smartsheet", logo: "smartsheet/logo.png", soon: true },
+  { name: "Teamleader Orbit", logo: "teamleader-orbit/logo.png", page: "teamleader-orbit" },
+  { name: "Todoist", logo: "todoist/logo.png", page: "todoist" },
+  { name: "Toggl 2.0", logo: "toggl-2/logo.png", page: "toggl-2" },
+  { name: "Trello", logo: "trello/logo.svg", page: "trello" },
+  { name: "Webex", logo: "webex/logo.png", soon: true },
+  { name: "Wrike", logo: "wrike/logo.png", soon: true },
+  { name: "Zoom", logo: "zoom/logo.png", page: "zoom" },
+]} />
+
+## Sales, support and finance
+
+<AppGrid apps={[
+  { name: "Aircall", logo: "aircall/logo.png", page: "aircall" },
+  { name: "Attio", logo: "attio/logo.png" },
+  { name: "Close", logo: "close/logo.png", page: "close" },
+  { name: "Dialpad", logo: "dialpad/logo.png", page: "dialpad" },
+  { name: "Freshdesk", logo: "freshdesk/logo.png", page: "freshdesk" },
+  { name: "Front", logo: "front/logo.png", page: "front" },
+  { name: "Gong", logo: "gong/logo.png", soon: true },
+  { name: "Help Scout", logo: "helpscout/logo.png", page: "helpscout" },
+  { name: "HubSpot", logo: "hubspot/logo.png", page: "hubspot" },
+  { name: "Intercom", logo: "intercom/logo.png", soon: true },
+  { name: "Pipedrive", logo: "pipedrive/logo.png", page: "pipedrive" },
+  { name: "RingCentral", logo: "ringcentral/logo.png", soon: true },
+  { name: "Salesforce", logo: "salesforce/logo.png", soon: true },
+  { name: "SendGrid", logo: "sendgrid/logo.png", soon: true },
+  { name: "ServiceNow", logo: "servicenow/logo.png", soon: true },
+  { name: "Twilio", logo: "twilio/logo.png", soon: true },
+  { name: "Xero", logo: "xero/logo.png", soon: true },
+  { name: "Zendesk", logo: "zendesk/logo.png", page: "zendesk" },
+  { name: "Zoho CRM", logo: "zoho-crm/logo.svg", soon: true },
+]} />
+
+## Developer tools
+
+<AppGrid apps={[
+  { name: "Amazon Web Services", logo: "aws/logo.png" },
+  { name: "Azure DevOps", logo: "azure-devops/logo.svg", page: "azure-devops" },
+  { name: "Bitbucket", logo: "bitbucket/logo.svg", soon: true },
+  { name: "Braintrust", logo: "braintrust/logo.png", page: "braintrust" },
+  { name: "Buildkite", logo: "buildkite/logo.svg", soon: true },
+  { name: "Cloudflare", logo: "cloudflare/logo.png", page: "cloudflare" },
+  { name: "Confluence", logo: "confluence/logo.svg", page: "confluence" },
+  { name: "Docker", logo: "docker/logo.png", soon: true },
+  { name: "GitHub", logo: "github/logo.png", page: "github" },
+  { name: "GitLab", logo: "gitlab/logo.png", page: "gitlab" },
+  { name: "HCP Terraform", logo: "hcp-terraform/logo.png", soon: true },
+  { name: "JetBrains", logo: "jetbrains/logo.png", page: "jetbrains" },
+  { name: "Jira", logo: "jira/logo.svg", page: "jira" },
+  { name: "LangSmith", logo: "langsmith/logo.png", page: "langsmith" },
+  { name: "LaunchDarkly", logo: "launchdarkly/logo.svg", page: "launchdarkly" },
+  { name: "Linear", logo: "linear/logo.png", page: "linear" },
+  { name: "Make", logo: "make/logo.png", page: "make" },
+  { name: "MongoDB Atlas", logo: "mongodb-atlas/logo.png", page: "mongodb-atlas" },
+  { name: "n8n", logo: "n8n/logo.png", page: "n8n" },
+  { name: "Neon", logo: "neon/logo.svg", page: "neon" },
+  { name: "Netlify", logo: "netlify/logo.png", page: "netlify" },
+  { name: "PagerDuty", logo: "pagerduty/logo.png", page: "pagerduty" },
+  { name: "PlanetScale", logo: "planetscale/logo.png", page: "planetscale" },
+  { name: "Postman", logo: "postman/logo.png", page: "postman" },
+  { name: "Pulumi", logo: "pulumi/logo.png", soon: true },
+  { name: "Railway", logo: "railway/logo.png", page: "railway" },
+  { name: "Render", logo: "render/logo.svg", page: "render" },
+  { name: "Sanity", logo: "sanity/logo.png", page: "sanity" },
+  { name: "Shortcut", logo: "shortcut/logo.png", page: "shortcut" },
+  { name: "Statsig", logo: "statsig/logo.png", page: "statsig" },
+  { name: "Storyblok", logo: "storyblok/logo.png", page: "storyblok" },
+  { name: "Supabase", logo: "supabase/logo.png", page: "supabase" },
+  { name: "Vercel", logo: "vercel/logo.png", page: "vercel" },
+  { name: "Webflow", logo: "webflow/logo.png", soon: true },
+]} />
+
+## Data and monitoring
+
+<AppGrid apps={[
+  { name: "Amplitude", logo: "amplitude/logo.png", soon: true },
+  { name: "Better Stack", logo: "better-stack/logo.png", soon: true },
+  { name: "Databricks", logo: "databricks/logo.png", soon: true },
+  { name: "Datadog", logo: "datadog/logo.png", page: "datadog" },
+  { name: "dbt", logo: "dbt/logo.png", page: "dbt" },
+  { name: "Fivetran", logo: "fivetran/logo.png", page: "fivetran" },
+  { name: "Grafana Cloud", logo: "grafana-cloud/logo.png", page: "grafana-cloud" },
+  { name: "Honeycomb", logo: "honeycomb/logo.svg", page: "honeycomb" },
+  { name: "New Relic", logo: "new-relic/logo.png", page: "new-relic" },
+  { name: "PostHog", logo: "posthog/logo.png", page: "posthog" },
+  { name: "Rollbar", logo: "rollbar/logo.png", page: "rollbar" },
+  { name: "Sentry", logo: "sentry/logo.png", page: "sentry" },
+  { name: "Snowflake", logo: "snowflake/logo.png", page: "snowflake" },
+  { name: "Tableau", logo: "tableau/logo.png", soon: true },
+]} />
+
+## Security
+
+<AppGrid apps={[
+  { name: "1Password", logo: "1password/logo.png", page: "1password" },
+  { name: "Auth0", logo: "auth0/logo.png", page: "auth0" },
+  { name: "Bitwarden", logo: "bitwarden/logo.png", page: "bitwarden" },
+  { name: "Doppler", logo: "doppler/logo.svg", page: "doppler" },
+  { name: "LastPass", logo: "lastpass/logo.png", soon: true },
+  { name: "Snyk", logo: "snyk/logo.png", soon: true },
+  { name: "Tailscale", logo: "tailscale/logo.png", soon: true },
+  { name: "Twingate", logo: "twingate/logo.png", page: "twingate" },
+  { name: "Vanta", logo: "vanta/logo.png", page: "vanta" },
+]} />
+
+## HR
+
+<AppGrid apps={[
+  { name: "Ashby", logo: "ashby/logo.png", page: "ashby" },
+  { name: "Deel", logo: "deel/logo.png", page: "deel" },
+  { name: "Factorial", logo: "factorial/logo.png", page: "factorial" },
+  { name: "Greenhouse", logo: "greenhouse/logo.png", page: "greenhouse" },
+  { name: "HiBob", logo: "hibob/logo.png", page: "hibob" },
+  { name: "Personio", logo: "personio/logo.png", page: "personio" },
+  { name: "Recruitee", logo: "recruitee/logo.png", page: "recruitee" },
+  { name: "Remote", logo: "remote/logo.png", page: "remote" },
+  { name: "Sage HR", logo: "sage-hr/logo.png", page: "sage-hr" },
+  { name: "Workable", logo: "workable/logo.png", page: "workable" },
+  { name: "Workday", logo: "workday/logo.png", page: "workday" },
+]} />
+
+## Identity providers
+
+One of these gives Caspian your people. See [Connect your identity provider](/getting-started/connect-identity-provider).
+
+<AppGrid apps={[
+  { name: "Google Workspace", logo: "google-workspace/logo.svg", page: "google-workspace" },
+  { name: "Microsoft Entra", logo: "microsoft-entra/logo.svg", page: "microsoft-entra" },
+  { name: "Okta", logo: "okta/logo.png", page: "okta" },
+]} />
+
+## Devices
+
+<AppGrid apps={[
+  { name: "Fleet", logo: "fleet/logo.svg", page: "fleet" },
+  { name: "Hexnode", logo: "hexnode/logo.png", page: "hexnode" },
+  { name: "Iru (Kandji)", logo: "kandji/logo.png", page: "kandji" },
+  { name: "JumpCloud", logo: "jumpcloud/logo.png", page: "jumpcloud" },
+  { name: "SimpleMDM", logo: "simplemdm/logo.png", page: "simplemdm" },
+]} />

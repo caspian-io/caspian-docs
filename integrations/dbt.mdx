@@ -1,0 +1,53 @@
+---
+title: "dbt"
+description: "Connect dbt to Caspian to see who is in your dbt account, with which permissions and license, when they last signed in and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} />
+
+## Connect dbt
+
+You need to be an account admin in dbt.
+
+<Steps>
+  <Step title="Create a service token">
+    In dbt, open **Account settings**, **API tokens**, then **Service principals**, and click **Create service principal**. Name it Caspian, add the permission **Read-Only** and save. Click **New service token**, choose the longest expiration and click **Generate**. Copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **dbt**. Paste the **Service token**. Under **Address**, paste the part of your browser's address bar in dbt that ends in `dbt.com`, for example `ab123.us1.dbt.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › dbt › Users** and on each person. A permission for one project only is not listed. Caspian never reads projects, code or runs.
+
+A token with an expiration date stops on that day. Create a new one before then and connect again.
+
+## Disconnect
+
+Go to **Integrations**, click **dbt**, then **Disconnect**. Caspian stops reading dbt. Users seen only through dbt disappear from Caspian. Nothing changes in dbt itself, so delete the service principal there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="dbt shows Reconnect">
+    The token expired, or someone deleted it. Create a new token for the same service principal, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="dbt refuses the token">
+    Check the **Address**: each region, and many accounts, have their own. Open dbt, and copy the address from your browser without `https://` and without anything after `dbt.com`.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation is not listed yet. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **dbt**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in dbt is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/dbt/logo.png" />

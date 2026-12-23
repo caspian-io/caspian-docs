@@ -1,0 +1,57 @@
+---
+title: "Shortcut"
+description: "Connect Shortcut to Caspian to see who has a Shortcut account, which role they have, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian never reads stories, epics or docs.
+
+## Connect Shortcut
+
+Any **member** of the Shortcut workspace can do this.
+
+<Steps>
+  <Step title="Create a token in Shortcut">
+    In Shortcut, open **Settings › API & OAuth Tokens**. Name the token Caspian and click **Create Token**. The permission **Read**, which Shortcut proposes, is enough. Copy the token: Shortcut shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Shortcut**. Paste the token under **API token**, then click **Connect**.
+
+    <Frame>
+      <img src="/images/shortcut/shortcut-connect.png" alt="The Shortcut dialog in Caspian with the field API token" />
+    </Frame>
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Shortcut › Users** and on each person. The token belongs to one Shortcut workspace.
+
+## Disconnect
+
+Go to **Integrations**, click **Shortcut**, then **Disconnect**. Caspian stops reading Shortcut. Users seen only through Shortcut disappear from Caspian. Nothing changes in Shortcut itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Another workspace shows up">
+    A Shortcut token reads the workspace it was made in. Open the right workspace in Shortcut, create a token there and connect again with that one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows the people who can use the workspace. Someone who has not accepted the invitation yet, or whose account is disabled, is left out. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Shortcut**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Shortcut shows Reconnect">
+    The token no longer works, for example because it was deleted or because the person who made it left the workspace. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Shortcut is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/shortcut/logo.png" />
