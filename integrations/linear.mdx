@@ -1,0 +1,57 @@
+---
+title: "Linear"
+description: "Connect Linear to Caspian to see who has a Linear account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "last-used", "plan", "workspace"]} />
+
+Caspian never reads your issues, projects or comments.
+
+## Connect Linear
+
+You need to be an **Admin** of your company's workspace in Linear.
+
+<Steps>
+  <Step title="Open Linear in Caspian">
+    Go to **Integrations**, click **Linear**, then **Connect**.
+
+    <Frame>
+      <img src="/images/linear/linear-connect.png" alt="The Linear dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Linear">
+    Linear opens in a new window. Sign in as an Admin and choose the workspace of your company.
+  </Step>
+  <Step title="Allow access">
+    Click **Authorize**. Caspian asks only to read, and changes nothing in Linear.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Linear › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Linear**, then **Disconnect**. Caspian stops reading Linear. Users seen only through Linear disappear from Caspian. Nothing changes in Linear itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Someone is missing">
+    Caspian shows people who can use Linear now. Someone who has not accepted the invitation yet, or who is suspended, does not count. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Linear**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Linear is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="Linear shows Reconnect">
+    Caspian lost its access, for example because an admin removed Caspian in Linear. Click **Reconnect** and sign in as an Admin of the workspace. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/linear/logo.png" />

@@ -1,0 +1,50 @@
+---
+title: "Dialpad"
+description: "Connect Dialpad to Caspian to see who has an account and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} />
+
+Caspian reads your users only. It never reads calls, messages or recordings.
+
+## Connect Dialpad
+
+You need to be a **Company Admin** in Dialpad, on a plan with API keys (Pro or higher).
+
+<Steps>
+  <Step title="Create a key in Dialpad">
+    Open **Admin Settings**, then **My Company**, **Authentication** and **API Keys**, and click **Add Key**. Give it a name and add no extra scopes. Copy the key: Dialpad shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Dialpad**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Dialpad › Users** and on each person. Caspian only reads and never changes anything in Dialpad.
+
+## Disconnect
+
+Go to **Integrations**, click **Dialpad**, then **Disconnect**. Caspian stops reading Dialpad. Users seen only through Dialpad disappear from Caspian. Nothing changes in Dialpad itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Dialpad shows Reconnect">
+    The key expired or was deleted in Dialpad. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A user who was deleted or cancelled in Dialpad does not show. A suspended user shows as suspended. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Dialpad**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Dialpad is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/dialpad/logo.png" />

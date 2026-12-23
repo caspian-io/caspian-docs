@@ -1,0 +1,51 @@
+---
+title: "n8n"
+description: "Connect n8n to Caspian to see who is in your n8n, what role each person has and which invitations are still open."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect n8n
+
+This works on n8n Cloud and on your own server. The free trial of n8n Cloud has no API. Your own server must answer on `https` at a public address. Create the key as the **owner** or an **admin**.
+
+<Steps>
+  <Step title="Create a key">
+    In n8n, open **Settings**, then **n8n API**, and click **Create an API key**. Name it Caspian and pick an expiration date. When n8n asks for scopes, select only `user:list`. Copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **n8n**. Under **Hostname**, fill in only the address of the server, without `https://` or a path, for example `acme.app.n8n.cloud`. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › n8n › Users** and on each person. Caspian never reads workflows, credentials or the data that runs through them.
+
+## Disconnect
+
+Go to **Integrations**, click **n8n**, then **Disconnect**. Caspian stops reading n8n. Users seen only through n8n disappear from Caspian. Nothing changes in n8n itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian cannot reach the server">
+    Caspian connects from the internet. A server that answers only on your own network or VPN does not work. Also check that **Hostname** holds only the address, without a path.
+  </Accordion>
+  <Accordion title="Caspian says the key may not list the users">
+    The key lacks a permission. Create a new one with `user:list`, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The key has expired, or the person who made it left n8n. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="A blocked user shows as active">
+    n8n does not tell Caspian who is blocked. Remove the user in n8n to see them go in Caspian.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/n8n/logo.png" />
