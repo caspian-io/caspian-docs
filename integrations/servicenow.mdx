@@ -1,0 +1,59 @@
+---
+title: "ServiceNow"
+description: "Connect ServiceNow to Caspian to see who has a role in your instance and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace", "last_used"]} />
+
+Caspian shows the people who have a **role** in ServiceNow. Colleagues who only ask for something in the portal have no role, so they are not shown. Contacts of your customers are never read, and neither are tickets.
+
+## Connect ServiceNow
+
+You need to be an **admin** of your ServiceNow instance, on the Washington DC release or later.
+
+<Steps>
+  <Step title="Create a user for Caspian">
+    In ServiceNow, go to **Organization › Users** and click **New**. Name the user Caspian, check **Internal Integration User** and save. Then give it the roles `user_admin` and `snc_read_only`. The second one keeps the connection from changing anything.
+  </Step>
+  <Step title="Turn on the client credentials grant">
+    Go to **System Properties › All Properties** and look for `glide.oauth.inbound.client.credential.grant_type.enabled`. If it is not there, click **New** and create it with the type **true | false**. Set the value to `true`.
+  </Step>
+  <Step title="Create an OAuth app">
+    Go to **System OAuth › Application Registry**, click **New** and choose the option for external clients. Name it Caspian, set **Default Grant Type** to **Client Credentials** and choose the user from the first step as **OAuth Application User**. In newer releases this is under **Machine Identity Console › Inbound integrations**: choose **OAuth - Client credentials grant** and uncheck **Allow access only to APIs in selected scope**.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **ServiceNow**. Fill in the **Instance address**, such as `acme.service-now.com`, the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › ServiceNow › Users** and on each person. People whose account is not active show as suspended. A role that comes with another role, such as the many that come with `admin`, is not shown separately.
+
+## Disconnect
+
+Go to **Integrations**, click **ServiceNow**, then **Disconnect**. Caspian stops reading ServiceNow. Users seen only through ServiceNow disappear from Caspian. Nothing changes in ServiceNow itself, so delete the OAuth app and the user there if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian may not see every user and role">
+    ServiceNow hides rows the user Caspian may not read, so Caspian shows nobody rather than half a list. Give that user a role that reads `sys_user`, `sys_user_role` and `sys_user_has_role`, then click **Reconnect**.
+  </Accordion>
+  <Accordion title="ServiceNow does not accept the credentials">
+    Check that the property for client credentials is `true` and that the OAuth app has an **OAuth Application User** who is active.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows only people with a role, and leaves out accounts of other software and people from outside your company. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **ServiceNow**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in ServiceNow is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/servicenow/logo.png" />

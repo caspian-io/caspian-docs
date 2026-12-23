@@ -93,6 +93,7 @@
           "integrations/sage-hr",
           "integrations/sanity",
           "integrations/sentry",
+          "integrations/servicenow",
           "integrations/slack",
           "integrations/supabase",
           "integrations/teamleader-orbit",
