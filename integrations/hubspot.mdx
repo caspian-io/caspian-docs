@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
 
 ## Connect HubSpot
 
@@ -42,8 +42,8 @@ Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops re
   <Accordion title="HubSpot shows Reconnect">
     Caspian lost its access, for example because someone removed the Caspian app in HubSpot. Click **Reconnect** and sign in as a Super Admin. Your data stays.
   </Accordion>
-  <Accordion title="Caspian shows people who are deactivated in HubSpot">
-    You connected HubSpot before Caspian could see who is deactivated. Click **Disconnect**, then **Connect** again. From then on Caspian shows only people who accepted their invitation and are not deactivated.
+  <Accordion title="Caspian shows people who are invited or deactivated in HubSpot">
+    HubSpot's user list names them like everyone else, so Caspian counts them as people with an account. Remove a deactivated user in HubSpot, and they leave the list in Caspian after the next sync.
   </Accordion>
   <Accordion title="Someone has more seats in HubSpot">
     In HubSpot a person can have a seat in more than one product. Caspian shows one of them, a paid one first.
