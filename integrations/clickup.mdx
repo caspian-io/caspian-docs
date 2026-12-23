@@ -1,0 +1,57 @@
+---
+title: "ClickUp"
+description: "Connect ClickUp to Caspian to see who has a ClickUp account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+## Connect ClickUp
+
+You need to be an **owner** or **admin** of the workspace in ClickUp.
+
+<Steps>
+  <Step title="Create a token in ClickUp">
+    Open [ClickUp Settings › Apps](https://app.clickup.com/settings/apps) and create an API token. Name it Caspian and choose how long it works. Copy the token. It starts with `pk_`.
+  </Step>
+  <Step title="Open ClickUp in Caspian">
+    Go to **Integrations** and click **ClickUp**.
+
+    <Frame>
+      <img src="/images/clickup/clickup-connect.png" alt="The ClickUp dialog in Caspian with the API token field and the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Paste the token">
+    Paste it in **API token** and click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › ClickUp › Users** and on each person.
+
+Caspian reads every workspace you are a member of.
+
+## Disconnect
+
+Go to **Integrations**, click **ClickUp**, then **Disconnect**. Caspian stops reading ClickUp. Users seen only through ClickUp disappear from Caspian. Nothing changes in ClickUp itself. To end the token too, delete it in ClickUp under **Settings › Apps**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="ClickUp shows Reconnect">
+    The token no longer works. Most often its end date passed, or the person who made it left the workspace. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in ClickUp has no account yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **ClickUp**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in ClickUp is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/clickup/logo.png" />

@@ -31,7 +31,24 @@
       },
       {
         "group": "Integrations",
-        "pages": ["integrations/overview", "integrations/hibob", "integrations/notion", "integrations/recruitee", "integrations/workable"]
+        "pages": [
+          "integrations/overview",
+          "integrations/1password",
+          "integrations/asana",
+          "integrations/clickup",
+          "integrations/confluence",
+          "integrations/cursor",
+          "integrations/gitlab",
+          "integrations/hibob",
+          "integrations/hubspot",
+          "integrations/jira",
+          "integrations/notion",
+          "integrations/recruitee",
+          "integrations/sentry",
+          "integrations/slack",
+          "integrations/vercel",
+          "integrations/workable"
+        ]
       },
       {
         "group": "Access",

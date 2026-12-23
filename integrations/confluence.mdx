@@ -1,0 +1,62 @@
+---
+title: "Confluence"
+description: "Connect Confluence to Caspian to see who can use Confluence and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+Atlassian hides the email of almost everyone, so most accounts show only a name.
+
+This page is about Confluence Cloud. Confluence on your own server does not connect.
+
+## Connect Confluence
+
+You need to be a **site admin** in Atlassian. Confluence and Jira share one sign-in: when you connect one, the other connects too.
+
+<Steps>
+  <Step title="Open Confluence in Caspian">
+    Go to **Integrations**, click **Confluence**, then **Connect**.
+
+    <Frame>
+      <img src="/images/confluence/confluence-connect.png" alt="The Confluence dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Atlassian">
+    Atlassian opens in a new window. Sign in with your admin account and choose the site of your company.
+  </Step>
+  <Step title="Allow access">
+    Click **Accept**. Caspian reads who can use Confluence. It does not read your pages.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Confluence › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Confluence**, then **Disconnect**. This also disconnects Jira, because they share one sign-in. Caspian stops reading both. Nothing changes in Confluence or Jira itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Nobody shows">
+    Caspian reads who uses Confluence only through the account of a site admin. An older connection can also miss a right that Caspian needs now. In both cases, connect again as a site admin.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    Atlassian hides the email of almost everyone. Without an email, Caspian often cannot know whose account it is. If you know, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who can use Confluence now. A suspended person, or a person who only uses Jira, is not in the list. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Confluence**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone never accepted the invitation">
+    Atlassian does not tell Caspian whether an invitation was accepted. The person can show in the list from the moment of the invitation.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/confluence/logo.svg" />
