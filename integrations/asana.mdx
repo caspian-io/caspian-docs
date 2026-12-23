@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
 
 ## Connect Asana
 
@@ -23,18 +23,18 @@ You need to be an **admin** of your company's organization in Asana.
     </Frame>
   </Step>
   <Step title="Sign in to Asana">
-    Asana opens in a new window. Sign in with your work email. Caspian reads every Asana workspace this account is in.
+    Asana opens in a new window. Sign in with your work email. Caspian reads every Asana workspace this account is a member of. It leaves out the workspaces where the account is only a guest.
   </Step>
   <Step title="Allow access">
-    Click **Allow**. Caspian reads the people and teams in Asana. It does not read tasks.
+    Click **Allow**. Caspian reads who is in Asana. It does not read tasks or projects.
   </Step>
 </Steps>
 
-Your people show in Caspian within a few minutes, under **Applications › Asana › Users** and on each person.
+Your users show in Caspian within a few minutes, under **Applications › Asana › Users** and on each person.
 
 ## Disconnect
 
-Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops reading Asana and deletes its access.
+Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops reading Asana. Users seen only through Asana disappear from Caspian. Nothing changes in Asana itself.
 
 ## Something wrong?
 
@@ -45,8 +45,14 @@ Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops read
   <Accordion title="Someone never accepted the invitation">
     Asana does not tell Caspian whether an invitation was accepted. The person shows as an active account from the moment of the invitation.
   </Accordion>
-  <Accordion title="A person, team or license is missing">
-    New people and teams show after the next read, within three hours. A private team shows only when the person who connected Asana can see it. Licenses show on a paid Asana plan; the free plan has none.
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Asana**, then **Sync now**. Is someone in another Asana workspace? Connect with an account that is a member of that workspace too.
+  </Accordion>
+  <Accordion title="The plan says Starter or higher">
+    Asana tells Caspian whether a workspace is on the free plan, not which paid plan it has. A trial shows the same way. Asana also does not say who holds a paid seat, so Caspian shows no seats.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Asana is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
 
