@@ -48,6 +48,7 @@
           "integrations/grafana-cloud",
           "integrations/hibob",
           "integrations/hubspot",
+          "integrations/intercom",
           "integrations/jetbrains",
           "integrations/jira",
           "integrations/lovable",
