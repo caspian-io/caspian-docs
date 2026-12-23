@@ -43,6 +43,7 @@
           "integrations/hubspot",
           "integrations/jira",
           "integrations/notion",
+          "integrations/pagerduty",
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
