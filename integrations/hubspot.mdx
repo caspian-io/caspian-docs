@@ -1,0 +1,55 @@
+---
+title: "HubSpot"
+description: "Connect HubSpot to Caspian to see who has a HubSpot account, with which role and seat, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+
+## Connect HubSpot
+
+You need to be a **Super Admin** in HubSpot.
+
+<Steps>
+  <Step title="Open HubSpot in Caspian">
+    Go to **Integrations**, click **HubSpot**, then **Connect**.
+
+    <Frame>
+      <img src="/images/hubspot/hubspot-connect.png" alt="The HubSpot dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Choose your account">
+    HubSpot opens in a new window. Sign in and choose the account of your company.
+  </Step>
+  <Step title="Allow access">
+    Click **Connect app**. Caspian reads the users of the account, not your contacts, deals or emails. HubSpot also asks for the right to change users and teams. Caspian uses it only when you give or take away access in Caspian.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › HubSpot › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops reading HubSpot. No user changes in HubSpot itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="HubSpot shows Reconnect">
+    Caspian lost its access, for example because someone removed the Caspian app in HubSpot. Click **Reconnect** and sign in as a Super Admin. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian shows people who are deactivated in HubSpot">
+    You connected HubSpot before Caspian could see who is deactivated. Click **Disconnect**, then **Connect** again. From then on Caspian shows only people who accepted their invitation and are not deactivated.
+  </Accordion>
+  <Accordion title="Someone has more seats in HubSpot">
+    In HubSpot a person can have a seat in more than one product. Caspian shows one of them, a paid one first.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/hubspot/logo.png" />
