@@ -1,0 +1,50 @@
+---
+title: "DocuSign"
+description: "See who has access to DocuSign and which permission profile each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+Caspian reads only the default account, including pending invitations and disabled users. Closed users and people who only sign documents do not appear.
+
+## Connect DocuSign
+
+Sign in as an **account administrator** with eSignature API access.
+
+<Steps>
+  <Step title="Check the default account">
+    If you belong to several DocuSign accounts, set the company account as the default before connecting.
+  </Step>
+  <Step title="Connect DocuSign">
+    In **Integrations**, choose **DocuSign** and click **Add DocuSign OAuth Connection**.
+  </Step>
+  <Step title="Approve access">
+    Sign in to DocuSign and click **Allow Access**. DocuSign includes permission to send envelopes. Caspian never sends envelopes or reads documents.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › DocuSign › Users** and on each person. Compare the list with **Users** in DocuSign Admin.
+
+## Disconnect
+
+Go to **Integrations**, click **DocuSign**, then **Disconnect**. Caspian stops reading DocuSign. Users seen only through DocuSign disappear from Caspian. Nothing changes in DocuSign itself, so everyone keeps the same access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="A user is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **DocuSign**, then **Sync now**. Check that the person belongs to the account connected at sign-in.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in DocuSign is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/docusign/logo.png" />

@@ -51,6 +51,7 @@
           "integrations/deepgram",
           "integrations/devin",
           "integrations/dialpad",
+          "integrations/docusign",
           "integrations/elevenlabs",
           "integrations/factorial",
           "integrations/figma",
