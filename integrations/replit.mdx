@@ -1,0 +1,48 @@
+---
+title: "Replit"
+description: "Connect Replit to Caspian to see who has a Replit account, when they last used it and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+## Connect Replit
+
+You need Replit **Enterprise**: the other plans have no API for members. You also need to be an **account admin**. A workspace admin cannot create the key.
+
+<Steps>
+  <Step title="Create a key">
+    In [Replit](https://replit.com/), open **Settings**. Under **Account**, select **Developer**, then **Create API key**. Name it Caspian and set **Expiration** to **1 year**. Leave every optional scope on **None**. Click **Create API key** and copy the key.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Replit**. Paste the key, which starts with `rpl_`, under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › Replit › Users** and on each person. One key covers every workspace of your account. Caspian never reads projects, code or chats.
+
+## Disconnect
+
+Go to **Integrations**, click **Replit**, then **Disconnect**. Caspian stops reading Replit. Users seen only through Replit disappear from Caspian. Nothing changes in Replit itself, so revoke the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Replit shows Reconnect">
+    The key expired or was revoked. Replit also revokes a key when the person who made it is no longer an account admin. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who accepted their invitation and are not disabled in Replit. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Replit**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Replit is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/replit/logo.png" />
