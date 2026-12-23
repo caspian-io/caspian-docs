@@ -36,6 +36,7 @@
           "integrations/1password",
           "integrations/anthropic",
           "integrations/asana",
+          "integrations/auth0",
           "integrations/clickup",
           "integrations/confluence",
           "integrations/cursor",
@@ -46,10 +47,12 @@
           "integrations/hubspot",
           "integrations/jira",
           "integrations/notion",
+          "integrations/okta",
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
           "integrations/teamleader-orbit",
+          "integrations/vanta",
           "integrations/vercel",
           "integrations/workable"
         ]

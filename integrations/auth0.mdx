@@ -1,0 +1,53 @@
+---
+title: "Auth0"
+description: "Connect Auth0 to Caspian to give people roles in your company's own apps, and to take those roles back."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["roles"]} writes={["roles"]} />
+
+Caspian gives or takes back a role only when you ask. It does not list everyone who signs in through Auth0, because those are often your customers. It never changes applications or sign-in settings.
+
+## Connect Auth0
+
+You need to be an **admin** of the Auth0 tenant.
+
+<Steps>
+  <Step title="Create an application in Auth0">
+    Open [Auth0](https://manage.auth0.com/) and go to **Applications › Applications**. Click **Create Application**, choose **Machine to Machine Applications** and click **Create**.
+  </Step>
+  <Step title="Give it access">
+    Choose **Auth0 Management API** and tick **read:users**, **read:roles**, **create:role_members** and **delete:role_members**. Click **Authorize**.
+  </Step>
+  <Step title="Fill it in in Caspian">
+    Go to **Integrations** and click **Auth0**. Copy the **Domain**, **Client ID** and **Client Secret** from the **Settings** tab of the application, then click **Connect**. Use the domain that ends with `auth0.com`, also when you have a custom domain.
+  </Step>
+</Steps>
+
+Your Auth0 roles show in Caspian within a few minutes. One connection is one tenant.
+
+## Disconnect
+
+Go to **Integrations**, click **Auth0**, then **Disconnect**. Nobody loses a role in Auth0. Delete the application there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Auth0 rejects the client ID and secret">
+    Copy the **Client Secret** again and check that the application has access to the **Auth0 Management API**. Check also that the **Domain** is the one on the **Settings** tab, such as `acme.eu.auth0.com`.
+  </Accordion>
+  <Accordion title="Caspian says a permission is missing">
+    In Auth0, open **Applications › APIs › Auth0 Management API** and find the application under **Machine to Machine Applications**. Tick the four permissions above and save.
+  </Accordion>
+  <Accordion title="A role is not given yet">
+    Auth0 creates a user the first time someone signs in. Caspian gives the role after that.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/auth0/logo.svg" />
