@@ -49,6 +49,7 @@
           "integrations/recruitee",
           "integrations/sentry",
           "integrations/slack",
+          "integrations/teamleader-orbit",
           "integrations/vercel",
           "integrations/workable"
         ]
