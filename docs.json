@@ -136,6 +136,7 @@
           "integrations/vercel",
           "integrations/workable",
           "integrations/workday",
+          "integrations/wrike",
           "integrations/zendesk",
           "integrations/zoom"
         ]
