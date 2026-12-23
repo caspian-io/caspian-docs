@@ -1,0 +1,76 @@
+---
+title: "Greenhouse"
+description: "Connect Greenhouse to Caspian so that everyone you hire gets an onboarding with their start date."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["hires", "departments", "hiring-managers", "start-dates"]} />
+
+Caspian does not keep resumes, scorecards or pay, and never changes anything in Greenhouse.
+
+## Connect Greenhouse
+
+You need to be a **Site Admin** in Greenhouse who can manage all of the organization's API credentials.
+
+<Steps>
+  <Step title="Create a credential in Greenhouse">
+    Click the **Configure** icon, then [Dev Center › API Credential Management](https://app.greenhouse.io/configure/dev_center/credentials), and click **Create new API credentials**. As the API type, choose **Harvest v3 (OAuth)**. As the partner, choose **unlisted vendor**. Type Caspian as the description.
+  </Step>
+  <Step title="Copy the client key and the secret">
+    Click **View and store credentials** and copy both. Greenhouse shows the secret only once. Then click **I have stored the client credentials**.
+  </Step>
+  <Step title="Tick the permissions">
+    Tick only the permission to **list** these eight, then click **Save**:
+
+    - Offers
+    - Applications
+    - Candidates
+    - Jobs
+    - Departments
+    - Offices
+    - Job hiring managers
+    - Users
+
+    Greenhouse explains this screen in [its help article](https://support.greenhouse.io/hc/en-us/articles/115000521723-Manage-Harvest-API-credentials-permissions).
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Greenhouse**. Paste the client key in **Client ID** and the secret in **Client secret**. Click **Connect**.
+
+    <Frame>
+      <img src="/images/greenhouse/greenhouse-connect.png" alt="The Greenhouse dialog in Caspian with the Client ID and Client secret fields and the Connect button" />
+    </Frame>
+  </Step>
+</Steps>
+
+When it worked, the Greenhouse dialog shows a **Disconnect** button. Caspian reads Greenhouse right away, and then every hour.
+
+Connecting starts nothing yet. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Greenhouse** under **HR System**. New hires then show there with their start date. Greenhouse does not know who leaves, so for offboardings you need another HR system.
+
+## Disconnect
+
+Go to **Integrations**, click **Greenhouse**, then **Disconnect**. Caspian stops reading Greenhouse and removes the hires it read, with the onboardings that came from them. Onboardings started by hand stay. Nothing changes in Greenhouse itself. To end the credential too, remove it in Greenhouse under **Dev Center › API Credential Management**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Greenhouse rejects the client ID and secret">
+    Check that the client key is in **Client ID** and the secret in **Client secret**. Check too that the credential is of the type **Harvest v3 (OAuth)**. If you lost the secret, open the credential in Greenhouse and make a new one with **Rotate secret**.
+  </Accordion>
+  <Accordion title="A hire is missing">
+    Caspian shows candidates who are hired and accepted their offer, until 30 days after their start date. Caspian reads Greenhouse every hour. To read now, open **Users › Onboardings** and click the **Greenhouse sync** label at the top. If nobody shows, check that all eight permissions are ticked.
+  </Accordion>
+  <Accordion title="The start date is wrong">
+    Caspian takes the start date from the accepted offer. Change it there. Caspian picks it up at the next read.
+  </Accordion>
+  <Accordion title="Greenhouse shows Reconnect">
+    The credential no longer works, for example because it was removed or its secret was changed. Click **Reconnect** and paste the new values.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/greenhouse/logo.png" />

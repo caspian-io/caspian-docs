@@ -3,7 +3,7 @@ title: "HiBob"
 description: "Connect HiBob to Caspian so that joiners, movers and leavers in Bob start the IT work in every other app."
 ---
 
-*Updated 22 November 2026.*
+*Updated 23 December 2026.*
 
 ## Overview
 
@@ -68,10 +68,6 @@ You can start from either side. Both end on the same Bob consent screen, where y
   </Step>
 </Steps>
 
-<Frame caption="HiBob connected in Caspian: what it reads and when it last synced">
-  <img src="/images/hibob/hibob-connected.png" alt="HiBob connected in Caspian" />
-</Frame>
-
 ## What Caspian reads, and how often
 
 Caspian asks Bob for three read-only scopes: `employee_data:read`, `employee_data.history:read` and `company.metadata:read`. With them it reads, for each employee:
@@ -79,7 +75,7 @@ Caspian asks Bob for three read-only scopes: `employee_data:read`, `employee_dat
 | Field in Bob | What Caspian uses it for |
 | --- | --- |
 | Name and work email | Who the person is, and how to match them to their accounts in the other apps |
-| Department, job title and site | Which apps, groups and laptop a person gets; a department change starts a mover flow |
+| Department, job title and site | Which apps, groups and laptop a person gets; a department change can start a workflow |
 | Manager | Who gets the tasks and updates about a hire or leaver |
 | Employment type | Rules that differ for employees and contractors |
 | Start date | When onboarding runs, for example a week before day one |
@@ -90,29 +86,20 @@ A personal email is read only for one person at a time, when a workflow step sen
 
 Caspian does not ask for pay, bank details, address, date of birth, time off or documents.
 
-**How often:** Caspian reads Bob every 6 hours. On a workflow with a HiBob trigger, **Check now** reads Bob right away, so a hire who was just added starts their run without waiting.
+**How often:** Caspian reads Bob every 6 hours. To read Bob right away, click the **HiBob sync** label at the top of **Users › Onboardings** or **Users › Offboardings**, so a hire who was just added shows without waiting.
 
 Caspian stores what it reads in the EU (AWS, Frankfurt). The [Trust Center](https://trust.getcaspian.io) and the [DPA](https://getcaspian.io/dpa) describe how it is processed.
 
-## Set up workflows in Caspian
+## Choose who gets an onboarding or offboarding
 
-Connecting HiBob does not change anything on its own. You decide what happens when someone joins, moves or leaves, in Caspian's **Lifecycle** workflows.
+When you connect HiBob, Caspian uses it for new hires and for people who leave, unless you chose another HR system before. To check or change this:
 
-1. In Caspian, open **Lifecycle** and open the onboarding workflow (or the offboarding one for leavers).
-2. Under **Trigger**, choose **HiBob**:
-   - **New hire**: starts as soon as the hire is added in Bob, or a number of days before their start date.
-   - **Employee leaves**: starts as soon as the termination is in Bob, or a number of days before or after their last day.
-   - **Department changes**: starts when someone moves to another department, or to one department you name.
-3. Add the steps, for example: create the person's account in the identity provider, order their laptop and add them to the right groups; the **Access** rules give them their apps. For a leaver: transfer their files, collect the laptop and suspend or remove their accounts.
-4. Click **Publish**. Each hire, leaver or move then starts its own run, which you follow under **Lifecycle › Runs**.
+1. In Caspian, open **Users › Onboardings** and click the **Settings** tab. The row **HR System** shows **HiBob**.
+2. Under **Who**, keep **Every hire** or choose only some employment types.
+3. Add the groups and apps new hires get, under **Automatic Groups** and **Default Apps**.
+4. Open **Users › Offboardings**, click the **Settings** tab and check **HR System** and **Who** there too.
 
-<Frame caption="An onboarding workflow that starts on a HiBob start date">
-  <img src="/images/hibob/workflow-hibob-new-hire.png" alt="An onboarding workflow in Caspian with a HiBob new hire trigger" />
-</Frame>
-
-<Frame caption="An offboarding workflow that starts when an employee leaves in HiBob">
-  <img src="/images/hibob/workflow-hibob-leaver.png" alt="An offboarding workflow in Caspian with a HiBob employee leaves trigger" />
-</Frame>
+A department change can start a workflow too. Open [Lifecycle](https://app.getcaspian.io/lifecycle) with this link (it is not in the menu), choose the **Movers** tab and set one up with HiBob as its trigger.
 
 ## How the data flows
 
@@ -121,35 +108,31 @@ Data goes one way: from Bob to Caspian. Caspian then acts in the identity provid
 ### Joiner
 
 1. HR adds the hire in Bob with a start date.
-2. On its next read (every 6 hours, or **Check now**), Caspian sees the new person, before their first day.
-3. The person appears under **Lifecycle › Runs** as an upcoming joiner, and every workflow with the **New hire** trigger starts a run for them at the moment you chose.
-4. The run creates their accounts, adds their app access and creates the laptop task, so everything is ready on day one.
-
-<Frame caption="Upcoming joiners from HiBob under Lifecycle › Runs, each queued for their start date">
-  <img src="/images/hibob/upcoming-joiners.png" alt="Upcoming joiners from HiBob in Caspian" />
-</Frame>
+2. On its next read (every 6 hours, or when you click **HiBob sync**), Caspian sees the new person, before their first day.
+3. The person appears under **Users › Onboardings** with their start date.
+4. An admin opens the person there, checks their account and apps, and starts the onboarding. Caspian then does each step on its day, so everything is ready on day one.
 
 ### Mover
 
 1. HR changes the person's department in Bob.
 2. On its next read, Caspian sees the change and keeps the previous department.
-3. Every workflow with the **Department changes** trigger starts a run, for example to move the person into the new team's groups and apps.
+3. Every workflow that starts on a department change starts a run, for example to move the person into the new team's groups and apps.
 
-Job title, site and manager changes update the person in Caspian; only a department change starts a **Department changes** run.
+Job title, site and manager changes update the person in Caspian.
 
 ### Leaver
 
 1. HR enters the termination and the last day in Bob.
 2. On its next read, Caspian sees the termination date, also when the last day is still weeks away.
-3. Every workflow with the **Employee leaves** trigger starts a run at the moment you chose: before, on or after the last day.
-4. The run removes the person's access in the other apps. Caspian asks a person to approve each removal before it makes it, and logs it.
+3. The person appears under **Users › Offboardings** with their last day.
+4. The offboarding removes the person's access in the other apps. Caspian asks a person to approve each removal before it makes it, and logs it.
 
 ## Uninstall
 
 1. In Bob, open the **Bob Marketplace**, then **Manage apps**.
 2. Under **Installed apps**, find **Caspian** and click **Uninstall**.
 
-Caspian can no longer read Bob from that moment. On its next read it shows HiBob as disconnected, and workflows with a HiBob trigger stop starting runs. Accounts and runs that already exist in Caspian stay as they are. To delete the people data Caspian read from Bob, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+Caspian can no longer read Bob from that moment. After its next read it shows that HiBob needs reconnecting, and no new onboardings or offboardings start from HiBob. What is already in Caspian stays. To delete the people Caspian read from Bob, go to **Integrations** in Caspian, click **HiBob**, then **Disconnect**. This also removes the onboardings and offboardings that came from HiBob. Ones started by hand stay.
 
 ## Troubleshooting
 
@@ -158,19 +141,19 @@ Caspian can no longer read Bob from that moment. On its next read it shows HiBob
     The **People data access** choice at install was not **All company**. Uninstall the app in Bob and install it again, choosing **All company**.
   </Accordion>
   <Accordion title="A hire who was just added does not show">
-    Caspian reads Bob every 6 hours. Open a workflow with a HiBob trigger and click **Check now**.
+    Caspian reads Bob every 6 hours. To read it right away, click the **HiBob sync** label at the top of **Users › Onboardings**.
   </Accordion>
-  <Accordion title="A leaver's run did not start">
-    The run starts from the termination in Bob. Check that the termination and the last day are entered on the person in Bob, then click **Check now**.
+  <Accordion title="A leaver does not show">
+    The offboarding starts from the termination in Bob. Check that the termination and the last day are entered on the person in Bob, then click the **HiBob sync** label at the top of **Users › Offboardings**.
   </Accordion>
   <Accordion title="A department change did not start a run">
-    Only a change of department starts the **Department changes** trigger. A workflow set to one department starts only for moves into that department.
+    A department change starts only the workflows you set up for it on the **Movers** tab of [Lifecycle](https://app.getcaspian.io/lifecycle).
   </Accordion>
-  <Accordion title="HiBob shows as disconnected">
+  <Accordion title="HiBob needs reconnecting">
     The app was uninstalled in Bob, or Bob no longer accepts Caspian's access. Connect again from [Integrations › HiBob](https://app.getcaspian.io/integrations?integration=hibob).
   </Accordion>
   <Accordion title="Connect fails after HiBob was disconnected">
-    Disconnecting HiBob in Caspian leaves the app installed in Bob, so to connect again, first uninstall Caspian in Bob › **Marketplace** › **Manage apps**.
+    Disconnecting HiBob in Caspian leaves the app installed in Bob. For 25 days you can connect again without a new install. After that, first uninstall Caspian in Bob › **Marketplace** › **Manage apps**.
   </Accordion>
   <Accordion title="Someone shows twice, or is not matched to their accounts">
     Caspian matches people on their work email. Check that the work email in Bob is the one in the identity provider.

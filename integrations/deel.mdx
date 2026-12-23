@@ -1,0 +1,82 @@
+---
+title: "Deel"
+description: "Connect Deel to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in Deel.
+
+## Connect Deel
+
+You need to be an **admin** in Deel who can see everyone. Most companies sign in. If you cannot sign in, use [a token](#connect-with-a-token) instead.
+
+### Sign in with Deel
+
+<Steps>
+  <Step title="Open Deel in Caspian">
+    Go to **Integrations** and click **Deel**. Keep **Connection type** on **Sign in with Deel** and click **Connect**.
+
+    <Frame>
+      <img src="/images/deel/deel-connect.png" alt="The Deel dialog in Caspian with Connection type set to Sign in with Deel and the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Allow access">
+    Sign in to Deel if it asks. Deel shows **Grant Caspian access to your Deel data**. Leave the two boxes that hide personal information and sensitive employment information **unticked**: with them on, Deel hides the names. Click **Allow**.
+  </Step>
+</Steps>
+
+### Connect with a token
+
+You need to be an **admin** with **Developer** access in Deel.
+
+<Steps>
+  <Step title="Create a token in Deel">
+    Click the cog in the top bar to open **All Settings**. Under **Services**, open **Developer › Tokens** and click **Create token**. Name it Caspian and choose **Organization token**.
+  </Step>
+  <Step title="Choose what it can read">
+    Under **Access**, choose **Custom** and tick **Read** on **people**, **groups** and **organizations**. Choose the whole organization and leave **Hide personally identifiable information** off.
+  </Step>
+  <Step title="Set the end date">
+    Deel ends a token after 90 days unless you choose a longer time under **Expires**. Create the token and copy it. Deel shows it only once. Deel describes the same steps in [its article on tokens](https://developer.deel.com/docs/api-tokens-1).
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Deel**. Under **Connection type**, choose **Deel API token**. Paste the token in **API token** and click **Connect**.
+  </Step>
+</Steps>
+
+### After you connect
+
+When it worked, the Deel dialog shows a **Disconnect** button. Caspian reads Deel right away, and then every 6 hours.
+
+Connecting starts nothing yet. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Deel** under **HR System**. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. People who already work with you, or already left, do not show there.
+
+## Disconnect
+
+Go to **Integrations**, click **Deel**, then **Disconnect**. Caspian stops reading Deel and removes the people it read, with the onboardings and offboardings that came from them. Ones started by hand stay. Nothing changes in Deel itself. Deel keeps Caspian in its list of connected apps. Remove it there too, or delete the token if you used one.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Deel refuses the sign-in">
+    Deel lets a company connect apps only after it has checked that company. Finish the company setup in Deel first.
+  </Accordion>
+  <Accordion title="Caspian says Deel is hiding names">
+    A box that hides personal information was ticked. Connect again and leave it unticked.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Deel every 6 hours. To read now, open **Users › Onboardings** and click the **Deel sync** label at the top. You see it once Deel is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="Deel shows Reconnect">
+    Caspian can no longer read Deel, for example because Caspian was removed there or the token expired. Click **Reconnect** and sign in again, or paste a new token.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/deel/logo.png" />

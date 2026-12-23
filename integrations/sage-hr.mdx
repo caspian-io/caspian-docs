@@ -1,0 +1,59 @@
+---
+title: "Sage HR"
+description: "Connect Sage HR to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in Sage HR.
+
+## Connect Sage HR
+
+You need to be an **admin** in Sage HR.
+
+<Steps>
+  <Step title="Turn on the API in Sage HR">
+    Click your name at the top right and open **Settings › Integrations › API**. Turn on **Enable API access** and copy the key. Sage describes this in [its help article](https://support.sage.hr/en/articles/3246469-how-does-sage-hr-api-work).
+  </Step>
+  <Step title="Open Sage HR in Caspian">
+    Go to **Integrations** and click **Sage HR**.
+
+    <Frame>
+      <img src="/images/sage-hr/sage-hr-connect.png" alt="The Sage HR dialog in Caspian with the API key and Subdomain fields and the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Fill in the key and the subdomain">
+    Paste the key in **API key**. Under **Subdomain**, type the first part of your Sage HR address: `acme` for `acme.sage.hr`. Click **Connect**.
+  </Step>
+</Steps>
+
+When it worked, the Sage HR dialog shows a **Disconnect** button. Caspian reads Sage HR right away, and then every 6 hours.
+
+Connecting starts nothing yet. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Sage HR** under **HR System**. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. People who already work with you, or already left, do not show there.
+
+## Disconnect
+
+Go to **Integrations**, click **Sage HR**, then **Disconnect**. Caspian stops reading Sage HR and removes the people it read, with the onboardings and offboardings that came from them. Ones started by hand stay. Nothing changes in Sage HR itself. To end the key too, turn off **Enable API access** in Sage HR. Other tools that use this API then stop too.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="There is no API page in the settings">
+    A new Sage HR account that still shows example people hides it. Choose **Start Fresh** in Sage HR first. If you see no settings at all, you are not an admin.
+  </Accordion>
+  <Accordion title="Sage HR shows Reconnect">
+    The key no longer works. This happens when the admin it belongs to is no longer an admin, or when someone turned the API off and on, which makes a new key. Copy the current key, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Sage HR every 6 hours. To read now, open **Users › Onboardings** and click the **Sage HR sync** label at the top. You see it once Sage HR is chosen under **HR System**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sage-hr/logo.png" />
