@@ -40,6 +40,7 @@
           "integrations/asana",
           "integrations/ashby",
           "integrations/auth0",
+          "integrations/bitbucket",
           "integrations/bitwarden",
           "integrations/braintrust",
           "integrations/buildkite",
