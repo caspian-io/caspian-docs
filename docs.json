@@ -74,6 +74,7 @@
           "integrations/grafana-cloud",
           "integrations/greenhouse",
           "integrations/harvest",
+          "integrations/hcp-terraform",
           "integrations/helpscout",
           "integrations/hexnode",
           "integrations/hibob",
