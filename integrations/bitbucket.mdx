@@ -40,7 +40,7 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
     Use the email address of the Atlassian account that created the token, and a token made with **Create API token with scopes** for the app Bitbucket. An app password does not work: Atlassian is retiring them.
   </Accordion>
   <Accordion title="A workspace is missing">
-    Caspian reads only the workspaces where the person who made the token is an admin. A workspace where they are only a member belongs to someone else. Make the token as an admin of that workspace, or make them an admin there.
+    Caspian reads only the workspaces where the person who made the token is an admin. A workspace where they are only a member belongs to someone else. Make the token as an admin of that workspace, or make them an admin there. A personal workspace (from before February 2023) is skipped when the person also administers a shared workspace.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Bitbucket**, then **Sync now**.
