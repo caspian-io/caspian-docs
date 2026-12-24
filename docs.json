@@ -105,6 +105,7 @@
           "integrations/pagerduty",
           "integrations/personio",
           "integrations/pipedrive",
+          "integrations/planetscale",
           "integrations/posthog",
           "integrations/postman",
           "integrations/productboard",
