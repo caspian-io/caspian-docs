@@ -91,6 +91,7 @@
           "integrations/netlify",
           "integrations/notion",
           "integrations/okta",
+          "integrations/openai",
           "integrations/openrouter",
           "integrations/pagerduty",
           "integrations/personio",
