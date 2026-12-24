@@ -1,0 +1,56 @@
+---
+title: "Zoho CRM"
+description: "Connect Zoho CRM to Caspian to see who has a Zoho CRM user, with which profile and role, and which edition you are on."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user" }} />
+
+Caspian reads your users and your organization's edition only. It never reads leads, contacts, deals or other records.
+
+## Connect Zoho CRM
+
+You need a Zoho CRM user with the **Administrator** profile.
+
+<Steps>
+  <Step title="Open Zoho CRM in Caspian">
+    Go to **Integrations**, click **Zoho CRM**, then **Connect**. Is your Zoho account in Europe, India, Australia or Japan? Choose that data center first. Not sure? Leave it empty: Zoho finds it when you sign in.
+  </Step>
+  <Step title="Sign in to Zoho">
+    Zoho opens in a new window. Sign in with your Zoho account. Are you in more than one organization? Choose the one of your company.
+  </Step>
+  <Step title="Allow access">
+    Click **Accept**. Zoho asks for two things, both read only: the users and the organization's details.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Zoho CRM › Users** and on each person. Caspian only reads and never changes anything in Zoho CRM.
+
+## Disconnect
+
+Go to **Integrations**, click **Zoho CRM**, then **Disconnect**. Caspian stops reading Zoho CRM. Users seen only through Zoho CRM disappear from Caspian. Nothing changes in Zoho CRM itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Zoho CRM shows Reconnect">
+    The person who connected left, lost the Administrator profile, or removed Caspian under **Connected Apps** in their Zoho account. Click **Reconnect** and sign in again as an administrator. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Deleted users do not show. Invited users who never accepted, and deactivated users, do not count as access and do not show either. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Zoho CRM**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Zoho CRM is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="No seats are shown">
+    Zoho CRM does not say which user holds which license, only how many you bought. So Caspian shows no seat per user.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/zoho-crm/logo.png" />

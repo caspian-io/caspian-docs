@@ -125,6 +125,7 @@
           "integrations/workable",
           "integrations/workday",
           "integrations/zendesk",
+          "integrations/zoho-crm",
           "integrations/zoom"
         ]
       },
