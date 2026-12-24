@@ -39,6 +39,9 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
   <Accordion title="This HCP Terraform token cannot see the owners team">
     **Connect** shows this when the token is an organization token, or a token of a person or team outside the owners team. Those tokens cannot see who is an owner, so Caspian does not keep them. Create a team token for the **owners** team and paste it under **API token**.
   </Accordion>
+  <Accordion title="This HCP Terraform token may not list the organization's users">
+    **Connect** shows this when HCP Terraform refuses to give the token the list of users, for example a token of a team without access to the organization's members. Caspian does not keep the token. Create a team token for the **owners** team and paste it under **API token**.
+  </Accordion>
   <Accordion title="This HCP Terraform token reaches more than one organization">
     **Connect** shows this for a user token: it works in every organization of its person. Caspian reads one organization per connection: create a team token for the **owners** team inside the organization you want to see.
   </Accordion>
