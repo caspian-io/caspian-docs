@@ -18,7 +18,7 @@ You need to be an **administrator** of your Buildkite organization.
 
 <Steps>
   <Step title="Make an API access token">
-    In [Buildkite](https://buildkite.com/user/api-access-tokens), open **Personal Settings › API Access Tokens** and click **New API Access Token**. Name it Caspian and choose your company's organization under **Organization Access**. Under **REST API Scopes**, tick only **Read Organizations**. Choose an expiry, click **Create New API Access Token** and copy the token. Buildkite shows it once.
+    In [Buildkite](https://buildkite.com/user/api-access-tokens), open **Personal Settings › API Access Tokens** and click **New API Access Token**. Name it Caspian and choose your company's organization under **Organization Access**. Under **API Scopes**, in **Organization & Users**, tick only **Read** for **Organizations**. Choose a long expiry: Buildkite proposes 7 days, and Caspian stops reading when the token expires. Click **Create New API Access Token** and copy the token. Buildkite shows it once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Buildkite**. Paste the token under **API access token**, then click **Connect**.
@@ -35,7 +35,7 @@ Go to **Integrations**, click **Buildkite**, then **Disconnect**. Caspian stops 
 
 <AccordionGroup>
   <Accordion title="Buildkite does not accept the token">
-    Make a token for only your company's organization, with **Read Organizations** ticked. A token that reaches more than one organization, or one whose trial ended without a plan, is refused.
+    Make a token for only your company's organization, with only **Read** for **Organizations** ticked. A token that reaches more than one organization, or one whose trial ended without a plan, is refused.
   </Accordion>
   <Accordion title="Buildkite shows Reconnect">
     The token expired, someone revoked it, or the person who made it left the organization. Make a new token, click **Reconnect** and paste it. Your data stays.
