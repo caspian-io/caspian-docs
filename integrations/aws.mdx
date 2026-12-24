@@ -34,9 +34,16 @@ You need to be able to create a CloudFormation stack with IAM roles in your orga
   </Step>
 </Steps>
 
-You sign in to AWS through IAM Identity Center? Use the **SSO** tab: enter your access portal and account ID, click **1 · Sign in**, then **2 · Create stack**. Prefer the command line or Terraform? Pick that tab and run what it shows. Its template link works for one hour.
+You sign in to AWS through IAM Identity Center? Use the **SSO** tab: enter your access portal and the permission set you sign in with, then create the stack from there. Prefer the command line or Terraform? Pick that tab and run what it shows. Its template link works for one hour.
 
-Leave **Grant security posture read access** on: that is what lets Caspian read Identity Center. Caspian only reads. Leave **Change AWS access** off.
+## What the role may do
+
+The stack gives Caspian one role, and the dialog always creates it the same way:
+
+- **Read** IAM Identity Center: its users, group memberships, permission sets and who holds them, and the accounts in your organization. That is what Caspian shows.
+- **Assign and remove permission sets**, but only the ones you tag `caspian-grantable=true` in IAM Identity Center. Caspian does this only when someone approves an access request in Caspian, and CloudTrail records the approver's email on every change. Never on the account the stack runs in.
+
+Caspian cannot read your bills or your security settings, and it cannot create IAM users or change a permission set. Tag no permission set and Caspian only reads.
 
 Your people show in Caspian within a few minutes, under **Applications › AWS › Users** and on each person.
 
@@ -52,9 +59,6 @@ Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. 
   </Accordion>
   <Accordion title="AWS says the stack already exists">
     Close the AWS tab. That stack is the right one, and Caspian connects to it on its own.
-  </Accordion>
-  <Accordion title="The stack fails on the Cost and Usage Report">
-    Cost access only works in the us-east-1 region. Create the stack again in us-east-1, or set **Grant cost read access** to no.
   </Accordion>
   <Accordion title="No people show up">
     The stack runs in an account that is not the management account or the Identity Center delegated administrator. Create it there.
