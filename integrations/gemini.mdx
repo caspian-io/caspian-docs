@@ -5,7 +5,7 @@ description: "See who used Gemini in Google Workspace, and give or remove Gemini
 
 import { IntegrationData } from "/snippets/integration-data.jsx"
 
-Caspian lists the people who used Gemini in the last six months, with when they last used it. It does not show everyone Gemini is turned on for.
+Caspian lists the people who used Gemini (Google keeps six months of history), with when they last used it. It does not show everyone Gemini is turned on for.
 
 <IntegrationData reads={["accounts", "last-used", "workspace"]} />
 
@@ -21,7 +21,7 @@ Go to **Integrations** and click **Gemini**. Caspian reads who used Gemini from 
 
 ## Give and remove access
 
-In the Google Admin console, under **Generative AI › Gemini app › Service status**, turn Gemini on for one Google group, for example "Gemini users". From then on, having Gemini means being in that group. Caspian gives Gemini by adding the person to the group, and removes it by taking them out. Nothing else in Google Workspace changes. Google can take a few hours before Gemini itself follows the change.
+In the Google Admin console, under **Generative AI › Gemini app › Service status**, turn Gemini on for one Google group, for example "Gemini users". From then on, having Gemini means being in that group. Caspian gives Gemini by adding the person to the group, and removes it by taking them out. Nothing else in Google Workspace changes. Google can take up to 24 hours before Gemini itself follows the change.
 
 ## Disconnect
 
