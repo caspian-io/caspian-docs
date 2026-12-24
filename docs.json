@@ -39,6 +39,7 @@
           "integrations/anthropic",
           "integrations/asana",
           "integrations/ashby",
+          "integrations/attio",
           "integrations/auth0",
           "integrations/azure-devops",
           "integrations/bitbucket",
