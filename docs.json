@@ -98,6 +98,7 @@
           "integrations/n8n",
           "integrations/neon",
           "integrations/netlify",
+          "integrations/new-relic",
           "integrations/notion",
           "integrations/okta",
           "integrations/openai",
