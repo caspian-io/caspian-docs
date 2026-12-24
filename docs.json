@@ -73,6 +73,7 @@
           "integrations/google-chat",
           "integrations/google-workspace",
           "integrations/grafana-cloud",
+          "integrations/grammarly",
           "integrations/greenhouse",
           "integrations/harvest",
           "integrations/hcp-terraform",
