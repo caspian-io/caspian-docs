@@ -1,0 +1,58 @@
+---
+title: "HCP Terraform"
+description: "Connect HCP Terraform to Caspian to see who is in your HCP Terraform organization, in which teams, and on which plan."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+Caspian reads one HCP Terraform organization: everyone who joined it, the teams each person is in (members of the owners team show as Owner) and the plan of the organization (Free, Essentials, Standard or Premium). HCP Terraform has no seats and does not share when someone was last active.
+
+Caspian never reads workspaces, state, runs or variables, and changes nothing in HCP Terraform.
+
+## Connect HCP Terraform
+
+You need to be in the **owners** team of the organization. Every plan works, Free included. Caspian supports HCP Terraform at app.terraform.io only: HCP Terraform Europe (app.eu.terraform.io) and self-hosted Terraform Enterprise are not supported.
+
+<Steps>
+  <Step title="Create a team token in HCP Terraform">
+    In HCP Terraform, choose your organization and open **Settings › API tokens**. On the **Team tokens** tab, click **Create a team token**, choose the team **owners**, type Caspian as the description and pick an expiration. Click **Create** and copy the token: HCP Terraform shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **HCP Terraform**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your organization shows in Caspian within a few minutes, under **Applications › HCP Terraform › Users** and on each person. One token is one organization.
+
+## Disconnect
+
+Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian stops reading HCP Terraform. Users seen only through HCP Terraform disappear from Caspian. Nothing changes in HCP Terraform itself, so delete the team token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="This HCP Terraform token cannot see the owners team">
+    Caspian shows this when the token is an organization token, or a token of a person or team outside the owners team: those cannot see who is an owner, so Caspian reads nobody. Create a team token for the **owners** team and click **Reconnect**.
+  </Accordion>
+  <Accordion title="The token reaches several organizations">
+    A user token works in every organization of its person. Caspian reads one organization per connection: create a team token inside the organization you want to see.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **HCP Terraform**, then **Sync now**.
+  </Accordion>
+  <Accordion title="HCP Terraform shows Reconnect">
+    Caspian can no longer read HCP Terraform, for example because the token expired or was deleted. Paste a new token and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in HCP Terraform is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/hcp-terraform/logo.png" />
