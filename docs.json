@@ -115,6 +115,7 @@
           "integrations/sentry",
           "integrations/simplemdm",
           "integrations/slack",
+          "integrations/snyk",
           "integrations/supabase",
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
