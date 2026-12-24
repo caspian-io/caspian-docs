@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "licenses"]} />
 
-Caspian lists the active members of the workspace with their role (**Owner**, **Admin**, **Member** or **Analytics viewer**) and their seat (**ChatGPT** or **Codex**). Open invitations show as invited. Caspian never reads chats, GPTs or files.
+Caspian lists the active members of the workspace with their role (**Owner**, **Admin**, **Member** or **Analytics viewer**) and their seat (**ChatGPT** or **Codex**). Caspian never reads chats, GPTs or files.
 
 Only **ChatGPT Enterprise**, **ChatGPT Edu** and **ChatGPT for Healthcare** can be connected. ChatGPT Free, Plus, Pro and Business have no admin key. The OpenAI API platform is a separate integration: see [OpenAI](/integrations/openai).
 
@@ -20,7 +20,7 @@ You need to be an **owner** or **admin** of the ChatGPT workspace.
 
 <Steps>
   <Step title="Create an admin key">
-    In ChatGPT's Admin Console, open **Credentials › Admin keys** and create a key for the workspace. Give it **Users** and **Invitations** read.
+    In ChatGPT's Admin Console, open **Credentials › Admin keys** and create a key for the workspace. Give it **Users** read.
   </Step>
   <Step title="Copy the workspace ID">
     In ChatGPT, open **Workspace settings › General** and copy the **Workspace identifier**.
@@ -40,7 +40,7 @@ Go to **Integrations**, click **ChatGPT**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="ChatGPT does not accept the key">
-    Check that the key comes from the ChatGPT Admin Console and was made in the same workspace as the workspace ID. Give the key **Users** and **Invitations** read.
+    Check that the key comes from the ChatGPT Admin Console and was made in the same workspace as the workspace ID. Give the key **Users** read.
   </Accordion>
   <Accordion title="Someone is missing">
     ChatGPT lists only active members, and a new member can take a while to show there. Removed members and service accounts are not listed. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
