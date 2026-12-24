@@ -1,0 +1,53 @@
+---
+title: "MongoDB Atlas"
+description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, when they last signed in and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+## Connect MongoDB Atlas
+
+You need to be an **Organization Owner** in MongoDB Atlas.
+
+<Steps>
+  <Step title="Create a service account">
+    In [MongoDB Atlas](https://cloud.mongodb.com/), open your organization. Go to **Applications**, then **Service Accounts**, and click **Create service account**. Name it Caspian, choose the longest expiration and only the role **Organization Member**. With that role Caspian can list the users and cannot open your data. Click **Create** and copy the client ID and the client secret. MongoDB shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **MongoDB Atlas**. Paste the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › MongoDB Atlas › Users** and on each person. Someone who has not accepted the invitation is not listed yet. Caspian never reads clusters or the data in them. One connection reads one organization.
+
+The client secret expires on the date you chose. Create a new secret for the same service account before that day and connect again.
+
+## Disconnect
+
+Go to **Integrations**, click **MongoDB Atlas**, then **Disconnect**. Caspian stops reading MongoDB Atlas. Users seen only through MongoDB Atlas disappear from Caspian. Nothing changes in MongoDB Atlas itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="MongoDB Atlas shows Reconnect">
+    The client secret expired, or someone deleted the service account. Create a new secret, click **Reconnect** and paste the client ID and the new secret. Your data stays.
+  </Accordion>
+  <Accordion title="MongoDB Atlas refuses the service account">
+    Check that it has the role **Organization Member**. If your organization requires an IP access list for the API, MongoDB refuses Caspian until its address is on that list. Write to us and we send you the address.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows the users of the organization. Someone who was invited to one project and has not accepted yet may not be in it. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **MongoDB Atlas**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in MongoDB Atlas is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/mongodb-atlas/logo.png" />

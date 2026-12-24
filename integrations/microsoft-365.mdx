@@ -1,0 +1,53 @@
+---
+title: "Microsoft 365"
+description: "Connect Microsoft 365 to Caspian to see who holds which license, and who is in which group and Team."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "licenses", "groups", "resources"]} />
+
+Resources are your SharePoint sites. Caspian never reads mail, files, chats or calendars.
+
+## Connect Microsoft 365
+
+You need to be a **Global Administrator** in Microsoft 365. If your company already connected [Microsoft Entra](/integrations/microsoft-entra), Caspian reads Microsoft 365 through that connection and you can skip these steps.
+
+<Steps>
+  <Step title="Open Microsoft 365 in Caspian">
+    Go to **Integrations**, click **Microsoft 365**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Microsoft opens in a new tab. Choose your Global Administrator account.
+  </Step>
+  <Step title="Accept the permissions">
+    Click **Accept**. The permissions are read-only and count for your whole company.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Microsoft 365 › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Microsoft 365**, then **Disconnect**. Caspian stops reading Microsoft 365. Nothing changes in Microsoft 365 itself. If Caspian reads it through Microsoft Entra, disconnect Microsoft Entra instead.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Microsoft asks for the approval of an admin">
+    The account you signed in with is not a Global Administrator. Click **Connect** again and choose an account that is, or ask that person to connect.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows people who hold a license or are in a Microsoft 365 group or Team. Accounts that are blocked from signing in do not show. To read now, go to **Integrations**, click **Microsoft 365**, then **Sync now**.
+  </Accordion>
+  <Accordion title="A SharePoint site shows no people">
+    Caspian reads who can open a site from the Microsoft 365 group that owns it. A site without a group keeps its own permissions, which Caspian cannot read.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/microsoft-365/logo.png" />
