@@ -42,6 +42,7 @@
           "integrations/auth0",
           "integrations/bitwarden",
           "integrations/braintrust",
+          "integrations/buildkite",
           "integrations/calendly",
           "integrations/clickup",
           "integrations/clockify",
