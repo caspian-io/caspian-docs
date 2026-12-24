@@ -130,6 +130,7 @@
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
           "integrations/trello",
+          "integrations/twingate",
           "integrations/vanta",
           "integrations/vercel",
           "integrations/workable",
