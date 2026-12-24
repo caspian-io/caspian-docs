@@ -8,7 +8,13 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+<IntegrationData
+  reads={["accounts", "roles", "plan", "workspace"]}
+  texts={{
+    plan: "Devin Enterprise, when you connect an Enterprise key. Devin's API names no other plan.",
+    workspace: "Every workspace of a Devin Enterprise account. Any other key covers one workspace, and Devin's API does not give its name.",
+  }}
+/>
 
 ## Connect Devin
 
