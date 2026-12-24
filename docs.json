@@ -100,6 +100,7 @@
           "integrations/pagerduty",
           "integrations/personio",
           "integrations/pipedrive",
+          "integrations/ringcentral",
           "integrations/posthog",
           "integrations/postman",
           "integrations/productboard",
