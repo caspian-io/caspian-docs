@@ -1,0 +1,62 @@
+---
+title: "Fivetran"
+description: "Connect Fivetran to Caspian to see who is in your Fivetran account, with which role, when they last signed in and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "The account role of each user, for example Account Administrator", "last-used": "When each user last signed in" }} />
+
+| What Caspian reads | Fivetran plan |
+| --- | --- |
+| Users: name and email | All plans, also the free trial |
+| The account role of each user | All plans, also the free trial |
+| When each user last signed in | All plans, also the free trial |
+| Account name | All plans, also the free trial |
+
+Fivetran bills the rows it moves, not seats, and does not share the plan, so Caspian does not show them. Caspian never reads connections or the data they move, and never changes anything in Fivetran.
+
+## Connect Fivetran
+
+You need to be an **Account Administrator** in Fivetran.
+
+<Steps>
+  <Step title="Create a key">
+    In [Fivetran](https://fivetran.com/dashboard), open **Account Settings**, **Users & Permissions**, then **API Key**, and click **Add API key**. Choose **Add new service user**, name it Caspian, give it the role **Account Reviewer** and set the expiration to one year from today, the longest Fivetran allows. Click **Add service user**, then **Generate API Key**. Copy the **API key** and the **API secret**; skip the third, longer value. Fivetran shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Fivetran**. Paste the **API key** and the **API secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Fivetran › Users** and on each person. The role is the one in the whole account, not the role for one destination or connection.
+
+The key stops on its expiration date. Create a new one before that day and connect again.
+
+## Disconnect
+
+Go to **Integrations**, click **Fivetran**, then **Disconnect**. Caspian stops reading Fivetran. Users seen only through Fivetran disappear from Caspian. Nothing changes in Fivetran itself, so delete the service user there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Could not connect Fivetran">
+    Fivetran did not accept the key or the secret. Check that you copied the **API key** and the **API secret**, not the third value, and that the key has not expired. Create a new key if you lost the secret.
+  </Accordion>
+  <Accordion title="Fivetran shows Reconnect">
+    The key expired, or someone deleted it or its service user. Create a new key, click **Reconnect** and paste the key and the secret. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation yet is not listed, and neither is a service user, because it is a program. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Fivetran**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Fivetran is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/fivetran/logo.png" />

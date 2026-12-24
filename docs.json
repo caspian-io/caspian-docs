@@ -62,6 +62,7 @@
           "integrations/elevenlabs",
           "integrations/factorial",
           "integrations/figma",
+          "integrations/fivetran",
           "integrations/fleet",
           "integrations/freshdesk",
           "integrations/front",
