@@ -106,6 +106,7 @@
           "integrations/posthog",
           "integrations/postman",
           "integrations/productboard",
+          "integrations/pulumi",
           "integrations/railway",
           "integrations/recruitee",
           "integrations/remote",
