@@ -1,0 +1,61 @@
+---
+title: "Attio"
+description: "Connect Attio to Caspian to see who is in your Attio workspace and who is an admin there."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Attio
+
+You need to be a **workspace admin** in Attio.
+
+<Steps>
+  <Step title="Open Attio in Caspian">
+    Go to **Integrations**, click **Attio**, then **Connect**.
+
+    <Frame>
+      <img src="/images/attio/attio-connect.png" alt="The Attio dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Sign in to Attio">
+    Attio opens in a new window. Sign in if it asks. Caspian connects the workspace you have open in Attio, so switch to your company's workspace first if you have more than one.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow**. Caspian only reads: who is in the workspace and their access level. It never changes anything in Attio.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Attio › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Attio**, then **Disconnect**. Caspian stops reading Attio. Users seen only through Attio disappear from Caspian. Nothing changes in Attio itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Attio shows Reconnect">
+    Caspian lost its access, for example because someone removed Caspian under **Settings › Apps & integrations** in Attio. Click **Reconnect** and sign in as a workspace admin. Your data stays.
+  </Accordion>
+  <Accordion title="Someone suspended in Attio is not in the list">
+    A suspended member has no access to the workspace, so Caspian does not count them as a user. When you reactivate them in Attio, they come back after the next sync.
+  </Accordion>
+  <Accordion title="Someone you invited is not in the list">
+    Attio does not share open invitations with other apps. The person shows in Caspian once they accept the invitation.
+  </Accordion>
+  <Accordion title="Caspian does not show the Attio plan or seats">
+    Attio does not share its plan, seats, teams or when someone was last active with other apps. You find them under **Settings › Plans** and **Settings › Members and teams** in Attio.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Attio is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/attio/logo.png" />
