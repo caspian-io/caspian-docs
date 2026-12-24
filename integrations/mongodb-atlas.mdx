@@ -1,6 +1,6 @@
 ---
 title: "MongoDB Atlas"
-description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, when they last signed in and which accounts belong to people who left."
+description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, with which organization role, when they last signed in and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
 
 ## Connect MongoDB Atlas
 
@@ -23,7 +23,7 @@ You need to be an **Organization Owner** in MongoDB Atlas.
   </Step>
 </Steps>
 
-Your users show in Caspian within a few minutes, under **Applications › MongoDB Atlas › Users** and on each person. Someone who has not accepted the invitation is not listed yet. Caspian never reads clusters or the data in them. One connection reads one organization.
+Your users show in Caspian within a few minutes, under **Applications › MongoDB Atlas › Users** and on each person, each with their organization role, such as Organization Owner. Roles in a single project are not shown. Someone who has not accepted the invitation is not listed yet. Caspian never reads clusters or the data in them. One connection reads one organization.
 
 The client secret expires on the date you chose. Create a new secret for the same service account before that day and connect again.
 
