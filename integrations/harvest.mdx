@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "The role of each person, as the Team page shows it: Owner, Administrator, Project Manager or Member" }} />
 
 Caspian never reads time entries, projects, rates or invoices.
 
@@ -25,7 +25,7 @@ You need to be an **Administrator** of your Harvest account.
   </Step>
 </Steps>
 
-Your users show in Caspian within a few minutes, under **Applications › Harvest › Users** and on each person. Someone you archived in Harvest is not listed.
+Your users show in Caspian within a few minutes, under **Applications › Harvest › Users** and on each person. Someone you archived in Harvest no longer has Harvest access in Caspian.
 
 ## Disconnect
 
@@ -38,7 +38,10 @@ Go to **Integrations**, click **Harvest**, then **Disconnect**. Caspian stops re
     Check that the **Account ID** is the one of your company, and not of another account you are in.
   </Accordion>
   <Accordion title="Harvest shows Reconnect">
-    Someone deleted the token, or the person who made it left Harvest or is no longer an Administrator. Let an Administrator create a new token, click **Reconnect** and paste it. Your data stays.
+    Someone deleted the token, or the person who made it left Harvest. Let an Administrator create a new token, click **Reconnect**, then paste the token and the **Account ID** again. Your data stays.
+  </Accordion>
+  <Accordion title="Harvest says the token does not see everybody">
+    The person who made the token is not an Administrator of the account, for example a Manager, who sees only their own people. Let an Administrator create a new token and connect Harvest again with it.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Team** page of Harvest. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Harvest**, then **Sync now**.
