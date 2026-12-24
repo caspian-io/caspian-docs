@@ -41,6 +41,7 @@
           "integrations/ashby",
           "integrations/attio",
           "integrations/auth0",
+          "integrations/aws",
           "integrations/azure-devops",
           "integrations/bitbucket",
           "integrations/bitwarden",
