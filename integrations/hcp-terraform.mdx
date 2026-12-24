@@ -37,10 +37,10 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
 
 <AccordionGroup>
   <Accordion title="This HCP Terraform token cannot see the owners team">
-    Caspian shows this when the token is an organization token, or a token of a person or team outside the owners team: those cannot see who is an owner, so Caspian reads nobody. Create a team token for the **owners** team and click **Reconnect**.
+    **Connect** shows this when the token is an organization token, or a token of a person or team outside the owners team. Those tokens cannot see who is an owner, so Caspian does not keep them. Create a team token for the **owners** team and paste it under **API token**.
   </Accordion>
-  <Accordion title="The token reaches several organizations">
-    A user token works in every organization of its person. Caspian reads one organization per connection: create a team token inside the organization you want to see.
+  <Accordion title="This HCP Terraform token reaches more than one organization">
+    **Connect** shows this for a user token: it works in every organization of its person. Caspian reads one organization per connection: create a team token for the **owners** team inside the organization you want to see.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **HCP Terraform**, then **Sync now**.
