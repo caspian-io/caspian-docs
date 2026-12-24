@@ -42,6 +42,7 @@
           "integrations/bitwarden",
           "integrations/braintrust",
           "integrations/calendly",
+          "integrations/chatgpt",
           "integrations/clickup",
           "integrations/close",
           "integrations/cloudflare",

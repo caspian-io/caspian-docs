@@ -1,0 +1,58 @@
+---
+title: "ChatGPT"
+description: "Connect ChatGPT Enterprise or Edu to Caspian to see who is in your ChatGPT workspace, with each member's role and seat."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses"]} />
+
+Caspian lists the active members of the workspace with their role (**Owner**, **Admin**, **Member** or **Analytics viewer**) and their seat (**ChatGPT** or **Codex**). Open invitations show as invited. Caspian never reads chats, GPTs or files.
+
+Only **ChatGPT Enterprise**, **ChatGPT Edu** and **ChatGPT for Healthcare** can be connected. ChatGPT Free, Plus, Pro and Business have no admin key. The OpenAI API platform is a separate integration: see [OpenAI](/integrations/openai).
+
+## Connect ChatGPT
+
+You need to be an **owner** or **admin** of the ChatGPT workspace.
+
+<Steps>
+  <Step title="Create an admin key">
+    In ChatGPT's Admin Console, open **Credentials › Admin keys** and create a key for the workspace. Give it **Users** and **Invitations** read.
+  </Step>
+  <Step title="Copy the workspace ID">
+    In ChatGPT, open **Workspace settings › General** and copy the **Workspace identifier**.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **ChatGPT**. Paste the workspace ID under **Workspace ID** and the key, which starts with `sk-admin-`, under **Admin key**. Then click **Connect**. A key from the OpenAI API platform does not work.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › ChatGPT › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **ChatGPT**, then **Disconnect**. Caspian stops reading ChatGPT. Users seen only through ChatGPT disappear from Caspian. Nothing changes in ChatGPT itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="ChatGPT does not accept the key">
+    Check that the key comes from the ChatGPT Admin Console and was made in the same workspace as the workspace ID. Give the key **Users** and **Invitations** read.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    ChatGPT lists only active members, and a new member can take a while to show there. Removed members and service accounts are not listed. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Last used and plan are empty">
+    ChatGPT does not give Caspian when someone was last active or which plan the workspace is on.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in ChatGPT is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/openai/logo.png" />
