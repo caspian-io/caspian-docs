@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
 
-Caspian lists everyone in the organization with their role, **owner** or **reader**, plus any custom roles your company made. Open invitations show as invited. Service accounts are left out.
+Caspian lists everyone in the organization with their role, **owner** or **reader**, plus any custom roles your company made. Service accounts are left out.
 
 This page is about the OpenAI API platform (platform.openai.com). ChatGPT is a separate product with its own workspace and members, and this connection does not include them.
 
@@ -37,10 +37,10 @@ Go to **Integrations**, click **OpenAI**, then **Disconnect**. Caspian stops rea
 
 <AccordionGroup>
   <Accordion title="OpenAI does not accept the key">
-    Check that it is an admin key from **Admin keys**, not a project API key. A restricted admin key needs **Organization Administration: Read**.
+    Check that it is an admin key from **Admin keys**, not a project API key. A restricted admin key needs **Organization Administration: Read**. Such a key lists the people, but not the organization's name or custom roles: choose **Read only** to see those too.
   </Accordion>
   <Accordion title="Someone is missing">
-    Someone with an open invitation shows as invited until they accept it. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **OpenAI**, then **Sync now**.
+    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **OpenAI**, then **Sync now**.
   </Accordion>
   <Accordion title="Last used is empty">
     OpenAI does not give Caspian when someone was last active, so Caspian cannot show it.
