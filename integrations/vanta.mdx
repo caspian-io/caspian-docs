@@ -1,13 +1,18 @@
 ---
 title: "Vanta"
-description: "Connect Vanta to Caspian to read your frameworks and controls."
+description: "Connect Vanta to Caspian to read your frameworks and controls, and see who has a Vanta account."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-Caspian reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
+<IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone who can sign in to Vanta, by name and email" }} />
+
+Caspian also reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
+
+Vanta does not give roles, seats, last sign-in or your plan through its API, so Caspian shows none of those for Vanta. The people Vanta tracks for compliance who never sign in to Vanta are not counted as accounts.
 
 ## Connect Vanta
 
