@@ -1,0 +1,53 @@
+---
+title: "Rollbar"
+description: "Connect Rollbar to Caspian to see who is in your Rollbar account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian shows who is in the team **Owners**. Rollbar gives emails and usernames, not full names.
+
+## Connect Rollbar
+
+You need to be an **account owner** in Rollbar.
+
+<Steps>
+  <Step title="Create a service token">
+    In [Rollbar](https://app.rollbar.com/), open the **Settings** of the account and go to **API access tokens**. On the tab **Service**, click **Add token**. Name it Caspian, choose only the scope **read** and copy the token. Rollbar shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Rollbar**. Paste the token under **Service token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Rollbar › Users** and on each person. Someone who has not accepted the invitation is not listed yet. Caspian never reads errors or code.
+
+## Disconnect
+
+Go to **Integrations**, click **Rollbar**, then **Disconnect**. Caspian stops reading Rollbar. Users seen only through Rollbar disappear from Caspian. Nothing changes in Rollbar itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Rollbar does not accept the token">
+    Use a token from the tab **Service** of the account's settings. The token of one project cannot list people.
+  </Accordion>
+  <Accordion title="Rollbar shows Reconnect">
+    Someone deleted the token. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows everyone on the **Members** page of the account. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Rollbar**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Rollbar is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/rollbar/logo.png" />
