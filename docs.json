@@ -89,6 +89,7 @@
           "integrations/jumpcloud",
           "integrations/kandji",
           "integrations/langsmith",
+          "integrations/lastpass",
           "integrations/launchdarkly",
           "integrations/linear",
           "integrations/lovable",

@@ -1,0 +1,59 @@
+---
+title: "LastPass"
+description: "Connect LastPass to Caspian to see who has a LastPass account, who is an admin and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used"]} texts={{ roles: "Who is an admin", "last-used": "When each account last signed in to LastPass" }} />
+
+Caspian reads the users of your company only. It never sees passwords, vault items or shared folders, and never changes anything in LastPass.
+
+## Connect LastPass
+
+You need to be an **Admin** or **Super admin** of a **LastPass Business** account. Teams, Families, Premium and Free have no Enterprise API.
+
+<Steps>
+  <Step title="Copy the account number">
+    Sign in to the [LastPass Admin Console](https://admin.lastpass.com/). Go to **Advanced › Enterprise API** and copy the **Account number** under the title.
+  </Step>
+  <Step title="Copy the provisioning hash">
+    LastPass shows the provisioning hash only once, when it is created. Without a hash yet, create it on the same page and copy it. A hash that another tool already uses: copy it from that tool's settings. Only reset it when nobody knows it: resetting stops every tool that uses the old one.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **LastPass**. Paste the **Account number (CID)** and the **Provisioning hash** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › LastPass › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **LastPass**, then **Disconnect**. Caspian stops reading LastPass. Users seen only through LastPass disappear from Caspian. Nothing changes in LastPass, so reset the provisioning hash there if it must stop working, and update every other tool that uses it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="LastPass does not accept the hash">
+    Copy the account number and the hash again from **Advanced › Enterprise API**. A hash stops working when an admin resets it.
+  </Accordion>
+  <Accordion title="Someone shows no last sign-in">
+    They never signed in, or they were invited and did not accept yet. LastPass does not say which.
+  </Accordion>
+  <Accordion title="Someone is an admin in Caspian but a Helpdesk admin in LastPass">
+    LastPass tells other apps only whether someone is an admin, not which kind. Admins, Helpdesk admins and Super admins all show as **Admin**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **LastPass**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in LastPass is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/lastpass/logo.png" />
