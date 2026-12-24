@@ -1,0 +1,69 @@
+---
+title: "Amazon Web Services"
+description: "Connect AWS to Caspian to see who can sign in to your AWS accounts through IAM Identity Center, and with which permission sets."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "roles"]}
+  texts={{
+    accounts: "Everyone in IAM Identity Center, by name and email",
+    roles: "The permission sets each person holds, on which AWS account",
+  }}
+/>
+
+Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. A permission set someone gets through an Identity Center group counts too. IAM users and root users are not read.
+
+## Connect AWS
+
+You need to be able to create a CloudFormation stack with IAM roles in your organization's **management account**, or in the account you made the delegated administrator for IAM Identity Center.
+
+<Steps>
+  <Step title="Open the dialog">
+    In Caspian, go to **Integrations** and click **AWS**.
+  </Step>
+  <Step title="Create the stack">
+    Sign in to AWS in the same browser, as someone in the management account. Back in Caspian, click **Open CloudFormation**. AWS opens with everything filled in. Click **Create stack**.
+  </Step>
+  <Step title="Wait">
+    The stack creates a role that only Caspian's AWS account can use, with a one-time external ID. When the stack finishes, Caspian connects on its own. No access key leaves your account.
+  </Step>
+</Steps>
+
+You sign in to AWS through IAM Identity Center? Use the **SSO** tab: enter your access portal and account ID, click **1 · Sign in**, then **2 · Create stack**. Prefer the command line or Terraform? Pick that tab and run what it shows. Its template link works for one hour.
+
+Leave **Grant security posture read access** on: that is what lets Caspian read Identity Center. Caspian only reads. Leave **Change AWS access** off.
+
+Your people show in Caspian within a few minutes, under **Applications › AWS › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. Caspian stops reading it. To take away its access as well, delete the Caspian CloudFormation stack in AWS: until then the role still trusts Caspian.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not find the role">
+    If the stack finished, enter your 12-digit AWS account ID in the dialog. If you gave the stack another name, open **Renamed the stack?** and paste the role ARN from the stack's outputs.
+  </Accordion>
+  <Accordion title="AWS says the stack already exists">
+    Close the AWS tab. That stack is the right one, and Caspian connects to it on its own.
+  </Accordion>
+  <Accordion title="The stack fails on the Cost and Usage Report">
+    Cost access only works in the us-east-1 region. Create the stack again in us-east-1, or set **Grant cost read access** to no.
+  </Accordion>
+  <Accordion title="No people show up">
+    The stack runs in an account that is not the management account or the Identity Center delegated administrator. Create it there.
+  </Accordion>
+  <Accordion title="A person shows Not linked">
+    The email in Identity Center is not the work email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/aws/logo.png" />

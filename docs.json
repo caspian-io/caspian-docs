@@ -38,6 +38,7 @@
           "integrations/airtable",
           "integrations/anthropic",
           "integrations/asana",
+          "integrations/aws",
           "integrations/ashby",
           "integrations/auth0",
           "integrations/azure-devops",
