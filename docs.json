@@ -128,6 +128,7 @@
           "integrations/simplemdm",
           "integrations/slack",
           "integrations/snyk",
+          "integrations/statsig",
           "integrations/supabase",
           "integrations/teamleader-orbit",
           "integrations/toggl-2",
