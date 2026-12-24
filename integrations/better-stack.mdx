@@ -1,0 +1,62 @@
+---
+title: "Better Stack"
+description: "Connect Better Stack to Caspian to see who is in your Better Stack teams and which role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} writes={["accounts"]} />
+
+Caspian reads every team of the organization, with the members, the open invitations and the role in each team. Better Stack does not share its plan, who holds a paid license, or when someone was last active. Caspian does not read monitors, incidents or logs.
+
+## Connect Better Stack
+
+You need to be an **Admin** of the organization.
+
+<Steps>
+  <Step title="Open the tokens">
+    In [Better Stack](https://betterstack.com/), open **API tokens**, then **Global tokens**.
+  </Step>
+  <Step title="Create a token">
+    Under **Global API tokens**, create a token, name it Caspian and copy it. A token of one team does not work.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations**, click **Better Stack**, paste the token and click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Better Stack › Users** and on each person.
+
+## Remove access
+
+When you revoke someone's access to Better Stack in Caspian, Caspian removes that person from every team and cancels their open invitations. Someone who is in no team any more leaves the organization. Caspian never deletes a team.
+
+The Better Stack API never removes an **Admin**, so remove an Admin in Better Stack yourself. Inviting people and changing roles also happen in Better Stack.
+
+## Disconnect
+
+Go to **Integrations**, click **Better Stack**, then **Disconnect**. Caspian stops reading Better Stack. Users seen only through Better Stack disappear from Caspian. Nothing changes in Better Stack itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Better Stack does not accept the token">
+    Use a token from **Global tokens**. A team-based token lists only its own team, so Caspian refuses it.
+  </Accordion>
+  <Accordion title="Better Stack shows Reconnect">
+    Caspian can no longer read Better Stack, for example because the token was deleted. Create a new global token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Better Stack**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Better Stack is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/better-stack/logo.png" />

@@ -40,6 +40,7 @@
           "integrations/asana",
           "integrations/ashby",
           "integrations/auth0",
+          "integrations/better-stack",
           "integrations/bitwarden",
           "integrations/braintrust",
           "integrations/calendly",
