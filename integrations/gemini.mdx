@@ -1,0 +1,41 @@
+---
+title: "Gemini"
+description: "See who used Gemini in Google Workspace, and give or remove Gemini through a Google group."
+---
+
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+Caspian lists the people who used Gemini in the last six months, with when they last used it. It does not show everyone Gemini is turned on for.
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+
+Only real use counts: asking Gemini in Gmail, Docs or another app. An AI overview that Google shows by itself, for example in the Admin console search, does not count.
+
+## Connect
+
+You need:
+
+- [Google Workspace](/integrations/google-workspace) connected in Caspian by a **super administrator**. Gemini uses that connection, so there is no separate sign-in.
+
+Go to **Integrations** and click **Gemini**. Caspian reads who used Gemini from the Google Workspace audit log.
+
+## Give and remove access
+
+In the Google Admin console, under **Generative AI › Gemini app › Service status**, turn Gemini on for one Google group, for example "Gemini users". From then on, having Gemini means being in that group. Caspian gives Gemini by adding the person to the group, and removes it by taking them out. Nothing else in Google Workspace changes. Google can take a few hours before Gemini itself follows the change.
+
+## Disconnect
+
+Go to **Integrations**, click **Gemini**, then **Disconnect**. Caspian stops reading who used Gemini and stops changing the group. The group and its members stay as they are in Google Workspace.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Somebody has Gemini but is not in the list">
+    Caspian only lists people who used Gemini in the last six months. Somebody who has Gemini turned on but never used it does not show.
+  </Accordion>
+  <Accordion title="The list of users does not load">
+    Reconnect [Google Workspace](/integrations/google-workspace) as a super administrator and accept every permission Google asks for. Reading the audit log needs the reports permission. Giving and removing access through the group keeps working in the meantime.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
