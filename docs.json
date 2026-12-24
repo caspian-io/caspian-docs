@@ -55,6 +55,7 @@
           "integrations/devin",
           "integrations/dialpad",
           "integrations/doppler",
+          "integrations/egnyte",
           "integrations/elevenlabs",
           "integrations/factorial",
           "integrations/figma",
