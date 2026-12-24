@@ -61,6 +61,7 @@
           "integrations/doppler",
           "integrations/egnyte",
           "integrations/elevenlabs",
+          "integrations/expensify",
           "integrations/factorial",
           "integrations/figma",
           "integrations/fivetran",
