@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
 
-Caspian reads one HCP Terraform organization: everyone in it, including invitations nobody accepted yet, the teams each person is in (members of the owners team show as Owner) and the plan of the organization (Free, Essentials, Standard or Premium). HCP Terraform has no seats and does not share when someone was last active.
+Caspian reads one HCP Terraform organization: everyone who joined it, the teams each person is in (members of the owners team show as Owner) and the plan of the organization (Free, Essentials, Standard or Premium). HCP Terraform has no seats and does not share when someone was last active.
 
 Caspian never reads workspaces, state, runs or variables, and changes nothing in HCP Terraform. HCP Terraform has no read-only tokens: the owners team token Caspian asks for can do more than read, for example change workspaces and users. Caspian only uses it to read the list of users, the teams and the plan.
 
@@ -46,7 +46,7 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
     **Connect** shows this for a user token: it works in every organization of its person. Caspian reads one organization per connection: create a team token for the **owners** team inside the organization you want to see.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows members and open invitations: someone who has not accepted yet shows as invited. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **HCP Terraform**, then **Sync now**.
+    Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **HCP Terraform**, then **Sync now**.
   </Accordion>
   <Accordion title="HCP Terraform shows Reconnect">
     Caspian can no longer read HCP Terraform, for example because the token expired or was deleted. Paste a new token and click **Reconnect**. Your data stays.
