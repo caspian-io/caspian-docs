@@ -35,6 +35,7 @@
           "integrations/overview",
           "integrations/1password",
           "integrations/aircall",
+          "integrations/airtable",
           "integrations/anthropic",
           "integrations/asana",
           "integrations/ashby",
