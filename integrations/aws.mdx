@@ -11,12 +11,12 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 <IntegrationData
   reads={["accounts", "roles"]}
   texts={{
-    accounts: "Everyone in IAM Identity Center, by name and email",
+    accounts: "Everyone who holds a permission set on one of your AWS accounts, by name and email",
     roles: "The permission sets each person holds, on which AWS account",
   }}
 />
 
-Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. A permission set someone gets through an Identity Center group counts too. IAM users and root users are not read.
+Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. People without a permission set are not listed; a permission set someone gets through an Identity Center group counts too. IAM users and root users are not read.
 
 ## Connect AWS
 
