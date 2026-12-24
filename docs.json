@@ -117,6 +117,7 @@
           "integrations/salesforce",
           "integrations/sanity",
           "integrations/sentry",
+          "integrations/shortcut",
           "integrations/simplemdm",
           "integrations/slack",
           "integrations/snyk",
