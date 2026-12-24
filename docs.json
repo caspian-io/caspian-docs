@@ -52,6 +52,7 @@
           "integrations/confluence",
           "integrations/cursor",
           "integrations/datadog",
+          "integrations/dbt",
           "integrations/deel",
           "integrations/deepgram",
           "integrations/devin",
