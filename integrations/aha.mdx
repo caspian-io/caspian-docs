@@ -1,0 +1,61 @@
+---
+title: "Aha!"
+description: "Connect Aha! to Caspian to see who has an Aha! account, who administers it, who holds a paid seat, and when each person was last in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+
+| What Caspian reads | In Aha! |
+| --- | --- |
+| People: name and email, also those who are disabled | The list of users |
+| Administrator roles: Account, Billing and Customizations | The administrator roles of each user |
+| Paid seat: who holds one | **Paid seat** in the list of users. Nobody holds one during a trial |
+| Last use | The last time each person was in Aha! |
+| Account name and address | The name before **.aha.io** |
+
+Owner, Contributor, Reviewer and Viewer are roles in one Aha! workspace, not in the whole account, so Caspian does not show them. Aha! does not share your plan. Caspian never reads roadmaps, features, ideas or the people of an ideas portal, and never changes anything in Aha!.
+
+## Connect Aha!
+
+Any **user** of your Aha! account can do this.
+
+<Steps>
+  <Step title="Create an API key in Aha!">
+    In Aha!, point at your profile picture at the top right and choose **Personal**, then **Developer** in the menu on the left. Under **API keys**, click **Generate API key**, name it Caspian and click **Generate API key**. Copy the key: Aha! shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Aha!**. Paste the key under **API key**. Under **Aha! address**, fill in the part before **.aha.io**: for acme.aha.io that is acme. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Aha! › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Aha!**, then **Disconnect**. Caspian stops reading Aha!. Users seen only through Aha! disappear from Caspian. Nothing changes in Aha! itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the key">
+    Check the address first: it is the part before **.aha.io** when you are signed in to Aha!. The key works only for the account it was made in. If the address is right, create a new key and paste that one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian lists the users of the Aha! account. People who only use an ideas portal are not users, so they do not show. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Aha!**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Aha! shows Reconnect">
+    The key no longer works, for example because it was deleted. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Aha! is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/aha/logo.png" />
