@@ -115,6 +115,7 @@
           "integrations/lever",
           "integrations/linear",
           "integrations/looker",
+          "integrations/loom",
           "integrations/lovable",
           "integrations/lucid",
           "integrations/make",
