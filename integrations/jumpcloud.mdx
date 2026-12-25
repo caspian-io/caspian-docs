@@ -9,14 +9,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "workspace", "devices", "software", "disk-encryption"]}
+  reads={["accounts", "roles", "workspace", "devices", "software", "disk-encryption"]}
   texts={{
     accounts: "Every active JumpCloud user, by name and email",
+    roles: "The administrator roles of a user who also manages JumpCloud",
     workspace: "The JumpCloud organization that is connected",
   }}
 />
 
-Connecting JumpCloud also adds it to your **Applications**. Caspian reads its users with the same service account: nothing extra to set up. Administrator roles and user groups are not shown. An administrator who has no JumpCloud user is not in the list.
+Connecting JumpCloud also adds it to your **Applications**. Caspian reads its users with the same service account: nothing extra to set up. User groups are not shown. An administrator who has no JumpCloud user is not in the list.
 
 Caspian only reads. It never changes a device or a user in JumpCloud.
 
@@ -26,10 +27,10 @@ You need to be an **Administrator with Billing** in JumpCloud: only that role ca
 
 <Steps>
   <Step title="Create a service account">
-    In the JumpCloud Admin Portal, open **Settings › Service Accounts** and click **New**. Name it Caspian and choose the role **Read Only**. Under **Key Type** choose **Client Secret**, pick a lifetime and click **Activate**.
+    In the JumpCloud Admin Portal, open **Settings › Service Accounts** and click **Add**. Name it Caspian and choose the role **Read Only**. Under **Key Type** choose **Client Secret**, pick a lifetime and click **Activate**.
   </Step>
   <Step title="Copy the client ID and the secret">
-    The client ID starts with `sa_`. JumpCloud shows the secret once, so copy both now.
+    The client ID starts with `sa_`. JumpCloud shows the secret once, so copy both now. Both values are hidden: use the **Copy** button next to each.
   </Step>
   <Step title="Paste both in Caspian">
     Go to **Integrations** and click **JumpCloud**. Paste the **Client ID** and the **Client Secret**. Caspian finds the region of your JumpCloud organization by itself. Click **Connect**.
@@ -58,7 +59,7 @@ Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian delete
     Caspian takes the owner from the email address JumpCloud has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
   </Accordion>
   <Accordion title="A user is missing">
-    Someone who is suspended in JumpCloud, or who has not activated their user yet, is not in the list Caspian reads from JumpCloud. They can still show under **Users** when another source, such as the sign-in logs, names them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **JumpCloud**, then **Sync now**.
+    Someone who is suspended in JumpCloud, or whose user is still **Staged**, does not show as a JumpCloud user in Caspian. Someone JumpCloud calls **Active** does, also before they set a password. Suspended and staged people can still show under **Users** when another source, such as the sign-in logs, names them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **JumpCloud**, then **Sync now**.
   </Accordion>
   <Accordion title="JumpCloud shows Reconnect or a failed sync">
     Caspian can no longer read JumpCloud, usually because the client secret was deleted or has expired. JumpCloud secrets last 30 to 365 days, and JumpCloud sends a mail 7 days before. Click **Reconnect** and paste a new one. Your devices and their history stay.
