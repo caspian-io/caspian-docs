@@ -176,6 +176,7 @@
           "integrations/todoist",
           "integrations/toggl-2",
           "integrations/trello",
+          "integrations/twilio",
           "integrations/twingate",
           "integrations/typeform",
           "integrations/vanta",
