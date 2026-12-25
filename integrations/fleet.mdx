@@ -18,7 +18,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
   }}
 />
 
-Fleet's users show under **Users** in Caspian. Caspian reads them with the same API-only user: nothing extra to set up. On Fleet Premium a user's role in one fleet is not shown, only the global role. Caspian never runs queries or scripts through Fleet, and never adds, changes or removes a Fleet user.
+Fleet's users show under **Applications › Fleet › Users** and on each person they are linked to. Caspian reads them with the same API-only user: nothing extra to set up. On Fleet Premium a user's role in one fleet is not shown, only the global role. Caspian never runs queries or scripts through Fleet, and never adds, changes or removes a Fleet user.
 
 ## Connect Fleet
 
@@ -36,11 +36,11 @@ You need to be an **admin** in Fleet. The Fleet server must have a public `https
   </Step>
 </Steps>
 
-Your devices show in Caspian within a few minutes, under **Devices**. After that Caspian reads Fleet every four hours.
+Your devices show in Caspian within a few minutes, under **Devices**. After that Caspian reads the devices every four hours and the users every three hours.
 
 ## Disconnect
 
-Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes its copy of the token and stops reading Fleet. Devices seen only through Fleet move to **Removed** and come back when you connect it again. Nothing changes in Fleet itself, so delete the API-only user there if you no longer need it.
+Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes its copy of the token and stops reading Fleet. Devices seen only through Fleet move to **Removed** and come back when you connect it again. Users seen only through Fleet disappear from Caspian. Nothing changes in Fleet itself, so delete the API-only user there if you no longer need it.
 
 ## Something wrong?
 
@@ -58,7 +58,7 @@ Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes it
     Caspian takes the owner from the email address Fleet has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
   </Accordion>
   <Accordion title="A Fleet user is missing or has no email">
-    Caspian lists the users Fleet has, after the next read. An open invitation is not a user yet, so it shows once the person accepts. API-only users have no real email in Fleet, so Caspian shows them without one: link one to a person under **Users** if you want.
+    Caspian lists the users Fleet has, after the next read. An open invitation is not a user yet, so it shows once the person accepts. API-only users have no real email in Fleet, so Caspian shows them without one, as **Not linked**. To link one to a person, open **Applications › Fleet › Users**, click **Link to user** at the end of the row and choose the person.
   </Accordion>
   <Accordion title="Fleet shows Reconnect or a failed sync">
     Caspian can no longer read Fleet, usually because the token was deleted together with its user. Click **Reconnect** and paste a new one. Your devices and their history stay.
