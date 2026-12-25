@@ -1,0 +1,56 @@
+---
+title: "Officient"
+description: "Connect Officient to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in Officient.
+
+## Connect Officient
+
+You need to be an **admin** in Officient.
+
+<Steps>
+  <Step title="Open Officient in Caspian">
+    Go to **Integrations**, click **Officient**, then **Connect**.
+
+    <Frame>
+      <img src="/images/officient/officient-connect.png" alt="The Officient dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Allow access">
+    Officient opens in a new window. This can take 20 seconds. Sign in if it asks, choose your company and click **Authorize**.
+  </Step>
+</Steps>
+
+When it worked, the Officient dialog in Caspian shows a **Disconnect** button. Caspian reads Officient right away, and then every 6 hours.
+
+To see your new hires, choose Officient as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Officient** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+## Disconnect
+
+Go to **Integrations**, click **Officient**, then **Disconnect**. Caspian stops reading Officient and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Officient itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="People of another company are missing">
+    One sign-in reads one company. Caspian reads the one you chose. To change it, [disconnect](#disconnect), connect again and choose the other company.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Officient every 6 hours. To read now, open **Users › Onboardings** and click the **Officient sync** label at the top. You see that label once Officient is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="Officient shows Reconnect">
+    Caspian can no longer read Officient, for example because the person who allowed access is no longer an admin. Click **Reconnect** and sign in again as an admin.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/officient/logo.png" />
