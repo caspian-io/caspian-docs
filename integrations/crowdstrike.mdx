@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ accounts: "Everyone who can sign in to the Falcon console, by name and email" }} />
+<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ accounts: "Everyone who has signed in to the Falcon console, by name and email" }} />
 
 Caspian only reads console users. It never reads devices, detections or policies, and never changes anything in Falcon.
 
@@ -18,10 +18,10 @@ You need to be a **Falcon Administrator**.
 
 <Steps>
   <Step title="Create an API client">
-    In the Falcon console, open **Support and resources › API clients and keys** and click **Create API client**. Name it Caspian and tick **Read** for **User management**, and nothing else.
+    In the Falcon console, open **Support and resources › Client Management**, tab **API clients**, and click **Create API client**. Name it Caspian and tick **Read** for **User management**, and nothing else.
   </Step>
   <Step title="Copy the client ID, secret and base URL">
-    Falcon shows the client ID, the secret and the base URL once. Copy all three. The base URL depends on your cloud, for example `api.crowdstrike.com`, `api.us-2.crowdstrike.com` or `api.eu-1.crowdstrike.com`.
+    Copy all three. Falcon shows the secret only once. The base URL depends on your cloud, for example `api.crowdstrike.com`, `api.us-2.crowdstrike.com` or `api.eu-1.crowdstrike.com`.
   </Step>
   <Step title="Paste them in Caspian">
     Go to **Integrations** and click **CrowdStrike**. Paste the client ID and the secret, and the base URL without `https://`. Then click **Connect**.
@@ -41,7 +41,7 @@ Go to **Integrations**, click **CrowdStrike**, then **Disconnect**. Caspian stop
     Check the base URL first: a client of one cloud does not work on another. Leave `https://` off, and check that the client ID and the secret are each in their own field.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows the users of the Falcon console, not people who only have the sensor on their device. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **CrowdStrike**, then **Sync now**.
+    Caspian shows the users of the Falcon console, not people who only have the sensor on their device. Someone who was invited but never signed in to Falcon is not listed yet. A new user shows after their first sign-in, with the next read, within three hours. To read now, go to **Integrations**, click **CrowdStrike**, then **Sync now**.
   </Accordion>
   <Accordion title="CrowdStrike shows Reconnect">
     Caspian can no longer read Falcon, for example because the API client was deleted or lost **User management: Read**. Make a new client, paste it and click **Reconnect**. Your data stays.
