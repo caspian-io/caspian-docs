@@ -23,7 +23,7 @@ You need to be an **account admin** in Databricks.
 
 <Steps>
   <Step title="Add a service principal">
-    Open your account console: [AWS](https://accounts.cloud.databricks.com), [Azure](https://accounts.azuredatabricks.net) or [Google Cloud](https://accounts.gcp.databricks.com). Go to **User management**, **Service principals**, click **Add service principal** and name it Caspian. Open it, go to **Roles** and turn on **Account admin**. Databricks lists the users only to an account admin.
+    Open your account console: [AWS](https://accounts.cloud.databricks.com), [Azure](https://accounts.azuredatabricks.net) or [Google Cloud](https://accounts.gcp.databricks.com). Go to **User management**, **Service principals**, click **Add service principal** and name it **Caspian**. Open it, go to **Roles** and turn on **Account admin**. Databricks lists the users only to an account admin.
   </Step>
   <Step title="Create a secret that only reads">
     Open **Credentials & secrets** and click **Generate secret**. Set the lifetime to 365 days, the longest Databricks allows. Under **Scopes**, choose **scim** with **Read**. Click **Generate** and copy the **Secret** and the **Client ID**. Databricks shows the secret once.
