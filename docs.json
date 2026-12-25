@@ -168,6 +168,7 @@
           "integrations/sigma",
           "integrations/simplemdm",
           "integrations/slack",
+          "integrations/smartsheet",
           "integrations/snowflake",
           "integrations/snyk",
           "integrations/sonarqube-cloud",

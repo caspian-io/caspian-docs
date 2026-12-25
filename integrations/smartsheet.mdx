@@ -1,0 +1,57 @@
+---
+title: "Smartsheet"
+description: "Connect Smartsheet to Caspian to see who is in your plan, who has a paid seat, who is an admin and when each person last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "last-used", "workspace"]} texts={{ guests: "People from outside your company, on a plan with seat types", roles: "Who is a System Admin and who is a Group Admin", licenses: "Who has a paid seat: Member, or Licensed User on a plan without seat types", groups: "Your Smartsheet groups and who is in them", workspace: "The Smartsheet organization that is connected" }} />
+
+## Connect Smartsheet
+
+You need to be a **System Admin** of your Smartsheet plan. Smartsheet gives access tokens on **Business** and **Enterprise**, but not during a free trial.
+
+<Steps>
+  <Step title="Create an access token">
+    In [Smartsheet](https://app.smartsheet.com/), click your profile picture and choose **Personal Settings**, then **API Access**. Click **Generate new access token**, name it Caspian and click **OK**. Copy the token. Smartsheet shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Smartsheet**. Paste the token under **Access token**. Under **Region**, choose `api.smartsheet.eu` if you open Smartsheet at `app.smartsheet.eu`, `api.smartsheet.au` if you open it at `app.smartsheet.au`, otherwise `api.smartsheet.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Smartsheet › Users** and on each person. Caspian never reads sheets, reports or dashboards.
+
+## Disconnect
+
+Go to **Integrations**, click **Smartsheet**, then **Disconnect**. Caspian stops reading Smartsheet. Users seen only through Smartsheet disappear from Caspian. Nothing changes in Smartsheet itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Smartsheet shows Reconnect">
+    Someone revoked the token, or the person who made it was deactivated or is no longer a System Admin. Create a new token as a System Admin, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Smartsheet shows no button for a token">
+    If **API Access** says **Upgrade for Smartsheet API**, your plan gives no access tokens. A free trial of Business does not give them either.
+  </Accordion>
+  <Accordion title="Someone has no seat">
+    Caspian shows paid seats only. That is **Member**, or **Licensed User** if your plan has no seat types. Contributors, guests and provisional members are free in Smartsheet.
+  </Accordion>
+  <Accordion title="Groups are empty">
+    Caspian reads groups for plans with up to 100 groups. With more, it shows none.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. Someone who has not accepted the invitation, or whose account was deactivated, is not listed. To read now, go to **Integrations**, click **Smartsheet**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Smartsheet is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/smartsheet/logo.png" />
