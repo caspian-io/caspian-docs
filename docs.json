@@ -170,6 +170,7 @@
           "integrations/slack",
           "integrations/snowflake",
           "integrations/snyk",
+          "integrations/sonarqube-cloud",
           "integrations/statsig",
           "integrations/storyblok",
           "integrations/supabase",
