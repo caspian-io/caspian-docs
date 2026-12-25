@@ -1,6 +1,6 @@
 ---
 title: "Grammarly"
-description: "Connect Grammarly to Caspian to see who holds a Grammarly seat, who is an Admin, who is invited and when each person last used it."
+description: "Connect Grammarly to Caspian to see who holds a Grammarly seat, who is an Admin and when each person last used it."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "Who is an Admin" }} />
 
-Caspian reads the members and open invitations of your Grammarly organization only. It never sees documents or anything people write.
+Caspian reads your Grammarly organization only. Someone who has not accepted the invitation is not in the list Caspian reads from Grammarly yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. It never sees documents or anything people write.
 
 ## Connect Grammarly
 

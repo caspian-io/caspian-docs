@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
 
-Caspian reads every team of the organization, with the members and their role in each team. Someone who has not accepted the invitation is not listed yet. Better Stack does not share its plan, who holds a paid license, or when someone was last active. Caspian does not read monitors, incidents or logs.
+Caspian reads every team of the organization, with the members and their role in each team. Someone who has not accepted the invitation is not in the list Caspian reads from Better Stack yet. Better Stack does not share its plan, who holds a paid license, or when someone was last active. Caspian does not read monitors, incidents or logs.
 
 ## Connect Better Stack
 
@@ -44,7 +44,7 @@ Go to **Integrations**, click **Better Stack**, then **Disconnect**. Caspian sto
     Caspian can no longer read Better Stack, for example because the token was deleted. Create a new global token with **Read only**, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
-    Someone who has not accepted the invitation is not listed yet. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Better Stack**, then **Sync now**.
+    Someone who has not accepted the invitation is not in the list Caspian reads from Better Stack yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Better Stack**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Better Stack is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
