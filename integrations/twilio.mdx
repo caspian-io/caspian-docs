@@ -1,0 +1,53 @@
+---
+title: "Twilio"
+description: "Connect Twilio to Caspian to see who is in your Twilio organization, with which organization role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "The managed users of your organization, by name and email", roles: "The organization roles of each user", workspace: "The Twilio organization that is connected" }} />
+
+Caspian reads the **managed users** of your Twilio organization: people with an email on a domain your organization verified. Roles in a single Twilio account are not shown. Caspian never reads messages, calls or phone numbers.
+
+## Connect Twilio
+
+You need to be an **Organization Owner** or **Organization Admin** in Twilio.
+
+<Steps>
+  <Step title="Create an OAuth application">
+    In the [Twilio Console](https://1console.twilio.com/), open **Settings › Organization settings › Organization API access** and click **Create OAuth application**. Choose **Client credentials** and select only these permissions: `managed-users/list`, `role-assignments/list` and `roles/list`. Finish the steps and copy the client ID and the client secret.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Twilio**. Paste the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Twilio › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops reading Twilio. Users seen only through Twilio disappear from Caspian. Nothing changes in Twilio, so delete the OAuth application under **Organization API access** if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Twilio does not accept the credentials">
+    Use the client ID and client secret of an OAuth application of the organization. The Account SID and Auth Token of a Twilio account do not work here, because they cannot list people.
+  </Accordion>
+  <Accordion title="Caspian may not read users and roles">
+    Check that the OAuth application has all three permissions: `managed-users/list`, `role-assignments/list` and `roles/list`. Then connect Twilio again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Twilio lists only managed users. Someone from outside your verified domains who was invited to one account is an external user, and Twilio does not give their email. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Twilio**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Twilio is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/twilio/logo.png" />
