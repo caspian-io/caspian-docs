@@ -1,0 +1,91 @@
+---
+title: "Keeper"
+description: "Connect Keeper to Caspian to see who in your company has a Keeper account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts"]} />
+
+Caspian reads the list of people only. It never sees passwords or anything else in a vault. Keeper does not share roles, licenses or the last login.
+
+## Before you start
+
+You need **Keeper Enterprise**, and you need to be a **Keeper Administrator**.
+
+Keeper groups people in nodes. Caspian connects to one node and reads the people in it and in every node under it. Keeper does not allow this for the root node, the one with your company's name. People who are directly in the root node do not show in Caspian. If everyone is in the root node, first add a node under it and move your people there.
+
+Keep at least one Keeper Administrator in the root node, so you always have access. That person does not show in Caspian. If the new node uses single sign-on, people sign in differently after the move.
+
+## Connect Keeper
+
+<Steps>
+  <Step title="Choose the node">
+    In the [Keeper Admin Console](https://keepersecurity.com/console/), open **Admin**. Under **Node**, choose the highest node under the root node that holds your people.
+
+    Does your identity provider already use SCIM in Keeper? First read [Your identity provider already uses SCIM in Keeper](#something-wrong) below.
+  </Step>
+  <Step title="Create the token">
+    Open **Provisioning** and click **Add Method**. Choose **SCIM (System for Cross-Domain Identity Management)** and click **Next**. Click **Generate** and copy the token: it shows only once. Also copy the number at the end of the URL on that page. Then click **Next** to finish.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Keeper**. Paste the token under **Token** and the number under **Node ID**. Under **Region**, choose the address your Admin Console opens on, such as `keepersecurity.eu`. Click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Keeper › Users** and on each person.
+
+Keeper has no read-only token: this one can also change users and teams. Caspian only reads. It never adds, locks or removes anyone in Keeper.
+
+<Warning>
+  Someone you delete in Keeper, or move out of the node, stays in Caspian. Lock the account first and click **Sync now** in Caspian. When the person is gone from **Applications › Keeper › Users**, delete the account in Keeper, or move it and unlock it.
+</Warning>
+
+## Disconnect
+
+Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops reading Keeper. Users seen only through Keeper disappear from Caspian. Nothing changes in Keeper, so remove the SCIM method you made for Caspian there if you no longer need it. Never remove one your identity provider uses.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Keeper does not accept the token">
+    Check the **Region** and the **Node ID**. The token works only with the node it was made on. If you generated a new token on that node, the old one no longer works.
+  </Accordion>
+  <Accordion title="SCIM is not in the list of methods">
+    A node takes one SCIM method, and your identity provider may already use it. See the next question.
+    On the root node, Keeper asks you to add a node first. On a plan below Enterprise, Keeper has no SCIM.
+  </Accordion>
+  <Accordion title="Your identity provider already uses SCIM in Keeper">
+    Keeper does not allow a second SCIM method on that node, or on any node above or below it. It then says "Cannot create a SCIM on a node where a SCIM exists above or below the node."
+
+    Caspian can use the same token as your identity provider. Paste that token and the number of that node in Caspian. Caspian then reads the people in that node and in the nodes under it. Do not delete the SCIM method. After you connect, check that your identity provider still syncs.
+
+    Keeper does not show a token again. If nobody has it, you can reset it, but **your identity provider then stops adding people to Keeper and locking people who leave, until it has the new token**. Make sure you can change the token there first.
+
+    Then open the SCIM method in Keeper, click **Reset Provisioning Token**, copy the new token and click **Save**. Paste it in your identity provider right away and test it there. Then paste it in Caspian.
+
+    A node beside it can have its own SCIM method, but then Caspian reads only the people in that node and the nodes under it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    They may be directly in the root node, or in a node next to the one you connected. A locked account does not show as access.
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Keeper**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone who left still shows">
+    Caspian removes a person when the account is locked in Keeper. It never treats someone as gone only because Keeper no longer lists them, so a deleted account stays.
+
+    If the account is already deleted, click **Disconnect**. Wait until **Applications › Keeper › Users** is empty, then connect again with the same token. If you no longer have it and your identity provider uses it too, first read *Your identity provider already uses SCIM in Keeper*.
+  </Accordion>
+  <Accordion title="Someone who never opened Keeper shows">
+    Keeper does not say who still has to accept the invitation, so Caspian shows them like everyone else.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Keeper is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/keeper/logo.png" />
