@@ -133,6 +133,7 @@
           "integrations/sage-hr",
           "integrations/salesforce",
           "integrations/sanity",
+          "integrations/sendgrid",
           "integrations/sentry",
           "integrations/shortcut",
           "integrations/simplemdm",
