@@ -108,6 +108,7 @@
           "integrations/microsoft-365",
           "integrations/microsoft-entra",
           "integrations/microsoft-teams",
+          "integrations/mixpanel",
           "integrations/monday",
           "integrations/mongodb-atlas",
           "integrations/n8n",

@@ -1,0 +1,51 @@
+---
+title: "Mixpanel"
+description: "Connect Mixpanel to Caspian to see who is in your organization, what role each person has and when they were last active."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
+
+## Connect Mixpanel
+
+You need to be an **Owner** or **Admin** of the organization in Mixpanel.
+
+<Steps>
+  <Step title="Create a service account">
+    Open [Organization Settings](https://mixpanel.com/settings/org) in Mixpanel, choose **Service Accounts** and click **Add Service Account**. Name it Caspian and choose the organization role **Admin**. Leave **Projects** empty and set **Expires** to **Never**. Click **Create**. Mixpanel may email you a code to confirm. Copy the username and the secret: Mixpanel shows the secret only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Mixpanel**. Paste the username under **Service account username** and the secret under **Service account secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Mixpanel › Users** and on each person. A service account with the role Admin could also make changes in Mixpanel, but Caspian only reads with it. It never reads your events, reports or user profiles.
+
+## Disconnect
+
+Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops reading Mixpanel. Users seen only through Mixpanel disappear from Caspian. Nothing changes in Mixpanel itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian asks for the role Admin">
+    A service account with the role Member cannot see the list of users. Create a new one with the organization role **Admin**, click **Reconnect** and paste its username and secret.
+  </Accordion>
+  <Accordion title="The username or secret is refused">
+    Copy both again in full. The username ends in `.mp-service-account`. If you no longer have the secret, or the service account has expired, create a new one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian reads Mixpanel again every three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so Caspian does not list them.
+  </Accordion>
+  <Accordion title="There are no seats">
+    Mixpanel bills by events, not by person, so there are no seats to show.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/mixpanel/logo.svg" />
