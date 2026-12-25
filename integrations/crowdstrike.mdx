@@ -41,7 +41,7 @@ Go to **Integrations**, click **CrowdStrike**, then **Disconnect**. Caspian stop
     Check the base URL first: a client of one cloud does not work on another. Leave `https://` off, and check that the client ID and the secret are each in their own field.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows the users of the Falcon console, not people who only have the sensor on their device. Someone who was invited but never signed in to Falcon is not listed yet. A new user shows after their first sign-in, with the next read, within three hours. To read now, go to **Integrations**, click **CrowdStrike**, then **Sync now**.
+    Caspian shows the users of the Falcon console, not people who only have the sensor on their device. Someone who was invited but never signed in to Falcon is not in the list Caspian reads from CrowdStrike yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after their first sign-in, with the next read, within three hours. To read now, go to **Integrations**, click **CrowdStrike**, then **Sync now**.
   </Accordion>
   <Accordion title="CrowdStrike shows Reconnect">
     Caspian can no longer read Falcon, for example because the API client was deleted or lost **User management: Read**. Make a new client, paste it and click **Reconnect**. Your data stays.
