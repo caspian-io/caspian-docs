@@ -44,6 +44,7 @@
           "integrations/aws",
           "integrations/azure-devops",
           "integrations/bamboohr",
+          "integrations/better-stack",
           "integrations/bitbucket",
           "integrations/bitwarden",
           "integrations/box",
