@@ -1,0 +1,63 @@
+---
+title: "Sigma"
+description: "Connect Sigma to Caspian to see who is in your Sigma organization, with which account type, and who is a guest."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "guests", "roles", "workspace"]}
+  texts={{
+    accounts: "Every member, by name and email",
+    guests: "Who is a guest user in Sigma",
+    roles: "The account type of each member, such as View, Build or Admin",
+  }}
+/>
+
+This is [Sigma Computing](https://www.sigmacomputing.com), the analytics tool. Caspian never reads your workbooks, data or connections, and changes nothing in Sigma. People who only see reports you embed in your own product are left out. Sigma does not share its plan or when someone was last active.
+
+## Connect Sigma
+
+You need to be an **Admin** of the organization. A Sigma trial has no API keys, so it can't be connected.
+
+<Steps>
+  <Step title="Create credentials in Sigma">
+    In Sigma, click your avatar and open **Administration**. Under **Integrations**, open **Developer access** and click **Create new**. Select **REST API**, name it Caspian, and choose an Admin as **Owner**. Click **Create** and copy the client ID and the secret. Sigma shows the secret once.
+  </Step>
+  <Step title="Paste them in Caspian">
+    Go to **Integrations** and click **Sigma**. Paste the **Client ID** and the **Client secret**, then click **Connect**. Caspian finds the region of your organization itself.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Sigma › Users** and on each person. The credentials read one organization. They stop working when their owner is deactivated in Sigma, so choose an Admin who stays.
+
+## Disconnect
+
+Go to **Integrations**, click **Sigma**, then **Disconnect**. Caspian stops reading Sigma. Users seen only through Sigma disappear from Caspian. Nothing changes in Sigma itself, so delete the credentials there if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Sigma did not accept the values">
+    Copy the client ID and the secret again, without spaces around them. If you no longer have the secret, create new credentials: Sigma does not show it a second time.
+  </Accordion>
+  <Accordion title="Caspian says the credentials may not read every member">
+    The owner of the credentials is not an Admin. Create new credentials in Sigma with an Admin as **Owner**, and connect with those.
+  </Accordion>
+  <Accordion title="Caspian says it could not sync Sigma">
+    Usually this passes by itself: Caspian tries again. If it stays, check in Sigma that the credentials still exist and that their owner is still an Admin. If your company limits the Sigma API to certain IP addresses, Caspian can't reach it. To use new credentials, go to **Integrations** and click **Sigma**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new values.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sigma**, then **Sync now**. Someone who was deactivated in Sigma does not show.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Sigma is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sigma/logo.png" />
