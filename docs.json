@@ -161,6 +161,7 @@
           "integrations/sendgrid",
           "integrations/sentry",
           "integrations/shortcut",
+          "integrations/sigma",
           "integrations/simplemdm",
           "integrations/slack",
           "integrations/snowflake",
