@@ -41,13 +41,10 @@
           "integrations/ashby",
           "integrations/attio",
           "integrations/auth0",
-<<<<<<< HEAD
-          "integrations/better-stack",
-=======
           "integrations/aws",
           "integrations/azure-devops",
+          "integrations/better-stack",
           "integrations/bitbucket",
->>>>>>> d6965c986be41e45e7e1540ca95d0dafc470cb14
           "integrations/bitwarden",
           "integrations/box",
           "integrations/braintrust",
