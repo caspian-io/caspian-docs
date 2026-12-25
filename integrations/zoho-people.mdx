@@ -1,0 +1,71 @@
+---
+title: "Zoho People"
+description: "Connect Zoho People to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee, with work email, job title, location and employment type", "last-days": "The date of exit of each person who leaves" }} />
+
+Caspian does not keep birth dates, home addresses, private phone numbers, private email addresses or ID numbers, and never changes anything in Zoho People.
+
+If you do not see **Zoho People** under **Integrations** yet, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+## Connect Zoho People
+
+You need to be a Zoho People **administrator** who can see every employee, on a paid plan or a trial. The Free plan does not let other apps read Zoho People.
+
+<Steps>
+  <Step title="Open Zoho People in Caspian">
+    Go to **Integrations** and click **Zoho People**. Choose your **Zoho data center**, then click **Connect**. The address of your Zoho People tells you which one:
+
+    | Your address has | Choose |
+    | --- | --- |
+    | people.zoho.com | United States |
+    | people.zoho.eu | Europe |
+    | people.zoho.in | India |
+    | people.zoho.com.au | Australia |
+    | people.zoho.jp | Japan |
+
+    Caspian cannot read Zoho People in other data centers yet.
+  </Step>
+  <Step title="Sign in to Zoho">
+    Sign in as the administrator if Zoho asks.
+  </Step>
+  <Step title="Allow access">
+    Click **Accept**. Zoho asks for one thing, read only: the forms, which hold the employee list.
+  </Step>
+</Steps>
+
+Caspian reads Zoho People right away, and then every 6 hours.
+
+To see your new hires, choose Zoho People as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Zoho People** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their date of joining, and people who leave under **Offboardings** with their date of exit.
+
+## See people who leave ahead of time
+
+Zoho People can fill in the date of exit when the exit is approved, or only on the last working day. Caspian sees someone leave when that date is filled in. In Zoho People, open **Settings › Offboarding › Preferences** and choose to fill it in when the exit is approved.
+
+## Disconnect
+
+Go to **Integrations**, click **Zoho People**, then **Disconnect**. Caspian stops reading Zoho People and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Zoho People itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian cannot tell day from month">
+    Your Zoho People shows dates as numbers only, like 03/04/2026. In Zoho People, open **Settings › Manage Accounts › Organization Setup › Organization Policy**, set the date format to **dd-MMM-yyyy** and sync again.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    The hire must be an employee in Zoho People. A candidate who is still in onboarding there may not show until you turn them into an employee. Caspian reads every 6 hours. To read now, open **Users › Onboardings** and click the **Zoho People sync** label at the top.
+  </Accordion>
+  <Accordion title="Zoho People shows Reconnect">
+    Caspian can no longer read Zoho People, for example because the person who connected left or removed Caspian in their Zoho account. Click **Reconnect** and sign in again as an administrator.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/zoho-people/logo.png" />
