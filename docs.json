@@ -148,6 +148,7 @@
           "integrations/statsig",
           "integrations/storyblok",
           "integrations/supabase",
+          "integrations/tableau",
           "integrations/tailscale",
           "integrations/teamleader-orbit",
           "integrations/todoist",
