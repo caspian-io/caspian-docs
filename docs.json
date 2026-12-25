@@ -99,6 +99,7 @@
           "integrations/greenhouse",
           "integrations/guru",
           "integrations/gusto",
+          "integrations/harness",
           "integrations/harvest",
           "integrations/hcp-terraform",
           "integrations/helpscout",
