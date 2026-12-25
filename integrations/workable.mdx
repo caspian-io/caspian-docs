@@ -1,15 +1,15 @@
 ---
 title: "Workable"
-description: "Connect Workable to Caspian so that every hire in Workable gets their IT set up before their first day."
+description: "Connect Workable to Caspian so that every hire in Workable gets their IT set up before their first day, and people who leave get an offboarding."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
 
-*Updated 23 December 2026.*
+*Updated 25 December 2026.*
 
 ## Overview
 
-Caspian is an IT platform. It connects to a company's identity provider, SaaS apps and laptops, and runs the IT side of joining, moving and leaving. The Workable integration makes Workable a source of new hires: when a candidate is moved to **Hired** in Workable, Caspian can set up their accounts, app access and laptop before their start date.
+Caspian is an IT platform. It connects to a company's identity provider, SaaS apps and laptops, and runs the IT side of joining, moving and leaving. The Workable integration makes Workable a source of new hires: when a candidate is moved to **Hired** in Workable, Caspian can set up their accounts, app access and laptop before their start date. If you use Workable HR, Caspian also reads your employees, with their manager and last day, so people who leave get an offboarding.
 
 The integration only reads from Workable. Caspian never changes anything in Workable.
 
@@ -23,7 +23,7 @@ The integration only reads from Workable. Caspian never changes anything in Work
 
 <Steps>
   <Step title="Generate an API token in Workable">
-    As a Workable admin, open the profile menu › **Integrations** and click **Generate new token** ([Workable's help article](https://help.workable.com/hc/en-us/articles/115015785428-Generating-revoking-access-tokens-for-Workable-s-API)). Tick the scopes `r_jobs` and `r_candidates`, then generate the token and copy it. Caspian needs no other scope.
+    As a Workable admin, open the profile menu › **Integrations** and click **Generate new token** ([Workable's help article](https://help.workable.com/hc/en-us/articles/115015785428-Generating-revoking-access-tokens-for-Workable-s-API)). Tick the scopes `r_jobs` and `r_candidates`. Tick `r_employees` too if you use Workable HR. Then generate the token and copy it. Caspian needs no other scope.
   </Step>
   <Step title="Open Workable in Caspian">
     In Caspian, go to **Integrations**, filter on HR and click the **Workable** tile.
@@ -40,7 +40,7 @@ The integration only reads from Workable. Caspian never changes anything in Work
     </Frame>
   </Step>
   <Step title="Connected">
-    Caspian checks the token with one read from Workable before it saves the connection, then shows Workable as connected and reads the hires for the first time.
+    Caspian checks the token with one read from Workable before it saves the connection, then shows Workable as connected and reads the hires, and with `r_employees` the employees, for the first time.
   </Step>
 </Steps>
 
@@ -61,6 +61,18 @@ Caspian does not keep the candidate's email address; it only notes that one is o
 
 **How often:** Caspian reads Workable every hour, and right away when you click the **Workable sync** label at the top of **Users › Onboardings**. It looks at hires updated in the last 180 days, and keeps those whose start date is still ahead or at most 30 days past.
 
+With the `r_employees` scope, Caspian also reads the employees in Workable HR:
+
+| Field in Workable HR | What Caspian uses it for |
+| --- | --- |
+| Name and work email | Who the person is, and which account is theirs |
+| Job title, department and employment type | Which apps and groups the person gets |
+| Manager | Who the person reports to |
+| Start date | When onboarding runs |
+| Expiry date of the contract | The last day: when offboarding runs. See [Last days](#last-days) |
+
+Workable sends more about an employee, such as pay and home address. Caspian does not keep it. A hired candidate who is also an employee shows once.
+
 A candidate who is disqualified or moved out of **Hired** drops out on the next read, and the onboarding Caspian opened for them is withdrawn.
 
 Caspian stores what it reads in the EU (AWS, Frankfurt). The [Trust Center](https://trust.getcaspian.io) and the [DPA](https://getcaspian.io/dpa) describe how it is processed.
@@ -75,6 +87,12 @@ Workable has no built-in start date field. Caspian looks for one in this order:
 
 If none of them has a date, the hire still appears in Caspian, as "Offer accepted" with no start date, instead of a guessed first day. To fix that, add a start date to the offer, or add a candidate custom date field for it in Workable and fill it in.
 
+## Last days
+
+This needs Workable HR and a token with the `r_employees` scope. Caspian takes someone's last day from the **Expiry date** of their contract in Workable. If someone has more than one contract, each one needs an expiry date, and the latest counts.
+
+An offboarding you plan in Workable with **Start offboarding** does not reach Caspian before its termination date, because Workable does not share that date. Fill in the contract's **Expiry date** as well to see the person under **Offboardings** ahead of time.
+
 ## Turn on onboardings from Workable
 
 Connecting Workable does not change anything on its own. To let its hires start onboardings:
@@ -85,7 +103,9 @@ Connecting Workable does not change anything on its own. To let its hires start 
 
 Each hire then shows under **Onboardings** with their job and start date.
 
-Workable is a recruiting system, so it only starts onboardings. Leavers and department changes come from your HR system or identity provider.
+With Workable HR, do the same under **Users › Offboardings**: open the **Settings** tab and choose **Workable** under **HR System**. People with a last day then show under **Offboardings**.
+
+A changed department or manager in Workable starts nothing in Caspian.
 
 ## Disconnect
 
@@ -102,6 +122,12 @@ In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Cas
   </Accordion>
   <Accordion title="A hire who was just moved to Hired does not show">
     Caspian reads Workable every hour. Click the **Workable sync** label on **Users › Onboardings** to read it right away. A hire whose start date is more than 30 days past does not show.
+  </Accordion>
+  <Accordion title="Workable shows an error about r_employees">
+    Caspian read your employees before, and the token no longer can. Nobody is removed. Generate a new token with the `r_jobs`, `r_candidates` and `r_employees` scopes and connect again with it.
+  </Accordion>
+  <Accordion title="Someone who leaves does not show under Offboardings">
+    Check that the token has the `r_employees` scope and that their contract in Workable has an **Expiry date**. See [Last days](#last-days).
   </Accordion>
   <Accordion title="The first read is slow">
     Workable allows an API token 10 calls every 10 seconds. Caspian spaces its calls and waits when Workable asks it to, so a large first read can take a few minutes. Nothing needs to be done.
