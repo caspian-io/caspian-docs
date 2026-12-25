@@ -17,7 +17,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
   }}
 />
 
-Caspian never reads your code, repositories or issues, and changes nothing in Aikido. Caspian also reads open invitations, but lists someone only after they accept. Aikido does not share seats or the plan.
+Caspian never reads your code, repositories or issues, and changes nothing in Aikido. Someone who has not accepted the invitation is not in the list Caspian reads from Aikido yet. Aikido does not share seats or the plan.
 
 ## Connect Aikido Security
 
@@ -48,7 +48,7 @@ Go to **Integrations**, click **Aikido Security**, then **Disconnect**. Caspian 
     A scope is missing. Create a new client in Aikido with `users:read` and `basics:read`, and connect with that one.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian does not list people who have not accepted their invitation, or who were removed from the workspace. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Aikido Security**, then **Sync now**.
+    Caspian does not list someone from Aikido who has not accepted the invitation yet, or who was removed from the workspace. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Aikido Security**, then **Sync now**.
   </Accordion>
   <Accordion title="Caspian says it could not sync Aikido Security">
     Usually this passes by itself: Caspian tries again. If it stays, check in Aikido that the client still exists. If someone deleted it, create a new one. Then go to **Integrations** and click **Aikido Security**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new values.
