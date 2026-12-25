@@ -1,0 +1,57 @@
+---
+title: "Odoo"
+description: "Connect Odoo to Caspian to see who works in your Odoo, who is an administrator and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+## Connect Odoo
+
+You need Odoo 19 or newer. On Odoo Online and Odoo.sh you also need the **Custom** plan: One App Free and Standard have no API. Your own server must answer on `https` at a public address.
+
+Anyone who works in Odoo can create the key; a portal user cannot. A key can do what its owner can, so a user without extra rights is the safest choice.
+
+<Steps>
+  <Step title="Create a key">
+    In Odoo, click your picture at the top right and open **My Preferences**. Under **Security**, click **Add API Key**. Name it Caspian, choose how long it works, and copy the key. Odoo shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Odoo**. Under **Address**, fill in the address of your Odoo, for example `acme.odoo.com`. Paste the key under **API key**, then click **Connect**. Fill in **Database name** only if one server holds several databases.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Odoo › Users** and on each person. Caspian leaves out portal users: they are your customers and suppliers. It never reads customers, invoices, employees or other records.
+
+## Replace the key in time
+
+A key works for three months at most. Only an administrator can create one that works longer. When it ends, create a new key, click **Reconnect** and paste it.
+
+## Disconnect
+
+Go to **Integrations**, click **Odoo**, then **Disconnect**. Caspian stops reading Odoo. Users seen only through Odoo disappear from Caspian. Nothing changes in Odoo itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Odoo did not accept the values">
+    Check that **Address** is the one in your browser when Odoo is open, without a path. Then check that your Odoo is version 19 or newer, and create a new key: the old one may have ended.
+  </Accordion>
+  <Accordion title="Caspian says the key belongs to a portal user">
+    A portal user cannot see everyone. Create the key as someone who works in Odoo.
+  </Accordion>
+  <Accordion title="Caspian cannot reach the server">
+    Caspian connects from the internet. A server that answers only on your own network or VPN does not work.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    Caspian matches people by the name they sign in to Odoo with. If that is not their work email, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/odoo/logo.png" />
