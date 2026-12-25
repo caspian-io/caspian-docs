@@ -14,7 +14,7 @@ Contentful does not tell Caspian who is a guest or which plan you have. Caspian 
 
 ## Connect Contentful
 
-Use the account of an **Owner** or **Admin** of your Contentful organization. On every plan below Premium, that person must also be in every space: Contentful shows the people of a space only to someone who is in it.
+Use the account of an **Owner** or **Admin** of your Contentful organization. On every plan below Premium, that person must also be an **admin of every space**: Contentful shows everyone's details in a space only to its admins.
 
 <Note>
   Is your organization in Contentful's EU data region? Caspian cannot connect to it yet. Write to [support@getcaspian.io](mailto:support@getcaspian.io).
@@ -35,6 +35,8 @@ Your people show in Caspian within a few minutes, under **Applications › Conte
 
 On every plan below Premium, Caspian does not see someone who is in the organization but in no space. Check **Users** in your Contentful organization settings when someone leaves.
 
+Do you manage more than one organization, and is one of them on Premium? Then Caspian reads only the organizations on Premium.
+
 ## Disconnect
 
 Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops reading Contentful. Users seen only through Contentful disappear from Caspian. Nothing changes in Contentful itself, so everyone keeps the same access.
@@ -43,13 +45,13 @@ Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops
 
 <AccordionGroup>
   <Accordion title="Caspian cannot look into a space">
-    The person who connected is not in that space. In Contentful, open **Organization settings › Users**, click that person, and add them to the space. Then go to **Integrations**, click **Contentful**, and click **Sync now**.
+    The person who connected is not an admin of that space. In Contentful, open **Organization settings › Users**, click that person, and make them an admin of the space. Then go to **Integrations**, click **Contentful**, and click **Sync now**.
   </Accordion>
   <Accordion title="Contentful gives no list of members">
     The person who connected is not an Owner or Admin of the organization. Ask an Owner to change their role in Contentful, or connect again with an Owner or Admin.
   </Accordion>
   <Accordion title="Someone is missing">
-    On every plan below Premium, that person is in no space. Add them to a space in Contentful, or check them there by hand.
+    Someone who has not accepted their invitation does not count yet. On every plan below Premium, someone in no space is not in the list either: add them to a space in Contentful, or check them there by hand.
   </Accordion>
   <Accordion title="Contentful shows Reconnect">
     Caspian has no access anymore. Click **Reconnect** and sign in with an Owner or Admin. Your data stays.
