@@ -101,6 +101,7 @@
           "integrations/jira",
           "integrations/jumpcloud",
           "integrations/kandji",
+          "integrations/knowbe4",
           "integrations/langsmith",
           "integrations/lastpass",
           "integrations/launchdarkly",
