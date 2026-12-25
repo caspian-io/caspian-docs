@@ -1,0 +1,57 @@
+---
+title: "Freshservice"
+description: "Connect Freshservice to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+
+Caspian reads your agents only. It never sees your tickets, assets or requesters.
+
+## Connect Freshservice
+
+You need to be a full-time agent with the role **Account Admin** in Freshservice. No other default role may list the agents.
+
+<Steps>
+  <Step title="Copy the API key">
+    In Freshservice, open your profile picture at the top right, then **Profile settings**. Click **Show API Key** and copy the key. If you see no key, go to **Admin › Agents**, open your own agent, and turn on **API key** on the **Permissions** tab.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Freshservice**. Paste the key under **API key**. Under **Freshservice address**, enter the part before `.freshservice.com` and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Freshservice › Users** and on each person. Caspian only reads.
+
+<Tip>
+  An agent whose only role is **Account Admin** cannot open tickets. For a key that can do as little as possible, use the key of such an agent.
+</Tip>
+
+## Disconnect
+
+Go to **Integrations**, click **Freshservice**, then **Disconnect**. Caspian stops reading Freshservice. Users seen only through Freshservice disappear from Caspian. Nothing changes in Freshservice, so reset the key there if the old one must stop working.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Freshservice does not accept the key">
+    The key belongs to an agent who is not an Account Admin, its owner reset it or was deactivated, or the address is not the one of your account. Copy the current key of an Account Admin and connect again.
+  </Accordion>
+  <Accordion title="Someone has no seat">
+    An occasional agent uses day passes, so holds no license.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian reads active agents from Freshservice, not a deactivated agent or an employee who only raises tickets (a requester). A person can still show under **Users** when a sign-in or the Caspian agent names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Freshservice**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Freshservice is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/freshservice/logo.svg" />

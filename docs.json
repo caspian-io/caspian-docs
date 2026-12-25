@@ -74,6 +74,7 @@
           "integrations/fivetran",
           "integrations/fleet",
           "integrations/freshdesk",
+          "integrations/freshservice",
           "integrations/front",
           "integrations/github",
           "integrations/github-copilot",
