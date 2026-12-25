@@ -34,6 +34,7 @@
         "pages": [
           "integrations/overview",
           "integrations/1password",
+          "integrations/aikido-security",
           "integrations/aircall",
           "integrations/airtable",
           "integrations/anthropic",
