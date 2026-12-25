@@ -185,6 +185,7 @@
           "integrations/workday",
           "integrations/wrike",
           "integrations/zendesk",
+          "integrations/zoho-crm",
           "integrations/zoho-people",
           "integrations/zoom"
         ]
