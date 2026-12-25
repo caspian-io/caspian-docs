@@ -127,11 +127,14 @@ In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Cas
   <Accordion title="A hire who was just moved to Hired does not show">
     Caspian reads Workable every hour. Click the **Workable sync** label on **Users › Onboardings** to read it right away. A hire whose start date is more than 30 days past does not show.
   </Accordion>
-  <Accordion title="Workable shows an error about r_employees">
-    Caspian read your employees before, and the token no longer can. Nobody is removed. Generate a new token with the `r_jobs`, `r_candidates` and `r_employees` scopes and connect again with it.
+  <Accordion title="Workable shows an error about r_employees or the HR admin">
+    Caspian read your employees before and no longer can. Nobody is removed. Check two things in Workable:
+
+    - **An active HR admin.** Workable shows employee records to Caspian only while someone in your account has the HR admin role. If nobody has it, give it to someone. You do not need a new token.
+    - **The token's scopes.** If there is an HR admin, generate a new token with the `r_jobs`, `r_candidates` and `r_employees` scopes and connect again with it.
   </Accordion>
   <Accordion title="Someone who leaves does not show under Offboardings">
-    Check that the token has the `r_employees` scope and that their contract in Workable has an **Expiry date**. See [Last days](#last-days).
+    Check that the token has the `r_employees` scope, that someone in Workable has the HR admin role, and that their contract in Workable has an **Expiry date**. See [Last days](#last-days).
   </Accordion>
   <Accordion title="The first read is slow">
     Workable allows an API token 10 calls every 10 seconds. Caspian spaces its calls and waits when Workable asks it to, so a large first read can take a few minutes. Nothing needs to be done.
