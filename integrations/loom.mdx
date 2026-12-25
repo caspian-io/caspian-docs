@@ -22,7 +22,7 @@ You need to be an **organization admin** in Atlassian.
 
 <Steps>
   <Step title="Create a key">
-    Open [Atlassian Administration](https://admin.atlassian.com/) and choose the organization Loom is in. Go to **Organization settings › API keys** and click **Create API key**. Choose **API key with scopes** and add **read:directories:admin** and **read:workspaces:admin**. Atlassian then shows the key and the **Organization ID**. Copy both: the key shows only once.
+    Open [Atlassian Administration](https://admin.atlassian.com/) and choose the organization Loom is in. Go to **Organization settings › API keys** and click **Create API key**. Choose **API key with scopes**, name it Caspian, pick an expiration date and add **read:directories:admin** and **read:workspaces:admin**. Atlassian then shows the key and the **Organization ID**. Copy both: the key shows only once.
   </Step>
   <Step title="Paste both in Caspian">
     Go to **Integrations** and click **Loom**. Paste the key under **API key** and the ID under **Organization ID**, then click **Connect**.
@@ -47,7 +47,7 @@ Go to **Integrations**, click **Loom**, then **Disconnect**. Caspian stops readi
     The key has ended, was deleted, or misses a scope. Create a new one with **read:directories:admin** and **read:workspaces:admin**. Check that the **Organization ID** is the one Atlassian showed with that key.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian leaves out people who only have the role **User access admin**. They manage who gets Loom, but have no Loom themselves.
+    Caspian leaves out people who only have the role **User access admin**. They manage who gets Loom, but have no Loom themselves. It also leaves out people Atlassian has suspended.
   </Accordion>
 </AccordionGroup>
 
