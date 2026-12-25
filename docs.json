@@ -168,6 +168,7 @@
           "integrations/toggl-2",
           "integrations/trello",
           "integrations/twingate",
+          "integrations/typeform",
           "integrations/vanta",
           "integrations/vercel",
           "integrations/webex",
