@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} />
 
 Caspian reads your agents only. It never sees your tickets or contacts.
 
@@ -18,7 +18,7 @@ You need to be an **Account Administrator** in Freshdesk. An Administrator's key
 
 <Steps>
   <Step title="Copy the API key">
-    In Freshdesk, open your profile picture at the top right, then **Profile settings**. Click **View API Key** and copy the key. If Freshdesk says the key is turned off, turn on API key access first.
+    In Freshdesk, open your profile picture at the top right, then **Profile settings**. Click **View API Key** and copy the key. If Freshdesk says the key is turned off, go to **Admin › Agents**, edit your own agent, turn on **API Key access** and click **Update agent**.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Freshdesk**. Paste the key under **API key**. Under **Freshdesk address**, enter the part before `.freshdesk.com` and click **Connect**.
