@@ -12,7 +12,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
   reads={["accounts", "roles", "workspace", "devices", "software", "disk-encryption"]}
   texts={{
     accounts: "Every active JumpCloud user, by name and email",
-    roles: "The administrator role of a user who also manages JumpCloud",
+    roles: "The administrator roles of a user who also manages JumpCloud",
     workspace: "The JumpCloud organization that is connected",
   }}
 />
@@ -59,7 +59,7 @@ Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian delete
     Caspian takes the owner from the email address JumpCloud has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
   </Accordion>
   <Accordion title="A user is missing">
-    Someone who is suspended in JumpCloud, or whose user is still **Staged**, does not show as a JumpCloud user in Caspian. Someone JumpCloud calls **Active** does, also before they set a password. They can still show under **Users** when another source, such as the sign-in logs, names them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **JumpCloud**, then **Sync now**.
+    Someone who is suspended in JumpCloud, or whose user is still **Staged**, does not show as a JumpCloud user in Caspian. Someone JumpCloud calls **Active** does, also before they set a password. Suspended and staged people can still show under **Users** when another source, such as the sign-in logs, names them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **JumpCloud**, then **Sync now**.
   </Accordion>
   <Accordion title="JumpCloud shows Reconnect or a failed sync">
     Caspian can no longer read JumpCloud, usually because the client secret was deleted or has expired. JumpCloud secrets last 30 to 365 days, and JumpCloud sends a mail 7 days before. Click **Reconnect** and paste a new one. Your devices and their history stay.
