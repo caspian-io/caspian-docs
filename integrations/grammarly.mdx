@@ -1,0 +1,56 @@
+---
+title: "Grammarly"
+description: "Connect Grammarly to Caspian to see who holds a Grammarly seat, who is an Admin, who is invited and when each person last used it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "Who is an Admin" }} />
+
+Caspian reads the members and open invitations of your Grammarly organization only. It never sees documents or anything people write.
+
+## Connect Grammarly
+
+You need to be an **Admin** of a **Grammarly Enterprise** or **Grammarly for Education** organization. Grammarly Pro and Free have no API, so they cannot be connected.
+
+<Steps>
+  <Step title="Make a credential">
+    In the Grammarly **Admin panel**, open **Organization › OAuth 2.0 credentials** and click **Add credential**. Pick only the **License Management API** with read access (`users-api:read`) and save.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Grammarly**. Paste the **Client ID** and the **Client secret** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Grammarly › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Grammarly**, then **Disconnect**. Caspian stops reading Grammarly. Users seen only through Grammarly disappear from Caspian. Nothing changes in Grammarly, so delete the credential under **Organization › OAuth 2.0 credentials** if it must stop working.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Grammarly does not accept the credential">
+    Check that the credential has the **License Management API** with read access. A credential with only the Analytics API cannot list people.
+  </Accordion>
+  <Accordion title="There is no OAuth 2.0 credentials page">
+    Only Grammarly Enterprise and Grammarly for Education have it, and only an Admin sees it.
+  </Accordion>
+  <Accordion title="Account managers show without a role">
+    Grammarly only tells Caspian who is an Admin. Account managers, custom roles and user groups are only on the **Members** page in Grammarly.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Grammarly**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Grammarly is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/grammarly/logo.png" />
