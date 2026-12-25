@@ -42,13 +42,16 @@ Go to **Integrations**, click **Harness**, then **Disconnect**. Caspian stops re
     Check the cluster first: a token works only on the cluster of its own account. Also check that you copied the whole token. It starts with `sat.`.
   </Accordion>
   <Accordion title="Caspian says the token may not list the people">
-    The service account has no role, or a smaller one. In Harness, give it **Account Viewer** on **All Account Level Resources**, then click **Reconnect** in Caspian.
+    The service account has no role, or a smaller one. In Harness, give it **Account Viewer** on **All Account Level Resources**, then go back to Caspian and connect again with the same token.
   </Accordion>
   <Accordion title="The connection stopped working">
-    The token has reached its end date. Create a new one in the same service account, click **Reconnect** and paste it.
+    The token has reached its end date, or the token or its service account was deleted in Harness. Create a new token, in a new service account if the old one is gone, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone from Harness is missing">
+    Someone who has not accepted the invitation, or who is disabled in Harness, is not in the list of users. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Harness**, then **Sync now**.
   </Accordion>
   <Accordion title="Caspian shows more roles than the Active Users page">
-    That page shows only the roles given to the person. Caspian adds the roles of their user groups. Everyone is in **All Account Users**, which is Account Viewer.
+    That page shows only the roles given to the person. Caspian adds the roles of their user groups. Everyone is in **All Account Users**, which is Account Viewer. A role that covers only one resource group shows by its name only.
   </Accordion>
 </AccordionGroup>
 
