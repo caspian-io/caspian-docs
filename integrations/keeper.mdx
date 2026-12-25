@@ -25,6 +25,8 @@ Keep at least one Keeper Administrator in the root node, so you always have acce
 <Steps>
   <Step title="Choose the node">
     In the [Keeper Admin Console](https://keepersecurity.com/console/), open **Admin**. Under **Node**, choose the highest node under the root node that holds your people.
+
+    Does your identity provider already use SCIM in Keeper? First read [Your identity provider already uses SCIM in Keeper](#something-wrong) below.
   </Step>
   <Step title="Create the token">
     Open **Provisioning** and click **Add Method**. Choose **SCIM (System for Cross-Domain Identity Management)** and click **Next**. Click **Generate** and copy the token: it shows only once. Also copy the number at the end of the URL on that page. Then click **Next** to finish.
@@ -44,7 +46,7 @@ Keeper has no read-only token: this one can also change users and teams. Caspian
 
 ## Disconnect
 
-Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops reading Keeper. Users seen only through Keeper disappear from Caspian. Nothing changes in Keeper, so remove the SCIM method you made for Caspian there if you no longer need it.
+Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops reading Keeper. Users seen only through Keeper disappear from Caspian. Nothing changes in Keeper, so remove the SCIM method you made for Caspian there if you no longer need it. Never remove one your identity provider uses.
 
 ## Something wrong?
 
@@ -59,9 +61,11 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
   <Accordion title="Your identity provider already uses SCIM in Keeper">
     Keeper does not allow a second SCIM method on that node, or on any node above or below it. It then says "Cannot create a SCIM on a node where a SCIM exists above or below the node."
 
-    Caspian can use the same token as your identity provider. Paste that token and the number of that node in Caspian. Do not delete the SCIM method.
+    Caspian can use the same token as your identity provider. Paste that token and the number of that node in Caspian. Caspian then reads the people in that node and in the nodes under it. Do not delete the SCIM method. After you connect, check that your identity provider still syncs.
 
-    Keeper does not show a token again. If you no longer have it, open the SCIM method in Keeper, click **Reset Provisioning Token**, copy the new token and click **Save**. The old token stops working at once, so paste the new one in your identity provider too.
+    Keeper does not show a token again. If nobody has it, you can reset it, but **your identity provider then stops adding people to Keeper and locking people who leave, until it has the new token**. Make sure you can change the token there first.
+
+    Then open the SCIM method in Keeper, click **Reset Provisioning Token**, copy the new token and click **Save**. Paste it in your identity provider right away and test it there. Then paste it in Caspian.
 
     A node beside it can have its own SCIM method, but then Caspian reads only the people in that node and the nodes under it.
   </Accordion>
@@ -72,7 +76,7 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
   <Accordion title="Someone who left still shows">
     Caspian removes a person when the account is locked in Keeper. It never treats someone as gone only because Keeper no longer lists them, so a deleted account stays.
 
-    If the account is already deleted, click **Disconnect**. Wait until Keeper's users are gone from Caspian, then connect again with a new token.
+    If the account is already deleted, click **Disconnect**. Wait until **Applications › Keeper › Users** is empty, then connect again with the same token. If you no longer have it and your identity provider uses it too, first read *Your identity provider already uses SCIM in Keeper*.
   </Accordion>
   <Accordion title="Someone who never opened Keeper shows">
     Keeper does not say who still has to accept the invitation, so Caspian shows them like everyone else.
