@@ -17,7 +17,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
   }}
 />
 
-Connecting Jamf Pro also adds it to your **Applications**. Its user accounts show there under **Jamf Pro › Users**, and on each person they are linked to. An account limited to one site, or that gets its rights from a group, shows without a role. Someone who signs in to Jamf Pro only through a directory or single sign-on group may have no account of their own there, so Caspian may not show them.
+Connecting Jamf Pro also adds it to your **Applications**. Its enabled user accounts show there under **Jamf Pro › Users**, and on each person they are linked to. An account limited to one site, or that gets its rights from a group, shows without a role. Someone who signs in to Jamf Pro only through a directory or single sign-on group may have no account of their own there, so Caspian may not show them.
+
+An account that is disabled in Jamf Pro is not shown. An account you disable or delete there disappears from Caspian after the next read.
 
 Caspian never adds, changes or removes a Jamf Pro user account. It sends a command to a Mac only when you gave the connection that privilege and an admin asks for it: see [Device actions](/devices/device-actions).
 
@@ -30,7 +32,7 @@ You need to be an **administrator** in Jamf Pro. The server must have a public `
     In Jamf Pro, open **Settings › System › API roles and clients**. On the **API Roles** tab, click **New**, name the role Caspian and add the privileges **Read Computers**, **Read Mobile Devices** and **Read Accounts**. Click **Save**.
   </Step>
   <Step title="Create an API client">
-    On the **API Clients** tab, click **New**, name the client Caspian, add that role and click **Save**. Click **Edit**, then **Enable API Client**, then **Save**. Click **Generate Client Secret**. Jamf Pro shows the secret once, so copy it together with the client ID.
+    On the **API Clients** tab, click **New**, name the client Caspian, add that role and click **Save**. Click **Edit**, then **Enable API Client**, then **Save**. Click **Generate Client Secret**, then **Create Secret** to confirm. Jamf Pro shows the secret once, so copy it together with the client ID.
   </Step>
   <Step title="Paste them in Caspian">
     Go to **Integrations** and click **Jamf Pro**. Paste the address of your server under **Jamf Pro URL**, for example `https://example.jamfcloud.com`, then the **Client ID** and the **Client Secret**. Click **Connect**.
