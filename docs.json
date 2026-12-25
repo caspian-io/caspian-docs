@@ -65,6 +65,7 @@
           "integrations/cloudflare",
           "integrations/coda",
           "integrations/confluence",
+          "integrations/contentful",
           "integrations/crowdstrike",
           "integrations/cursor",
           "integrations/dashlane",
