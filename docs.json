@@ -130,6 +130,7 @@
           "integrations/shortcut",
           "integrations/simplemdm",
           "integrations/slack",
+          "integrations/storyblok",
           "integrations/snyk",
           "integrations/statsig",
           "integrations/supabase",
