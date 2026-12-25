@@ -14,7 +14,7 @@ Caspian only reads your organizations and their administrators. It never reads d
 
 ## Connect Meraki
 
-You need to be an **administrator of the whole organization** in Meraki, not of some networks only. Read-only access (**Observer**) is enough, and its key cannot change anything in Meraki.
+You need to be an **administrator of the whole organization** in Meraki, not of some networks only. Someone who signs in to Meraki through your company's single sign-on (SAML) cannot make a key, so use an administrator with a Meraki password. Read-only access (**Observer**) is enough, and its key cannot change anything in Meraki.
 
 <Steps>
   <Step title="Create a key">
@@ -25,7 +25,7 @@ You need to be an **administrator of the whole organization** in Meraki, not of 
   </Step>
 </Steps>
 
-Your administrators show in Caspian within a few minutes, under **Applications › Cisco Meraki › Users** and on each person. The key reads every organization whose administrators its owner may see. If an IT partner manages Meraki for you, use a key of your own administrator, not the partner's: theirs also reaches their other customers.
+Your administrators show in Caspian within a few minutes, under **Applications › Cisco Meraki › Users** and on each person. The key reads every organization whose administrators its owner may see. An organization that refuses the key is left out. If an IT partner manages Meraki for you, use a key of your own administrator, not the partner's: theirs also reaches their other customers.
 
 ## Disconnect
 
@@ -41,7 +41,7 @@ Go to **Integrations**, click **Cisco Meraki**, then **Disconnect**. Caspian sto
     Someone revoked the key, or the person who made it was removed from the organization. Create a new key, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
-    People who sign in to Meraki through your company's single sign-on (SAML) may not be in the list Meraki gives. A new administrator shows after the next read, within three hours. To read now, go to **Integrations**, click **Cisco Meraki**, then **Sync now**.
+    Someone who has not accepted the invitation or confirmed their email in Meraki does not show yet. People who sign in to Meraki through your company's single sign-on (SAML) may not be in the list Meraki gives. If everyone of one organization is missing, that organization refused the key: use a key of someone who administers all of it. A new administrator shows after the next read, within three hours. To read now, go to **Integrations**, click **Cisco Meraki**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Meraki is not the email of anyone in your company, for example an IT partner or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
