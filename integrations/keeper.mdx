@@ -36,10 +36,10 @@ Keep at least one Keeper Administrator in the root node, so you always have acce
 
 People show in Caspian within a few minutes, under **Applications › Keeper › Users** and on each person.
 
-Keeper has no read-only token: this one can also add and lock users. Caspian only reads. It never adds, locks or removes anyone in Keeper.
+Keeper has no read-only token: this one can also change users and teams. Caspian only reads. It never adds, locks or removes anyone in Keeper.
 
 <Warning>
-  Someone you delete in Keeper, or move out of the node, stays in Caspian. Lock the account first and click **Sync now** in Caspian. When the person is gone from Caspian, delete the account in Keeper.
+  Someone you delete in Keeper, or move out of the node, stays in Caspian. Lock the account first and click **Sync now** in Caspian. When the person is gone from **Applications › Keeper › Users**, delete the account in Keeper, or move it and unlock it.
 </Warning>
 
 ## Disconnect
@@ -53,8 +53,17 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
     Check the **Region** and the **Node ID**. The token works only with the node it was made on. If you generated a new token on that node, the old one no longer works.
   </Accordion>
   <Accordion title="SCIM is not in the list of methods">
-    A node takes one SCIM method, and your identity provider may already use it. Leave that one as it is and try a node above it. After you connect, check that everyone shows in Caspian.
+    A node takes one SCIM method, and your identity provider may already use it. See the next question.
     On the root node, Keeper asks you to add a node first. On a plan below Enterprise, Keeper has no SCIM.
+  </Accordion>
+  <Accordion title="Your identity provider already uses SCIM in Keeper">
+    Keeper does not allow a second SCIM method on that node, or on any node above or below it. It then says "Cannot create a SCIM on a node where a SCIM exists above or below the node."
+
+    Caspian can use the same token as your identity provider. Paste that token and the number of that node in Caspian. Do not delete the SCIM method.
+
+    Keeper does not show a token again. If you no longer have it, open the SCIM method in Keeper, click **Reset Provisioning Token**, copy the new token and click **Save**. The old token stops working at once, so paste the new one in your identity provider too.
+
+    A node beside it can have its own SCIM method, but then Caspian reads only the people in that node and the nodes under it.
   </Accordion>
   <Accordion title="Someone is missing">
     They may be directly in the root node, or in a node next to the one you connected. A locked account does not show as access.
@@ -62,6 +71,8 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
   </Accordion>
   <Accordion title="Someone who left still shows">
     Caspian removes a person when the account is locked in Keeper. It never treats someone as gone only because Keeper no longer lists them, so a deleted account stays.
+
+    If the account is already deleted, click **Disconnect**. Wait until Keeper's users are gone from Caspian, then connect again with a new token.
   </Accordion>
   <Accordion title="Someone who never opened Keeper shows">
     Keeper does not say who still has to accept the invitation, so Caspian shows them like everyone else.
