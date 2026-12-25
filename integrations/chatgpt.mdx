@@ -1,16 +1,18 @@
 ---
 title: "ChatGPT"
-description: "Connect ChatGPT Enterprise or Edu to Caspian to see who is in your ChatGPT workspace, with each member's role and seat."
+description: "Connect ChatGPT Enterprise or Edu to Caspian to see who is in your ChatGPT workspace, with each member's role, seat and last use."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
 import { IntegrationData } from "/snippets/integration-data.jsx"
 
+<Note>This integration is new. We built it from OpenAI's documentation and have not tried it on a real ChatGPT workspace yet. **Last used** comes with the next version of Caspian. If something does not match this page, write to [support@getcaspian.io](mailto:support@getcaspian.io).</Note>
+
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used"]} texts={{ roles: "Owner, Admin, Member or Analytics viewer", licenses: "ChatGPT or Codex", "last-used": "The last day each member used ChatGPT, of the last 30 days" }} />
 
-Caspian lists the active members of the workspace with their role (**Owner**, **Admin**, **Member** or **Analytics viewer**) and their seat (**ChatGPT** or **Codex**). Caspian never reads chats, GPTs or files.
+Caspian lists the active members of the workspace. It never reads chats, GPTs or files, and never changes anything in ChatGPT.
 
 Only **ChatGPT Enterprise**, **ChatGPT Edu** and **ChatGPT for Healthcare** can be connected. ChatGPT Free, Plus, Pro and Business have no admin key. The OpenAI API platform is a separate integration: see [OpenAI](/integrations/openai).
 
@@ -20,13 +22,13 @@ You need to be an **owner** or **admin** of the ChatGPT workspace.
 
 <Steps>
   <Step title="Create an admin key">
-    In ChatGPT's Admin Console, open **Credentials › Admin keys** and create a key for the workspace. Give it **Users** read.
+    In ChatGPT's Admin Console, open **Credentials › Admin keys** and create a key. Give it **Users** read and **Invitations** read. To see **Last used**, also give it **Enterprise analytics API: Read**.
   </Step>
   <Step title="Copy the workspace ID">
     In ChatGPT, open **Workspace settings › General** and copy the **Workspace identifier**.
   </Step>
   <Step title="Paste both in Caspian">
-    Go to **Integrations** and click **ChatGPT**. Paste the workspace ID under **Workspace ID** and the key, which starts with `sk-admin-`, under **Admin key**. Then click **Connect**. A key from the OpenAI API platform does not work.
+    Go to **Integrations** and click **ChatGPT**. Paste the identifier under **Workspace ID** and the key, which starts with `sk-admin-`, under **Admin key**. Then click **Connect**. A key from the OpenAI API platform does not work.
   </Step>
 </Steps>
 
@@ -40,13 +42,16 @@ Go to **Integrations**, click **ChatGPT**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="ChatGPT does not accept the key">
-    Check that the key comes from the ChatGPT Admin Console and was made in the same workspace as the workspace ID. Give the key **Users** read.
+    Check that the key comes from the ChatGPT Admin Console, was made in the same workspace as the workspace ID, and has **Users** read.
   </Accordion>
   <Accordion title="Someone is missing">
-    ChatGPT lists only active members, and a new member can take a while to show there. Removed members and service accounts are not listed. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
+    Someone who has not accepted the invitation, or who is removed or inactive in ChatGPT, is not in the list Caspian reads from ChatGPT. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Service accounts are not listed. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
   </Accordion>
-  <Accordion title="Last used and plan are empty">
-    ChatGPT does not give Caspian when someone was last active or which plan the workspace is on.
+  <Accordion title="Last used is empty">
+    The key needs **Enterprise analytics API: Read**, and OpenAI has to turn on usage data for your workspace. No date can also mean that the person did not use ChatGPT in the last 30 days. Use from today shows after the day has ended (UTC). For a workspace with more than 3,333 members, Caspian does not read last use from ChatGPT.
+  </Accordion>
+  <Accordion title="The plan is empty">
+    ChatGPT does not tell Caspian which plan the workspace is on.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in ChatGPT is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
