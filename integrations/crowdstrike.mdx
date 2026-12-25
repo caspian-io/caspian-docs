@@ -1,0 +1,56 @@
+---
+title: "CrowdStrike"
+description: "Connect CrowdStrike Falcon to Caspian to see who can sign in to the Falcon console, with which roles, and when they last did."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ accounts: "Everyone who has signed in to the Falcon console, by name and email" }} />
+
+Caspian only reads console users. It never reads devices, detections or policies, and never changes anything in Falcon.
+
+## Connect CrowdStrike
+
+You need to be a **Falcon Administrator**.
+
+<Steps>
+  <Step title="Create an API client">
+    In the Falcon console, open **Support and resources › Client Management**, tab **API clients**, and click **Create API client**. Name it Caspian and tick **Read** for **User management**, and nothing else.
+  </Step>
+  <Step title="Copy the client ID, secret and base URL">
+    Copy all three. Falcon shows the secret only once. The base URL depends on your cloud, for example `api.crowdstrike.com`, `api.us-2.crowdstrike.com` or `api.eu-1.crowdstrike.com`.
+  </Step>
+  <Step title="Paste them in Caspian">
+    Go to **Integrations** and click **CrowdStrike**. Paste the client ID and the secret, and the base URL without `https://`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your console users show in Caspian within a few minutes, under **Applications › CrowdStrike › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **CrowdStrike**, then **Disconnect**. Caspian stops reading Falcon. Users seen only through CrowdStrike disappear from Caspian. Nothing changes in Falcon itself, so delete the API client there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Falcon does not accept the client">
+    Check the base URL first: a client of one cloud does not work on another. Leave `https://` off, and check that the client ID and the secret are each in their own field.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows the users of the Falcon console, not people who only have the sensor on their device. Someone who was invited but never signed in to Falcon is not in the list Caspian reads from CrowdStrike yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after their first sign-in, with the next read, within three hours. To read now, go to **Integrations**, click **CrowdStrike**, then **Sync now**.
+  </Accordion>
+  <Accordion title="CrowdStrike shows Reconnect">
+    Caspian can no longer read Falcon, for example because the API client was deleted or lost **User management: Read**. Make a new client, paste it and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Falcon is not the email of anyone in your company, for example a partner's user. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/crowdstrike/logo.svg" />

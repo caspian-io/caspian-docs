@@ -10,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
 
+| What Caspian reads | Braintrust plan |
+| --- | --- |
+| People: name and email | All plans |
+| The permission groups each person is in, as roles | Starter: **Owners** only. Pro: also **Engineers** and **Viewers**. Enterprise: also your own groups |
+| Organization name | All plans |
+
+Braintrust does not share the plan, seats or last activity, so Caspian does not show them. Caspian never changes anything in Braintrust.
+
 ## Connect Braintrust
 
 Create the token as an **organization owner**.

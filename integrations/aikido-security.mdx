@@ -1,0 +1,63 @@
+---
+title: "Aikido Security"
+description: "Connect Aikido Security to Caspian to see who is in your Aikido workspace, with which role, and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "roles", "last-used", "workspace"]}
+  texts={{
+    accounts: "Every active user, by name and email",
+    roles: "Admin, Default or Team Only",
+    "last-used": "When each user last signed in to Aikido",
+  }}
+/>
+
+Caspian never reads your code, repositories or issues, and changes nothing in Aikido. Someone who has not accepted the invitation is not in the list Caspian reads from Aikido yet. Aikido does not share seats or the plan.
+
+## Connect Aikido Security
+
+You need a **paid plan** of Aikido, and you need to be an **Admin** of the workspace. The Pro trial of a new workspace works too, until it ends. Aikido's free plan does not let Caspian read the users.
+
+<Steps>
+  <Step title="Create a client in Aikido">
+    In Aikido, open **Settings › Integrations**, choose **REST API** and click **Add Client**. Name it Caspian and select only the scopes `users:read` and `basics:read`. Copy the client ID and the client secret. Aikido shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Aikido Security**. Paste the **Client ID** and the **Client secret**, then click **Connect**. Caspian finds the region of your workspace itself.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Aikido Security › Users** and on each person. One client reads one workspace.
+
+## Disconnect
+
+Go to **Integrations**, click **Aikido Security**, then **Disconnect**. Caspian stops reading Aikido. Users seen only through Aikido disappear from Caspian. Nothing changes in Aikido itself, so delete the client there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the free plan does not let it read the users">
+    Aikido gives its user list to paid plans only. Upgrade the workspace in Aikido, then connect again with the client ID and secret. If Aikido Security was already connected, click **Sync now** instead.
+  </Accordion>
+  <Accordion title="Caspian says the client may not read the users">
+    A scope is missing. Create a new client in Aikido with `users:read` and `basics:read`, and connect with that one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian does not list someone from Aikido who has not accepted the invitation yet, or who was removed from the workspace. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Aikido Security**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Caspian says it could not sync Aikido Security">
+    Usually this passes by itself: Caspian tries again. If it stays, check in Aikido that the client still exists. If someone deleted it, create a new one. Then go to **Integrations** and click **Aikido Security**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new values.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Aikido is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/aikido-security/logo.png" />

@@ -1,0 +1,67 @@
+---
+title: "KnowBe4"
+description: "Connect KnowBe4 to Caspian to see who has a KnowBe4 account, who is an admin and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "plan"]} texts={{ roles: "Who is an admin", "last-used": "When each account last signed in to KnowBe4", plan: "The KnowBe4 subscription your company is on" }} />
+
+Caspian keeps no training results, phishing results or risk scores, and never changes anything in KnowBe4.
+
+## Connect KnowBe4
+
+You need to be an **admin** in KnowBe4, on a **Platinum**, **Diamond**, **SAT Foundation** or **SAT Advanced** subscription. Other subscriptions have no Reporting API.
+
+<Steps>
+  <Step title="Turn on the Reporting API">
+    In the KnowBe4 console, click your email address and open **Account Settings › Account Integrations › API**. Turn on access to the Reporting API and save.
+  </Step>
+  <Step title="Create a token">
+    Under **Reporting API**, create a new API token named Caspian and copy it. KnowBe4 shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **KnowBe4**. Paste the token under **Reporting API token**, choose your **Server** from the table below and click **Connect**.
+  </Step>
+</Steps>
+
+| Address bar in KnowBe4 | Server |
+| --- | --- |
+| `training.knowbe4.com` | US |
+| `eu.knowbe4.com` | EU |
+| `ca.knowbe4.com` | CA |
+| `uk.knowbe4.com` | UK |
+| `de.knowbe4.com` | DE |
+
+People show in Caspian within a few minutes, under **Applications › KnowBe4 › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **KnowBe4**, then **Disconnect**. Caspian stops reading KnowBe4. Users seen only through KnowBe4 disappear from Caspian. Nothing changes in KnowBe4 itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="KnowBe4 does not accept the token">
+    Check that the server matches the address bar in KnowBe4, and that access to the Reporting API is on. A token of the User Event API or the Product API does not work. Otherwise create a new token.
+  </Accordion>
+  <Accordion title="It stopped after a while">
+    The token has an end date, or an admin deleted it. Create a new one, click **Reconnect** in Caspian and paste it.
+  </Accordion>
+  <Accordion title="Someone is an admin in Caspian but has a smaller role in KnowBe4">
+    KnowBe4 tells other apps only who is an admin, not which kind. They all show as **Admin**.
+  </Accordion>
+  <Accordion title="Names and email addresses are missing">
+    Your KnowBe4 account is anonymized. KnowBe4 then gives no personal data to other apps.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in KnowBe4 is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/knowbe4/logo.png" />

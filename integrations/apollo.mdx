@@ -1,0 +1,52 @@
+---
+title: "Apollo"
+description: "Connect Apollo to Caspian to see who has an Apollo account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>Apollo is coming soon. You cannot connect it in Caspian yet.</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts"]} />
+
+Apollo does not tell Caspian which permission profile someone has, when they last signed in, or which plan you are on. Caspian never reads contacts, companies, emails or calls, and never spends your credits.
+
+## Connect Apollo
+
+You need to be a user with the **Admin** permission profile in Apollo.
+
+<Steps>
+  <Step title="Open Apollo in Caspian">
+    Go to **Integrations**, click **Apollo**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Sign in to Apollo as a user with the **Admin** permission profile and allow access. Caspian asks to read your users and your own profile, and nothing else.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Apollo › Users** and on each person. Someone who is deactivated in Apollo does not count as an account.
+
+## Disconnect
+
+Go to **Integrations**, click **Apollo**, then **Disconnect**. Caspian stops reading Apollo. Users seen only through Apollo disappear from Caspian. Nothing changes in Apollo itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says this Apollo user may not list the users">
+    The person who connected does not have the **Admin** permission profile. Click **Connect**, or **Reconnect** if Apollo was connected before, and sign in as someone who has it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Apollo**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Apollo is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/apollo/logo.png" />

@@ -1,0 +1,55 @@
+---
+title: "Coda"
+description: "Connect Coda to Caspian to see who is in your Coda workspace, with which role, and when they last used it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Coda is now called Superhuman Docs. It is the same product, with the same workspaces.
+
+## Connect Coda
+
+You need to be a **workspace admin**. On the Enterprise plan, be an **organization admin**, so Caspian sees every workspace. On the Free plan, Coda does not give its list of members, so Caspian can show nobody.
+
+<Steps>
+  <Step title="Create a token">
+    Open your [Coda account settings](https://docs.superhuman.com/account). Under **API connections**, click **Generate API token**. Name it Caspian and keep the permission on **Read only**. Copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Coda**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Members show in Caspian within a few minutes, under **Applications › Coda › Users** and on each person, with their role: Doc Maker (Workspace admin), Doc Maker or Editor. Caspian never reads your docs, and never changes anything in Coda.
+
+Someone who is not a member but got a single doc shared with them is not in the list.
+
+## Disconnect
+
+Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops reading Coda. Users seen only through Coda disappear from Caspian. Nothing changes in Coda itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says Coda does not let this token list the members">
+    The workspace is on the Free plan, or the person who made the token is not a workspace admin. On a paid plan, let a workspace admin create a token, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Caspian asks for an organization admin">
+    Your workspace is part of a Coda organization. Let an organization admin create a token, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Your company has more than one workspace">
+    Without an organization, a token only reads the workspace of the person who made it. Connect the workspace your people are in.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The token was deleted, or the person who made it left. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/coda/logo.png" />

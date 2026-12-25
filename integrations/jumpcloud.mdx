@@ -1,6 +1,6 @@
 ---
 title: "JumpCloud"
-description: "Connect JumpCloud to Caspian to see every device it manages, the apps on it and who uses it."
+description: "Connect JumpCloud to Caspian to see every device it manages, the apps on it, who uses it and who has a JumpCloud user."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["devices", "software", "disk-encryption"]} />
+<IntegrationData
+  reads={["accounts", "workspace", "devices", "software", "disk-encryption"]}
+  texts={{
+    accounts: "Every active JumpCloud user, by name and email",
+    workspace: "The JumpCloud organization that is connected",
+  }}
+/>
+
+Connecting JumpCloud also adds it to your **Applications**. Caspian reads its users with the same service account: nothing extra to set up. Administrator roles and user groups are not shown. An administrator who has no JumpCloud user is not in the list.
 
 Caspian only reads. It never changes a device or a user in JumpCloud.
 
@@ -28,11 +36,11 @@ You need to be an **Administrator with Billing** in JumpCloud: only that role ca
   </Step>
 </Steps>
 
-Your devices show in Caspian within a few minutes, under **Devices**. After that Caspian reads JumpCloud every four hours.
+Your devices show in Caspian within a few minutes, under **Devices**. Your users show under **Applications › JumpCloud › Users** and on each person. After that Caspian reads the devices every four hours and the users every three hours. **Sync now** reads both right away: go to **Integrations** and click **JumpCloud**.
 
 ## Disconnect
 
-Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian deletes its copy of the client secret and stops reading JumpCloud. Devices seen only through JumpCloud move to **Removed** and come back when you connect it again. Nothing changes in JumpCloud itself, so delete the service account there if you no longer need it.
+Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian deletes its copy of the client secret and stops reading JumpCloud. Devices seen only through JumpCloud move to **Removed** and come back when you connect it again. Users seen only through JumpCloud disappear from Caspian. Nothing changes in JumpCloud itself, so delete the service account there if you no longer need it.
 
 ## Something wrong?
 
@@ -48,6 +56,9 @@ Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian delete
   </Accordion>
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address JumpCloud has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
+  </Accordion>
+  <Accordion title="A user is missing">
+    Someone who is suspended in JumpCloud, or who has not activated their user yet, is not in the list Caspian reads from JumpCloud. They can still show under **Users** when another source, such as the sign-in logs, names them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **JumpCloud**, then **Sync now**.
   </Accordion>
   <Accordion title="JumpCloud shows Reconnect or a failed sync">
     Caspian can no longer read JumpCloud, usually because the client secret was deleted or has expired. JumpCloud secrets last 30 to 365 days, and JumpCloud sends a mail 7 days before. Click **Reconnect** and paste a new one. Your devices and their history stay.

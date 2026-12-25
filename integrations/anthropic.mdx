@@ -36,7 +36,7 @@ Claude connects with an admin key. In the Claude Console, any **admin** can make
   <Tab title="Claude Enterprise">
     <Steps>
       <Step title="Create a key">
-        Open [Organization settings › API](https://claude.ai/admin-settings/api-access) in Claude and click **Create key**. Select **read:members** and **write:members**. To see **Last used**, also select **read:analytics** and turn on the Analytics API. You cannot add these to the key later.
+        Open [Organization settings › API](https://claude.ai/admin-settings/api-access) in Claude and click **Create key**. Select **read:members**. Add **write:members** only if Caspian should also add and remove members. To see **Last used**, also select **read:analytics** and turn on the Analytics API. You cannot add these to the key later.
       </Step>
       <Step title="Paste it in Caspian">
         Go to **Integrations** and click **Claude**. Paste the key, which starts with `sk-ant-api01-`, under **Admin key**, then click **Connect**.
@@ -59,10 +59,10 @@ Go to **Integrations**, click **Claude**, then **Disconnect**. Caspian stops rea
 
 <AccordionGroup>
   <Accordion title="Claude does not accept the key">
-    Check that it is an admin key and not a key to use Claude models. In Claude Enterprise, create a new key with **read:members** and **write:members**.
+    Check that it is an admin key and not a key to use Claude models. In Claude Enterprise, create a new key with **read:members**.
   </Accordion>
   <Accordion title="Someone is missing">
-    Someone who has not accepted the invitation is not listed yet. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Claude**, then **Sync now**.
+    Someone who has not accepted the invitation is not in the list Caspian reads from Claude yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Claude**, then **Sync now**.
   </Accordion>
   <Accordion title="Last used is empty">
     In Claude Enterprise, the key needs **read:analytics** and the Analytics API must be on. If the key does not have it, create a new key. In the Claude Console, **Last used** always stays empty.
