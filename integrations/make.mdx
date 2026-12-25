@@ -19,7 +19,7 @@ Your Make organization needs the **Core** plan or higher: the Free plan has no A
     Open Make and look at the address bar. Your domain is the part before the first slash, for example `eu1.make.com`.
   </Step>
   <Step title="Create a token">
-    Click your avatar at the bottom left, then **Profile**. Open **API** and click **Add token**. Name it Caspian and select the scopes `user:read` and `organizations:read`. Click **Save** and copy the token.
+    Click your avatar at the bottom left, then **Profile**. Open **API** and click **Add token**. Name it Caspian and select the scopes `user:read`, `organizations:read` and `teams:read`. Click **Save** and copy the token.
   </Step>
   <Step title="Paste both in Caspian">
     Go to **Integrations** and click **Make**. Fill in **Domain** and **API token**, then click **Connect**.
@@ -39,7 +39,7 @@ Go to **Integrations**, click **Make**, then **Disconnect**. Caspian stops readi
     The person who made the token is an admin of several Make organizations. Create the token as someone who is an admin of only your company's organization.
   </Accordion>
   <Accordion title="Make refuses the token">
-    Check that the domain is the one in your address bar: a token of `eu1.make.com` does not work on `us1.make.com`. Then check that both scopes are selected.
+    Check that the domain is the one in your address bar: a token of `eu1.make.com` does not work on `us1.make.com`. Then check that `user:read` and `organizations:read` are selected.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Make is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

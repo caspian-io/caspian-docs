@@ -1,0 +1,52 @@
+---
+title: "Outreach"
+description: "Connect Outreach to Caspian to see who has an Outreach account, with which profile, and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>Outreach is coming soon. You cannot connect it in Caspian yet.</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "The profile of each user: Admin, Default, Leadership or one of your own", "last-used": "When each user last signed in", workspace: "The Outreach organization that is connected" }} />
+
+Caspian never reads prospects, accounts, emails or calls.
+
+## Connect Outreach
+
+You need to be a user with the **Admin** profile in Outreach.
+
+<Steps>
+  <Step title="Open Outreach in Caspian">
+    Go to **Integrations**, click **Outreach**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Sign in to Outreach as a user with the **Admin** profile and click **Authorize**. Caspian asks to read your users and profiles, and nothing else.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Outreach › Users** and on each person. Someone who is locked in Outreach does not count as an account.
+
+## Disconnect
+
+Go to **Integrations**, click **Outreach**, then **Disconnect**. Caspian stops reading Outreach. Users seen only through Outreach disappear from Caspian. Nothing changes in Outreach itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says this Outreach user may not see every user">
+    The person who connected does not have the **Admin** profile. Click **Connect**, or **Reconnect** if Outreach was connected before, and sign in as someone who has it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Outreach**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Outreach is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/outreach/logo.png" />
