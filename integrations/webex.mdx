@@ -1,0 +1,53 @@
+---
+title: "Webex"
+description: "Connect Webex to Caspian to see who has a Webex account, who has a paid license, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+
+Caspian also reads the name of your Webex organization. **Licensed** means the person has a paid or trial license from your subscription. The free licenses that everyone in Webex gets do not count. Someone who has not accepted the invitation, or who is suspended, is not in the list Caspian reads from Webex, so a license they hold is not counted. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Caspian never reads messages, meetings or calls.
+
+## Connect Webex
+
+You need to be a **full administrator** of your company's Webex organization.
+
+<Steps>
+  <Step title="Open Webex in Caspian">
+    Go to **Integrations**, click **Webex**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Webex opens in a new window. Sign in and click **Accept**. Caspian asks to read your organization's people, admin roles and licenses, and nothing else.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Cisco Webex › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Webex**, then **Disconnect**. Caspian stops reading Webex. Users seen only through Webex disappear from Caspian. Nothing changes in Webex itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says that only an administrator can list the users">
+    The account that connected is not an administrator in Webex. Click **Reconnect** and sign in as a full administrator.
+  </Accordion>
+  <Accordion title="An administrator shows no role">
+    Webex does not share every admin role with other apps. A **Compliance officer**, and the site administrator or user administrator of a Webex Meetings site, show no role in Caspian. You see those in Control Hub.
+  </Accordion>
+  <Accordion title="Someone shows no last use">
+    Webex gives no date for a person who never signed in to the Webex app, or who turned off sharing their status. An administrator who only signs in to Control Hub also shows no last use.
+  </Accordion>
+  <Accordion title="An external administrator is missing">
+    Someone from another company who manages your Webex is not in your organization, so Webex does not list them. You find them in Control Hub under **Users › External administrators**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/webex/logo.png" />

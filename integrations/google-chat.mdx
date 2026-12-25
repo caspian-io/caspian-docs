@@ -41,9 +41,31 @@ You need:
 1. Under **Try It Out First**, click **Open in Google Chat** and ask Caspian for access to an app. **Send Test Request** sends you an example of a request, which changes nothing.
 2. Under **Roll Out to the Whole Team**, choose **Pilot Group** with the people and groups who start, or **Everyone**. Then click **Roll Out**.
 
+## Connect Google Chat spaces (optional)
+
+This is a second connection, next to the Caspian app in Google Chat. With it, Caspian reads the names of your organization's spaces, who is in them and each person's role: Member, Manager or Owner. It can also add someone to a space, change their role or remove them, when an access rule, an approved request or an administrator in Caspian asks for it. This connection never reads messages. Direct messages and group chats without a name are left out.
+
+Caspian does not show a list of spaces or their members yet.
+
+You need a **Google Workspace administrator** who may manage Google Chat.
+
+<Steps>
+  <Step title="Open the connection">
+    Go to **Integrations** and click **Google Chat**. Under **Also connect**, click **Provisioning**, then **Connect**.
+  </Step>
+  <Step title="Sign in with Google">
+    Sign in as the administrator. If Google warns that it has not verified the app, open the details of the warning and click **Go to getcaspian.io (unsafe)**.
+  </Step>
+  <Step title="Allow both permissions">
+    Allow both permissions on Google's screen and continue. Caspian then shows your Google Workspace domain and who connected it, and **Provisioning** says **Connected**.
+  </Step>
+</Steps>
+
 ## Disconnect
 
 Go to **Integrations**, click **Google Chat**, then **Disconnect**. Caspian stops answering in Google Chat. The app stays installed in Google Workspace until an administrator removes it in the Google Admin console.
+
+The spaces have their own **Disconnect**, in the window under **Also connect**. It does not stop the Caspian app in Google Chat. Google can keep the permission you gave: remove it in your Google Account, under the apps with access to your account.
 
 ## Something wrong?
 
@@ -56,6 +78,9 @@ Go to **Integrations**, click **Google Chat**, then **Disconnect**. Caspian stop
   </Accordion>
   <Accordion title="Somebody gets no answer">
     Until you choose **Everyone**, Caspian only answers testers and the pilot group. Also check that the person has the same email address in Google Workspace and in Caspian.
+  </Accordion>
+  <Accordion title="Caspian says Not connected. Try again">
+    The Google sign-in was closed or refused. Click **Try again**, sign in as an administrator and allow both permissions.
   </Accordion>
 </AccordionGroup>
 

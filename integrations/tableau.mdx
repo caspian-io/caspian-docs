@@ -1,0 +1,64 @@
+---
+title: "Tableau"
+description: "Connect Tableau Cloud to Caspian to see who is on your site, with which role and license, and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} texts={{ accounts: "Everyone on your site, by name and email", roles: "The site role of each person", licenses: "Creator, Explorer or Viewer", "last-used": "When each person last signed in", workspace: "The Tableau site that is connected" }} />
+
+This works on every plan of Tableau Cloud. Caspian never reads your workbooks, data sources or views. Tableau Server is not supported yet.
+
+## Connect Tableau
+
+You need to be a **Site Administrator** in Tableau Cloud.
+
+<Steps>
+  <Step title="Allow personal access tokens">
+    In Tableau, open **Settings** and find **Personal Access Tokens**. Turn on **Enable personal access tokens** if it is off, and click **Save**. On newer sites it is off until you turn it on.
+  </Step>
+  <Step title="Create a token">
+    Click your picture at the top right and open **My Account Settings**. Under **Personal Access Tokens**, create a token named `Caspian`. Copy the secret right away, because Tableau shows it only once. Use this token for Caspian only.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Tableau**. Paste the **Token name** and the **Token secret**. For the other two fields, look at the address of your Tableau site, for example `https://prod-uk-a.online.tableau.com/#/site/acme/home`. Under **Site**, enter the name after `/site/`, here `acme`. Under **Server address**, enter `prod-uk-a.online.tableau.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Tableau › Users** and on each person. Caspian only reads.
+
+A token has an end date, 180 days after you create it unless your site uses another period. Create a new one before then and connect again. One token reads one site.
+
+## Disconnect
+
+Go to **Integrations**, click **Tableau**, then **Disconnect**. Caspian stops reading Tableau. Users seen only through Tableau disappear from Caspian. Nothing changes in Tableau itself, so revoke the token there under **My Account Settings**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the server address">
+    Enter only the part that ends in `.online.tableau.com`, without `/#/site/` and what follows. An address of your own Tableau Server does not work.
+  </Accordion>
+  <Accordion title="Tableau does not accept the token">
+    Check that the site is the one where you created the token, and that you pasted the token name exactly. A token also stops on its end date, or when nobody used it for 15 days in a row. Create a new one and connect again.
+  </Accordion>
+  <Accordion title="Caspian says the token may not list the users">
+    The person who created the token is not a Site Administrator. Create a token as a Site Administrator and connect again.
+  </Accordion>
+  <Accordion title="Tableau keeps asking to connect again">
+    Tableau allows one session per token. When another tool uses the same token, it ends the session of Caspian. Create a token that only Caspian uses.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone with the site role **Unlicensed** cannot sign in to Tableau, so they do not show. They can still show under **Users** when another source, such as your sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Tableau**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Tableau is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/tableau/logo.png" />

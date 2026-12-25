@@ -1,6 +1,6 @@
 ---
 title: "MongoDB Atlas"
-description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, when they last signed in and which accounts belong to people who left."
+description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, with which organization role, when they last signed in and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "The organization role of each user" }} />
 
 ## Connect MongoDB Atlas
 
@@ -23,7 +23,7 @@ You need to be an **Organization Owner** in MongoDB Atlas.
   </Step>
 </Steps>
 
-Your users show in Caspian within a few minutes, under **Applications › MongoDB Atlas › Users** and on each person. Someone who has not accepted the invitation is not listed yet. Caspian never reads clusters or the data in them. One connection reads one organization.
+Your users show in Caspian within a few minutes, under **Applications › MongoDB Atlas › Users** and on each person. The Users list also shows each user's organization role, such as Organization Owner. Roles in a single project are not shown. Someone who has not accepted the invitation is not in the list Caspian reads from MongoDB Atlas yet. Caspian never reads clusters or the data in them. One connection reads one organization.
 
 The client secret expires on the date you chose. Create a new secret for the same service account before that day and connect again.
 
@@ -41,7 +41,7 @@ Go to **Integrations**, click **MongoDB Atlas**, then **Disconnect**. Caspian st
     Check that it has the role **Organization Member**. If your organization requires an IP access list for the API, MongoDB refuses Caspian until its address is on that list. Write to us and we send you the address.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows the users of the organization. Someone who was invited to one project and has not accepted yet may not be in it. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **MongoDB Atlas**, then **Sync now**.
+    From MongoDB Atlas, Caspian lists the users of the organization, not someone who has not accepted the invitation yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **MongoDB Atlas**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in MongoDB Atlas is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

@@ -1,0 +1,59 @@
+---
+title: "Salesforce"
+description: "Connect Salesforce to Caspian to see who has a Salesforce user, when they last signed in, and which users belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+The role is the user's **profile** in Salesforce. Caspian never reads accounts, contacts, opportunities or other records. Customers and partners who sign in to one of your sites are not read, and neither are integration users.
+
+## Connect Salesforce
+
+You need to be a **System Administrator** in Salesforce, and your edition needs API access. Enterprise, Unlimited and Developer Edition have it. In Professional Edition it is an add-on.
+
+<Steps>
+  <Step title="Create a user for Caspian">
+    In Setup, go to **Users** and click **New User**. Name the user Caspian, choose the license **Salesforce Integration** and the profile **Minimum Access - API Only Integrations**, then save.
+  </Step>
+  <Step title="Let that user see your users">
+    Go to **Permission Sets** and create one with the license **Salesforce API Integration**. Under **System Permissions**, check **View All Users** and **View Setup and Configuration**. Assign the permission set to the Caspian user.
+  </Step>
+  <Step title="Create an External Client App">
+    Go to **External Client App Manager** and create a local app named Caspian. Turn on OAuth and choose the scope **Manage user data via APIs (api)**. Any callback URL works, because Caspian does not use it. Under **Settings**, turn on **Client Credentials Flow**. Then open **Policies**, turn on **Client Credentials Flow** there too, and choose the Caspian user under **Run As**.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Salesforce**. Fill in the **Domain**, which Setup shows under **Company Settings › My Domain**, such as `acme.my.salesforce.com`. Paste the app's **Consumer Key** and **Consumer Secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Salesforce › Users** and on each person. The connection belongs to one Salesforce organization.
+
+## Disconnect
+
+Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops reading Salesforce. Users seen only through Salesforce disappear from Caspian. Nothing changes in Salesforce itself, so delete the External Client App and deactivate the Caspian user there if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="This Salesforce user may not see everyone">
+    Salesforce hides users the Caspian user may not see, so Caspian shows nobody rather than half a list. Check that the permission set has **View All Users** and **View Setup and Configuration**, and that it is assigned to the Caspian user.
+  </Accordion>
+  <Accordion title="Salesforce does not accept the credentials">
+    **Client Credentials Flow** has to be on in two places: **Settings** and **Policies** of the app. A new app can take a few minutes to work. Check the domain too: it ends in `.my.salesforce.com`, not in `lightning.force.com`.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    From Salesforce, Caspian lists only users who can sign in, not someone who is frozen or deactivated. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. If Salesforce does not let Caspian read who is frozen, frozen users show like everyone else. A frozen user still uses a license in Salesforce. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Salesforce**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Salesforce is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/salesforce/logo.png" />

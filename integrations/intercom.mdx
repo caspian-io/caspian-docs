@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} texts={{ roles: "The role of each teammate who was given one", licenses: "Who has a Full seat" }} />
 
 Caspian reads your teammates only. It never sees your contacts, conversations or tickets.
 
@@ -38,7 +38,7 @@ Go to **Integrations**, click **Intercom**, then **Disconnect**. Caspian stops r
 
 <AccordionGroup>
   <Accordion title="Someone is missing">
-    Someone who has not accepted the invitation yet does not show: Intercom does not share open invitations. A new teammate shows after the next read, within three hours. To read now, go to **Integrations**, click **Intercom**, then **Sync now**.
+    Intercom does not share open invitations, so someone who has not accepted yet is not in the list Caspian reads from Intercom. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new teammate shows after the next read, within three hours. To read now, go to **Integrations**, click **Intercom**, then **Sync now**.
   </Accordion>
   <Accordion title="Someone has no role">
     Intercom shares a role only for teammates who were given one. Permissions set one by one do not show in Caspian.
