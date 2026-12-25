@@ -77,6 +77,7 @@
           "integrations/doppler",
           "integrations/drata",
           "integrations/egnyte",
+          "integrations/elastic-cloud",
           "integrations/elevenlabs",
           "integrations/expensify",
           "integrations/factorial",
