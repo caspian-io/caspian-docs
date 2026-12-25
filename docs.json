@@ -148,6 +148,7 @@
           "integrations/webex",
           "integrations/workable",
           "integrations/workday",
+          "integrations/wrike",
           "integrations/zendesk",
           "integrations/zoom"
         ]
