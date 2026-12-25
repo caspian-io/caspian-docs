@@ -1,0 +1,59 @@
+---
+title: "Looker"
+description: "Connect Looker to Caspian to see who is in your Looker, what roles each person has and when they last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used"]} texts={{ roles: "Every role of each user, for example Admin, Developer or Viewer", "last-used": "When each user last signed in" }} />
+
+It works on every edition of Looker, on Google's address or on one of your own. Looker Studio is another product and is not read. Caspian never reads dashboards, Looks, models or the data behind them, and never changes anything in Looker.
+
+## Connect Looker
+
+You need to be a **Looker admin**. Your Looker must answer on `https` at a public address.
+
+<Steps>
+  <Step title="Add a service account">
+    In Looker, open **Admin**, then **Users**. Click **Add**, then **Service Account**. Name it **Caspian** and give it the **Admin** role. Looker shows every user only to an admin.
+  </Step>
+  <Step title="Copy the key">
+    Leave the switch that creates API credentials on, and save. Copy the **client ID** and the **client secret**.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Looker**. Under **Looker address**, fill in only the address, without `https://` or a path, for example `acme.cloud.looker.com`. Paste the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Looker › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Looker**, then **Disconnect**. Caspian stops reading Looker. Users seen only through Looker disappear from Caspian. Nothing changes in Looker itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Could not connect Looker">
+    Check the **Looker address**, the **Client ID** and the **Client secret**. Caspian connects from the internet, so a Looker that answers only on your own network or VPN does not work. A Looker whose API runs on a port of its own, such as `19999`, is not supported yet.
+  </Accordion>
+  <Accordion title="Caspian says the key may not see every user">
+    The account of the key is not an admin. Give it the **Admin** role in Looker, then connect again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Users of dashboards you embed in your own product, service accounts and Looker's own support staff are not listed. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Looker**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Does this use up my API calls?">
+    Looker (Google Cloud core) counts admin API calls per month. Caspian makes about 1,000 a month for a Looker with fewer than 500 users.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Looker is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/looker/logo.svg" />
