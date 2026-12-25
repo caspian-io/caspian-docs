@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Every member of the account, by email and username", roles: "Who is in the team Owners", workspace: "The number of the account" }} />
 
-Caspian shows who is in the team **Owners**. Rollbar gives emails and usernames, not full names.
+Caspian shows who is in the team **Owners**; other members show without a role. Rollbar gives emails and usernames, not full names, and only the number of the account, not its name.
 
 ## Connect Rollbar
 
@@ -35,10 +35,10 @@ Go to **Integrations**, click **Rollbar**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="Rollbar does not accept the token">
-    Use a token from the tab **Service** of the account's settings. The token of one project cannot list people.
+    Use a token from the tab **Service** of the account's settings, with the scope **read**. The token of one project cannot list people, and Caspian says only that the token was refused.
   </Accordion>
   <Accordion title="Rollbar shows Reconnect">
-    Someone deleted the token. Create a new one, click **Reconnect** and paste it. Your data stays.
+    Someone deleted the token or took away its scope **read**. Create a new one, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Members** page of the account. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Rollbar**, then **Sync now**.

@@ -1,0 +1,53 @@
+---
+title: "Egnyte"
+description: "Connect Egnyte to Caspian to see who has an Egnyte account, as which user type, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian reads your Egnyte users: admins, power users and standard users, with a power user's role and when each was last active. Service accounts do not show. It never sees your files, folders or links.
+
+## Connect Egnyte
+
+You need to be an **admin** in Egnyte.
+
+<Steps>
+  <Step title="Enter your Egnyte domain">
+    Go to **Integrations** and click **Egnyte**. Under **Egnyte domain**, enter the first part of your Egnyte address: `acme` for `acme.egnyte.com`. Then click **Add Egnyte OAuth Connection**.
+  </Step>
+  <Step title="Allow access">
+    Egnyte opens in a new window. Sign in as an admin and click **Allow**. Caspian asks for Egnyte's user permission, and nothing else. Egnyte has no read-only version of it, so the screen also says it can change users: Caspian only reads.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Egnyte › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Egnyte**, then **Disconnect**. Caspian stops reading Egnyte. Users seen only through Egnyte disappear from Caspian. Nothing changes in Egnyte itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Egnyte shows a page that does not exist">
+    The domain is not right. Open Egnyte, copy the part of the address before `.egnyte.com` and connect again.
+  </Accordion>
+  <Accordion title="Caspian asks to connect again as an Egnyte admin">
+    The person who connected is not an admin, or is no longer one. Only an admin may see the list of users, so connect again as an admin. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Service accounts do not show: they belong to an integration, not a person. A locked user shows as suspended. A domain with more than 10,000 users is not read. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Egnyte**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Egnyte is not the email of anyone in your company, or a new email still waits for its confirmation. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/egnyte/logo.png" />

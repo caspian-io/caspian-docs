@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} writes={["accounts"]} />
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
 
 Caspian reads every team of the organization, with the members, the open invitations and the role in each team. Better Stack does not share its plan, who holds a paid license, or when someone was last active. Caspian does not read monitors, incidents or logs.
 
@@ -28,13 +28,7 @@ You need to be an **Admin** of the organization.
   </Step>
 </Steps>
 
-Your users show in Caspian within a few minutes, under **Applications › Better Stack › Users** and on each person.
-
-## Remove access
-
-When you revoke someone's access to Better Stack in Caspian, Caspian removes that person from every team and cancels their open invitations. Someone who is in no team any more leaves the organization. Caspian never deletes a team.
-
-The Better Stack API never removes an **Admin**, so remove an Admin in Better Stack yourself. Inviting people and changing roles also happen in Better Stack.
+Your users show in Caspian within a few minutes, under **Applications › Better Stack › Users** and on each person. Caspian only reads and never changes anything in Better Stack.
 
 ## Disconnect
 
