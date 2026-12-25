@@ -137,6 +137,7 @@
           "integrations/snowflake",
           "integrations/snyk",
           "integrations/statsig",
+          "integrations/storyblok",
           "integrations/supabase",
           "integrations/tailscale",
           "integrations/teamleader-orbit",
