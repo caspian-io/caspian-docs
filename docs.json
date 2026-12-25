@@ -148,6 +148,7 @@
           "integrations/remote",
           "integrations/render",
           "integrations/replit",
+          "integrations/retool",
           "integrations/rollbar",
           "integrations/sage-hr",
           "integrations/salesforce",
