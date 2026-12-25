@@ -1,0 +1,65 @@
+---
+title: "Keeper"
+description: "Connect Keeper to Caspian to see who in your company has a Keeper account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts"]} />
+
+Caspian reads the list of people only. It never sees passwords or anything else in a vault. Keeper does not share roles, licenses or the last login.
+
+## Before you start
+
+You need **Keeper Enterprise**, and you need to be a **Keeper Administrator**.
+
+Keeper groups people in nodes. Caspian connects to one node and reads the people in it and in every node under it. Keeper does not allow this for the root node, the one with your company's name. People who are directly in the root node do not show in Caspian. If everyone is in the root node, first add a node under it and move them there.
+
+## Connect Keeper
+
+<Steps>
+  <Step title="Choose the node">
+    In the [Keeper Admin Console](https://keepersecurity.com/console/), open **Admin**. Under **Node**, choose the highest node under the root node that holds your people.
+  </Step>
+  <Step title="Create the token">
+    Open **Provisioning** and click **Add Method**. Choose **SCIM (System for Cross-Domain Identity Management)** and click **Next**. Click **Generate** and copy the token: it shows only once. Also copy the number at the end of the URL on that page. Then click **Next** to finish.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Keeper**. Paste the token under **Token** and the number under **Node ID**. Under **Region**, choose the address your Admin Console opens on, such as `keepersecurity.eu`. Click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Keeper › Users** and on each person. Caspian only reads. It never adds, locks or removes anyone in Keeper.
+
+## Disconnect
+
+Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops reading Keeper. Users seen only through Keeper disappear from Caspian. Nothing changes in Keeper, so remove the SCIM method you made for Caspian there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Keeper does not accept the token">
+    Check the **Region** and the **Node ID**. The token works only with the node it was made on. If you generated a new token on that node, the old one no longer works.
+  </Accordion>
+  <Accordion title="SCIM is not in the list of methods">
+    A node takes one SCIM method, and your identity provider may already use it. Leave that one as it is and choose a node above it.
+    On the root node, Keeper asks you to add a node first. On a plan below Enterprise, Keeper has no SCIM.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    They may be directly in the root node, or in a node next to the one you connected. A locked account does not show as access.
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Keeper**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone who never opened Keeper shows">
+    Keeper does not say who still has to accept the invitation, so Caspian shows them like everyone else.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Keeper is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/keeper/logo.png" />
