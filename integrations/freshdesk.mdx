@@ -1,6 +1,6 @@
 ---
 title: "Freshdesk"
-description: "Connect Freshdesk to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they last signed in."
+description: "Connect Freshdesk to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,17 +8,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} />
 
 Caspian reads your agents only. It never sees your tickets or contacts.
 
 ## Connect Freshdesk
 
-You need to be an **administrator** in Freshdesk.
+You need to be an **Account Administrator** in Freshdesk. An Administrator's key cannot read the account.
 
 <Steps>
   <Step title="Copy the API key">
-    In Freshdesk, open your profile picture at the top right, then **Profile settings**. Click **View API Key** and copy the key.
+    In Freshdesk, open your profile picture at the top right, then **Profile settings**. Click **View API Key** and copy the key. If Freshdesk says the key is turned off, go to **Admin › Agents**, edit your own agent, turn on **API Key access** and click **Update agent**.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Freshdesk**. Paste the key under **API key**. Under **Freshdesk address**, enter the part before `.freshdesk.com` and click **Connect**.
@@ -35,7 +35,7 @@ Go to **Integrations**, click **Freshdesk**, then **Disconnect**. Caspian stops 
 
 <AccordionGroup>
   <Accordion title="Caspian says the key may not list agents">
-    The key belongs to an agent who is not an administrator. Connect again with the key of an administrator.
+    The key belongs to an agent who is not an Account Administrator. Connect again with the key of an Account Administrator.
   </Accordion>
   <Accordion title="Someone has no seat">
     An occasional agent uses day passes and a collaborator is free, so neither holds a license.

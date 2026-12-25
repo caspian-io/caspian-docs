@@ -51,8 +51,8 @@ Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops 
   <Accordion title="Snowflake shows Reconnect">
     The token expired, or someone removed it or the user CASPIAN. Run the last line again with another token name, click **Reconnect** and paste the new token. Your data stays.
   </Accordion>
-  <Accordion title="Caspian says the credentials are invalid">
-    Check that the network policy of the user CASPIAN allows `18.159.182.148`, and that the **Account identifier** is the one from **View account details**, with the hyphen.
+  <Accordion title="Snowflake did not accept these values">
+    Check that you pasted the whole **token_secret**, that the **Account identifier** is the one from **View account details**, with the hyphen, and that the network policy of the user CASPIAN allows `18.159.182.148`.
   </Accordion>
   <Accordion title="Caspian asks for MONITOR USER">
     The role of the token may not see the users. Run `GRANT MONITOR USER ON ACCOUNT TO ROLE CASPIAN_READER;` as ACCOUNTADMIN and connect again.
