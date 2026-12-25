@@ -33,13 +33,13 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
 
 <AccordionGroup>
   <Accordion title="Caspian asks for the role Admin">
-    A service account with the role Member cannot see the list of users. Create a new one with the organization role **Admin**, click **Reconnect** and paste its username and secret.
+    A service account with the role Member cannot see the list of users. Create a new one with the organization role **Admin**, paste its username and secret and click **Connect**. If Mixpanel was connected before, the button says **Reconnect**.
   </Accordion>
   <Accordion title="The username or secret is refused">
     Copy both again in full. The username ends in `.mp-service-account`. If you no longer have the secret, or the service account has expired, create a new one.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian reads Mixpanel again every three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so Caspian does not list them.
+    Someone who has not accepted the invitation in Mixpanel has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so Caspian does not list them.
   </Accordion>
   <Accordion title="There are no seats">
     Mixpanel bills by events, not by person, so there are no seats to show.
