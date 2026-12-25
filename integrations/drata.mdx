@@ -12,7 +12,12 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 Drata does not give seats, last sign-in or the name of your plan through its API, so Caspian shows none of those for Drata. It also does not say whether a user can still sign in, so someone who left stays on the list for as long as Drata lists them.
 
-Caspian can also send evidence to Drata: your Macs with their security checks, who has access to which app, access reviews, offboarding cases, vendors and files. Connecting alone sends nothing. You choose what to send afterwards.
+Caspian can also send evidence to Drata:
+
+- With **Custom Connections**, which only some Drata plans have: your Macs with their security checks, who has access to which app, access review decisions, offboarding cases, the technical policies Caspian enforces, and your apps with their owner and sign-in methods.
+- On every Drata plan: vendors, and evidence files such as the report of a completed access review.
+
+Connecting alone sends nothing. You choose what to send afterwards.
 
 ## Connect Drata
 
@@ -23,20 +28,35 @@ You need to be an **Admin** in Drata, and an owner or admin of your Caspian work
     In Drata, open **Settings › API Keys** and click **Create API Key**. Name it Caspian and choose an expiration date.
   </Step>
   <Step title="Choose what the key can do">
-    Choose **Custom** scopes. To see your Drata users, turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. Then give it access to **Vendors** and **Evidence**, and to **Custom Connections** if your Drata plan has them. Save, and copy the key: Drata shows it once.
+    Choose **Custom** scopes and turn on:
+
+    | In Drata | Turn on | For |
+    | --- | --- | --- |
+    | Personnel & Users | List Users | Seeing who has a Drata account |
+    | Workspaces | List Workspaces | Seeing who has a Drata account |
+    | Vendors | List, Get, Create and Update Vendor | Sending vendors |
+    | Evidence Library | Create Evidence | Sending evidence files |
+    | Devices | Create Device | Sending Macs |
+    | Custom Connections Management | List and Create Custom Connections | Sending Macs and records |
+    | Custom Connections Data | Create Custom Connection Data | Sending records |
+
+    Leave out Devices and both Custom Connections lines if your Drata plan has no Custom Connections. Save, and copy the key: Drata shows it once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Drata**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+  <Step title="Choose what to send">
+    To send evidence, click **Drata** again. Fill in the **Drata workspace ID**, the number of the workspace in Drata's address, turn on what you want to send and click **Save**. Skip this step if you only want to see your Drata users.
   </Step>
 </Steps>
 
 Your users show in Caspian within a few minutes, under **Applications › Drata › Users** and on each person.
 
-If the key expires, Caspian can no longer read Drata or send to it. Create a new key before that day, disconnect Drata in Caspian and connect it again with the new key.
+If the key expires, Caspian can no longer read Drata or send to it. Create a new key before that day, disconnect Drata in Caspian and connect it again with the new key. Disconnecting clears your settings, so fill in the Drata workspace ID and turn on what to send again. Until you do, Caspian sends nothing.
 
 ## Disconnect
 
-Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops reading Drata and sends nothing more. Users seen only through Drata disappear from Caspian. What Caspian sent before stays in Drata. Revoke the key under **Settings › API Keys** if you no longer need it.
+Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops reading Drata and sends nothing more. Users seen only through Drata disappear from Caspian. What Caspian sent before stays in Drata. Caspian also forgets the Drata workspace ID and what you chose to send: set them again if you connect Drata later. Revoke the key under **Settings › API Keys** if you no longer need it.
 
 ## Something wrong?
 
@@ -46,6 +66,9 @@ Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops read
   </Accordion>
   <Accordion title="Drata rejects the API key">
     Check that you copied the whole key, that it has not expired and that it can use **Vendors** and **Evidence**.
+  </Accordion>
+  <Accordion title="Not sent to Drata">
+    The key probably misses a permission. One that is missing can stop the whole send: without **Devices: Create Device**, for example, nothing after the Macs is sent. In Drata, open the key under **Settings › API Keys**, turn on everything in the table above, then click **Send now** in Caspian.
   </Accordion>
   <Accordion title="Drata is connected, but no users show">
     The key probably cannot list them. In Drata, open the key under **Settings › API Keys** and turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. The key itself stays the same. Caspian reads Drata again within three hours.
