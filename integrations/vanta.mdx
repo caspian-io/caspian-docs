@@ -12,7 +12,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 Caspian also reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
 
-Vanta does not give roles, seats, last sign-in or your plan through its API, so Caspian shows none of those for Vanta. The people Vanta tracks for compliance who never sign in to Vanta are not counted as accounts.
+Vanta does not give roles, seats or your plan through its API, so Caspian cannot read those from Vanta. Caspian does not read sign-ins from Vanta either: a **Last used** date for Vanta comes from somewhere else, such as your Google, Microsoft or Okta sign-in log. The people Vanta tracks for compliance who never sign in to Vanta are not counted as accounts.
 
 ## Connect Vanta
 
@@ -30,7 +30,7 @@ You need to be an **Admin** in Vanta, and an owner or admin of your Caspian work
   </Step>
 </Steps>
 
-Caspian reads Vanta at once, and then every six hours.
+Caspian reads Vanta at once. After that it reads accounts every three hours, and frameworks and controls every six hours.
 
 ## Disconnect
 
