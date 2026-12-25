@@ -1,0 +1,53 @@
+---
+title: "Buildkite"
+description: "Connect Buildkite to Caspian to see who is in your Buildkite organization, and who is an administrator."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is an administrator and who is a member" }} />
+
+Caspian only reads the name of your organization and its members. It never reads pipelines, builds, logs or agents, and never changes anything in Buildkite.
+
+## Connect Buildkite
+
+You need to be an **administrator** of your Buildkite organization.
+
+<Steps>
+  <Step title="Make an API access token">
+    In [Buildkite](https://buildkite.com/user/api-access-tokens), open **Personal Settings › API Access Tokens** and click **New API Access Token**. Name it Caspian and choose your company's organization under **Organization Access**. Under **REST API Scopes**, tick only **Read Organizations**. Choose an expiry, click **Create New API Access Token** and copy the token. Buildkite shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Buildkite**. Paste the token under **API access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Buildkite › Users** and on each person. Someone who has not accepted the invitation is not listed yet.
+
+## Disconnect
+
+Go to **Integrations**, click **Buildkite**, then **Disconnect**. Caspian stops reading Buildkite. Users seen only through Buildkite disappear from Caspian. Nothing changes in Buildkite itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Buildkite does not accept the token">
+    Make a token for only your company's organization, with **Read Organizations** ticked. A token that reaches more than one organization, or one whose trial ended without a plan, is refused.
+  </Accordion>
+  <Accordion title="Buildkite shows Reconnect">
+    The token expired, someone revoked it, or the person who made it left the organization. Make a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows everyone on the **Users** page of the organization. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Buildkite**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Buildkite is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/buildkite/logo.svg" />

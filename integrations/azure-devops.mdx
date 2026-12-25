@@ -1,0 +1,58 @@
+---
+title: "Azure DevOps"
+description: "Connect Azure DevOps to Caspian to see who in your company uses it and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "licenses", "last-used", "workspace"]} />
+
+The seat is the access level in Azure DevOps, such as Basic or Stakeholder. Caspian never sees your code, work items or pipelines.
+
+## Connect Azure DevOps
+
+You need to be a **member** of the Azure DevOps organization. One connection reads one organization.
+
+<Steps>
+  <Step title="Create a token">
+    On [dev.azure.com](https://dev.azure.com), open your organization. Click **User settings** next to your profile picture, then **Personal access tokens** and **New Token**.
+  </Step>
+  <Step title="Allow it to read users">
+    Keep your organization and choose the latest expiration date. Under **Custom defined**, click **Show all scopes** and select only **Read** under **Member Entitlement Management**. Then click **Create** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Azure DevOps**. Paste the token under **Token**. Under **Organization**, enter the name after `dev.azure.com/` and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Azure DevOps › Users** and on each person. Caspian only reads.
+
+The token works for a year at most, and stops earlier when the person who made it does not sign in for 90 days. Create a new one and connect again before it ends.
+
+## Disconnect
+
+Go to **Integrations**, click **Azure DevOps**, then **Disconnect**. Caspian stops reading Azure DevOps. Users seen only through Azure DevOps disappear from Caspian. Nothing changes in Azure DevOps, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the token may not list users">
+    The token misses a permission. Create a new one with **Read** under **Member Entitlement Management** and connect again.
+  </Accordion>
+  <Accordion title="Azure DevOps does not accept the token">
+    The token has ended, was revoked, or belongs to another organization. Create a new one in the organization that you enter in Caspian.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who gets access through a Microsoft Entra group shows after they open Azure DevOps for the first time. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Azure DevOps**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Azure DevOps is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/azure-devops/logo.svg" />
