@@ -46,6 +46,7 @@
           "integrations/attio",
           "integrations/auth0",
           "integrations/aws",
+          "integrations/azure",
           "integrations/azure-devops",
           "integrations/bamboohr",
           "integrations/better-stack",
