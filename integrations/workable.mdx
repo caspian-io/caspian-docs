@@ -93,10 +93,6 @@ This needs Workable HR and a token with the `r_employees` scope. Caspian takes s
 
 An offboarding you plan in Workable with **Start offboarding** does not reach Caspian before its termination date, because Workable does not share that date. Fill in the contract's **Expiry date** as well to see the person under **Offboardings** ahead of time.
 
-Once that expiry date has passed, Caspian counts the person as gone, even while Workable still shows their profile as **Active**. If the contract was renewed, update its **Expiry date** in Workable.
-
-If someone who left is hired again as the same candidate, Workable keeps their old employee profile as inactive, and Caspian shows them as gone for as long as it is.
-
 ## Turn on onboardings from Workable
 
 Connecting Workable does not change anything on its own. To let its hires start onboardings:
@@ -119,7 +115,7 @@ In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Cas
 
 <AccordionGroup>
   <Accordion title="Workable shows an error, or Workable answers 401">
-    The token was revoked or has expired. Generate a new token in Workable with the `r_jobs` and `r_candidates` scopes, plus `r_employees` if you use Workable HR, and connect again with it.
+    The token was revoked or has expired. Generate a new token in Workable with the `r_jobs` and `r_candidates` scopes and connect again with it.
   </Accordion>
   <Accordion title="Hires show without a start date">
     Workable has no start date of its own. Add the start date to the offer, or use a candidate custom date field and type its name under **Start date field**. See [Start dates](#start-dates).
