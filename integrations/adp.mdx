@@ -56,10 +56,10 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
     The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work. Change it with `openssl pkcs8 -topk8 -nocrypt -in old.key -out new.key` and paste the new one.
   </Accordion>
   <Accordion title="ADP is connected but cannot read yet, and lacks a permission">
-    The project may not read your workers. In ADP API Central, open **APIs** in the project, click **Add more APIs** and add the Workers API with the permission to read workers. Caspian does not try again by itself here. Open **ADP** under **Integrations**, fill in all four fields again and click **Reconnect**. If you do not see **Reconnect**, open **Users › Onboardings** and click the **ADP sync** label at the top.
+    The project may not read your workers. In ADP API Central, open **APIs** in the project, click **Add more APIs** and add the Workers API with the permission to read workers. Also ask your Workforce Now administrator to check that the project may see every worker. Caspian does not try again by itself here. Open **ADP** under **Integrations**, fill in all four fields again and click **Reconnect**. If you do not see **Reconnect**, choose ADP under **HR System** ([see above](#connect-adp)) and open **Users › Onboardings**. Caspian reads ADP again when that page opens. If the label still says **ADP sync failed**, wait a few minutes and reload the page.
   </Accordion>
   <Accordion title="Caspian says ADP showed no workers">
-    ADP answers, but gives an empty list. Ask your Workforce Now administrator to check that the project may see every worker. You do not have to connect again: Caspian tries every 6 hours.
+    ADP answers, but gives an empty list. Ask your Workforce Now administrator to check that the project may see every worker. You do not have to connect again, even if Caspian says so: it tries again by itself after about 30 minutes.
   </Accordion>
   <Accordion title="People are missing">
     The project may see only a part of your company. Ask your Workforce Now administrator to check that it may see every worker. While people are missing, Caspian adds and updates the people it can read, but does not remove anybody.
