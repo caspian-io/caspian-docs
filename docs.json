@@ -138,6 +138,7 @@
           "integrations/statsig",
           "integrations/supabase",
           "integrations/teamleader-orbit",
+          "integrations/todoist",
           "integrations/toggl-2",
           "integrations/trello",
           "integrations/twingate",
