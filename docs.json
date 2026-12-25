@@ -109,6 +109,7 @@
           "integrations/launchdarkly",
           "integrations/lever",
           "integrations/linear",
+          "integrations/looker",
           "integrations/lovable",
           "integrations/lucid",
           "integrations/make",
