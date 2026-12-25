@@ -72,10 +72,10 @@ Go to **Integrations**, click **Google Cloud**, then **Disconnect**. Caspian sto
     Then you can set the policy back. A key that exists keeps working.
   </Accordion>
   <Accordion title="Caspian says Google Cloud refused this service account">
-    Check that the Cloud Asset API is on in the project of the service account, that the service account has **Cloud Asset Viewer** on the **organization** and not only on the project, and that the **Organization ID** is right. A new role can take a few minutes to work.
+    Check that the Cloud Asset API is on in the project of the service account, that the service account has **Cloud Asset Viewer** on the **organization** and not only on the project, and that the **Organization ID** is right. A new role can take a few minutes to work. Then go to **Integrations**, click **Google Cloud**, then **Sync now**. If the organization ID was wrong, connect again with the right one.
   </Accordion>
   <Accordion title="Could not connect Google Cloud">
-    Check the **Service account email** and the **Private key**. Both come from the same file, and the key works only as long as it exists in Google Cloud.
+    Check the **Service account email** and the **Private key**. Both come from the same file, and the key works only as long as it exists in Google Cloud. If someone deleted the key, create a new one. Then go to **Integrations** and click **Google Cloud**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new values.
   </Accordion>
   <Accordion title="Someone is missing">
     They may have access only through a Google group or because everyone in your company has a role. Caspian cannot see who those people are in Google Cloud. Someone who was just given a role shows after the next read, within three hours. To read now, go to **Integrations**, click **Google Cloud**, then **Sync now**.
