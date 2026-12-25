@@ -1,0 +1,53 @@
+---
+title: "Gorgias"
+description: "Connect Gorgias to Caspian to see who is a user, with which role, and in which teams."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups", "workspace"]} texts={{ roles: "Admin, Lead, Basic, Lite or Observer", workspace: "The helpdesk that is connected" }} />
+
+Caspian reads your Gorgias users only. It never sees your tickets or customers.
+
+## Connect Gorgias
+
+You need to be an **admin** or the account owner in Gorgias. The API key works on every Helpdesk plan.
+
+<Steps>
+  <Step title="Find the API key">
+    In Gorgias, open **Settings**, then **Account › REST API**. Copy the **Username** and the **Password (API Key)**. If there is no key yet, click **Create API Key**. Do not click **Reset** on a key that exists: everything that uses the old key then stops.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Gorgias**. Paste the username and the API key. Under **Name before .gorgias.com**, enter only that name, such as `acme`, and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Gorgias › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Gorgias**, then **Disconnect**. Caspian stops reading Gorgias. Users seen only through Gorgias disappear from Caspian. Nothing changes in Gorgias, so reset the key there if the old one must stop working.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not list users">
+    The key belongs to someone who is no longer an admin. Connect again with the username and key of an admin.
+  </Accordion>
+  <Accordion title="Gorgias does not accept the key">
+    A key belongs to one person, so the username must be the email address of whoever made the key. A key stops when it is reset. Copy both again and connect again.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian does not list a deactivated user or a bot. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Gorgias**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Gorgias is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gorgias/logo.png" />

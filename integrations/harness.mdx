@@ -1,0 +1,60 @@
+---
+title: "Harness"
+description: "Connect Harness to Caspian to see who is in Harness, in which user groups, and what role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace"]} texts={{ roles: "The account roles of each person, also through a user group", groups: "User groups and who is in them", workspace: "The Harness account that is connected" }} />
+
+## Connect Harness
+
+This works on every Harness plan in the cloud. Do it as an **Account Admin**.
+
+<Steps>
+  <Step title="Create a service account">
+    In Harness, open **Account settings**, then **Access Control**, then **Service Accounts**. Create a service account and name it Caspian. Give it the role **Account Viewer** on **All Account Level Resources**.
+  </Step>
+  <Step title="Create a token">
+    Open the service account. Under **API Keys**, add an API key, and add a token to it. Pick an end date. Copy the token: Harness shows it only once.
+  </Step>
+  <Step title="Look up the cluster">
+    Open **Account settings**, then **Account Details**. **Harness Cluster** says which one you are on, for example `prod-1`.
+  </Step>
+  <Step title="Connect in Caspian">
+    Go to **Integrations** and click **Harness**. Paste the token under **Service account token**, choose the **Harness cluster**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Harness › Users** and on each person. Caspian reads the roles in the account itself, not those in one organization or project. It never reads pipelines, code, secrets or logs.
+
+## Disconnect
+
+Go to **Integrations**, click **Harness**, then **Disconnect**. Caspian stops reading Harness. Users seen only through Harness disappear from Caspian. Nothing changes in Harness itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Harness refuses the token">
+    Check the cluster first: a token works only on the cluster of its own account. Also check that you copied the whole token. It starts with `sat.`.
+  </Accordion>
+  <Accordion title="Caspian says the token may not list the people">
+    The service account has no role, or a smaller one. In Harness, give it **Account Viewer** on **All Account Level Resources**, then go back to Caspian and connect again with the same token.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The token has reached its end date, or the token or its service account was deleted in Harness. Create a new token, in a new service account if the old one is gone, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone from Harness is missing">
+    Someone who has not accepted the invitation, or who is disabled in Harness, is not in the list of users. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Harness**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Caspian shows more roles than the Active Users page">
+    That page shows only the roles given to the person. Caspian adds the roles of their user groups. Everyone is in **All Account Users**, which is Account Viewer. A role that covers only one resource group shows by its name only.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/harness/logo.png" />
