@@ -70,6 +70,7 @@
           "integrations/deepgram",
           "integrations/devin",
           "integrations/dialpad",
+          "integrations/docker",
           "integrations/doppler",
           "integrations/drata",
           "integrations/egnyte",
