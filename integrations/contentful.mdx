@@ -1,0 +1,61 @@
+---
+title: "Contentful"
+description: "Connect Contentful to Caspian to see who has an account in your company's Contentful organization."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ accounts: "The people in your organization, by name and email", roles: "Owner, Admin, Developer or Member. Only on Contentful's Premium plan", "last-used": "When each person was last active. Only on Contentful's Premium plan", workspace: "Each Contentful organization you are an Owner or Admin of" }} />
+
+Contentful does not tell Caspian who is a guest or which plan you have. Caspian never reads your entries or media.
+
+## Connect Contentful
+
+Use the account of an **Owner** or **Admin** of your Contentful organization. On every plan below Premium, that person must also be in every space: Contentful shows the people of a space only to someone who is in it.
+
+<Note>
+  Is your organization in Contentful's EU data region? Caspian cannot connect to it yet. Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+</Note>
+
+<Steps>
+  <Step title="Open Contentful in Caspian">
+    Go to **Integrations**, click **Contentful**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Contentful opens in a new window. Sign in and click **Authorize**. Caspian asks for read-only access.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Contentful › Users** and on each person. Someone who has not accepted their invitation does not count yet. Caspian only reads and never changes anything in Contentful.
+
+## Who is not in the list
+
+On every plan below Premium, Caspian does not see someone who is in the organization but in no space. Check **Users** in your Contentful organization settings when someone leaves.
+
+## Disconnect
+
+Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops reading Contentful. Users seen only through Contentful disappear from Caspian. Nothing changes in Contentful itself, so everyone keeps the same access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian cannot look into a space">
+    The person who connected is not in that space. In Contentful, open **Organization settings › Users**, click that person, and add them to the space. Then go to **Integrations**, click **Contentful**, and click **Sync now**.
+  </Accordion>
+  <Accordion title="Contentful gives no list of members">
+    The person who connected is not an Owner or Admin of the organization. Ask an Owner to change their role in Contentful, or connect again with an Owner or Admin.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    On every plan below Premium, that person is in no space. Add them to a space in Contentful, or check them there by hand.
+  </Accordion>
+  <Accordion title="Contentful shows Reconnect">
+    Caspian has no access anymore. Click **Reconnect** and sign in with an Owner or Admin. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/contentful/logo.png" />
