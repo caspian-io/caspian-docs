@@ -91,6 +91,7 @@
           "integrations/gitlab",
           "integrations/google-chat",
           "integrations/google-workspace",
+          "integrations/gorgias",
           "integrations/grafana-cloud",
           "integrations/grammarly",
           "integrations/greenhouse",
