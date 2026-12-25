@@ -54,6 +54,7 @@
           "integrations/close",
           "integrations/cloudflare",
           "integrations/confluence",
+          "integrations/crowdstrike",
           "integrations/cursor",
           "integrations/datadog",
           "integrations/dbt",
