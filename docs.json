@@ -58,6 +58,7 @@
           "integrations/buildkite",
           "integrations/calendly",
           "integrations/chatgpt",
+          "integrations/cisco-duo",
           "integrations/clickup",
           "integrations/clockify",
           "integrations/close",
