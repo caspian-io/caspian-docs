@@ -1,6 +1,6 @@
 ---
 title: "Iru (Kandji)"
-description: "Connect Iru to Caspian to see every device it manages, the apps on it and who uses it."
+description: "Connect Iru to Caspian to see every device it manages, the apps on it, who uses it and who can sign in to Iru."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["devices", "software", "disk-encryption"]} />
+<IntegrationData reads={["devices", "software", "disk-encryption", "accounts", "roles"]} texts={{ accounts: "The admins who can sign in to Iru, by name and email" }} />
 
 Caspian never reads recovery keys, unlock codes or other secrets.
 
@@ -21,7 +21,7 @@ You need to be an **admin** or the **owner** in Iru. Kandji is the earlier name 
     In Iru, open the account menu, then **Access**, then the **API tokens** tab. Copy the address behind **Your organization's API URL is**, for example `example.api.kandji.io`.
   </Step>
   <Step title="Create a token">
-    Click **Add Token**, name it Caspian and click **Create**. Iru shows the token once, so copy it. Then click **Next** and **Configure**, and allow **Device list**, **Device details** and **Application list**. Under Prism, also allow **Device information**, **FileVault** and **Application firewall** if you see them. Click **Save**.
+    Click **Add Token**, name it Caspian and click **Create**. Iru shows the token once, so copy it. Then click **Next** and **Configure**, and allow **Device list**, **Device details**, **Application list** and, under Admins, **List Tenant Admins**. Under Prism, also allow **Device information**, **FileVault** and **Application firewall** if you see them. Click **Save**.
   </Step>
   <Step title="Paste both in Caspian">
     Go to **Integrations** and click **Iru (Kandji)**. Paste the **API URL** and the **API Token**. Click **Connect**.
@@ -42,6 +42,9 @@ Go to **Integrations**, click **Iru (Kandji)**, then **Disconnect**. Caspian del
   </Accordion>
   <Accordion title="I want Iru to let go of devices that move to Caspian MDM">
     Give the same token the **Delete Device** permission. See [Move devices to Caspian MDM](/devices/mdm/move-devices).
+  </Accordion>
+  <Accordion title="Iru's admins do not show">
+    The token may not read them yet. In Iru, open the **API tokens** tab and give the token the **List Tenant Admins** permission, under Admins. Your devices keep syncing without it.
   </Accordion>
   <Accordion title="A device is missing">
     Check in Iru, under **Devices**, that the device is there. A new device shows after the next read, within four hours. To read now, go to **Integrations**, click **Iru (Kandji)**, then **Sync now**.
