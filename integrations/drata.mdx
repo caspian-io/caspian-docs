@@ -15,7 +15,8 @@ Drata does not give seats, last sign-in or the name of your plan through its API
 Caspian can also send evidence to Drata:
 
 - With **Custom Connections**, which only some Drata plans have: your Macs with their security checks, who has access to which app, access review decisions, offboarding cases, the technical policies Caspian enforces, and your apps with their owner and sign-in methods.
-- On every Drata plan: vendors, and evidence files such as the report of a completed access review.
+- With **Vendor Risk Management**, which is an add-on on some Drata plans: vendors. Your plan has it if you see **Vendors** in Drata's menu.
+- Without either: evidence files, such as the report of a completed access review.
 
 Connecting alone sends nothing. You choose what to send afterwards.
 
@@ -40,7 +41,7 @@ You need to be an **Admin** in Drata, and an owner or admin of your Caspian work
     | Custom Connections Management | List and Create Custom Connections | Sending Macs and records |
     | Custom Connections Data | Create Custom Connection Data | Sending records |
 
-    Leave out Devices and both Custom Connections lines if your Drata plan has no Custom Connections. Save, and copy the key: Drata shows it once.
+    Leave out Devices and both Custom Connections lines if your Drata plan has no Custom Connections, and Vendors if it has no Vendor Risk Management. Save, and copy the key: Drata shows it once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Drata**. Paste the key under **API key**, then click **Connect**.
@@ -65,10 +66,10 @@ Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops read
     Drata is not on for every workspace yet. Write to us and we tell you when it is there for yours.
   </Accordion>
   <Accordion title="Drata rejects the API key">
-    Check that you copied the whole key, that it has not expired and that it can use **Vendors** and **Evidence**.
+    Check that you copied the whole key, that it has not expired and that **Workspaces: List Workspaces** is on.
   </Accordion>
   <Accordion title="Not sent to Drata">
-    The key probably misses a permission. One that is missing can stop the whole send: without **Devices: Create Device**, for example, nothing after the Macs is sent. In Drata, open the key under **Settings › API Keys**, turn on everything in the table above, then click **Send now** in Caspian.
+    If Caspian says your Drata plan does not include it, turn off what your plan does not have: vendors need Vendor Risk Management. Otherwise the key probably misses a permission. One that is missing can stop the whole send: without **Devices: Create Device**, for example, nothing after the Macs is sent. In Drata, open the key under **Settings › API Keys**, turn on everything in the table above, then click **Send now** in Caspian.
   </Accordion>
   <Accordion title="Drata is connected, but no users show">
     The key probably cannot list them. In Drata, open the key under **Settings › API Keys** and turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. The key itself stays the same. Caspian reads Drata again within three hours.
