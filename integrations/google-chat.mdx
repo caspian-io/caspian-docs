@@ -4,6 +4,7 @@ description: "Install Caspian in Google Chat, so people can ask for access to ap
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
@@ -41,17 +42,33 @@ You need:
 1. Under **Try It Out First**, click **Open in Google Chat** and ask Caspian for access to an app. **Send Test Request** sends you an example of a request, which changes nothing.
 2. Under **Roll Out to the Whole Team**, choose **Pilot Group** with the people and groups who start, or **Everyone**. Then click **Roll Out**.
 
-## Connect Google Chat spaces (optional)
+## See who has Google Chat (optional)
 
-This is a second connection, next to the Caspian app in Google Chat. With it, Caspian reads the names of your organization's spaces, who is in them and each person's role: Member, Manager or Owner. It can also add someone to a space, change their role or remove them, when an access rule, an approved request or an administrator in Caspian asks for it. This connection never reads messages. Direct messages and group chats without a name are left out.
+This is a second connection, next to the Caspian app in Google Chat. Once it and [Google Workspace](/integrations/google-workspace) are both connected, Caspian lists the people who have Google Chat, with when they last used it.
+
+<IntegrationData reads={["accounts", "guests", "last-used", "workspace"]} texts={{ accounts: "The users of your Google Workspace, by email" }} />
+
+- Google Chat comes with the Google account and has no user list of its own, so Caspian lists your Google Workspace users. Somebody you turned Google Chat off for is listed too, without a last use.
+- The last use is the last thing somebody did themselves in Google Chat. Google keeps about six months of it.
+- Being on this list is not access somebody gave: when a person leaves, their Google account is what closes Google Chat.
+
+### Google Chat spaces
+
+With the same connection, Caspian reads the names of your organization's spaces, who is in them and each person's role: Member, Manager or Owner. It can also add someone to a space, change their role or remove them, when an access rule, an approved request or an administrator in Caspian asks for it. This connection never reads messages. Direct messages and group chats without a name are left out.
 
 Caspian does not show a list of spaces or their members yet.
 
-You need a **Google Workspace administrator** who may manage Google Chat.
+You need:
+
+- [Google Workspace](/integrations/google-workspace) connected in Caspian by a **super administrator**, for the same organization.
+- A **Google Workspace administrator** who may manage Google Chat.
 
 <Steps>
   <Step title="Open the connection">
     Go to **Integrations** and click **Google Chat**. Under **Also connect**, click **Provisioning**, then **Connect**.
+  </Step>
+  <Step title="Mark Caspian as Trusted, if Caspian asks">
+    Follow the steps in the window to mark Caspian as **Trusted** in the Google Admin console. Done before? Click **Already Marked as Trusted**.
   </Step>
   <Step title="Sign in with Google">
     Sign in as the administrator. If Google warns that it has not verified the app, open the details of the warning and click **Go to getcaspian.io (unsafe)**.
@@ -65,7 +82,7 @@ You need a **Google Workspace administrator** who may manage Google Chat.
 
 Go to **Integrations**, click **Google Chat**, then **Disconnect**. Caspian stops answering in Google Chat. The app stays installed in Google Workspace until an administrator removes it in the Google Admin console.
 
-The spaces have their own **Disconnect**, in the window under **Also connect**. It does not stop the Caspian app in Google Chat. Google can keep the permission you gave: remove it in your Google Account, under the apps with access to your account.
+The list of people and the spaces have their own **Disconnect**, in the window under **Also connect**. It does not stop the Caspian app in Google Chat. Google can keep the permission you gave: remove it in your Google Account, under the apps with access to your account.
 
 ## Something wrong?
 
@@ -78,6 +95,12 @@ The spaces have their own **Disconnect**, in the window under **Also connect**. 
   </Accordion>
   <Accordion title="Somebody gets no answer">
     Until you choose **Everyone**, Caspian only answers testers and the pilot group. Also check that the person has the same email address in Google Workspace and in Caspian.
+  </Accordion>
+  <Accordion title="Caspian says Connect Google Workspace too">
+    The list of people comes from Google Workspace. [Connect Google Workspace](/integrations/google-workspace) as a super administrator. The list follows at the next read.
+  </Accordion>
+  <Accordion title="Caspian says This Google account may not manage Google Chat">
+    You signed in with an account that has no administrator rights for Google Chat. Connect again as a Google Workspace administrator who may manage it.
   </Accordion>
   <Accordion title="Caspian says Not connected. Try again">
     The Google sign-in was closed or refused. Click **Try again**, sign in as an administrator and allow both permissions.
