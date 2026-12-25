@@ -18,7 +18,11 @@ Caspian can also send evidence to Drata:
 - With **Vendor Risk Management**, which is an add-on on some Drata plans: vendors. Your plan has it if you see **Vendors** in Drata's menu.
 - Without either: evidence files, such as the report of a completed access review.
 
-Connecting alone sends nothing. You choose what to send afterwards.
+Connecting alone sends nothing. Afterwards you choose what Caspian sends automatically.
+
+<Warning>
+  **Send now** also sends your Macs and records, even when automatic sending is off. Records are everything in the first point above except the Macs, such as who has access to which app. Each Mac goes with its owner's email address. Records go only once the Drata workspace ID is filled in. Without Custom Connections in your Drata plan, neither is sent.
+</Warning>
 
 ## Connect Drata
 
@@ -47,17 +51,17 @@ You need to be an **Admin** in Drata, and an owner or admin of your Caspian work
     Go to **Integrations** and click **Drata**. Paste the key under **API key**, then click **Connect**.
   </Step>
   <Step title="Choose what to send">
-    To send evidence, click **Drata** again. Fill in the **Drata workspace ID**, the number of the workspace in Drata's address, turn on what you want to send and click **Save**. Skip this step if you only want to see your Drata users.
+    To send evidence, click **Drata** again. Fill in the **Drata workspace ID**, the number of the workspace in Drata's address, turn on what Caspian should send automatically and click **Save**. To send right away, click **Send now**: it also sends your Macs and records, even when automatic sending is off. Skip this step if you only want to see your Drata users.
   </Step>
 </Steps>
 
 Your users show in Caspian within a few minutes, under **Applications › Drata › Users** and on each person.
 
-If the key expires, Caspian can no longer read Drata or send to it. Create a new key before that day, disconnect Drata in Caspian and connect it again with the new key. Disconnecting clears your settings, so fill in the Drata workspace ID and turn on what to send again. Until you do, Caspian sends nothing.
+If the key expires, Caspian can no longer read Drata or send to it. Create a new key before that day, disconnect Drata in Caspian and connect it again with the new key. Disconnecting clears your settings, so fill in the Drata workspace ID and turn on what to send again. Until you do, Caspian sends nothing automatically. Caspian also forgets which evidence files it sent: when you turn those on again, access review reports from the last 90 days and last month's list of actions go to Drata a second time.
 
 ## Disconnect
 
-Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops reading Drata and sends nothing more. Users seen only through Drata disappear from Caspian. What Caspian sent before stays in Drata. Caspian also forgets the Drata workspace ID and what you chose to send: set them again if you connect Drata later. Revoke the key under **Settings › API Keys** if you no longer need it.
+Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops reading Drata and sends nothing more. Users seen only through Drata disappear from Caspian. What Caspian sent before stays in Drata. Caspian also forgets the Drata workspace ID, what you chose to send and which evidence files it sent. If you connect Drata later, set them again; recent evidence files then go to Drata a second time. Revoke the key under **Settings › API Keys** if you no longer need it.
 
 ## Something wrong?
 
@@ -69,7 +73,7 @@ Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops read
     Check that you copied the whole key, that it has not expired and that **Workspaces: List Workspaces** is on.
   </Accordion>
   <Accordion title="Not sent to Drata">
-    If Caspian says your Drata plan does not include it, turn off what your plan does not have: vendors need Vendor Risk Management. Otherwise the key probably misses a permission. One that is missing can stop the whole send: without **Devices: Create Device**, for example, nothing after the Macs is sent. In Drata, open the key under **Settings › API Keys**, turn on everything in the table above, then click **Send now** in Caspian.
+    If Caspian says your Drata plan does not include it, turn off what your plan does not have: vendors need Vendor Risk Management. Otherwise the key probably misses a permission. One that is missing can stop the whole send: without **Devices: Create Device**, for example, nothing after the Macs is sent. In Drata, open the key under **Settings › API Keys**, turn on everything in the table above, then click **Send now** in Caspian. **Send now** also sends your Macs and records, even when automatic sending is off.
   </Accordion>
   <Accordion title="Drata is connected, but no users show">
     The key probably cannot list them. In Drata, open the key under **Settings › API Keys** and turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. The key itself stays the same. Caspian reads Drata again within three hours.
