@@ -140,6 +140,7 @@
           "integrations/openrouter",
           "integrations/outreach",
           "integrations/pagerduty",
+          "integrations/pendo",
           "integrations/personio",
           "integrations/pipedrive",
           "integrations/planetscale",
