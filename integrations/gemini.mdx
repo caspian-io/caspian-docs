@@ -5,9 +5,9 @@ description: "See who used Gemini in Google Workspace, and give or remove Gemini
 
 import { IntegrationData } from "/snippets/integration-data.jsx"
 
-Caspian lists the people who used Gemini, with when they last used it. The first time, it reads the last six months, which is what Google keeps. It does not show everyone Gemini is turned on for. Somebody who stops using Gemini stays in the list, with the date of their last use, for as long as their Google account is active.
+Caspian lists the people who used Gemini, with when they last used it, and the people Caspian [gave Gemini](#give-and-remove-access). It does not show everyone Gemini is turned on for. Google keeps six months of use. In a busy company the first read stops at the most recent 15,000 events or after a minute, so somebody who only used Gemini longer ago can be missing. Somebody who stops using Gemini stays in the list, with the date of their last use, for as long as their Google account is active.
 
-<IntegrationData reads={["accounts", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ accounts: "The people who used Gemini, by email" }} />
 
 Only real use counts: asking Gemini in Gmail, Docs or another app. An AI overview that Google shows by itself, for example in the Admin console search, does not count.
 
@@ -23,7 +23,7 @@ To see the people, go to **Applications**, open **Google Gemini** and choose **U
 
 ## Give and remove access
 
-In the Google Admin console, under **Generative AI › Gemini app › Service status**, turn Gemini on for one Google group, for example "Gemini users". From then on, having Gemini means being in that group. Caspian gives Gemini by adding the person to the group, and removes it by taking them out. Nothing else in Google Workspace changes. Google can take up to 24 hours before Gemini itself follows the change.
+In the Google Admin console, under **Generative AI › Gemini app › Service status**, turn Gemini on for one Google group, for example "Gemini users". From then on, having Gemini means being in that group. Caspian gives Gemini by adding the person to the group, and removes it by taking them out. Nothing else in Google Workspace changes. Having used Gemini is not the same as having it: somebody who used it before can still ask for it in Caspian. Google can take up to 24 hours before Gemini itself follows the change.
 
 ## Disconnect
 
@@ -33,13 +33,13 @@ Gemini has no connection of its own. To stop reading it, go to **Integrations**,
 
 <AccordionGroup>
   <Accordion title="Somebody has Gemini but is not in the list">
-    Caspian only lists people who used Gemini. Somebody who has Gemini turned on but never used it does not show. Google can also take a few hours to report a first use.
+    Caspian only lists people who used Gemini or got it through Caspian. Somebody who has Gemini turned on in another way but never used it does not show. Google can also take a few hours to report a first use.
   </Accordion>
   <Accordion title="Google Gemini is not in Applications">
     Applications can hide apps with only one user. Open the filters and click **Clear All**.
   </Accordion>
   <Accordion title="Somebody who left is still in the list">
-    Suspend, archive or delete their account in Google Workspace. They leave the list the next time Caspian reads it.
+    Suspend, archive or delete their account in Google Workspace. They leave the list the next time Caspian reads it. Somebody who got Gemini through Caspian stays until that access is removed in Caspian too.
   </Accordion>
   <Accordion title="The list of users does not load">
     Reconnect [Google Workspace](/integrations/google-workspace) as a super administrator and accept every permission Google asks for. Reading the audit log needs the reports permission. Giving and removing access through the group keeps working in the meantime.
