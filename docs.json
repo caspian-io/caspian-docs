@@ -53,6 +53,7 @@
           "integrations/brex",
           "integrations/buildkite",
           "integrations/calendly",
+          "integrations/chatgpt",
           "integrations/clickup",
           "integrations/clockify",
           "integrations/close",
