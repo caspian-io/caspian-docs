@@ -30,6 +30,10 @@ This works with **ADP Workforce Now**. Your company also needs **ADP API Central
   </Step>
   <Step title="Fill in the form in Caspian">
     Go to **Integrations** and click **ADP**. Fill in **Client ID** and **Client secret**. Open the certificate and the private key in a text editor and paste each one whole in **Certificate** and **Private key**, with the lines that say BEGIN and END. Click **Connect**.
+
+    <Frame>
+      <img src="/images/adp/adp-connect.png" alt="The ADP dialog in Caspian with the fields for the client ID, client secret, certificate and private key" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -37,7 +41,7 @@ When it worked, the ADP dialog in Caspian shows a **Disconnect** button. Caspian
 
 To see your new hires, choose ADP as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **ADP** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
 
-The certificate works for two years. Before it ends, request a new one in the same project and connect ADP again with it. Otherwise Caspian can no longer read ADP.
+The certificate works for two years. After that, Caspian can no longer read ADP. Request a new one in the same project before it ends. When the ADP dialog in Caspian shows **Reconnect**, fill in all four fields with the new certificate and key and click it. Do not disconnect ADP for this: that removes its people, onboardings and offboardings from Caspian.
 
 ## Disconnect
 
@@ -47,10 +51,10 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
 
 <AccordionGroup>
   <Accordion title="ADP rejects the values">
-    The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work: request a new certificate in the project and use the key ADP shows.
+    The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work. Change it with `openssl pkcs8 -topk8 -nocrypt -in old.key -out new.key` and paste the new one.
   </Accordion>
   <Accordion title="Caspian says ADP showed no workers">
-    The project may not read your workers. In ADP API Central, open the **APIs** tab of the project and check that the Workers API is there. If it is not, click **Add more APIs** and add it with the permission to read workers.
+    The project may not read your workers. In ADP API Central, open the **APIs** tab of the project and check that the Workers API is there. If it is not, click **Add more APIs** and add it with the permission to read workers. You do not have to connect again: Caspian tries every 6 hours.
   </Accordion>
   <Accordion title="People are missing">
     The project may see only a part of your company. Ask your Workforce Now administrator to check that it may see every worker. While people are missing, Caspian adds and updates the people it can read, but does not remove anybody.
@@ -59,7 +63,7 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
     Caspian reads ADP every 6 hours. To read now, open **Users › Onboardings** and click the **ADP sync** label at the top. You see that label once ADP is chosen under **HR System**.
   </Accordion>
   <Accordion title="ADP shows Reconnect">
-    The certificate or the client secret no longer works, for example because the certificate is older than two years. Request a new certificate in the project, click **Reconnect** and fill in all four fields again.
+    Caspian can no longer read ADP, for example because the certificate is older than two years, the client secret changed or the project may no longer read workers. Fix that in ADP API Central. Then fill in all four fields again and click **Reconnect**.
   </Accordion>
 </AccordionGroup>
 
