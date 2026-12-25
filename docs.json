@@ -121,6 +121,7 @@
           "integrations/lovable",
           "integrations/lucid",
           "integrations/make",
+          "integrations/meraki",
           "integrations/microsoft-365",
           "integrations/microsoft-entra",
           "integrations/microsoft-teams",

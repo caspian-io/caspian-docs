@@ -1,0 +1,53 @@
+---
+title: "Cisco Meraki"
+description: "Connect Cisco Meraki to Caspian to see who administers your networks, with which access, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ accounts: "Every administrator in the Meraki dashboard, by name and email", roles: "Who has full or read-only access, and who only manages some networks", workspace: "The Meraki organizations that are connected" }} />
+
+Caspian only reads your organizations and their administrators. It never reads devices, clients or traffic, and never changes anything in Meraki.
+
+## Connect Meraki
+
+You need to be an **administrator of the whole organization** in Meraki, not of some networks only. Read-only access (**Observer**) is enough, and its key cannot change anything in Meraki.
+
+<Steps>
+  <Step title="Create a key">
+    In the [Meraki dashboard](https://dashboard.meraki.com), open **My profile** from the menu of your account. Under **API access**, click **Generate new API key** and copy the key. Meraki shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Cisco Meraki**. Paste the key under **API key**. Under **Region**, choose **Global**, unless your dashboard opens on `meraki.ca`, `meraki.in` or `meraki.cn`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your administrators show in Caspian within a few minutes, under **Applications › Cisco Meraki › Users** and on each person. The key reads every organization whose administrators its owner may see. If an IT partner manages Meraki for you, use a key of your own administrator, not the partner's: theirs also reaches their other customers.
+
+## Disconnect
+
+Go to **Integrations**, click **Cisco Meraki**, then **Disconnect**. Caspian stops reading Meraki. Users seen only through Meraki disappear from Caspian. Nothing changes in Meraki itself, so revoke the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Meraki does not accept the key">
+    Check the **Region** and paste the key again. If the key works but Caspian may not list the administrators, its owner only manages some networks. Create a key as an administrator of the whole organization.
+  </Accordion>
+  <Accordion title="Cisco Meraki shows Reconnect">
+    Someone revoked the key, or the person who made it was removed from the organization. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    People who sign in to Meraki through your company's single sign-on (SAML) may not be in the list Meraki gives. A new administrator shows after the next read, within three hours. To read now, go to **Integrations**, click **Cisco Meraki**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Meraki is not the email of anyone in your company, for example an IT partner or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/meraki/logo.jpg" />
