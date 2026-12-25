@@ -160,6 +160,7 @@
           "integrations/sanity",
           "integrations/segment",
           "integrations/sendgrid",
+          "integrations/sentinelone",
           "integrations/sentry",
           "integrations/shortcut",
           "integrations/simplemdm",

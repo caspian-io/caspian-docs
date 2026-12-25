@@ -1,0 +1,62 @@
+---
+title: "SentinelOne"
+description: "Connect SentinelOne to Caspian to see who can sign in to the console, with which roles, and when they last did."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ accounts: "Everyone who can sign in to the SentinelOne console", roles: "The role of each person, such as Admin or Viewer", "last-used": "When each person last signed in to the console", workspace: "The SentinelOne account that is connected" }} />
+
+Caspian never reads endpoints, threats or logs, and never changes anything in SentinelOne.
+
+## Connect SentinelOne
+
+You need to be an **Admin** of the account in SentinelOne.
+
+<Steps>
+  <Step title="Create a service user">
+    In the SentinelOne console, open **Settings › Users › Service Users** and choose **Actions › Create New Service User**. Name it Caspian.
+  </Step>
+  <Step title="Choose what it may read">
+    Choose the scope **Account** with your company's account, and the role **Viewer**. Copy the API token. SentinelOne shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **SentinelOne**. Fill in the **Console address** from your browser, such as `acme.sentinelone.net`, paste the token under **API token** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › SentinelOne › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **SentinelOne**, then **Disconnect**. Caspian stops reading SentinelOne. Users seen only through SentinelOne disappear from Caspian. Nothing changes in SentinelOne itself, so delete the service user there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="SentinelOne does not accept the token">
+    Check that the console address is the one in your browser. Otherwise create a new token.
+  </Accordion>
+  <Accordion title="The token does not reach a whole account">
+    The service user has the scope Site, so it sees only some of your people. Create one with the scope **Account** and connect with its token.
+  </Accordion>
+  <Accordion title="The token may not read the console users">
+    The role of the service user does not include the console users. Give it the role **Viewer**, or a role that may view users, accounts and sites.
+  </Accordion>
+  <Accordion title="Someone shows as Admin (site)">
+    That person is an Admin of one or more sites, not of the whole account.
+  </Accordion>
+  <Accordion title="It stopped after a while">
+    The token expired, or an admin deleted the service user. Create a new token, click **Reconnect** in Caspian and paste it.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in SentinelOne is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sentinelone/logo.png" />
