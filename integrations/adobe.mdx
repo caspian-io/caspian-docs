@@ -1,0 +1,74 @@
+---
+title: "Adobe"
+description: "Connect Adobe to Caspian to see who is in your company's Adobe organization, and who administers it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "roles"]}
+  texts={{
+    accounts: "Every active user of your Adobe organization, by name and email",
+    roles: "Who is a System, Deployment or Support Administrator",
+  }}
+/>
+
+Someone without one of these three roles shows without a role. Caspian does not show which Adobe products someone has, or who administers only one product or group.
+
+Caspian only reads. It never sees your files and never changes anything in Adobe.
+
+If you do not see **Adobe** under **Integrations** yet, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+## Connect Adobe
+
+You need an Adobe plan for **enterprise**, and you need to be a **System Administrator** of the organization. Adobe does not give this access on a plan for teams or for individuals.
+
+<Steps>
+  <Step title="Create a project in Adobe">
+    Open the [Adobe Developer Console](https://developer.adobe.com/console), choose your company's organization and create a project.
+  </Step>
+  <Step title="Add the User Management API">
+    In the project, add an API and choose **User Management API**. Choose **OAuth Server-to-Server** as the credential and save.
+  </Step>
+  <Step title="Copy three values">
+    Open the OAuth Server-to-Server credential of that project. Copy the **Client ID**, the **client secret** and the **Organization ID**, which ends with `@AdobeOrg`.
+  </Step>
+  <Step title="Paste them in Caspian">
+    Go to **Integrations** and click **Adobe**. Paste the three values, then click **Connect**.
+  </Step>
+</Steps>
+
+Adobe has no read-only version of this credential, so it could also change users. Caspian only uses it to read.
+
+Your users show in Caspian within a few minutes, under **Applications › Adobe › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Adobe**, then **Disconnect**. Caspian stops reading Adobe. Users seen only through Adobe disappear from Caspian. Nothing changes in Adobe itself, so delete the credential in the Developer Console if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="I cannot add the User Management API">
+    Your organization has no enterprise plan, you are not a System Administrator, or another organization is chosen. Check the organization at the top of the Developer Console first.
+  </Accordion>
+  <Accordion title="Adobe does not accept the values">
+    Copy all three from the same project, and keep `@AdobeOrg` at the end of the Organization ID. If the client secret was replaced in Adobe, paste the new one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Adobe lists active users only, so someone who is disabled there is not in the list. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Adobe**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Last used is empty">
+    Adobe does not give Caspian when someone was last active, so Caspian cannot show it.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Adobe is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/adobe/logo.png" />
