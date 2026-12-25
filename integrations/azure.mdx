@@ -19,13 +19,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 Connecting Azure also adds it to your **Applications**. The people show there under **Microsoft Azure › Users**, and on each person. Somebody who gets a role through a Microsoft Entra group counts too. Somebody with a role on only a resource group or a resource shows without a role.
 
-Caspian does not show accounts that are disabled in Microsoft Entra, apps and managed identities, or roles that somebody may activate later in Privileged Identity Management.
+Caspian does not show:
+
+- accounts that are disabled in Microsoft Entra
+- apps and managed identities
+- roles that somebody may activate later in Privileged Identity Management
+- people who get their role through a group of another company
+- subscriptions where Caspian's app does not have the Reader role
+
+So somebody who is not in the list can still have access in Azure.
 
 Caspian only reads. It cannot change a role or anything else in Azure.
 
 ## Connect Microsoft Azure
 
-Caspian reads Azure through your Microsoft connection, so connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) first. In Azure you need to be **Owner** or **User Access Administrator** of the subscription.
+Caspian reads Azure through your Microsoft connection, so connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) first. In Azure you need to be **Owner**, **User Access Administrator** or **Role Based Access Control Administrator** of the subscription.
 
 <Steps>
   <Step title="Open Microsoft Azure in Caspian">
@@ -61,7 +69,7 @@ Go to **Integrations**, click **Microsoft Azure**, then **Disconnect**. Caspian 
     Give Caspian's app the Reader role on that subscription too, then go to **Integrations**, click **Microsoft Azure**, then **Sync now**.
   </Accordion>
   <Accordion title="I cannot add a role assignment">
-    The button is grey when you are not **Owner** or **User Access Administrator** of the subscription. Ask somebody who is.
+    The button is grey when you are not **Owner**, **User Access Administrator** or **Role Based Access Control Administrator** of the subscription. Ask somebody who is.
   </Accordion>
 </AccordionGroup>
 
