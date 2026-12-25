@@ -153,6 +153,7 @@
           "integrations/tableau",
           "integrations/tailscale",
           "integrations/teamleader-orbit",
+          "integrations/teamtailor",
           "integrations/todoist",
           "integrations/toggl-2",
           "integrations/trello",
