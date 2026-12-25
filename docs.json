@@ -96,6 +96,7 @@
           "integrations/github-copilot",
           "integrations/gitlab",
           "integrations/google-chat",
+          "integrations/google-cloud",
           "integrations/google-workspace",
           "integrations/gorgias",
           "integrations/grafana-cloud",
