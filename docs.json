@@ -135,6 +135,7 @@
           "integrations/odoo",
           "integrations/officient",
           "integrations/okta",
+          "integrations/onelogin",
           "integrations/openai",
           "integrations/openrouter",
           "integrations/outreach",
