@@ -1,0 +1,56 @@
+---
+title: "Dashlane"
+description: "Connect Dashlane to Caspian to see who has a Dashlane account and who is an admin."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is an Admin, a Group manager or the Billing contact", workspace: "The name of the Dashlane team that is connected" }} />
+
+Caspian keeps the name, email and role of each member. It never sees passwords or anything else in a vault. Dashlane also sends password counts and health scores with the list of members, and Caspian does not keep them.
+
+## Connect Dashlane
+
+You need to be an **admin** of a Dashlane plan for companies. Personal and family plans have no Public API.
+
+<Steps>
+  <Step title="Create a key">
+    In the Dashlane Admin Console, go to **Integrations › Public API** and create a key. Name it **Caspian**.
+  </Step>
+  <Step title="Copy the key">
+    Dashlane shows the key only once. It starts with `DLP_`.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Dashlane**. Paste the key under **API key** and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Dashlane › Users** and on each person. The key can only read, so nothing changes in Dashlane.
+
+## Disconnect
+
+Go to **Integrations**, click **Dashlane**, then **Disconnect**. Caspian stops reading Dashlane. Users seen only through Dashlane disappear from Caspian. Then revoke the key in the Dashlane Admin Console, under **Integrations › Public API**.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Dashlane does not accept the key">
+    Copy the whole key, from `DLP_` to the end, without the word `Bearer`. If you no longer have it, create a new one. A key stops working when an admin revokes it.
+  </Accordion>
+  <Accordion title="Someone shows no role">
+    They are a plain member. Caspian shows a role only for an Admin, a Group manager and the Billing contact.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who still has to accept the invitation does not show as a user. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Dashlane**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Dashlane is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/dashlane/logo.png" />

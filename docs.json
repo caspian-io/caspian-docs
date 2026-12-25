@@ -65,6 +65,7 @@
           "integrations/confluence",
           "integrations/crowdstrike",
           "integrations/cursor",
+          "integrations/dashlane",
           "integrations/databricks",
           "integrations/datadog",
           "integrations/dbt",
