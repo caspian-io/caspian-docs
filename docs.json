@@ -110,6 +110,7 @@
           "integrations/netlify",
           "integrations/new-relic",
           "integrations/notion",
+          "integrations/officient",
           "integrations/okta",
           "integrations/openai",
           "integrations/openrouter",
