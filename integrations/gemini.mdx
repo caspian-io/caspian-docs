@@ -17,7 +17,9 @@ You need:
 
 - [Google Workspace](/integrations/google-workspace) connected in Caspian by a **super administrator**. Gemini uses that connection, so there is no separate sign-in.
 
-Go to **Integrations** and click **Gemini**. Caspian reads who used Gemini from the Google Workspace audit log.
+There is nothing else to do. Once Google Workspace is connected, Caspian reads who used Gemini from the Google Workspace audit log, every three hours.
+
+To see the people, go to **Applications**, open **Google Gemini** and choose **Users**.
 
 ## Give and remove access
 
@@ -25,13 +27,19 @@ In the Google Admin console, under **Generative AI › Gemini app › Service st
 
 ## Disconnect
 
-Go to **Integrations**, click **Gemini**, then **Disconnect**. Caspian stops reading who used Gemini and stops changing the group. The group and its members stay as they are in Google Workspace.
+Gemini has no connection of its own. To stop reading it, go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian then stops reading all of Google Workspace, and stops changing the group. The group and its members stay as they are in Google Workspace.
 
 ## Something wrong?
 
 <AccordionGroup>
   <Accordion title="Somebody has Gemini but is not in the list">
-    Caspian only lists people who used Gemini. Somebody who has Gemini turned on but never used it does not show.
+    Caspian only lists people who used Gemini. Somebody who has Gemini turned on but never used it does not show. Google can also take a few hours to report a first use.
+  </Accordion>
+  <Accordion title="Google Gemini is not in Applications">
+    Applications can hide apps with only one user. Open the filters and click **Clear All**.
+  </Accordion>
+  <Accordion title="Somebody who left is still in the list">
+    Suspend, archive or delete their account in Google Workspace. They leave the list the next time Caspian reads it.
   </Accordion>
   <Accordion title="The list of users does not load">
     Reconnect [Google Workspace](/integrations/google-workspace) as a super administrator and accept every permission Google asks for. Reading the audit log needs the reports permission. Giving and removing access through the group keeps working in the meantime.
