@@ -57,6 +57,7 @@
           "integrations/confluence",
           "integrations/crowdstrike",
           "integrations/cursor",
+          "integrations/databricks",
           "integrations/datadog",
           "integrations/dbt",
           "integrations/deel",
