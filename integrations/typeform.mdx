@@ -8,13 +8,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone in the workspaces the connecting person is in, by name and email", workspace: "The Typeform organization that is connected" }} />
+<IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone in the workspaces the connecting person is in, by name and email", workspace: "Each Typeform organization the connecting person is in" }} />
 
 Typeform does not tell Caspian who is an Owner, Admin, Editor or Viewer, who holds a paid seat, or when someone last signed in. Caspian never reads your forms or their answers.
 
 ## Connect Typeform
 
 Use the account of an **Owner** or **Admin** of your Typeform organization. Caspian sees only the workspaces that person is in, so first add them to every shared workspace.
+
+<Note>
+  Is your organization in Typeform's EU data center? We have not tested that yet. If connecting fails, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+</Note>
 
 <Steps>
   <Step title="Open Typeform in Caspian">
@@ -42,7 +46,7 @@ Go to **Integrations**, click **Typeform**, then **Disconnect**. Caspian stops r
 
 <AccordionGroup>
   <Accordion title="Only one person shows">
-    The account that connected is in a Typeform organization of its own, or in no shared workspace. Click **Reconnect** and sign in with an Owner or Admin of your company's organization.
+    The account that connected is in a Typeform organization of its own, or in no shared workspace. Click **Disconnect**, then connect again with an Owner or Admin of your company's organization.
   </Accordion>
   <Accordion title="Someone is missing">
     The connecting person is not in a workspace with them. Add the connecting person to that workspace in Typeform. Then go to **Integrations**, click **Typeform**, and click **Sync now**.
