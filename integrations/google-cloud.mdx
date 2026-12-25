@@ -1,0 +1,93 @@
+---
+title: "Google Cloud"
+description: "Connect Google Cloud to Caspian to see who has access to your Google Cloud organization, and which roles they have on it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "roles", "workspace"]}
+  texts={{
+    accounts: "Everyone who was given a role by email address, anywhere in your organization",
+    roles: "The roles each person has on the organization itself, for example Organization Administrator",
+    workspace: "The name of your organization",
+  }}
+/>
+
+Caspian reads who has access to your organization, folders, projects and the resources in them. Someone who only has a role on a project shows without a role. **People who only have access through a Google group are not listed**, because Google Cloud names the group and not its members.
+
+Caspian never reads the data in your projects, and never changes anything in Google Cloud.
+
+## Before you start
+
+You need to be an **Organization Administrator** in Google Cloud, and an **Owner** of one project. Caspian reads through a service account in that project. Any project works, also a new one.
+
+## Connect Google Cloud
+
+<Steps>
+  <Step title="Turn on the Cloud Asset API">
+    In the [Google Cloud console](https://console.cloud.google.com/apis/library/cloudasset.googleapis.com), choose the project at the top. Click **Enable**.
+  </Step>
+  <Step title="Create a service account">
+    Open **IAM & Admin › Service Accounts** and click **Create service account**. Name it **Caspian** and click **Done**. It needs no role in the project.
+  </Step>
+  <Step title="Create a key">
+    Open the service account and go to **Keys**. Click **Add key › Create new key**, choose **JSON** and click **Create**. A file downloads. Does Google say that key creation is disabled? See [Google does not let me create a key](#something-wrong) below.
+  </Step>
+  <Step title="Give it read access">
+    Choose your **organization** at the top instead of the project. Open **IAM & Admin › IAM** and click **Grant access**. Paste the email address of the service account, choose the role **Cloud Asset Viewer** and click **Save**. Give it no other role.
+  </Step>
+  <Step title="Paste three values in Caspian">
+    Go to **Integrations** and click **Google Cloud**.
+
+    - **Organization ID**: the number next to your organization in the project picker at the top of the console.
+    - **Service account email**: `client_email` in the file.
+    - **Private key**: `private_key` in the file, from `-----BEGIN PRIVATE KEY-----` up to and including `-----END PRIVATE KEY-----`, without the quotes.
+
+    Click **Connect**, then delete the file.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Google Cloud › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Google Cloud**, then **Disconnect**. Caspian stops reading Google Cloud. Users seen only through Google Cloud disappear from Caspian. Nothing changes in Google Cloud, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Google does not let me create a key">
+    Google blocks keys for service accounts in new organizations. You can allow them for this one project:
+
+    1. You need the role **Organization Policy Administrator** on the organization.
+    2. Choose the project at the top and open **IAM & Admin › Organization Policies**.
+    3. Open the policy **Disable service account key creation** that is enforced, and click **Manage policy**.
+    4. Choose **Override parent's policy**, add a rule with enforcement **Off**, and click **Set policy**.
+    5. Wait a minute or two and create the key.
+
+    Then you can set the policy back. A key that exists keeps working.
+  </Accordion>
+  <Accordion title="Caspian says Google Cloud refused this service account">
+    Check that the Cloud Asset API is on in the project of the service account, that the service account has **Cloud Asset Viewer** on the **organization** and not only on the project, and that the **Organization ID** is right. A new role can take a few minutes to work.
+  </Accordion>
+  <Accordion title="Could not connect Google Cloud">
+    Check the **Service account email** and the **Private key**. Both come from the same file, and the key works only as long as it exists in Google Cloud.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    They may have access only through a Google group or because everyone in your company has a role. Caspian cannot see who those people are in Google Cloud. Someone who was just given a role shows after the next read, within three hours. To read now, go to **Integrations**, click **Google Cloud**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone who left still shows">
+    A suspended Google account keeps its roles in Google Cloud. Remove the person's roles there.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Google Cloud is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/google-cloud/logo.svg" />
