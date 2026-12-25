@@ -1,0 +1,60 @@
+---
+title: "Gusto"
+description: "Connect Gusto to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee and contractor, with work email and job title", managers: "Who each employee reports to" }} />
+
+Caspian does not keep pay, tax or bank details, or personal email addresses, and never changes anything in Gusto. Contractors have no manager or job title in Gusto. A person without a work email in Gusto shows without an email.
+
+Gusto must approve Caspian before every company can connect. If you do not see **Gusto** under **Integrations** yet, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+## Connect Gusto
+
+You need to be the **primary admin** or a **full admin** in Gusto.
+
+<Steps>
+  <Step title="Open Gusto in Caspian">
+    Go to **Integrations** and click **Gusto**. Click **Connect**.
+
+    <Frame>
+      <img src="/images/gusto/gusto-connect.png" alt="The Gusto dialog in Caspian with the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Allow access">
+    Sign in to Gusto if it asks. Gusto asks to **authorize Caspian** to connect to your account. Click **Authorize**.
+  </Step>
+</Steps>
+
+When it worked, the Gusto dialog in Caspian shows a **Disconnect** button. Caspian reads Gusto right away, and then every 6 hours.
+
+To see your new hires, choose Gusto as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Gusto** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+For someone who leaves, Caspian uses the **pay through date** of the dismissal in Gusto. Gusto does not share an earlier **last working date**. If you filled one in, end the access yourself on that day: open the offboarding in Caspian, set **Cut-off** to **Today** and go through the steps to **Start Offboarding**. The access then stops at once. Changing **Last day** does not help, because Caspian takes the date from Gusto again.
+
+## Disconnect
+
+Go to **Integrations**, click **Gusto**, then **Disconnect**. Caspian stops reading Gusto and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Gusto itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says it may not read employees or contractors">
+    The person who connected cannot see everyone in Gusto. Connect Gusto again as the primary admin or a full admin.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads Gusto every 6 hours. To read now, open **Users › Onboardings** and click the **Gusto sync** label at the top. You see that label once Gusto is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="Gusto shows Reconnect">
+    Caspian can no longer read Gusto, for example because Caspian was removed there. Click **Reconnect** and sign in again.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gusto/logo.png" />
