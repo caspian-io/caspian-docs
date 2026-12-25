@@ -140,6 +140,7 @@
           "integrations/rollbar",
           "integrations/sage-hr",
           "integrations/salesforce",
+          "integrations/salesloft",
           "integrations/sanity",
           "integrations/sendgrid",
           "integrations/sentry",
