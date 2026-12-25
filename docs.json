@@ -88,6 +88,7 @@
           "integrations/grafana-cloud",
           "integrations/grammarly",
           "integrations/greenhouse",
+          "integrations/guru",
           "integrations/gusto",
           "integrations/harvest",
           "integrations/hcp-terraform",
