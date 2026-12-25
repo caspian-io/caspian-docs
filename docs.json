@@ -55,6 +55,7 @@
           "integrations/clockify",
           "integrations/close",
           "integrations/cloudflare",
+          "integrations/coda",
           "integrations/confluence",
           "integrations/crowdstrike",
           "integrations/cursor",
