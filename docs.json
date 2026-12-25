@@ -55,6 +55,7 @@
           "integrations/cloudflare",
           "integrations/confluence",
           "integrations/cursor",
+          "integrations/databricks",
           "integrations/datadog",
           "integrations/dbt",
           "integrations/deel",
