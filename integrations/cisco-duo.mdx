@@ -1,0 +1,59 @@
+---
+title: "Cisco Duo"
+description: "Connect Cisco Duo to Caspian to see who has a Duo user, in which groups, who administers Duo and when they last signed in with it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan"]} texts={{ roles: "Who administers Duo, and with which role", "last-used": "When each person last signed in with Duo", plan: "The Duo edition your company is on" }} />
+
+Caspian keeps no phone numbers, devices or bypass codes, and never changes anything in Duo.
+
+## Connect Cisco Duo
+
+You need to be a Duo administrator with the **Owner** role, on **Duo Essentials**, **Advantage** or **Premier**. Duo Free has no Admin API.
+
+<Steps>
+  <Step title="Add the Admin API application">
+    In the Duo Admin Panel, open **Applications › Application Catalog**, find **Admin API** and click **Add**.
+  </Step>
+  <Step title="Choose what it may read">
+    Turn on **Grant resource - Read**, **Grant administrators - Read** and **Grant read information**, and nothing else. Leave **Networks for API Access** empty. Save.
+  </Step>
+  <Step title="Paste the keys in Caspian">
+    Go to **Integrations** and click **Cisco Duo**. Copy the **Integration key**, the **Secret key** and the **API hostname** from the application in Duo, paste them and click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Cisco Duo › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Cisco Duo**, then **Disconnect**. Caspian stops reading Duo. Users seen only through Duo disappear from Caspian. Nothing changes in Duo itself, so delete the application there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Duo does not accept the keys">
+    Copy all three values again from the same **Admin API** application. Keys of another kind of Duo application do not work.
+  </Accordion>
+  <Accordion title="Caspian connects but shows no people">
+    Turn on **Grant resource - Read** for the application in Duo and check that **Networks for API Access** is empty. Save, then click **Sync now** in Caspian.
+  </Accordion>
+  <Accordion title="Nobody has a role">
+    Turn on **Grant administrators - Read** in Duo. Duo does not share administrators for accounts made after May 11, 2026 through Cisco Security Cloud Control.
+  </Accordion>
+  <Accordion title="A Duo administrator is missing">
+    Caspian lists Duo users. An administrator who has no Duo user with the same email address does not show.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Duo is empty, or is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/cisco-duo/logo.png" />
