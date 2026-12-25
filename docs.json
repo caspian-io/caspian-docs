@@ -62,6 +62,7 @@
           "integrations/devin",
           "integrations/dialpad",
           "integrations/doppler",
+          "integrations/drata",
           "integrations/egnyte",
           "integrations/elevenlabs",
           "integrations/expensify",

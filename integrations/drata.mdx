@@ -1,0 +1,60 @@
+---
+title: "Drata"
+description: "Connect Drata to Caspian to see who has a Drata account and with which role, and to send evidence to Drata."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "The Drata roles of each user, such as Admin", workspace: "Your primary Drata workspace" }} />
+
+Drata does not give seats, last sign-in or the name of your plan through its API, so Caspian shows none of those for Drata. It also does not say whether a user can still sign in, so someone who left stays on the list for as long as Drata lists them.
+
+Caspian can also send evidence to Drata: your Macs with their security checks, who has access to which app, access reviews, offboarding cases, vendors and files. Connecting alone sends nothing. You choose what to send afterwards.
+
+## Connect Drata
+
+You need to be an **Admin** in Drata, and an owner or admin of your Caspian workspace.
+
+<Steps>
+  <Step title="Create an API key in Drata">
+    In Drata, open **Settings › API Keys** and click **Create API Key**. Name it Caspian and choose an expiration date.
+  </Step>
+  <Step title="Choose what the key can do">
+    Choose **Custom** scopes. To see your Drata users, turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. Then give it access to **Vendors** and **Evidence**, and to **Custom Connections** if your Drata plan has them. Save, and copy the key: Drata shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Drata**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Drata › Users** and on each person.
+
+If the key expires, Caspian can no longer read Drata or send to it. Create a new key before that day, disconnect Drata in Caspian and connect it again with the new key.
+
+## Disconnect
+
+Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops reading Drata and sends nothing more. Users seen only through Drata disappear from Caspian. What Caspian sent before stays in Drata. Revoke the key under **Settings › API Keys** if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Drata is not in Integrations">
+    Drata is not on for every workspace yet. Write to us and we tell you when it is there for yours.
+  </Accordion>
+  <Accordion title="Drata rejects the API key">
+    Check that you copied the whole key, that it has not expired and that it can use **Vendors** and **Evidence**.
+  </Accordion>
+  <Accordion title="Drata is connected, but no users show">
+    The key probably cannot list them. In Drata, open the key under **Settings › API Keys** and turn on **Personnel & Users: List Users** and **Workspaces: List Workspaces**. The key itself stays the same. Caspian reads Drata again within three hours.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Drata is not the email of anyone in your company, for example an outside consultant. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/drata/logo.png" />
