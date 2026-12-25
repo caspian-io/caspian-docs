@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts"]} />
+<IntegrationData reads={["accounts"]} texts={{ accounts: "The people Pendo lists through SCIM, by name and email" }} />
 
-Caspian reads the list of people on your team only. It never reads the visitors of your product, guides or analytics. Pendo does not share roles or the last login.
+Caspian reads the list of people on your team only. It never reads the visitors of your product, guides or analytics. Pendo does not share roles or the last login. In Pendo, SCIM is turned on per subscription. People added by hand in a subscription without SCIM can be missing in Caspian.
 
 ## Before you start
 
@@ -24,10 +24,10 @@ Caspian reads Pendo through **SCIM**, the connection your identity provider (suc
 
 <Steps>
   <Step title="Find the SCIM API key">
-    Use the same API key that your identity provider uses for Pendo. It was made in Pendo, under **Settings › Organization Settings › SSO › SCIM Settings**. The person who set up SCIM may have saved it.
+    Use the same API key that your identity provider uses for Pendo. It was made in Pendo, under **Settings › Organization Settings › SSO › SCIM Settings**, which only a Pendo **organization admin** can open. The person who set up SCIM may have saved it.
   </Step>
   <Step title="Paste it in Caspian">
-    Go to **Integrations** and click **Pendo**. Paste the key under **SCIM API key**. Under **Region**, choose the address you open Pendo on, such as `app.eu.pendo.io`. Click **Connect**.
+    Go to **Integrations** and click **Pendo**. Paste the key under **SCIM API key**. Under **Region**, choose the address you open Pendo on, such as `app.eu.pendo.io`. The base URL that Pendo shows with the key should start with the same address. Click **Connect**.
   </Step>
 </Steps>
 
@@ -48,8 +48,15 @@ Go to **Integrations**, click **Pendo**, then **Disconnect**. Caspian stops read
   <Accordion title="Nobody has the key anymore">
     You can make a new one in Pendo, but **your identity provider then stops adding and removing people in Pendo until it has the new key**. Make sure you can change the key there first. Paste the new key in your identity provider right away and test it, then paste it in Caspian.
   </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows only the people Pendo lists through SCIM. Someone added by hand in a subscription without SCIM can be missing, even if they use Pendo every day. Caspian never says that someone has no Pendo account only because they are not listed.
+
+    A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Pendo**, then **Sync now**.
+  </Accordion>
   <Accordion title="Someone who left still shows">
-    Caspian removes a person when Pendo says the account is not active. It never treats someone as gone only because Pendo no longer lists them. To clear old accounts, click **Disconnect**, wait until **Applications › Pendo › Users** is empty, then connect again with the same key.
+    A person who is no longer in Pendo's list, or whose account is no longer active in Pendo, disappears from Caspian after the next read, within three hours. If a read fails or is incomplete, Caspian keeps the people it already knows until a read succeeds.
+
+    If someone still shows after that, check that your identity provider removed them from Pendo.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Pendo is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
