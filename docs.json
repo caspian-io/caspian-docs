@@ -82,6 +82,7 @@
           "integrations/freshdesk",
           "integrations/freshservice",
           "integrations/front",
+          "integrations/gemini",
           "integrations/github",
           "integrations/github-copilot",
           "integrations/gitlab",
