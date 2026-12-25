@@ -123,6 +123,7 @@
           "integrations/okta",
           "integrations/openai",
           "integrations/openrouter",
+          "integrations/outreach",
           "integrations/pagerduty",
           "integrations/personio",
           "integrations/pipedrive",
