@@ -134,6 +134,7 @@
           "integrations/shortcut",
           "integrations/simplemdm",
           "integrations/slack",
+          "integrations/snowflake",
           "integrations/snyk",
           "integrations/statsig",
           "integrations/supabase",
