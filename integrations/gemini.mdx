@@ -5,7 +5,7 @@ description: "See who used Gemini in Google Workspace, and give or remove Gemini
 
 import { IntegrationData } from "/snippets/integration-data.jsx"
 
-Caspian lists the people who used Gemini (Google keeps six months of history), with when they last used it. It does not show everyone Gemini is turned on for.
+Caspian lists the people who used Gemini, with when they last used it. The first time, it reads the last six months, which is what Google keeps. It does not show everyone Gemini is turned on for. Somebody who stops using Gemini stays in the list, with the date of their last use, for as long as their Google account is active.
 
 <IntegrationData reads={["accounts", "last-used", "workspace"]} />
 
