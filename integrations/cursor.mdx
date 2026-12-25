@@ -14,11 +14,13 @@ Caspian never reads code or chats.
 
 ## Connect Cursor
 
-You need the **Enterprise** plan of Cursor, and you need to be a **team admin**.
+Every Cursor team works, also a free one. You need to be a **team admin**. Cursor is now also called **Grok Build**.
 
 <Steps>
   <Step title="Create a key in Cursor">
-    Open [API Keys](https://cursor.com/dashboard/api-keys) in the Cursor dashboard, choose the **Team** tab and click **New API Key**. Name it Caspian. Give it permission to view members, and to view usage and spend.
+    Open [API Keys](https://grok.com/dashboard/api-keys) in the Cursor dashboard and click **Create API key**. Choose the type **Grok Build** and keep **Team key** on. Name it Caspian and choose when it expires.
+
+    Under **Permissions**, turn on **View members** and **View member usage**. Caspian needs nothing else. Cursor may send you an email to confirm the key.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Cursor**. Paste the key under **API key**, then click **Connect**.
@@ -39,13 +41,13 @@ Go to **Integrations**, click **Cursor**, then **Disconnect**. Caspian stops rea
 
 <AccordionGroup>
   <Accordion title="Cursor does not accept the key">
-    Check that it is a key of the **Team** tab, not a personal key, and that it may view members.
+    Check that **Team key** was on when you made the key, and that it may **View members**. A personal key does not work.
   </Accordion>
   <Accordion title="Last used is empty">
-    Cursor only tells who was active in the last 30 days. Is it empty for everyone? Then the key may not view usage. Create a new key that may.
+    Cursor only tells who was active in the last 30 days. Is it empty for everyone? Then the key may not view usage. Create a new key with **View member usage**.
   </Accordion>
   <Accordion title="Someone is missing">
-    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cursor**, then **Sync now**.
+    Someone who was invited shows once they accept. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cursor**, then **Sync now**.
   </Accordion>
   <Accordion title="Cursor shows Reconnect">
     Caspian can no longer read Cursor, for example because the key was deleted or has expired. Paste a new key and click **Reconnect**. Your data stays.
