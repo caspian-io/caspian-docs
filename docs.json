@@ -105,6 +105,7 @@
           "integrations/hubspot",
           "integrations/hugging-face",
           "integrations/intercom",
+          "integrations/jamf-pro",
           "integrations/jetbrains",
           "integrations/jira",
           "integrations/jumpcloud",
