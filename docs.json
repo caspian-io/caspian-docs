@@ -142,6 +142,7 @@
           "integrations/salesforce",
           "integrations/salesloft",
           "integrations/sanity",
+          "integrations/segment",
           "integrations/sendgrid",
           "integrations/sentry",
           "integrations/shortcut",
