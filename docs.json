@@ -49,6 +49,7 @@
           "integrations/bitwarden",
           "integrations/box",
           "integrations/braintrust",
+          "integrations/brex",
           "integrations/buildkite",
           "integrations/calendly",
           "integrations/clickup",
