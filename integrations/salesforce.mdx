@@ -47,7 +47,7 @@ Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops
     **Client Credentials Flow** has to be on in two places: **Settings** and **Policies** of the app. A new app can take a few minutes to work. Check the domain too: it ends in `.my.salesforce.com`, not in `lightning.force.com`.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows only users who can sign in, so frozen and deactivated users are not in the list. A frozen user still uses a license in Salesforce. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Salesforce**, then **Sync now**.
+    From Salesforce, Caspian lists only users who can sign in, not someone who is frozen or deactivated. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A frozen user still uses a license in Salesforce. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Salesforce**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Salesforce is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
