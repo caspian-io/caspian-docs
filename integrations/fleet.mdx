@@ -18,7 +18,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
   }}
 />
 
-Fleet's users show under **Applications › Fleet › Users** and on each person they are linked to. Caspian reads them with the same API-only user: nothing extra to set up. On Fleet Premium a user's role in one fleet is not shown, only the global role. Caspian never runs queries or scripts through Fleet, and never adds, changes or removes a Fleet user.
+When Fleet is in your **Applications**, its users show there under **Fleet › Users**, and on each person they are linked to. Caspian reads them with the same API-only user: nothing extra to set up. On Fleet Premium a user's role in one fleet is not shown, only the global role. Caspian never runs queries or scripts through Fleet, and never adds, changes or removes a Fleet user.
 
 ## Connect Fleet
 
@@ -57,8 +57,11 @@ Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes it
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address Fleet has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
   </Accordion>
+  <Accordion title="Fleet is not in Applications">
+    Connecting Fleet always brings in your devices, but does not always add Fleet to **Applications**. Until Fleet is there, Caspian reads its users but has no page to show them on. Write to [support@getcaspian.io](mailto:support@getcaspian.io) and we help you.
+  </Accordion>
   <Accordion title="A Fleet user is missing or has no email">
-    Caspian lists the users Fleet has, after the next read. An open invitation is not a user yet, so it shows once the person accepts. API-only users have no real email in Fleet, so Caspian shows them without one, as **Not linked**. To link one to a person, open **Applications › Fleet › Users**, click **Link to user** at the end of the row and choose the person.
+    Caspian lists the users Fleet has, within three hours. An open invitation is not a user yet, so it shows once the person accepts. API-only users have no real email in Fleet, so Caspian shows them without one, as **Not linked**. To link one to a person when Fleet is in your Applications, open **Applications › Fleet › Users**, click **Link to user** at the end of the row and choose the person.
   </Accordion>
   <Accordion title="Fleet shows Reconnect or a failed sync">
     Caspian can no longer read Fleet, usually because the token was deleted together with its user. Click **Reconnect** and paste a new one. Your devices and their history stay.
