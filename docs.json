@@ -138,6 +138,7 @@
           "integrations/sage-hr",
           "integrations/salesforce",
           "integrations/sanity",
+          "integrations/segment",
           "integrations/sendgrid",
           "integrations/sentry",
           "integrations/shortcut",
