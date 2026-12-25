@@ -43,6 +43,7 @@
           "integrations/auth0",
           "integrations/aws",
           "integrations/azure-devops",
+          "integrations/bamboohr",
           "integrations/bitbucket",
           "integrations/bitwarden",
           "integrations/box",

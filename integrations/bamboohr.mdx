@@ -1,0 +1,62 @@
+---
+title: "BambooHR"
+description: "Connect BambooHR to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian does not keep pay or private details such as home addresses, and never changes anything in BambooHR.
+
+## Connect BambooHR
+
+This works on every BambooHR plan. You need to be an **admin** in BambooHR who sees every employee, with their job, manager and dates.
+
+<Steps>
+  <Step title="Open BambooHR in Caspian">
+    Go to **Integrations** and click **BambooHR**.
+
+    <Frame>
+      <img src="/images/bamboohr/bamboohr-connect.png" alt="The BambooHR dialog in Caspian with the Company subdomain field and the Connect button" />
+    </Frame>
+  </Step>
+  <Step title="Fill in your subdomain">
+    Under **Company subdomain**, type the first part of your BambooHR address: `acme` for `acme.bamboohr.com`. Click **Connect**.
+  </Step>
+  <Step title="Allow access">
+    BambooHR opens in a new window. Sign in if it asks. It lists what Caspian may read, all of it **Read only**. Click **Allow Access**.
+  </Step>
+</Steps>
+
+When it worked, the BambooHR dialog in Caspian shows a **Disconnect** button. Caspian reads BambooHR right away, and then every 6 hours.
+
+To see your new hires, choose BambooHR as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **BambooHR** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+## Disconnect
+
+Go to **Integrations**, click **BambooHR**, then **Disconnect**. Caspian stops reading BambooHR and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in BambooHR itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian finds no BambooHR company">
+    Look at the address bar when you are signed in to BambooHR. Copy only the part before `.bamboohr.com`.
+  </Accordion>
+  <Accordion title="People or details are missing">
+    Caspian sees what the person who allowed access sees. If they cannot see everyone, or not the hire date or the manager, [disconnect](#disconnect) and let an admin who can connect it again.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads BambooHR every 6 hours. To read now, open **Users › Onboardings** and click the **BambooHR sync** label at the top. You see that label once BambooHR is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="BambooHR shows Reconnect">
+    Caspian can no longer read BambooHR, for example because the person who allowed access is no longer an admin. Click **Reconnect** and sign in again as an admin.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/bamboohr/logo.png" />
