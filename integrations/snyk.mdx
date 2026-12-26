@@ -1,0 +1,61 @@
+---
+title: "Snyk"
+description: "Connect Snyk to Caspian to see who is in your Snyk Group, and which role each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian reads one Snyk Group: everyone in it, with their Group role (Group Admin, Group Member or a custom role). Someone who is only in one of the Group's Organizations is in the list too, as Group Member. Snyk does not share seats, the plan or when someone was last active.
+
+Caspian never reads projects, issues or code, and changes nothing in Snyk.
+
+## Connect Snyk
+
+You need the **Enterprise** plan of Snyk (or its free trial), and you need to be a **Group Admin**. Snyk's Free and Team plans have no API.
+
+<Steps>
+  <Step title="Create a service account in Snyk">
+    In Snyk, open the Group, then **Settings › Service accounts** and click **Create a service account**. Name it Caspian, give it the role **Group Viewer** and choose **API key** or **Access token**. Copy the token: Snyk shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Snyk**. Under **Region**, choose the region of your Snyk: `api.snyk.io` for `app.snyk.io`, `api.eu.snyk.io` for `app.eu.snyk.io`. Paste the token under **Service account token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your Group shows in Caspian within a few minutes, under **Applications › Snyk › Users** and on each person. One token is one Snyk Group.
+
+## Disconnect
+
+Go to **Integrations**, click **Snyk**, then **Disconnect**. Caspian stops reading Snyk. Users seen only through Snyk disappear from Caspian. Nothing changes in Snyk itself, so delete the service account there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Snyk does not accept the token">
+    Check the region first: a token works in its own region only. Then check that the service account belongs to the Group, not to one Organization.
+  </Accordion>
+  <Accordion title="The token reaches several Groups">
+    Caspian reads one Group per connection. Create the service account inside the Group you want to see, and connect with its token.
+  </Accordion>
+  <Accordion title="There is no Service accounts page">
+    Snyk's free trial has no service accounts. During the trial, a Group Admin can paste a personal access token from **Account settings › Personal Access Tokens** instead. Replace it with a service account token when the trial ends.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Snyk**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Snyk shows Reconnect">
+    Caspian can no longer read Snyk, for example because the service account was deleted or its token expired. Paste a new token and click **Reconnect**. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Snyk is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/snyk/logo.png" />

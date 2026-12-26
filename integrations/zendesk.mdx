@@ -1,0 +1,53 @@
+---
+title: "Zendesk"
+description: "Connect Zendesk to Caspian to see who is on your support team and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Caspian reads your admins and agents, light agents and contributors included. It never sees your tickets or your customers.
+
+## Connect Zendesk
+
+You need to be an **admin** in Zendesk.
+
+<Steps>
+  <Step title="Enter your Zendesk subdomain">
+    Go to **Integrations** and click **Zendesk**. Under **Zendesk subdomain**, enter the first part of your Zendesk address: `acme` for `acme.zendesk.com`. Then click **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Zendesk opens in a new window. Sign in as an admin and click **Allow**. Caspian asks to read users, and nothing else.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Zendesk › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Zendesk**, then **Disconnect**. Caspian stops reading Zendesk. Users seen only through Zendesk disappear from Caspian. Nothing changes in Zendesk itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Zendesk shows a page that does not exist">
+    The subdomain is not right. Open Zendesk, copy the part of the address before `.zendesk.com` and connect again.
+  </Accordion>
+  <Accordion title="Caspian asks to connect again as a Zendesk admin">
+    The person who connected is an agent, or is no longer an admin. An agent may not see the whole team, so connect again as an admin. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows admins and agents. Your customers, which Zendesk calls end users, do not show. Someone who is suspended in Zendesk is not in the list Caspian reads from Zendesk. They can still show under **Users** when another source, such as your sign-in logs, names them, without a role. A new agent shows after the next read, within three hours. To read now, go to **Integrations**, click **Zendesk**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Zendesk is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/zendesk/logo.png" />

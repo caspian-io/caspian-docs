@@ -1,0 +1,58 @@
+---
+title: "Hexnode"
+description: "Connect Hexnode to Caspian to see every device it manages, the apps on it, who uses it and who manages Hexnode."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "devices", "software"]} texts={{ accounts: "Every technician in Hexnode, by first name and email" }} />
+
+Hexnode does not share the role or last sign-in of a technician. Someone who was invited but has not accepted yet shows too.
+
+Hexnode does not share disk encryption or firewall settings through its API. Install the Caspian app on a device to see those.
+
+## Connect Hexnode
+
+You need to be an **admin** in Hexnode.
+
+<Steps>
+  <Step title="Turn on API access">
+    In Hexnode, open **Admin › API** and tick **Enable API Access**. If you see an API key there already, API access is on.
+  </Step>
+  <Step title="Copy the key">
+    Click the lock beside the API key to show it, and copy it. Hexnode has one key for the whole portal.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Hexnode**. Paste the address of your portal under **Portal URL**, for example `example.uem.hexnode.com`, and the key under **API Key**. Click **Connect**.
+  </Step>
+</Steps>
+
+Your devices show in Caspian within a few minutes, under **Devices**. The people who manage Hexnode show under **Apps**, in **Hexnode**, on the **Users** tab. After that Caspian reads your devices every four hours, and the people who manage Hexnode every three hours.
+
+## Disconnect
+
+Go to **Integrations**, click **Hexnode**, then **Disconnect**. Caspian deletes its copy of the key and stops reading Hexnode. Devices seen only through Hexnode move to **Removed** and come back when you connect it again. Hexnode also leaves **Apps**, unless Caspian finds it another way. Nothing changes in Hexnode itself, so turn API access off there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Hexnode does not accept the key">
+    In Hexnode, open **Admin › API** and copy the key again. Somebody may have reset it. If there is no key, tick **Enable API Access** first.
+  </Accordion>
+  <Accordion title="A device is missing">
+    Check in Hexnode, under **Manage › Devices**, that the device is enrolled. A new device shows after the next read, within four hours. To read now, go to **Integrations**, click **Hexnode**, then **Sync now**.
+  </Accordion>
+  <Accordion title="A device has no owner">
+    Caspian takes the owner from the email address Hexnode has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
+  </Accordion>
+  <Accordion title="Hexnode shows Reconnect or a failed sync">
+    Caspian can no longer read Hexnode, usually because the key was reset or API access was turned off. Click **Reconnect** and paste a new one. Your devices and their history stay.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/hexnode/logo.png" />

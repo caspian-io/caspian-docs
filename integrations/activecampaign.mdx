@@ -1,0 +1,55 @@
+---
+title: "ActiveCampaign"
+description: "Connect ActiveCampaign to Caspian to see who has a user in your company's account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} />
+
+Caspian reads the name, username and email of every user in your account. It never sees your contacts, campaigns or deals.
+
+ActiveCampaign does not share the plan, seats or last sign-in, so Caspian does not show them. User groups are not shown yet.
+
+## Connect ActiveCampaign
+
+You need to be an **admin** in ActiveCampaign.
+
+<Steps>
+  <Step title="Copy the API URL and key">
+    In ActiveCampaign, open **Settings › Developer**. You see the API URL and your API key there.
+  </Step>
+  <Step title="Paste them in Caspian">
+    Go to **Integrations** and click **ActiveCampaign**. Paste the API URL under **API address**, without `https://`, for example `acme.api-us1.com`. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › ActiveCampaign › Users** and on each person. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **ActiveCampaign**, then **Disconnect**. Caspian stops reading ActiveCampaign. Users seen only through ActiveCampaign disappear from Caspian. Nothing changes in ActiveCampaign.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the address">
+    Copy it again from **Settings › Developer**. It ends in `.api-us1.com` or `.activehosted.com`. Leave out `https://` and anything after `.com`.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The key belongs to one user. If that user was deleted, click **Reconnect** and paste the key of another admin.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **ActiveCampaign**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in ActiveCampaign is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/activecampaign/logo.png" />

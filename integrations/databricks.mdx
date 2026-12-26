@@ -1,0 +1,66 @@
+---
+title: "Databricks"
+description: "Connect Databricks to Caspian to see who is in your Databricks account, who is an admin and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles"]} texts={{ roles: "The account roles of each user, for example Account admin" }} />
+
+| What Caspian reads | Databricks plan |
+| --- | --- |
+| Users: name and email | Every plan with an account console, not Free Edition |
+| The account roles of each user | Every plan with an account console, not Free Edition |
+
+It works for Databricks on AWS, Azure and Google Cloud. Databricks bills what you use, not seats, so Caspian shows no seats. Caspian never reads data, notebooks or queries, and never changes anything in Databricks.
+
+## Connect Databricks
+
+You need to be an **account admin** in Databricks.
+
+<Steps>
+  <Step title="Add a service principal">
+    Open your account console: [AWS](https://accounts.cloud.databricks.com), [Azure](https://accounts.azuredatabricks.net) or [Google Cloud](https://accounts.gcp.databricks.com). Go to **User management**, **Service principals**, click **Add service principal** and name it **Caspian**. Open it, go to **Roles** and turn on **Account admin**. Databricks lists the users only to an account admin.
+  </Step>
+  <Step title="Create a secret that only reads">
+    Open **Credentials & secrets** and click **Generate secret**. Set the lifetime to 365 days, the longest Databricks allows. Under **Scopes**, choose **scim** with **Read**. Click **Generate** and copy the **Secret** and the **Client ID**. Databricks shows the secret once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Copy the **Account ID** from the menu at the top right of the account console. In Caspian, go to **Integrations** and click **Databricks**. Paste the **Client ID**, the **Secret** and the **Account ID**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Databricks › Users** and on each person. The roles are the ones given to the user directly, not the ones that come from a group or that hold in one workspace.
+
+The secret stops when its lifetime ends. Before that day, create a new one, then go to **Integrations**, click **Databricks**, **Disconnect**, and connect again with the new secret.
+
+## Disconnect
+
+Go to **Integrations**, click **Databricks**, then **Disconnect**. Caspian stops reading Databricks. Users seen only through Databricks disappear from Caspian. Nothing changes in Databricks itself, so delete the service principal there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Could not connect Databricks">
+    Databricks did not accept what you pasted. Check the **Client ID**, the **Secret** and the **Account ID**, and that the secret has the scope **scim** and has not expired. Create a new secret if you lost it.
+  </Accordion>
+  <Accordion title="Caspian asks for Account admin">
+    The service principal may not list the users. Turn on **Account admin** on its **Roles** tab and connect again.
+  </Accordion>
+  <Accordion title="Databricks shows Reconnect">
+    The secret expired, or someone deleted it or the service principal. Create a new secret, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A service principal is not listed, because it is a program. Someone who is deactivated in Databricks has no access and is not in the list Caspian reads from Databricks. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Databricks**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Databricks is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/databricks/logo.png" />

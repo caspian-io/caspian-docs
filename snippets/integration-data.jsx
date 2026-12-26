@@ -1,6 +1,7 @@
 // The kinds of data an app integration can give Caspian, in one order for every integration page.
 // A page names what its app gives and shows only those cards: <IntegrationData reads={["accounts", "plan"]} />
-export const IntegrationData = ({ reads = [], writes = [] }) => {
+// `texts` replaces a card's line where the app gives less than the usual words say: texts={{ accounts: "..." }}
+export const IntegrationData = ({ reads = [], writes = [], texts = {} }) => {
   const kinds = [
     { key: "accounts", name: "Accounts", text: "Everyone with an account, by name and email" },
     { key: "guests", name: "Guests", text: "People from outside your company" },
@@ -18,6 +19,9 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
     { key: "hiring-managers", name: "Hiring managers", text: "Who the hire will work for" },
     { key: "start-dates", name: "Start dates", text: "The first day of each new hire" },
     { key: "last-days", name: "Last days", text: "The last day of each person who leaves" },
+    { key: "devices", name: "Devices", text: "Every device with its model, system version and last check-in" },
+    { key: "software", name: "Software", text: "The apps installed on each device" },
+    { key: "disk-encryption", name: "Disk encryption", text: "Whether the disk of each device is encrypted" },
   ]
   const actionsOf = (kind) => [reads.includes(kind.key) && "READ", writes.includes(kind.key) && "WRITE"].filter(Boolean)
   return (
@@ -32,7 +36,7 @@ export const IntegrationData = ({ reads = [], writes = [] }) => {
               ))}
             </span>
           </div>
-          <div className="text-sm text-gray-600 dark:text-gray-400">{kind.text}</div>
+          <div className="text-sm text-gray-600 dark:text-gray-400">{texts[kind.key] ?? kind.text}</div>
         </div>
       ))}
     </div>

@@ -14,17 +14,14 @@ Caspian reads your users only. It never sees your customers or conversations.
 
 ## Connect Help Scout
 
-You need to be the **Account Owner** or an **Administrator**, on a paid plan of Help Scout.
+You need a Help Scout user with the **Access API** permission, such as the Account Owner. A Light User cannot connect. Help Scout must be on Standard, Plus or Pro: the Free plan has no API.
 
 <Steps>
-  <Step title="Make an app">
-    In Help Scout, open your profile at the top right, then **My Apps**. Click **Create My App**, name it Caspian and enter `https://app.getcaspian.io` as the redirection URL. Help Scout asks for one but does not use it here.
+  <Step title="Open Help Scout in Caspian">
+    Go to **Integrations**, click **Help Scout**, then **Connect**.
   </Step>
-  <Step title="Copy the ID and the secret">
-    Copy the **App ID** and the **App Secret** of the new app.
-  </Step>
-  <Step title="Paste it in Caspian">
-    Go to **Integrations** and click **Help Scout**. Paste the **App ID** and the **App Secret** and click **Connect**.
+  <Step title="Allow access">
+    Help Scout opens in a new window. Sign in and click **Authorize**. Help Scout has no read-only access, so it says that everything in its API is accessible. Caspian uses it only to read.
   </Step>
 </Steps>
 
@@ -32,13 +29,19 @@ People show in Caspian within a few minutes, under **Applications › Help Scout
 
 ## Disconnect
 
-Go to **Integrations**, click **Help Scout**, then **Disconnect**. Caspian stops reading Help Scout. Users seen only through Help Scout disappear from Caspian. To end the access in Help Scout too, delete the app under **My Apps**.
+Go to **Integrations**, click **Help Scout**, then **Disconnect**. Caspian stops reading Help Scout. Users seen only through Help Scout disappear from Caspian. To end the access in Help Scout too, open your profile there, then **Security & Access**, and click **Revoke** next to Caspian under **Authorized apps**. Did you connect with an App ID and an App Secret? Then delete that app under **My Apps** instead.
 
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Help Scout does not accept the app">
-    The app stops when it is deleted, or when the person who made it leaves. Make a new one and connect again.
+  <Accordion title="Caspian asks for an App ID and an App Secret">
+    Your Caspian does not have the new sign-in yet. In Help Scout, open your profile at the top right, then **My Apps**. Click **Create App**, name it Caspian and enter `https://app.getcaspian.io` as the redirection URL. Copy the **App ID** and the **App Secret** into Caspian and click **Connect**. Keep the secret like a password: it carries all API rights of the person who made the app.
+  </Accordion>
+  <Accordion title="You clicked Deny">
+    Help Scout stays open on its own page. Close that window, then click **Try again** in Caspian.
+  </Accordion>
+  <Accordion title="Help Scout shows Reconnect">
+    Caspian lost its access, for example because the person who connected left or lost the **Access API** permission. Click **Reconnect** and sign in as someone who has it. Your data stays.
   </Accordion>
   <Accordion title="A new user who has not accepted yet shows as a normal user">
     Help Scout does not tell Caspian who still has to accept an invitation.

@@ -1,0 +1,53 @@
+---
+title: "Microsoft Entra"
+description: "Connect Microsoft Entra to Caspian to see your people, your groups and the apps people sign in to with Microsoft."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "groups", "last-used"]} />
+
+Caspian also sees which apps people sign in to with their Microsoft account, and what those apps may do. It reads [Microsoft 365](/integrations/microsoft-365) through the same connection. Caspian never reads mail or files.
+
+## Connect Microsoft Entra
+
+You need to be a **Global Administrator** in Microsoft Entra.
+
+<Steps>
+  <Step title="Open Microsoft Entra in Caspian">
+    Go to **Integrations**, click **Microsoft Entra**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Microsoft">
+    Microsoft opens in a new tab. Choose your Global Administrator account.
+  </Step>
+  <Step title="Accept the permissions">
+    Click **Accept**. The permissions are read-only and count for your whole company.
+  </Step>
+</Steps>
+
+Your people show in Caspian under **Users**. The first time can take several minutes. After that, Caspian reads Microsoft Entra every four hours.
+
+## Disconnect
+
+Go to **Integrations**, click **Microsoft Entra**, then **Disconnect**. Caspian stops reading Microsoft Entra. Nothing changes in Microsoft Entra itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Microsoft asks for the approval of an admin">
+    The account you signed in with is not a Global Administrator. Click **Connect** again and choose an account that is, or ask that person to connect.
+  </Accordion>
+  <Accordion title="Microsoft Entra shows Reconnect">
+    Caspian lost its access, for example because somebody removed Caspian from the enterprise applications in Microsoft Entra. Click **Reconnect** and accept the permissions again. Your data stays.
+  </Accordion>
+  <Accordion title="Somebody new is missing">
+    Caspian reads Microsoft Entra every four hours. To read it now, go to **Integrations**, click **Microsoft Entra**, then **Sync now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/microsoft-entra/logo.svg" />

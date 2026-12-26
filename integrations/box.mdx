@@ -1,0 +1,62 @@
+---
+title: "Box"
+description: "Connect Box to Caspian to see who has a Box account, who is an admin and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+Caspian shows the managed users of your enterprise. People of other companies who share a folder with you, and users made by an app, are left out. Caspian never sees files or folders.
+
+## Connect Box
+
+You need Box **Business** or a higher plan. Box gives other apps no access on Business Starter.
+
+Connect as the **admin** of your Box enterprise, or as a **co-admin** who may authorize apps. Your own Box account needs multi-factor authentication, or Box does not show the client secret.
+
+<Steps>
+  <Step title="Create an app in Box">
+    Open the [Box Developer Console](https://app.box.com/developers/console) and click **New App**. Choose **Server**, keep **Client Credentials Grant** and name it Caspian.
+  </Step>
+  <Step title="Let it read users">
+    On the tab **Configuration**, set **App Access Level** to **App + Enterprise Access**. Under the scopes, turn on **Manage users** and turn off the rest. Save the changes and authorize the app. Box has no scope that only reads users; Caspian changes nothing with it.
+  </Step>
+  <Step title="Fill in the three values">
+    In Caspian, go to **Integrations** and click **Box**. Copy the **Client ID**, **Client Secret** and **Enterprise ID** from the app's **App Details** in Box. Then click **Connect**.
+  </Step>
+</Steps>
+
+<Note>
+  Changed the access level or the scopes of the app later? The admin must authorize the app again in Box.
+</Note>
+
+Your users show in Caspian within a few minutes, under **Applications › Box › Users** and on each person. Someone who is inactive in Box does not count as an account. A group admin shows as Member, because Box does not tell Caspian who administers a group.
+
+## Disconnect
+
+Go to **Integrations**, click **Box**, then **Disconnect**. Caspian stops reading Box. Users seen only through Box disappear from Caspian. Nothing changes in Box itself, so delete the app in the Developer Console if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Box does not accept the values">
+    Check that the app is authorized: in the Box Admin Console, open **Platform**, then **Platform Apps**. The app must be both authorized and enabled. Check also that the Enterprise ID holds only digits.
+  </Accordion>
+  <Accordion title="Caspian says the app may not list people">
+    Set the app to **App + Enterprise Access** with **Manage users**, and authorize it again. Then connect again in Caspian. If Box was already connected, click **Sync now**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone with a free Box account of their own is not in your enterprise, even when the address is yours. Someone who is inactive in Box is not in the list Caspian reads from Box. Both can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Box**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Box is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/box/logo.png" />
