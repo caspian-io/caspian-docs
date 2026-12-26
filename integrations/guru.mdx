@@ -34,6 +34,24 @@ Go to **Integrations**, click **Guru**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Guru sign-in expired">
+    Guru no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Guru no longer update in Caspian.
+
+    1. Open **Integrations**, click **Guru**, then **Reconnect**.
+    2. Sign in to Guru with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Guru is missing a permission">
+    A permission Caspian needs in Guru was not given, or was taken away. Users and licences in Guru no longer update in Caspian.
+
+    1. Open **Integrations**, click **Guru**, then **Grant access**.
+    2. Approve every permission Guru asks for.
+  </Accordion>
+  <Accordion title="The account that connected Guru is no longer an admin">
+    The account that connected Guru no longer has administrator rights there. Users and licences in Guru no longer update in Caspian.
+
+    1. Open **Integrations**, click **Guru**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Guru.
+  </Accordion>
   <Accordion title="Guru does not accept the token">
     The email must be the one of the person the token belongs to. A token stops when an Admin revokes or reissues it. Create a new one and connect again.
   </Accordion>

@@ -39,8 +39,23 @@ Go to **Integrations**, click **RingCentral**, then **Disconnect**. Caspian stop
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="RingCentral shows Reconnect">
+  <Accordion title="RingCentral sign-in expired">
     The JWT or the app was deleted or ran out in RingCentral. Make a new JWT, click **Reconnect** and paste the three values again. Your data stays.
+
+    1. Open **Integrations**, click **RingCentral**, then **Reconnect**.
+    2. Sign in to RingCentral with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="RingCentral is missing a permission">
+    A permission Caspian needs in RingCentral was not given, or was taken away. Users and licences in RingCentral no longer update in Caspian.
+
+    1. Open **Integrations**, click **RingCentral**, then **Grant access**.
+    2. Approve every permission RingCentral asks for.
+  </Accordion>
+  <Accordion title="The account that connected RingCentral is no longer an admin">
+    The account that connected RingCentral no longer has administrator rights there. Users and licences in RingCentral no longer update in Caspian.
+
+    1. Open **Integrations**, click **RingCentral**, then **Reconnect**.
+    2. Sign in with an account that is an admin in RingCentral.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian reads users only, not shared lines, rooms or queues. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **RingCentral**, then **Sync now**.

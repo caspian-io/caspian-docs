@@ -37,6 +37,24 @@ Go to **Integrations**, click **Dashlane**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Dashlane sign-in expired">
+    Dashlane no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from Dashlane no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dashlane**, then **Reconnect**.
+    2. Sign in to Dashlane with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Dashlane is missing a permission">
+    A permission Caspian needs in Dashlane was not given, or was taken away. Users, groups and sign-ins from Dashlane no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dashlane**, then **Grant access**.
+    2. Approve every permission Dashlane asks for.
+  </Accordion>
+  <Accordion title="The account that connected Dashlane is no longer an admin">
+    The account that connected Dashlane no longer has administrator rights there. Users, groups and sign-ins from Dashlane no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dashlane**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Dashlane.
+  </Accordion>
   <Accordion title="Dashlane does not accept the key">
     Copy the whole key, from `DLP_` to the end, without the word `Bearer`. If you no longer have it, create a new one. A key stops working when an admin revokes it.
   </Accordion>

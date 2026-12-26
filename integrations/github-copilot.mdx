@@ -37,6 +37,24 @@ Go to **Integrations**, click **GitHub Copilot**, then **Disconnect**. Caspian s
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="GitHub Copilot sign-in expired">
+    Caspian can no longer read the seats, for example because the token has expired. Paste a new token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **GitHub Copilot**, then **Reconnect**.
+    2. Sign in to GitHub Copilot with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="GitHub Copilot is missing a permission">
+    A permission Caspian needs in GitHub Copilot was not given, or was taken away. Users and licences in GitHub Copilot no longer update in Caspian.
+
+    1. Open **Integrations**, click **GitHub Copilot**, then **Grant access**.
+    2. Approve every permission GitHub Copilot asks for.
+  </Accordion>
+  <Accordion title="The account that connected GitHub Copilot is no longer an admin">
+    The account that connected GitHub Copilot no longer has administrator rights there. Users and licences in GitHub Copilot no longer update in Caspian.
+
+    1. Open **Integrations**, click **GitHub Copilot**, then **Reconnect**.
+    2. Sign in with an account that is an admin in GitHub Copilot.
+  </Accordion>
   <Accordion title="GitHub Copilot does not accept the token">
     Check that it is a **classic** token, made by an owner of the organization, with **read:org** and **user:email**. A fine-grained token does not work.
   </Accordion>
@@ -45,9 +63,6 @@ Go to **Integrations**, click **GitHub Copilot**, then **Disconnect**. Caspian s
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian lists people with a seat in an organization. Seats that an enterprise gives directly to people are not read yet.
-  </Accordion>
-  <Accordion title="GitHub Copilot shows Reconnect">
-    Caspian can no longer read the seats, for example because the token has expired. Paste a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     GitHub shows an email only when it is public or on a domain your organization verified. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

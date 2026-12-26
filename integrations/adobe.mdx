@@ -52,14 +52,29 @@ Go to **Integrations**, click **Adobe**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Adobe sign-in expired">
+    Adobe no longer accepts the credential, for example because its client secret was replaced or the project was deleted. Open the project in the Developer Console, or create a new one with the steps above. Click **Reconnect** and paste the three values again. Your data stays.
+
+    1. Open **Integrations**, click **Adobe**, then **Reconnect**.
+    2. Sign in to Adobe with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Adobe is missing a permission">
+    A permission Caspian needs in Adobe was not given, or was taken away. Users and licences in Adobe no longer update in Caspian.
+
+    1. Open **Integrations**, click **Adobe**, then **Grant access**.
+    2. Approve every permission Adobe asks for.
+  </Accordion>
+  <Accordion title="The account that connected Adobe is no longer an admin">
+    The account that connected Adobe no longer has administrator rights there. Users and licences in Adobe no longer update in Caspian.
+
+    1. Open **Integrations**, click **Adobe**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Adobe.
+  </Accordion>
   <Accordion title="I cannot add the User Management API">
     Your organization has no enterprise plan, you are not a System Administrator, or another organization is chosen. Check the organization at the top of the Developer Console first.
   </Accordion>
   <Accordion title="Adobe does not accept the values">
     Copy all three from the same project, and keep `@AdobeOrg` at the end of the Organization ID. If the client secret was replaced in Adobe, paste the new one.
-  </Accordion>
-  <Accordion title="Adobe shows Reconnect">
-    Adobe no longer accepts the credential, for example because its client secret was replaced or the project was deleted. Open the project in the Developer Console, or create a new one with the steps above. Click **Reconnect** and paste the three values again. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Adobe lists active users only, so someone who is disabled there is not in the list. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Adobe**, then **Sync now**.

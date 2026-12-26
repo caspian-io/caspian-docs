@@ -34,14 +34,29 @@ Go to **Integrations**, click **Segment**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Segment sign-in expired">
+    Caspian can no longer read Segment, for example because the token was deleted. Paste a new token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **Segment**, then **Reconnect**.
+    2. Sign in to Segment with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Segment is missing a permission">
+    A permission Caspian needs in Segment was not given, or was taken away. Users and licences in Segment no longer update in Caspian.
+
+    1. Open **Integrations**, click **Segment**, then **Grant access**.
+    2. Approve every permission Segment asks for.
+  </Accordion>
+  <Accordion title="The account that connected Segment is no longer an admin">
+    The account that connected Segment no longer has administrator rights there. Users and licences in Segment no longer update in Caspian.
+
+    1. Open **Integrations**, click **Segment**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Segment.
+  </Accordion>
   <Accordion title="Segment does not accept the token">
     Check the region first: a token of a workspace in the EU works only with **EU**. Then check that it is a **Public API** token, not a Config API token, with **Workspace Owner** access.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people in the workspace, not invitations nobody accepted. To read now, go to **Integrations**, click **Segment**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Segment shows Reconnect">
-    Caspian can no longer read Segment, for example because the token was deleted. Paste a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Segment is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

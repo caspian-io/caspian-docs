@@ -39,8 +39,23 @@ Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Asana shows Reconnect">
+  <Accordion title="Asana sign-in expired">
     Caspian lost its access, for example because the person who connected Asana left the organization. Click **Reconnect** and sign in as an admin. Your data stays.
+
+    1. Open **Integrations**, click **Asana**, then **Reconnect**.
+    2. Sign in to Asana with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Asana is missing a permission">
+    A permission Caspian needs in Asana was not given, or was taken away. Users and licences in Asana no longer update in Caspian.
+
+    1. Open **Integrations**, click **Asana**, then **Grant access**.
+    2. Approve every permission Asana asks for.
+  </Accordion>
+  <Accordion title="The account that connected Asana is no longer an admin">
+    The account that connected Asana no longer has administrator rights there. Users and licences in Asana no longer update in Caspian.
+
+    1. Open **Integrations**, click **Asana**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Asana.
   </Accordion>
   <Accordion title="Someone never accepted the invitation">
     Asana does not tell Caspian whether an invitation was accepted. The person shows as an active account from the moment of the invitation.

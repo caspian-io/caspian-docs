@@ -32,6 +32,24 @@ Go to **Integrations**, click **SendGrid**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="SendGrid sign-in expired">
+    SendGrid no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in SendGrid no longer update in Caspian.
+
+    1. Open **Integrations**, click **SendGrid**, then **Reconnect**.
+    2. Sign in to SendGrid with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="SendGrid is missing a permission">
+    A permission Caspian needs in SendGrid was not given, or was taken away. Users and licences in SendGrid no longer update in Caspian.
+
+    1. Open **Integrations**, click **SendGrid**, then **Grant access**.
+    2. Approve every permission SendGrid asks for.
+  </Accordion>
+  <Accordion title="The account that connected SendGrid is no longer an admin">
+    The account that connected SendGrid no longer has administrator rights there. Users and licences in SendGrid no longer update in Caspian.
+
+    1. Open **Integrations**, click **SendGrid**, then **Reconnect**.
+    2. Sign in with an account that is an admin in SendGrid.
+  </Accordion>
   <Accordion title="Caspian says the key may not list the teammates or read the account">
     The key is missing a permission. Create a new one with **Read Access** to **Teammates** and **User Account**, click **Reconnect** and paste it.
   </Accordion>

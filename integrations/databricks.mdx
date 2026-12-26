@@ -44,14 +44,29 @@ Go to **Integrations**, click **Databricks**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Databricks sign-in expired">
+    The secret expired, or someone deleted it or the service principal. Create a new secret, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Databricks**, then **Reconnect**.
+    2. Sign in to Databricks with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Databricks is missing a permission">
+    A permission Caspian needs in Databricks was not given, or was taken away. Users and licences in Databricks no longer update in Caspian.
+
+    1. Open **Integrations**, click **Databricks**, then **Grant access**.
+    2. Approve every permission Databricks asks for.
+  </Accordion>
+  <Accordion title="The account that connected Databricks is no longer an admin">
+    The account that connected Databricks no longer has administrator rights there. Users and licences in Databricks no longer update in Caspian.
+
+    1. Open **Integrations**, click **Databricks**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Databricks.
+  </Accordion>
   <Accordion title="Could not connect Databricks">
     Databricks did not accept what you pasted. Check the **Client ID**, the **Secret** and the **Account ID**, and that the secret has the scope **scim** and has not expired. Create a new secret if you lost it.
   </Accordion>
   <Accordion title="Caspian asks for Account admin">
     The service principal may not list the users. Turn on **Account admin** on its **Roles** tab and connect again.
-  </Accordion>
-  <Accordion title="Databricks shows Reconnect">
-    The secret expired, or someone deleted it or the service principal. Create a new secret, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     A service principal is not listed, because it is a program. Someone who is deactivated in Databricks has no access and is not in the list Caspian reads from Databricks. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Databricks**, then **Sync now**.

@@ -36,6 +36,24 @@ Go to **Integrations**, click **Snyk**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Snyk sign-in expired">
+    Caspian can no longer read Snyk, for example because the service account was deleted or its token expired. Paste a new token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **Snyk**, then **Reconnect**.
+    2. Sign in to Snyk with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Snyk is missing a permission">
+    A permission Caspian needs in Snyk was not given, or was taken away. Users and licences in Snyk no longer update in Caspian.
+
+    1. Open **Integrations**, click **Snyk**, then **Grant access**.
+    2. Approve every permission Snyk asks for.
+  </Accordion>
+  <Accordion title="The account that connected Snyk is no longer an admin">
+    The account that connected Snyk no longer has administrator rights there. Users and licences in Snyk no longer update in Caspian.
+
+    1. Open **Integrations**, click **Snyk**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Snyk.
+  </Accordion>
   <Accordion title="Snyk does not accept the token">
     Check the region first: a token works in its own region only. Then check that the service account belongs to the Group, not to one Organization.
   </Accordion>
@@ -47,9 +65,6 @@ Go to **Integrations**, click **Snyk**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Snyk**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Snyk shows Reconnect">
-    Caspian can no longer read Snyk, for example because the service account was deleted or its token expired. Paste a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Snyk is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

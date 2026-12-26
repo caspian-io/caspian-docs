@@ -52,6 +52,24 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="ADP sign-in expired">
+    Caspian can no longer read ADP, for example because the certificate is older than two years, the client secret changed or the project may no longer read workers. Fix that in ADP API Central. Then fill in all four fields again and click **Reconnect**.
+
+    1. Open **Integrations**, click **ADP**, then **Reconnect**.
+    2. Sign in to ADP with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="ADP is missing a permission">
+    A permission Caspian needs in ADP was not given, or was taken away. New hires, leavers and changes in ADP no longer reach Caspian.
+
+    1. Open **Integrations**, click **ADP**, then **Grant access**.
+    2. Approve every permission ADP asks for.
+  </Accordion>
+  <Accordion title="The account that connected ADP is no longer an admin">
+    The account that connected ADP no longer has administrator rights there. New hires, leavers and changes in ADP no longer reach Caspian.
+
+    1. Open **Integrations**, click **ADP**, then **Reconnect**.
+    2. Sign in with an account that is an admin in ADP.
+  </Accordion>
   <Accordion title="ADP rejects the values">
     The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work. Change it with `openssl pkcs8 -topk8 -nocrypt -in old.key -out new.key` and paste the new one.
   </Accordion>
@@ -66,9 +84,6 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads ADP every 6 hours. To read now, open **Users › Onboardings** and click the **ADP sync** label at the top. You see that label once ADP is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="ADP shows Reconnect">
-    Caspian can no longer read ADP, for example because the certificate is older than two years, the client secret changed or the project may no longer read workers. Fix that in ADP API Central. Then fill in all four fields again and click **Reconnect**.
   </Accordion>
 </AccordionGroup>
 

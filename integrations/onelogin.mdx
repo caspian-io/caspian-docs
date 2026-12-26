@@ -34,11 +34,26 @@ Go to **Integrations**, click **OneLogin**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="OneLogin sign-in expired">
+    The credential was deleted or turned off, or the person who made it no longer has a OneLogin user. A credential stops working together with its maker's user. Create a new one, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **OneLogin**, then **Reconnect**.
+    2. Sign in to OneLogin with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="OneLogin is missing a permission">
+    A permission Caspian needs in OneLogin was not given, or was taken away. Users, groups and sign-ins from OneLogin no longer update in Caspian.
+
+    1. Open **Integrations**, click **OneLogin**, then **Grant access**.
+    2. Approve every permission OneLogin asks for.
+  </Accordion>
+  <Accordion title="The account that connected OneLogin is no longer an admin">
+    The account that connected OneLogin no longer has administrator rights there. Users, groups and sign-ins from OneLogin no longer update in Caspian.
+
+    1. Open **Integrations**, click **OneLogin**, then **Reconnect**.
+    2. Sign in with an account that is an admin in OneLogin.
+  </Accordion>
   <Accordion title="OneLogin does not accept the credential">
     Check that the client ID and the client secret are each in their own field, and that the address is only the part before `.onelogin.com`. The scope must be **Read Users**.
-  </Accordion>
-  <Accordion title="OneLogin shows Reconnect or stops updating">
-    The credential was deleted or turned off, or the person who made it no longer has a OneLogin user. A credential stops working together with its maker's user. Create a new one, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **OneLogin**, then **Sync now**.

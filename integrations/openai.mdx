@@ -36,6 +36,24 @@ Go to **Integrations**, click **OpenAI**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="OpenAI sign-in expired">
+    OpenAI no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in OpenAI no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenAI**, then **Reconnect**.
+    2. Sign in to OpenAI with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="OpenAI is missing a permission">
+    A permission Caspian needs in OpenAI was not given, or was taken away. Users and licences in OpenAI no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenAI**, then **Grant access**.
+    2. Approve every permission OpenAI asks for.
+  </Accordion>
+  <Accordion title="The account that connected OpenAI is no longer an admin">
+    The account that connected OpenAI no longer has administrator rights there. Users and licences in OpenAI no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenAI**, then **Reconnect**.
+    2. Sign in with an account that is an admin in OpenAI.
+  </Accordion>
   <Accordion title="OpenAI does not accept the key">
     Check that it is an admin key from **Admin keys**, not a project API key. A restricted admin key needs **Organization Administration: Read**. Such a key lists the people, but not the organization's name or custom roles: choose **Read only** to see those too.
   </Accordion>

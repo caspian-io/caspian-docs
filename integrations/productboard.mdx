@@ -34,8 +34,23 @@ Go to **Integrations**, click **Productboard**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Productboard shows Reconnect">
+  <Accordion title="Productboard sign-in expired">
     The token was deleted in Productboard. Create a new one, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Productboard**, then **Reconnect**.
+    2. Sign in to Productboard with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Productboard is missing a permission">
+    A permission Caspian needs in Productboard was not given, or was taken away. Users and licences in Productboard no longer update in Caspian.
+
+    1. Open **Integrations**, click **Productboard**, then **Grant access**.
+    2. Approve every permission Productboard asks for.
+  </Accordion>
+  <Accordion title="The account that connected Productboard is no longer an admin">
+    The account that connected Productboard no longer has administrator rights there. Users and licences in Productboard no longer update in Caspian.
+
+    1. Open **Integrations**, click **Productboard**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Productboard.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation, or whose account is disabled, is not in the list Caspian reads from Productboard. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Productboard**, then **Sync now**.

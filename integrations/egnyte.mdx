@@ -34,6 +34,24 @@ Go to **Integrations**, click **Egnyte**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Egnyte sign-in expired">
+    Egnyte no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Egnyte no longer update in Caspian.
+
+    1. Open **Integrations**, click **Egnyte**, then **Reconnect**.
+    2. Sign in to Egnyte with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Egnyte is missing a permission">
+    A permission Caspian needs in Egnyte was not given, or was taken away. Users and licences in Egnyte no longer update in Caspian.
+
+    1. Open **Integrations**, click **Egnyte**, then **Grant access**.
+    2. Approve every permission Egnyte asks for.
+  </Accordion>
+  <Accordion title="The account that connected Egnyte is no longer an admin">
+    The account that connected Egnyte no longer has administrator rights there. Users and licences in Egnyte no longer update in Caspian.
+
+    1. Open **Integrations**, click **Egnyte**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Egnyte.
+  </Accordion>
   <Accordion title="Egnyte shows a page that does not exist">
     The domain is not right. Open Egnyte, copy the part of the address before `.egnyte.com` and connect again.
   </Accordion>

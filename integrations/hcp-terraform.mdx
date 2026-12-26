@@ -36,6 +36,24 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="HCP Terraform sign-in expired">
+    Caspian can no longer read HCP Terraform, for example because the token expired or was deleted. Paste a new token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **HCP Terraform**, then **Reconnect**.
+    2. Sign in to HCP Terraform with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="HCP Terraform is missing a permission">
+    A permission Caspian needs in HCP Terraform was not given, or was taken away. Users and licences in HCP Terraform no longer update in Caspian.
+
+    1. Open **Integrations**, click **HCP Terraform**, then **Grant access**.
+    2. Approve every permission HCP Terraform asks for.
+  </Accordion>
+  <Accordion title="The account that connected HCP Terraform is no longer an admin">
+    The account that connected HCP Terraform no longer has administrator rights there. Users and licences in HCP Terraform no longer update in Caspian.
+
+    1. Open **Integrations**, click **HCP Terraform**, then **Reconnect**.
+    2. Sign in with an account that is an admin in HCP Terraform.
+  </Accordion>
   <Accordion title="The given credentials were found to be invalid">
     **Connect** shows this when HCP Terraform does not know the token: it was mistyped, cut short, deleted or has expired. Create a new team token for the **owners** team, copy it whole and paste it under **API token**.
   </Accordion>
@@ -50,9 +68,6 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **HCP Terraform**, then **Sync now**.
-  </Accordion>
-  <Accordion title="HCP Terraform shows Reconnect">
-    Caspian can no longer read HCP Terraform, for example because the token expired or was deleted. Paste a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in HCP Terraform is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

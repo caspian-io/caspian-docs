@@ -39,6 +39,30 @@ Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Google Workspace sign-in expired">
+    Google Workspace no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from Google Workspace no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Workspace**, then **Reconnect**.
+    2. Sign in to Google Workspace with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Google Workspace is missing a permission">
+    A permission Caspian needs in Google Workspace was not given, or was taken away. Users, groups and sign-ins from Google Workspace no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Workspace**, then **Grant access**.
+    2. Approve every permission Google Workspace asks for.
+  </Accordion>
+  <Accordion title="The account that connected Google Workspace is no longer an admin">
+    The sign-in no longer works, for example because the person who connected it left or is no longer an administrator. Click **Reconnect** and sign in as a super administrator. Your data stays.
+
+    1. Open **Integrations**, click **Google Workspace**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Google Workspace.
+  </Accordion>
+  <Accordion title="Google Workspace policies block Caspian">
+    A Google Workspace API control blocks apps that no administrator marked as trusted. Users, groups and sign-ins from Google Workspace no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    2. Open **Integrations**, click **Google Workspace**, then **Grant access**.
+  </Accordion>
   <Accordion title="Google says access is blocked">
     Your Google Workspace blocks apps that no administrator has allowed. A super administrator can allow Caspian:
 
@@ -47,9 +71,6 @@ Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian
     3. Keep the top organizational unit selected, choose **Trusted** and click **Finish**.
 
     Then connect again in Caspian.
-  </Accordion>
-  <Accordion title="Google Workspace shows Reconnect">
-    The sign-in no longer works, for example because the person who connected it left or is no longer an administrator. Click **Reconnect** and sign in as a super administrator. Your data stays.
   </Accordion>
   <Accordion title="Somebody new is missing">
     Caspian reads Google Workspace every four hours. To read it now, go to **Integrations**, click **Google Workspace**, then **Sync now**.

@@ -35,8 +35,23 @@ Go to **Integrations**, click **JetBrains**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="JetBrains shows Reconnect">
+  <Accordion title="JetBrains sign-in expired">
     The token was revoked, the API was turned off, or the person who made the token no longer has the permission **View licenses**. Create a new token, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **JetBrains**, then **Reconnect**.
+    2. Sign in to JetBrains with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="JetBrains is missing a permission">
+    A permission Caspian needs in JetBrains was not given, or was taken away. Users and licences in JetBrains no longer update in Caspian.
+
+    1. Open **Integrations**, click **JetBrains**, then **Grant access**.
+    2. Approve every permission JetBrains asks for.
+  </Accordion>
+  <Accordion title="The account that connected JetBrains is no longer an admin">
+    The account that connected JetBrains no longer has administrator rights there. Users and licences in JetBrains no longer update in Caspian.
+
+    1. Open **Integrations**, click **JetBrains**, then **Reconnect**.
+    2. Sign in with an account that is an admin in JetBrains.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who hold a licence. Someone without one, or with AI access from your shared AI credits only, is not in JetBrains' API. A new licence shows after the next read, within three hours. To read now, go to **Integrations**, click **JetBrains**, then **Sync now**.

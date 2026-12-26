@@ -41,6 +41,24 @@ Go to **Integrations**, click **Sigma**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Sigma sign-in expired">
+    Sigma no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Sigma no longer update in Caspian.
+
+    1. Open **Integrations**, click **Sigma**, then **Reconnect**.
+    2. Sign in to Sigma with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Sigma is missing a permission">
+    A permission Caspian needs in Sigma was not given, or was taken away. Users and licences in Sigma no longer update in Caspian.
+
+    1. Open **Integrations**, click **Sigma**, then **Grant access**.
+    2. Approve every permission Sigma asks for.
+  </Accordion>
+  <Accordion title="The account that connected Sigma is no longer an admin">
+    The account that connected Sigma no longer has administrator rights there. Users and licences in Sigma no longer update in Caspian.
+
+    1. Open **Integrations**, click **Sigma**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Sigma.
+  </Accordion>
   <Accordion title="Sigma did not accept the values">
     Copy the client ID and the secret again, without spaces around them. If you no longer have the secret, create new credentials: Sigma does not show it a second time.
   </Accordion>

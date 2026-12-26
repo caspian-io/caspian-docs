@@ -37,6 +37,24 @@ Go to **Integrations**, click **SentinelOne**, then **Disconnect**. Caspian stop
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="SentinelOne sign-in expired">
+    SentinelOne no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in SentinelOne no longer update in Caspian.
+
+    1. Open **Integrations**, click **SentinelOne**, then **Reconnect**.
+    2. Sign in to SentinelOne with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="SentinelOne is missing a permission">
+    A permission Caspian needs in SentinelOne was not given, or was taken away. Users and licences in SentinelOne no longer update in Caspian.
+
+    1. Open **Integrations**, click **SentinelOne**, then **Grant access**.
+    2. Approve every permission SentinelOne asks for.
+  </Accordion>
+  <Accordion title="The account that connected SentinelOne is no longer an admin">
+    The account that connected SentinelOne no longer has administrator rights there. Users and licences in SentinelOne no longer update in Caspian.
+
+    1. Open **Integrations**, click **SentinelOne**, then **Reconnect**.
+    2. Sign in with an account that is an admin in SentinelOne.
+  </Accordion>
   <Accordion title="SentinelOne does not accept the token">
     Check that the console address is the one in your browser. Otherwise create a new token.
   </Accordion>

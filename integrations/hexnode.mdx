@@ -39,6 +39,24 @@ Go to **Integrations**, click **Hexnode**, then **Disconnect**. Caspian deletes 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Hexnode sign-in expired">
+    Caspian can no longer read Hexnode, usually because the key was reset or API access was turned off. Click **Reconnect** and paste a new one. Your devices and their history stay.
+
+    1. Open **Integrations**, click **Hexnode**, then **Reconnect**.
+    2. Sign in to Hexnode with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Hexnode is missing a permission">
+    A permission Caspian needs in Hexnode was not given, or was taken away. Devices from Hexnode no longer update in Caspian.
+
+    1. Open **Integrations**, click **Hexnode**, then **Grant access**.
+    2. Approve every permission Hexnode asks for.
+  </Accordion>
+  <Accordion title="The account that connected Hexnode is no longer an admin">
+    The account that connected Hexnode no longer has administrator rights there. Devices from Hexnode no longer update in Caspian.
+
+    1. Open **Integrations**, click **Hexnode**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Hexnode.
+  </Accordion>
   <Accordion title="Hexnode does not accept the key">
     In Hexnode, open **Admin › API** and copy the key again. Somebody may have reset it. If there is no key, tick **Enable API Access** first.
   </Accordion>
@@ -47,9 +65,6 @@ Go to **Integrations**, click **Hexnode**, then **Disconnect**. Caspian deletes 
   </Accordion>
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address Hexnode has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
-  </Accordion>
-  <Accordion title="Hexnode shows Reconnect or a failed sync">
-    Caspian can no longer read Hexnode, usually because the key was reset or API access was turned off. Click **Reconnect** and paste a new one. Your devices and their history stay.
   </Accordion>
 </AccordionGroup>
 

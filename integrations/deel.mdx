@@ -61,6 +61,24 @@ Go to **Integrations**, click **Deel**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Deel sign-in expired">
+    Caspian can no longer read Deel, for example because Caspian was removed there or the token expired. Click **Reconnect** and sign in again, or paste a new token.
+
+    1. Open **Integrations**, click **Deel**, then **Reconnect**.
+    2. Sign in to Deel with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Deel is missing a permission">
+    A permission Caspian needs in Deel was not given, or was taken away. New hires, leavers and changes in Deel no longer reach Caspian.
+
+    1. Open **Integrations**, click **Deel**, then **Grant access**.
+    2. Approve every permission Deel asks for.
+  </Accordion>
+  <Accordion title="The account that connected Deel is no longer an admin">
+    The account that connected Deel no longer has administrator rights there. New hires, leavers and changes in Deel no longer reach Caspian.
+
+    1. Open **Integrations**, click **Deel**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Deel.
+  </Accordion>
   <Accordion title="Deel refuses the sign-in">
     Deel lets a company connect apps only after it has checked that company. Finish the company setup in Deel first.
   </Accordion>
@@ -69,9 +87,6 @@ Go to **Integrations**, click **Deel**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Deel every 6 hours. To read now, open **Users › Onboardings** and click the **Deel sync** label at the top. You see that label once Deel is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="Deel shows Reconnect">
-    Caspian can no longer read Deel, for example because Caspian was removed there or the token expired. Click **Reconnect** and sign in again, or paste a new token.
   </Accordion>
 </AccordionGroup>
 

@@ -34,6 +34,24 @@ Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Twilio sign-in expired">
+    Twilio no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Twilio no longer update in Caspian.
+
+    1. Open **Integrations**, click **Twilio**, then **Reconnect**.
+    2. Sign in to Twilio with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Twilio is missing a permission">
+    A permission Caspian needs in Twilio was not given, or was taken away. Users and licences in Twilio no longer update in Caspian.
+
+    1. Open **Integrations**, click **Twilio**, then **Grant access**.
+    2. Approve every permission Twilio asks for.
+  </Accordion>
+  <Accordion title="The account that connected Twilio is no longer an admin">
+    The account that connected Twilio no longer has administrator rights there. Users and licences in Twilio no longer update in Caspian.
+
+    1. Open **Integrations**, click **Twilio**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Twilio.
+  </Accordion>
   <Accordion title="Twilio does not accept the credentials">
     Use the client ID and client secret of an OAuth application of the organization. The Account SID and Auth Token of a Twilio account do not work here, because they cannot list people.
   </Accordion>

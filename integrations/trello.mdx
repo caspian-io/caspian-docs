@@ -40,6 +40,24 @@ Go to **Integrations**, click **Trello**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Trello sign-in expired">
+    Trello no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Trello no longer update in Caspian.
+
+    1. Open **Integrations**, click **Trello**, then **Reconnect**.
+    2. Sign in to Trello with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Trello is missing a permission">
+    A permission Caspian needs in Trello was not given, or was taken away. Users and licences in Trello no longer update in Caspian.
+
+    1. Open **Integrations**, click **Trello**, then **Grant access**.
+    2. Approve every permission Trello asks for.
+  </Accordion>
+  <Accordion title="The account that connected Trello is no longer an admin">
+    The account that connected Trello no longer has administrator rights there. Users and licences in Trello no longer update in Caspian.
+
+    1. Open **Integrations**, click **Trello**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Trello.
+  </Accordion>
   <Accordion title="Caspian says the organization has no managed accounts">
     Verify your domain in Atlassian Administration and claim the accounts on it, then click **Sync now** on Trello in **Integrations**.
   </Accordion>

@@ -34,8 +34,23 @@ Go to **Integrations**, click **Supabase**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Supabase shows Reconnect">
+  <Accordion title="Supabase sign-in expired">
     Supabase no longer accepts the connection, for example because Caspian was removed from the organization. Click **Reconnect** and authorize again. Your data stays.
+
+    1. Open **Integrations**, click **Supabase**, then **Reconnect**.
+    2. Sign in to Supabase with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Supabase is missing a permission">
+    A permission Caspian needs in Supabase was not given, or was taken away. Users and licences in Supabase no longer update in Caspian.
+
+    1. Open **Integrations**, click **Supabase**, then **Grant access**.
+    2. Approve every permission Supabase asks for.
+  </Accordion>
+  <Accordion title="The account that connected Supabase is no longer an admin">
+    The account that connected Supabase no longer has administrator rights there. Users and licences in Supabase no longer update in Caspian.
+
+    1. Open **Integrations**, click **Supabase**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Supabase.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Supabase**, then **Sync now**.

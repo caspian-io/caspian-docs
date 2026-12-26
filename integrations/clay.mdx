@@ -46,14 +46,29 @@ Go to **Integrations**, click **Clay**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Clay sign-in expired">
+    Clay refused the key. Most often a new key was made, which stops the old one. Click **Reconnect** and paste the new key. Your data stays.
+
+    1. Open **Integrations**, click **Clay**, then **Reconnect**.
+    2. Sign in to Clay with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Clay is missing a permission">
+    A permission Caspian needs in Clay was not given, or was taken away. Users and licences in Clay no longer update in Caspian.
+
+    1. Open **Integrations**, click **Clay**, then **Grant access**.
+    2. Approve every permission Clay asks for.
+  </Accordion>
+  <Accordion title="The account that connected Clay is no longer an admin">
+    The account that connected Clay no longer has administrator rights there. Users and licences in Clay no longer update in Caspian.
+
+    1. Open **Integrations**, click **Clay**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Clay.
+  </Accordion>
   <Accordion title="Caspian does not accept the key">
     Clay has two kinds of keys. The one under **API and CLI** cannot read people. Use the **API key (legacy)** under **Settings › Account**.
   </Accordion>
   <Accordion title="Caspian says the person is not an admin">
     The person who made the key is not an Admin of a Clay workspace. Ask an Admin to make you one under **Settings › Team**, or connect with the key of an Admin.
-  </Accordion>
-  <Accordion title="Clay shows Reconnect">
-    Clay refused the key. Most often a new key was made, which stops the old one. Click **Reconnect** and paste the new key. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who did not accept the invitation yet does not show. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Clay**, then **Sync now**.

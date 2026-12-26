@@ -44,14 +44,29 @@ Go to **Integrations**, click **Docker**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Docker sign-in expired">
+    The token reached its expiration date, or someone deactivated or deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Docker**, then **Reconnect**.
+    2. Sign in to Docker with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Docker is missing a permission">
+    A permission Caspian needs in Docker was not given, or was taken away. Users and licences in Docker no longer update in Caspian.
+
+    1. Open **Integrations**, click **Docker**, then **Grant access**.
+    2. Approve every permission Docker asks for.
+  </Accordion>
+  <Accordion title="The account that connected Docker is no longer an admin">
+    The account that connected Docker no longer has administrator rights there. Users and licences in Docker no longer update in Caspian.
+
+    1. Open **Integrations**, click **Docker**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Docker.
+  </Accordion>
   <Accordion title="Docker does not accept the organization or the token">
     Type the organization's name in small letters, as in the address of its page on Docker Hub, not the name it shows. Use a token of the organization itself: a personal access token does not work here.
   </Accordion>
   <Accordion title="Caspian says the token may not read the members">
     The token misses **Member Read**. In Docker Home, open the menu at the end of the token's row, click **Edit**, choose **Member Read** under **Organization** and save. Then connect again.
-  </Accordion>
-  <Accordion title="Docker shows Reconnect">
-    The token reached its expiration date, or someone deactivated or deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation shows after they accept. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Docker**, then **Sync now**.

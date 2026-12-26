@@ -34,6 +34,24 @@ Go to **Integrations**, click **Salesloft**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Salesloft sign-in expired">
+    Salesloft no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Salesloft no longer update in Caspian.
+
+    1. Open **Integrations**, click **Salesloft**, then **Reconnect**.
+    2. Sign in to Salesloft with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Salesloft is missing a permission">
+    A permission Caspian needs in Salesloft was not given, or was taken away. Users and licences in Salesloft no longer update in Caspian.
+
+    1. Open **Integrations**, click **Salesloft**, then **Grant access**.
+    2. Approve every permission Salesloft asks for.
+  </Accordion>
+  <Accordion title="The account that connected Salesloft is no longer an admin">
+    The account that connected Salesloft no longer has administrator rights there. Users and licences in Salesloft no longer update in Caspian.
+
+    1. Open **Integrations**, click **Salesloft**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Salesloft.
+  </Accordion>
   <Accordion title="Salesloft does not accept the values">
     Check that the application has the grant type **Client Credentials**. One with **Authorization Code** does not work here.
   </Accordion>

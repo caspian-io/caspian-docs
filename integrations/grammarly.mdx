@@ -34,6 +34,24 @@ Go to **Integrations**, click **Grammarly**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Grammarly sign-in expired">
+    Grammarly no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Grammarly no longer update in Caspian.
+
+    1. Open **Integrations**, click **Grammarly**, then **Reconnect**.
+    2. Sign in to Grammarly with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Grammarly is missing a permission">
+    A permission Caspian needs in Grammarly was not given, or was taken away. Users and licences in Grammarly no longer update in Caspian.
+
+    1. Open **Integrations**, click **Grammarly**, then **Grant access**.
+    2. Approve every permission Grammarly asks for.
+  </Accordion>
+  <Accordion title="The account that connected Grammarly is no longer an admin">
+    The account that connected Grammarly no longer has administrator rights there. Users and licences in Grammarly no longer update in Caspian.
+
+    1. Open **Integrations**, click **Grammarly**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Grammarly.
+  </Accordion>
   <Accordion title="Grammarly does not accept the credential">
     Check that the credential has the **License Management API** with read access. A credential with only the Analytics API cannot list people.
   </Accordion>

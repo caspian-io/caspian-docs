@@ -44,8 +44,23 @@ Go to **Integrations**, click **dbt**, then **Disconnect**. Caspian stops readin
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="dbt shows Reconnect">
+  <Accordion title="dbt sign-in expired">
     The token expired, or someone deleted it. Create a new token for the same service principal, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **dbt**, then **Reconnect**.
+    2. Sign in to dbt with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="dbt is missing a permission">
+    A permission Caspian needs in dbt was not given, or was taken away. Users and licences in dbt no longer update in Caspian.
+
+    1. Open **Integrations**, click **dbt**, then **Grant access**.
+    2. Approve every permission dbt asks for.
+  </Accordion>
+  <Accordion title="The account that connected dbt is no longer an admin">
+    The account that connected dbt no longer has administrator rights there. Users and licences in dbt no longer update in Caspian.
+
+    1. Open **Integrations**, click **dbt**, then **Reconnect**.
+    2. Sign in with an account that is an admin in dbt.
   </Accordion>
   <Accordion title="dbt refuses the token">
     Check the **Address**: each region, and many accounts, have their own. Open dbt, and copy the address from your browser without `https://` and without anything after `dbt.com`.

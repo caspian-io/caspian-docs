@@ -34,11 +34,26 @@ Go to **Integrations**, click **Doppler**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Doppler sign-in expired">
+    Someone rolled the token, or the workplace is no longer on the Team or Enterprise plan. Copy the new token, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Doppler**, then **Reconnect**.
+    2. Sign in to Doppler with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Doppler is missing a permission">
+    A permission Caspian needs in Doppler was not given, or was taken away. Users and licences in Doppler no longer update in Caspian.
+
+    1. Open **Integrations**, click **Doppler**, then **Grant access**.
+    2. Approve every permission Doppler asks for.
+  </Accordion>
+  <Accordion title="The account that connected Doppler is no longer an admin">
+    The account that connected Doppler no longer has administrator rights there. Users and licences in Doppler no longer update in Caspian.
+
+    1. Open **Integrations**, click **Doppler**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Doppler.
+  </Accordion>
   <Accordion title="Doppler does not accept the token">
     Check that it starts with `dp.audit.`. A personal token or a service token does not work here.
-  </Accordion>
-  <Accordion title="Doppler shows Reconnect">
-    Someone rolled the token, or the workplace is no longer on the Team or Enterprise plan. Copy the new token, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Team** page of the workplace. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Doppler**, then **Sync now**.

@@ -32,8 +32,23 @@ Go to **Integrations**, click **LaunchDarkly**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="LaunchDarkly shows Reconnect">
+  <Accordion title="LaunchDarkly sign-in expired">
     The token expired, someone deleted it, or the person who made it left the account. Create a new token, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **LaunchDarkly**, then **Reconnect**.
+    2. Sign in to LaunchDarkly with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="LaunchDarkly is missing a permission">
+    A permission Caspian needs in LaunchDarkly was not given, or was taken away. Users and licences in LaunchDarkly no longer update in Caspian.
+
+    1. Open **Integrations**, click **LaunchDarkly**, then **Grant access**.
+    2. Approve every permission LaunchDarkly asks for.
+  </Accordion>
+  <Accordion title="The account that connected LaunchDarkly is no longer an admin">
+    The account that connected LaunchDarkly no longer has administrator rights there. Users and licences in LaunchDarkly no longer update in Caspian.
+
+    1. Open **Integrations**, click **LaunchDarkly**, then **Reconnect**.
+    2. Sign in with an account that is an admin in LaunchDarkly.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in the list Caspian reads from LaunchDarkly yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **LaunchDarkly**, then **Sync now**.

@@ -41,6 +41,24 @@ Go to **Integrations**, click **DocuSign**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="DocuSign sign-in expired">
+    DocuSign no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in DocuSign no longer update in Caspian.
+
+    1. Open **Integrations**, click **DocuSign**, then **Reconnect**.
+    2. Sign in to DocuSign with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="DocuSign is missing a permission">
+    A permission Caspian needs in DocuSign was not given, or was taken away. Users and licences in DocuSign no longer update in Caspian.
+
+    1. Open **Integrations**, click **DocuSign**, then **Grant access**.
+    2. Approve every permission DocuSign asks for.
+  </Accordion>
+  <Accordion title="The account that connected DocuSign is no longer an admin">
+    The account that connected DocuSign no longer has administrator rights there. Users and licences in DocuSign no longer update in Caspian.
+
+    1. Open **Integrations**, click **DocuSign**, then **Reconnect**.
+    2. Sign in with an account that is an admin in DocuSign.
+  </Accordion>
   <Accordion title="Caspian connects but shows no users">
     The account that signed in may have no default account in DocuSign. In **Integrations**, click **DocuSign**, then **Disconnect**. Set the default account as in the first step above and connect again.
   </Accordion>

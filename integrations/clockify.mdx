@@ -34,11 +34,26 @@ Go to **Integrations**, click **Clockify**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Clockify sign-in expired">
+    Someone deleted the key, or the person who made it no longer runs a workspace. Let the owner or an admin create a new key, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Clockify**, then **Reconnect**.
+    2. Sign in to Clockify with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Clockify is missing a permission">
+    A permission Caspian needs in Clockify was not given, or was taken away. Users and licences in Clockify no longer update in Caspian.
+
+    1. Open **Integrations**, click **Clockify**, then **Grant access**.
+    2. Approve every permission Clockify asks for.
+  </Accordion>
+  <Accordion title="The account that connected Clockify is no longer an admin">
+    The account that connected Clockify no longer has administrator rights there. Users and licences in Clockify no longer update in Caspian.
+
+    1. Open **Integrations**, click **Clockify**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Clockify.
+  </Accordion>
   <Accordion title="Clockify does not accept the key">
     Check the region first: a key of one region does not work in another. After you move a workspace to another region, create a new key.
-  </Accordion>
-  <Accordion title="Clockify shows Reconnect">
-    Someone deleted the key, or the person who made it no longer runs a workspace. Let the owner or an admin create a new key, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Team** page of Clockify. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Clockify**, then **Sync now**.

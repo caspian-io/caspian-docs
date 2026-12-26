@@ -37,11 +37,26 @@ Go to **Integrations**, click **Better Stack**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Better Stack sign-in expired">
+    Caspian can no longer read Better Stack, for example because the token was deleted. Create a new global token with **Read only**, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Better Stack**, then **Reconnect**.
+    2. Sign in to Better Stack with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Better Stack is missing a permission">
+    A permission Caspian needs in Better Stack was not given, or was taken away. Users and licences in Better Stack no longer update in Caspian.
+
+    1. Open **Integrations**, click **Better Stack**, then **Grant access**.
+    2. Approve every permission Better Stack asks for.
+  </Accordion>
+  <Accordion title="The account that connected Better Stack is no longer an admin">
+    The account that connected Better Stack no longer has administrator rights there. Users and licences in Better Stack no longer update in Caspian.
+
+    1. Open **Integrations**, click **Better Stack**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Better Stack.
+  </Accordion>
   <Accordion title="Better Stack does not accept the token">
     Use a token from **Global tokens**, with **Read only**. A team-based token lists only its own team, so Caspian refuses it.
-  </Accordion>
-  <Accordion title="Better Stack shows Reconnect">
-    Caspian can no longer read Better Stack, for example because the token was deleted. Create a new global token with **Read only**, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in the list Caspian reads from Better Stack yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Better Stack**, then **Sync now**.

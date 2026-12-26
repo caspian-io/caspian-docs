@@ -57,6 +57,24 @@ Go to **Integrations**, click **Okta**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Okta sign-in expired">
+    The key was removed or the app was deactivated. Click **Reconnect** and paste a new private key. Your data stays.
+
+    1. Open **Integrations**, click **Okta**, then **Reconnect**.
+    2. Sign in to Okta with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Okta is missing a permission">
+    A permission Caspian needs in Okta was not given, or was taken away. Users, groups and sign-ins from Okta no longer update in Caspian.
+
+    1. Open **Integrations**, click **Okta**, then **Grant access**.
+    2. Approve every permission Okta asks for.
+  </Accordion>
+  <Accordion title="The account that connected Okta is no longer an admin">
+    The account that connected Okta no longer has administrator rights there. Users, groups and sign-ins from Okta no longer update in Caspian.
+
+    1. Open **Integrations**, click **Okta**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Okta.
+  </Accordion>
   <Accordion title="Caspian does not accept the domain">
     Use the address where your company signs in to Okta, such as `acme.okta.com`, not your own custom domain.
   </Accordion>
@@ -65,9 +83,6 @@ Go to **Integrations**, click **Okta**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="Caspian asks for a scope">
     The app in Okta misses that scope. Click **Grant** next to it on the tab **Okta API Scopes**. The next read fills in what was missing.
-  </Accordion>
-  <Accordion title="Okta shows Reconnect">
-    The key was removed or the app was deactivated. Click **Reconnect** and paste a new private key. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian reads Okta every four hours. To read now, go to **Integrations**, click **Okta**, then **Sync now**.

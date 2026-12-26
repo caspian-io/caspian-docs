@@ -59,6 +59,24 @@ Go to **Integrations**, click **Personio**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Personio sign-in expired">
+    The client ID and secret no longer work, for example because the integration was deleted. Make a new custom integration, click **Reconnect** and paste its values.
+
+    1. Open **Integrations**, click **Personio**, then **Reconnect**.
+    2. Sign in to Personio with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Personio is missing a permission">
+    A permission Caspian needs in Personio was not given, or was taken away. New hires, leavers and changes in Personio no longer reach Caspian.
+
+    1. Open **Integrations**, click **Personio**, then **Grant access**.
+    2. Approve every permission Personio asks for.
+  </Accordion>
+  <Accordion title="The account that connected Personio is no longer an admin">
+    The account that connected Personio no longer has administrator rights there. New hires, leavers and changes in Personio no longer reach Caspian.
+
+    1. Open **Integrations**, click **Personio**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Personio.
+  </Accordion>
   <Accordion title="There is no Create custom integration button">
     Your Personio plan or your role does not include it. Ask Personio support which of the two it is.
   </Accordion>
@@ -70,9 +88,6 @@ Go to **Integrations**, click **Personio**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Personio every 6 hours. To read now, open **Users › Onboardings** and click the **Personio sync** label at the top. You see that label once Personio is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="Personio shows Reconnect">
-    The client ID and secret no longer work, for example because the integration was deleted. Make a new custom integration, click **Reconnect** and paste its values.
   </Accordion>
 </AccordionGroup>
 

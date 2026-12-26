@@ -37,14 +37,29 @@ Go to **Integrations**, click **PostHog**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="PostHog sign-in expired">
+    Caspian can no longer read PostHog, for example because the key was deleted or the person who made it left the organization. Create a new key, paste it and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **PostHog**, then **Reconnect**.
+    2. Sign in to PostHog with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="PostHog is missing a permission">
+    A permission Caspian needs in PostHog was not given, or was taken away. Users and licences in PostHog no longer update in Caspian.
+
+    1. Open **Integrations**, click **PostHog**, then **Grant access**.
+    2. Approve every permission PostHog asks for.
+  </Accordion>
+  <Accordion title="The account that connected PostHog is no longer an admin">
+    The account that connected PostHog no longer has administrator rights there. Users and licences in PostHog no longer update in Caspian.
+
+    1. Open **Integrations**, click **PostHog**, then **Reconnect**.
+    2. Sign in with an account that is an admin in PostHog.
+  </Accordion>
   <Accordion title="PostHog does not accept the key">
     Check the region first: a key of one region does not work in the other. Then check that the key has both permissions.
   </Accordion>
   <Accordion title="Caspian says the key reaches more than one organization">
     Create a new key with only your company's organization chosen, paste it and click **Reconnect**.
-  </Accordion>
-  <Accordion title="PostHog shows Reconnect">
-    Caspian can no longer read PostHog, for example because the key was deleted or the person who made it left the organization. Create a new key, paste it and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation in PostHog has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **PostHog**, then **Sync now**.

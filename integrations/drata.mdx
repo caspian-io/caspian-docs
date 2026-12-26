@@ -66,6 +66,24 @@ Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Drata sign-in expired">
+    Drata no longer accepts the access Caspian was given, for example because it expired or was taken away. Controls from Drata no longer update in Caspian.
+
+    1. Open **Integrations**, click **Drata**, then **Reconnect**.
+    2. Sign in to Drata with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Drata is missing a permission">
+    A permission Caspian needs in Drata was not given, or was taken away. Controls from Drata no longer update in Caspian.
+
+    1. Open **Integrations**, click **Drata**, then **Grant access**.
+    2. Approve every permission Drata asks for.
+  </Accordion>
+  <Accordion title="The account that connected Drata is no longer an admin">
+    The account that connected Drata no longer has administrator rights there. Controls from Drata no longer update in Caspian.
+
+    1. Open **Integrations**, click **Drata**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Drata.
+  </Accordion>
   <Accordion title="Drata is not in Integrations">
     Drata is not on for every workspace yet. Write to us and we tell you when it is there for yours.
   </Accordion>

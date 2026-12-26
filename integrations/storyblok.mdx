@@ -34,14 +34,29 @@ Go to **Integrations**, click **Storyblok**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Storyblok sign-in expired">
+    The token expired, or someone deleted it. Create a new one, click **Storyblok** under **Integrations**, fill in the **API address** again, paste the token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **Storyblok**, then **Reconnect**.
+    2. Sign in to Storyblok with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Storyblok is missing a permission">
+    A permission Caspian needs in Storyblok was not given, or was taken away. Users and licences in Storyblok no longer update in Caspian.
+
+    1. Open **Integrations**, click **Storyblok**, then **Grant access**.
+    2. Approve every permission Storyblok asks for.
+  </Accordion>
+  <Accordion title="The account that connected Storyblok is no longer an admin">
+    The account that connected Storyblok no longer has administrator rights there. Users and licences in Storyblok no longer update in Caspian.
+
+    1. Open **Integrations**, click **Storyblok**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Storyblok.
+  </Accordion>
   <Accordion title="Caspian says you are not an admin of the organization">
     The person who made the token is a member of your Storyblok organization, not an admin. Ask an admin to create the token, then connect again with it.
   </Accordion>
   <Accordion title="Caspian says you own no space">
     Check the **API address**: each region lists only its own spaces. Then check that the person who made the token owns the spaces, and does not only work in them.
-  </Accordion>
-  <Accordion title="Storyblok shows Reconnect">
-    The token expired, or someone deleted it. Create a new one, click **Storyblok** under **Integrations**, fill in the **API address** again, paste the token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Without an organization, people in a space that somebody else owns do not show. Ask that owner to hand the space over to you. Someone invited to a space shows after they accept.

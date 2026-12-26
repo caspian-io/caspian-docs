@@ -34,11 +34,26 @@ Go to **Integrations**, click **Cisco Meraki**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Cisco Meraki sign-in expired">
+    Someone revoked the key, or the person who made it was removed from the organization. Create a new key, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Cisco Meraki**, then **Reconnect**.
+    2. Sign in to Cisco Meraki with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Cisco Meraki is missing a permission">
+    A permission Caspian needs in Cisco Meraki was not given, or was taken away. Accounts and access in Cisco Meraki no longer update in Caspian.
+
+    1. Open **Integrations**, click **Cisco Meraki**, then **Grant access**.
+    2. Approve every permission Cisco Meraki asks for.
+  </Accordion>
+  <Accordion title="The account that connected Cisco Meraki is no longer an admin">
+    The account that connected Cisco Meraki no longer has administrator rights there. Accounts and access in Cisco Meraki no longer update in Caspian.
+
+    1. Open **Integrations**, click **Cisco Meraki**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Cisco Meraki.
+  </Accordion>
   <Accordion title="Meraki does not accept the key">
     Check the **Region** and paste the key again. If the key works but Caspian may not list the administrators, its owner only manages some networks. Create a key as an administrator of the whole organization.
-  </Accordion>
-  <Accordion title="Cisco Meraki shows Reconnect">
-    Someone revoked the key, or the person who made it was removed from the organization. Create a new key, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation or confirmed their email in Meraki does not show yet. People who sign in to Meraki through your company's single sign-on (SAML) may not be in the list Meraki gives. If everyone of one organization is missing, that organization refused the key: use a key of someone who administers all of it. A new administrator shows after the next read, within three hours. To read now, go to **Integrations**, click **Cisco Meraki**, then **Sync now**.

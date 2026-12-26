@@ -135,11 +135,29 @@ Changes of job title, site, manager or employment type update the person in Casp
 1. In Bob, open the **Bob Marketplace**, then **Manage apps**.
 2. Under **Installed apps**, find **Caspian** and click **Uninstall**.
 
-Caspian can no longer read Bob from that moment. After its next read it shows that HiBob needs reconnecting, and no new onboardings or offboardings start from HiBob. What is already in Caspian stays. To delete the people Caspian read from Bob, go to **Integrations** in Caspian, click **HiBob**, then **Disconnect**. This also removes the onboardings and offboardings that came from HiBob. Ones started by hand stay.
+Caspian can no longer read Bob from that moment. After its next read, the HiBob tile shows **Needs attention**, and no new onboardings or offboardings start from HiBob. What is already in Caspian stays. To delete the people Caspian read from Bob, go to **Integrations** in Caspian, click **HiBob**, then **Disconnect**. This also removes the onboardings and offboardings that came from HiBob. Ones started by hand stay.
 
-## Troubleshooting
+## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="HiBob sign-in expired">
+    The app was uninstalled in Bob, or Bob no longer accepts Caspian's access. Connect again from [Integrations › HiBob](https://app.getcaspian.io/integrations?integration=hibob).
+
+    1. Open **Integrations**, click **HiBob**, then **Reconnect**.
+    2. Sign in to HiBob with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="HiBob is missing a permission">
+    A permission Caspian needs in HiBob was not given, or was taken away. New hires, leavers and changes in HiBob no longer reach Caspian.
+
+    1. Open **Integrations**, click **HiBob**, then **Grant access**.
+    2. Approve every permission HiBob asks for.
+  </Accordion>
+  <Accordion title="The account that connected HiBob is no longer an admin">
+    The account that connected HiBob no longer has administrator rights there. New hires, leavers and changes in HiBob no longer reach Caspian.
+
+    1. Open **Integrations**, click **HiBob**, then **Reconnect**.
+    2. Sign in with an account that is an admin in HiBob.
+  </Accordion>
   <Accordion title="Hires who have not started yet, or people who left, are missing">
     The **People data access** choice at install was not **All company**. Uninstall the app in Bob and install it again, choosing **All company**.
   </Accordion>
@@ -151,9 +169,6 @@ Caspian can no longer read Bob from that moment. After its next read it shows th
   </Accordion>
   <Accordion title="A department change did not start a run">
     A department change starts only the workflows you set up for it on the **Movers** tab of [Lifecycle](https://app.getcaspian.io/lifecycle).
-  </Accordion>
-  <Accordion title="HiBob needs reconnecting">
-    The app was uninstalled in Bob, or Bob no longer accepts Caspian's access. Connect again from [Integrations › HiBob](https://app.getcaspian.io/integrations?integration=hibob).
   </Accordion>
   <Accordion title="Connect fails after HiBob was disconnected">
     Disconnecting HiBob in Caspian leaves the app installed in Bob. For 25 days you can connect again without a new install. After that, first uninstall Caspian in Bob › **Marketplace** › **Manage apps**.

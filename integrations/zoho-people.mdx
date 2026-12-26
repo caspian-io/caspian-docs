@@ -55,14 +55,29 @@ Go to **Integrations**, click **Zoho People**, then **Disconnect**. Caspian stop
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Zoho People sign-in expired">
+    Caspian can no longer read Zoho People, for example because the person who connected left or removed Caspian in their Zoho account. Click **Reconnect** and sign in again as an administrator.
+
+    1. Open **Integrations**, click **Zoho People**, then **Reconnect**.
+    2. Sign in to Zoho People with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Zoho People is missing a permission">
+    A permission Caspian needs in Zoho People was not given, or was taken away. New hires, leavers and changes in Zoho People no longer reach Caspian.
+
+    1. Open **Integrations**, click **Zoho People**, then **Grant access**.
+    2. Approve every permission Zoho People asks for.
+  </Accordion>
+  <Accordion title="The account that connected Zoho People is no longer an admin">
+    The account that connected Zoho People no longer has administrator rights there. New hires, leavers and changes in Zoho People no longer reach Caspian.
+
+    1. Open **Integrations**, click **Zoho People**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Zoho People.
+  </Accordion>
   <Accordion title="Caspian cannot tell day from month">
     Your Zoho People shows dates as numbers only, like 03/04/2026. In Zoho People, open **Settings › Manage Accounts › Organization Setup › Organization Policy**, set the date format to **dd-MMM-yyyy** and sync again.
   </Accordion>
   <Accordion title="A new hire is missing">
     The hire must be an employee in Zoho People. A candidate who is still in onboarding there may not show until you turn them into an employee. Caspian reads every 6 hours. To read now, open **Users › Onboardings** and click the **Zoho People sync** label at the top.
-  </Accordion>
-  <Accordion title="Zoho People shows Reconnect">
-    Caspian can no longer read Zoho People, for example because the person who connected left or removed Caspian in their Zoho account. Click **Reconnect** and sign in again as an administrator.
   </Accordion>
 </AccordionGroup>
 

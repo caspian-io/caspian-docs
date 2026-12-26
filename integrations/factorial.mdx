@@ -46,8 +46,23 @@ Go to **Integrations**, click **Factorial**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Factorial shows Reconnect">
+  <Accordion title="Factorial sign-in expired">
     The key no longer works. If this happens the day after you connected, the key had the 24 hour limit. Create a key without an end date, click **Reconnect** and paste it.
+
+    1. Open **Integrations**, click **Factorial**, then **Reconnect**.
+    2. Sign in to Factorial with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Factorial is missing a permission">
+    A permission Caspian needs in Factorial was not given, or was taken away. New hires, leavers and changes in Factorial no longer reach Caspian.
+
+    1. Open **Integrations**, click **Factorial**, then **Grant access**.
+    2. Approve every permission Factorial asks for.
+  </Accordion>
+  <Accordion title="The account that connected Factorial is no longer an admin">
+    The account that connected Factorial no longer has administrator rights there. New hires, leavers and changes in Factorial no longer reach Caspian.
+
+    1. Open **Integrations**, click **Factorial**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Factorial.
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Factorial every 6 hours. To read now, open **Users › Onboardings** and click the **Factorial sync** label at the top. You see that label once Factorial is chosen under **HR System**.

@@ -34,6 +34,24 @@ Go to **Integrations**, click **Freshdesk**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Freshdesk sign-in expired">
+    Freshdesk no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Freshdesk no longer update in Caspian.
+
+    1. Open **Integrations**, click **Freshdesk**, then **Reconnect**.
+    2. Sign in to Freshdesk with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Freshdesk is missing a permission">
+    A permission Caspian needs in Freshdesk was not given, or was taken away. Users and licences in Freshdesk no longer update in Caspian.
+
+    1. Open **Integrations**, click **Freshdesk**, then **Grant access**.
+    2. Approve every permission Freshdesk asks for.
+  </Accordion>
+  <Accordion title="The account that connected Freshdesk is no longer an admin">
+    The account that connected Freshdesk no longer has administrator rights there. Users and licences in Freshdesk no longer update in Caspian.
+
+    1. Open **Integrations**, click **Freshdesk**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Freshdesk.
+  </Accordion>
   <Accordion title="Caspian says the key may not list agents">
     The key belongs to an agent who is not an Account Administrator. Connect again with the key of an Account Administrator.
   </Accordion>

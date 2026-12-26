@@ -34,11 +34,26 @@ Go to **Integrations**, click **Buildkite**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Buildkite sign-in expired">
+    The token expired, someone revoked it, or the person who made it left the organization. Make a new token, click **Reconnect** and paste it. Your data stays.
+
+    1. Open **Integrations**, click **Buildkite**, then **Reconnect**.
+    2. Sign in to Buildkite with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Buildkite is missing a permission">
+    A permission Caspian needs in Buildkite was not given, or was taken away. Users and licences in Buildkite no longer update in Caspian.
+
+    1. Open **Integrations**, click **Buildkite**, then **Grant access**.
+    2. Approve every permission Buildkite asks for.
+  </Accordion>
+  <Accordion title="The account that connected Buildkite is no longer an admin">
+    The account that connected Buildkite no longer has administrator rights there. Users and licences in Buildkite no longer update in Caspian.
+
+    1. Open **Integrations**, click **Buildkite**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Buildkite.
+  </Accordion>
   <Accordion title="Buildkite does not accept the token">
     Make a token for only your company's organization, with **Read Organizations** ticked. A token that reaches more than one organization, or one whose trial ended without a plan, is refused.
-  </Accordion>
-  <Accordion title="Buildkite shows Reconnect">
-    The token expired, someone revoked it, or the person who made it left the organization. Make a new token, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Users** page of the organization. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Buildkite**, then **Sync now**.

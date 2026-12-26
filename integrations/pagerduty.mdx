@@ -32,6 +32,24 @@ Go to **Integrations**, click **PagerDuty**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="PagerDuty sign-in expired">
+    PagerDuty no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in PagerDuty no longer update in Caspian.
+
+    1. Open **Integrations**, click **PagerDuty**, then **Reconnect**.
+    2. Sign in to PagerDuty with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="PagerDuty is missing a permission">
+    A permission Caspian needs in PagerDuty was not given, or was taken away. Users and licences in PagerDuty no longer update in Caspian.
+
+    1. Open **Integrations**, click **PagerDuty**, then **Grant access**.
+    2. Approve every permission PagerDuty asks for.
+  </Accordion>
+  <Accordion title="The account that connected PagerDuty is no longer an admin">
+    The account that connected PagerDuty no longer has administrator rights there. Users and licences in PagerDuty no longer update in Caspian.
+
+    1. Open **Integrations**, click **PagerDuty**, then **Reconnect**.
+    2. Sign in with an account that is an admin in PagerDuty.
+  </Accordion>
   <Accordion title="PagerDuty does not accept the key">
     Check the region first: a key works in one region only. Otherwise create a new key under **API Access Keys**. A key from your own profile is not the right one.
   </Accordion>

@@ -32,6 +32,24 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Mixpanel sign-in expired">
+    Mixpanel no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Mixpanel no longer update in Caspian.
+
+    1. Open **Integrations**, click **Mixpanel**, then **Reconnect**.
+    2. Sign in to Mixpanel with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Mixpanel is missing a permission">
+    A permission Caspian needs in Mixpanel was not given, or was taken away. Users and licences in Mixpanel no longer update in Caspian.
+
+    1. Open **Integrations**, click **Mixpanel**, then **Grant access**.
+    2. Approve every permission Mixpanel asks for.
+  </Accordion>
+  <Accordion title="The account that connected Mixpanel is no longer an admin">
+    The account that connected Mixpanel no longer has administrator rights there. Users and licences in Mixpanel no longer update in Caspian.
+
+    1. Open **Integrations**, click **Mixpanel**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Mixpanel.
+  </Accordion>
   <Accordion title="Caspian asks for the role Admin">
     A service account with the role Member cannot see the list of users. Create a new one with the organization role **Admin**, paste its username and secret and click **Connect**. If Mixpanel was connected before, the button says **Reconnect**.
   </Accordion>

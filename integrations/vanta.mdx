@@ -39,6 +39,24 @@ Go to **Integrations**, click **Vanta**, then **Disconnect**. Nothing changes in
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Vanta sign-in expired">
+    Vanta no longer accepts the access Caspian was given, for example because it expired or was taken away. Controls from Vanta no longer update in Caspian.
+
+    1. Open **Integrations**, click **Vanta**, then **Reconnect**.
+    2. Sign in to Vanta with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Vanta is missing a permission">
+    A permission Caspian needs in Vanta was not given, or was taken away. Controls from Vanta no longer update in Caspian.
+
+    1. Open **Integrations**, click **Vanta**, then **Grant access**.
+    2. Approve every permission Vanta asks for.
+  </Accordion>
+  <Accordion title="The account that connected Vanta is no longer an admin">
+    The account that connected Vanta no longer has administrator rights there. Controls from Vanta no longer update in Caspian.
+
+    1. Open **Integrations**, click **Vanta**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Vanta.
+  </Accordion>
   <Accordion title="Vanta refuses the credentials">
     Copy the client ID and secret again. If you no longer have the secret, generate a new one in the **Developer Console**.
   </Accordion>

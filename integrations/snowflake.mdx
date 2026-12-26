@@ -48,8 +48,23 @@ Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Snowflake shows Reconnect">
+  <Accordion title="Snowflake sign-in expired">
     The token expired, or someone removed it or the user CASPIAN. Run the last line again with another token name, click **Reconnect** and paste the new token. Your data stays.
+
+    1. Open **Integrations**, click **Snowflake**, then **Reconnect**.
+    2. Sign in to Snowflake with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Snowflake is missing a permission">
+    A permission Caspian needs in Snowflake was not given, or was taken away. Users and licences in Snowflake no longer update in Caspian.
+
+    1. Open **Integrations**, click **Snowflake**, then **Grant access**.
+    2. Approve every permission Snowflake asks for.
+  </Accordion>
+  <Accordion title="The account that connected Snowflake is no longer an admin">
+    The account that connected Snowflake no longer has administrator rights there. Users and licences in Snowflake no longer update in Caspian.
+
+    1. Open **Integrations**, click **Snowflake**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Snowflake.
   </Accordion>
   <Accordion title="Snowflake did not accept these values">
     Check that you pasted the whole **token_secret**, that the **Account identifier** is the one from **View account details**, with the hyphen, and that the network policy of the user CASPIAN allows `18.159.182.148`.

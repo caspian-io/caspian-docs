@@ -43,6 +43,24 @@ Go to **Integrations**, click **OpenRouter**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="OpenRouter sign-in expired">
+    OpenRouter no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in OpenRouter no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenRouter**, then **Reconnect**.
+    2. Sign in to OpenRouter with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="OpenRouter is missing a permission">
+    A permission Caspian needs in OpenRouter was not given, or was taken away. Users and licences in OpenRouter no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenRouter**, then **Grant access**.
+    2. Approve every permission OpenRouter asks for.
+  </Accordion>
+  <Accordion title="The account that connected OpenRouter is no longer an admin">
+    The account that connected OpenRouter no longer has administrator rights there. Users and licences in OpenRouter no longer update in Caspian.
+
+    1. Open **Integrations**, click **OpenRouter**, then **Reconnect**.
+    2. Sign in with an account that is an admin in OpenRouter.
+  </Accordion>
   <Accordion title="Caspian says the key may not read the organization">
     The key lacks a permission, or it is for one workspace. Create a new one for the organization with **Organization members**, **Organization settings**, **Activity**, **Workspaces** and **Workspace members** on **Read Only**, click **Reconnect** and paste it.
   </Accordion>

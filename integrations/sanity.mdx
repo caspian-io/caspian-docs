@@ -37,14 +37,29 @@ Go to **Integrations**, click **Sanity**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Sanity sign-in expired">
+    Caspian can no longer read Sanity, for example because the token was deleted or has expired. Paste a new token and click **Reconnect**. Your data stays.
+
+    1. Open **Integrations**, click **Sanity**, then **Reconnect**.
+    2. Sign in to Sanity with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Sanity is missing a permission">
+    A permission Caspian needs in Sanity was not given, or was taken away. Users and licences in Sanity no longer update in Caspian.
+
+    1. Open **Integrations**, click **Sanity**, then **Grant access**.
+    2. Approve every permission Sanity asks for.
+  </Accordion>
+  <Accordion title="The account that connected Sanity is no longer an admin">
+    The account that connected Sanity no longer has administrator rights there. Users and licences in Sanity no longer update in Caspian.
+
+    1. Open **Integrations**, click **Sanity**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Sanity.
+  </Accordion>
   <Accordion title="Sanity does not accept the token">
     Check where the token was made. A token from inside one project cannot see everyone. Create it in the organization, with **Manage Access** on **Viewer**.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sanity**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Sanity shows Reconnect">
-    Caspian can no longer read Sanity, for example because the token was deleted or has expired. Paste a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Sanity is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

@@ -59,6 +59,24 @@ Go to **Integrations**, click **Microsoft Azure**, then **Disconnect**. Caspian 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Microsoft Azure sign-in expired">
+    Microsoft Azure no longer accepts the access Caspian was given, for example because it expired or was taken away. Accounts and access in Microsoft Azure no longer update in Caspian.
+
+    1. Open **Integrations**, click **Microsoft Azure**, then **Reconnect**.
+    2. Sign in to Microsoft Azure with an admin account and approve Caspian.
+  </Accordion>
+  <Accordion title="Microsoft Azure is missing a permission">
+    A permission Caspian needs in Microsoft Azure was not given, or was taken away. Accounts and access in Microsoft Azure no longer update in Caspian.
+
+    1. Open **Integrations**, click **Microsoft Azure**, then **Grant access**.
+    2. Approve every permission Microsoft Azure asks for.
+  </Accordion>
+  <Accordion title="The account that connected Microsoft Azure is no longer an admin">
+    The account that connected Microsoft Azure no longer has administrator rights there. Accounts and access in Microsoft Azure no longer update in Caspian.
+
+    1. Open **Integrations**, click **Microsoft Azure**, then **Reconnect**.
+    2. Sign in with an account that is an admin in Microsoft Azure.
+  </Accordion>
   <Accordion title="Caspian asks to connect Microsoft first">
     Connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) for the company that owns the subscription, then try again.
   </Accordion>
