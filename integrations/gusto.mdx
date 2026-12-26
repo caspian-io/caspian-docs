@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee and contractor, with work email and job title", managers: "Who each employee reports to" }} />
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee and contractor, with work email, job title and work location", managers: "Who each employee reports to" }} />
 
-Caspian does not keep pay, tax or bank details, or personal email addresses, and never changes anything in Gusto. Contractors have no manager or job title in Gusto. A person without a work email in Gusto shows without an email.
+Caspian does not keep pay, tax or bank details, or personal email addresses, and never changes anything in Gusto. The work location is the city and state of the work address in Gusto, never the street. Someone who works from home shows the location Gusto gives them, usually your company's own. Contractors have no manager, job title or work location in Caspian. A person without a work email in Gusto shows without an email.
 
 Gusto must approve Caspian before every company can connect. If you do not see **Gusto** under **Integrations** yet, write to [support@getcaspian.io](mailto:support@getcaspian.io).
 
