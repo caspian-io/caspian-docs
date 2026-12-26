@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace"]} texts={{ groups: "Your Zendesk groups and who is in them. A group with nobody in it does not show" }} />
 
 Caspian reads your admins and agents, light agents and contributors included. It never sees your tickets or your customers.
 
@@ -21,7 +21,7 @@ You need to be an **admin** in Zendesk.
     Go to **Integrations** and click **Zendesk**. Under **Zendesk subdomain**, enter the first part of your Zendesk address: `acme` for `acme.zendesk.com`. Then click **Connect**.
   </Step>
   <Step title="Allow access">
-    Zendesk opens in a new window. Sign in as an admin and click **Allow**. Caspian asks to read users, and nothing else.
+    Zendesk opens in a new window. Sign in as an admin and click **Allow**. Caspian asks to read users, and nothing else. That also shows which groups they are in.
   </Step>
 </Steps>
 
