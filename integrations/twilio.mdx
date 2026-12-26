@@ -41,7 +41,7 @@ Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops rea
     Check that the OAuth application has all three permissions: **managed-users** list, **role-assignments** list and **roles** list. Then connect Twilio again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Twilio lists only managed users. Someone from outside your verified domains who was invited to one account is an external user, and Twilio does not give their email. Someone you invited shows only after they accept the invitation. A user you deactivate in Twilio is not shown.
+    Twilio lists only managed users. Someone from outside your verified domains who was invited to one account is an external user, and Twilio does not give their email. Someone you invited shows only after they accept the invitation. A user you deactivate in Twilio leaves Caspian's list on the next read. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role.
 
     A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Twilio**, then **Sync now**.
   </Accordion>
