@@ -1,0 +1,58 @@
+---
+title: "Buffer"
+description: "Connect Buffer to Caspian to see who has a Buffer account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone in your Buffer organization, by name and email", workspace: "Each Buffer organization with a team that the connecting person is in" }} />
+
+Buffer does not tell Caspian who is an Admin, Creator, Collaborator or Viewer, which plan you have, or when someone last signed in. Caspian never reads your posts or notes.
+
+## Connect Buffer
+
+You need an account in your company's **Buffer organization**. Any role works, on every plan. Only Buffer's Team plan has more than one member.
+
+<Steps>
+  <Step title="Give every member a role">
+    In Buffer, open **Settings**, then **Team Members**, and check that everyone has a role. Buffer does not name a member without one.
+  </Step>
+  <Step title="Open Buffer in Caspian">
+    Go to **Integrations**, click **Buffer**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Buffer opens in a new window. Sign in, tick **I recognize and trust this URL**, and click **Connect Caspian**. Buffer also asks for access to notes: its list of members needs that. Caspian reads no notes.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Buffer › Users** and on each person. Caspian only reads and never changes anything in Buffer.
+
+If the person who connects is in several Buffer organizations with a team, for example a client's, Caspian shows the people of all of them. Connect with an account that is only in your company's.
+
+## Disconnect
+
+Go to **Integrations**, click **Buffer**, then **Disconnect**. Caspian stops reading Buffer. Users seen only through Buffer disappear from Caspian. Nothing changes in Buffer itself, so everyone keeps the same access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says Buffer names only some of the members">
+    Someone has no role in Buffer. In Buffer, open **Settings**, then **Team Members**, and give everyone a role. Then go to **Integrations**, click **Buffer**, and click **Sync now**. Until then Caspian keeps the last full list.
+  </Accordion>
+  <Accordion title="Only one person shows">
+    The account that connected is only in a Buffer organization of its own. Click **Disconnect**, then connect again with an account from your company's organization.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation in Buffer has no account there yet. They show after they accept, at the next read. To read now, go to **Integrations**, click **Buffer**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Buffer shows Reconnect">
+    Caspian lost its access, for example because the person who connected left the organization. Click **Reconnect** and sign in with an account that is still in it. Your data stays.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/buffer/logo.png" />

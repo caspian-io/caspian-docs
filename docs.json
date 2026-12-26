@@ -57,6 +57,7 @@
           "integrations/box",
           "integrations/braintrust",
           "integrations/brex",
+          "integrations/buffer",
           "integrations/buildkite",
           "integrations/calendly",
           "integrations/chatgpt",
