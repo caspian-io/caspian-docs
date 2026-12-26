@@ -1,0 +1,59 @@
+---
+title: "Basecamp"
+description: "Connect Basecamp to Caspian to see who has a Basecamp account, who owns or administers it, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} texts={{ guests: "Outside collaborators", roles: "Who is an owner and who is an admin", workspace: "Every Basecamp account you own or administer" }} />
+
+Caspian never reads your projects, messages or files. Clients you work with in Basecamp are not listed.
+
+## Connect Basecamp
+
+You need to be an **owner** or **administrator** of your company's Basecamp account.
+
+<Steps>
+  <Step title="Open Basecamp in Caspian">
+    Go to **Integrations**, click **Basecamp**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Basecamp">
+    Basecamp opens in a new window. Sign in if it asks. Caspian reads every Basecamp account you own or administer, and no other.
+  </Step>
+  <Step title="Allow access">
+    Click **Yes, I'll allow access**. Caspian only reads.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Basecamp › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Basecamp**, then **Disconnect**. Caspian stops reading Basecamp. Users seen only through Basecamp disappear from Caspian. Nothing changes in Basecamp itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Basecamp shows Reconnect">
+    Caspian lost its access, for example because the person who connected Basecamp is no longer an owner or administrator. Click **Reconnect** and sign in as one. Your data stays.
+  </Accordion>
+  <Accordion title="Someone never accepted the invitation">
+    Basecamp does not tell Caspian whether an invitation was accepted. The person shows as an account from the moment of the invitation.
+  </Accordion>
+  <Accordion title="Most people have no role">
+    That is right. Basecamp names only owners and administrators.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Basecamp**, then **Sync now**. Someone you added as a client is never listed.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Basecamp is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/basecamp/logo.png" />
