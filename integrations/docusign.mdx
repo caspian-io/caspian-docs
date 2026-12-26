@@ -1,0 +1,62 @@
+---
+title: "DocuSign"
+description: "See who has access to DocuSign and which permission profile each person has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>DocuSign is coming soon. You cannot connect it in Caspian yet.</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts", "groups", "roles", "plan", "workspace"]} />
+
+Caspian reads only the default account. Someone whose account is closed, or who only signs documents, is not listed.
+
+DocuSign shortens its standard permission profiles on its own screens: **DS Sender** there is **DocuSign Sender** in Caspian.
+
+## Connect DocuSign
+
+Sign in as an **account administrator** with eSignature API access.
+
+<Steps>
+  <Step title="Check the default account">
+    In DocuSign, open the company account, then click your profile picture and **My Preferences**. If the account is not the default, click **Set as default**. Do this also when you have only one account: without a default, Caspian has no account to read.
+  </Step>
+  <Step title="Connect DocuSign">
+    In **Integrations**, click **DocuSign**, then **Connect**.
+  </Step>
+  <Step title="Approve access">
+    Sign in to DocuSign and click **Allow Access**. DocuSign includes permission to send envelopes. Caspian never sends envelopes or reads documents.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › DocuSign › Users** and on each person. Compare the list with **Users** in DocuSign Admin.
+
+## Disconnect
+
+Go to **Integrations**, click **DocuSign**, then **Disconnect**. Caspian stops reading DocuSign. Users seen only through DocuSign disappear from Caspian. Nothing changes in DocuSign itself, so everyone keeps the same access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian connects but shows no users">
+    The account that signed in may have no default account in DocuSign. In **Integrations**, click **DocuSign**, then **Disconnect**. Set the default account as in the first step above and connect again.
+  </Accordion>
+  <Accordion title="DocuSign shows the user list only to an account administrator">
+    The person who connected is not an account administrator in DocuSign. Connect DocuSign again as an **account administrator**.
+  </Accordion>
+  <Accordion title="A user is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **DocuSign**, then **Sync now**. Check that the person belongs to the account connected at sign-in.
+
+    Someone who has not accepted the invitation yet does not count as an account. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in DocuSign is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/docusign/logo.png" />

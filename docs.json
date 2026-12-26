@@ -79,6 +79,7 @@
           "integrations/devin",
           "integrations/dialpad",
           "integrations/docker",
+          "integrations/docusign",
           "integrations/doppler",
           "integrations/drata",
           "integrations/egnyte",
