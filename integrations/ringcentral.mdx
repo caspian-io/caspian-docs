@@ -1,0 +1,55 @@
+---
+title: "RingCentral"
+description: "Connect RingCentral to Caspian to see who has an account, their role and your plan."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>RingCentral is new in Caspian and we have not run it with a customer yet. If a step looks different for you, write to [support@getcaspian.io](mailto:support@getcaspian.io).</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+Caspian reads your users, their roles and your service plan only. It never reads calls, messages, recordings or contacts.
+
+## Connect RingCentral
+
+You need to be a **Super Admin** in RingCentral. You make a small private app in the RingCentral Developer Console and give Caspian its keys.
+
+<Steps>
+  <Step title="Make an app in RingCentral">
+    Sign in to the [RingCentral Developer Console](https://developers.ringcentral.com/console) with your RingCentral login. Open **Apps**, click **Create App** and choose **REST API App**. As the way to sign in choose **JWT auth flow**. Add only the scope **Read Accounts**, keep the app private and click **Create**. Copy the **Client ID** and the **Client Secret**.
+  </Step>
+  <Step title="Make a JWT">
+    In the Developer Console, open your name at the top right, then **Credentials**, and click **Create JWT**. Choose **Only specific apps of my choice**, paste the Client ID and click **Add app**. Leave the expiration date empty, click **Create** and copy the JWT.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **RingCentral**. Paste the three values under **Client ID**, **Client Secret** and **JWT**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › RingCentral › Users** and on each person. Caspian only reads and never changes anything in RingCentral.
+
+## Disconnect
+
+Go to **Integrations**, click **RingCentral**, then **Disconnect**. Caspian stops reading RingCentral. Users seen only through RingCentral disappear from Caspian. Nothing changes in RingCentral itself, so delete the JWT and the app in the Developer Console if you no longer need them.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="RingCentral shows Reconnect">
+    The JWT or the app was deleted or ran out in RingCentral. Make a new JWT, click **Reconnect** and paste the three values again. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian reads users only, not shared lines, rooms or queues. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **RingCentral**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in RingCentral is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/ringcentral/logo.png" />
