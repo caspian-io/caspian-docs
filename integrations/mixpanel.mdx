@@ -1,6 +1,6 @@
 ---
 title: "Mixpanel"
-description: "Connect Mixpanel to Caspian to see who is in your organization, what role each person has and when they were last active."
+description: "Connect Mixpanel to Caspian to see who is in your organization, which role and teams each person has and when they were last active."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
 
 ## Connect Mixpanel
 
@@ -40,6 +40,9 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation in Mixpanel has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so Caspian does not list them.
+  </Accordion>
+  <Accordion title="A team is missing">
+    Caspian reads the teams together with the users. A team you just made shows after the next read, or after **Sync now**. Someone who has not accepted the invitation yet is not shown in a team.
   </Accordion>
   <Accordion title="There are no seats">
     Mixpanel bills by events, not by person, so there are no seats to show.
