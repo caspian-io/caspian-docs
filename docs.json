@@ -195,6 +195,7 @@
           "integrations/sonarqube-cloud",
           "integrations/statsig",
           "integrations/storyblok",
+          "integrations/stripe",
           "integrations/supabase",
           "integrations/tableau",
           "integrations/tailscale",
