@@ -40,20 +40,20 @@ Go to **Integrations**, click **PlanetScale**, then **Disconnect**. Caspian stop
   <Accordion title="PlanetScale sign-in expired">
     The token reached its end date, or someone deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
 
-    1. Open **Integrations**, click **PlanetScale**, then **Reconnect**.
-    2. Sign in to PlanetScale with an admin account and approve Caspian.
+    1. In PlanetScale, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **PlanetScale**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="PlanetScale is missing a permission">
     A permission Caspian needs in PlanetScale was not given, or was taken away. Users and licences in PlanetScale no longer update in Caspian.
 
-    1. Open **Integrations**, click **PlanetScale**, then **Grant access**.
-    2. Approve every permission PlanetScale asks for.
+    1. In PlanetScale, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **PlanetScale**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected PlanetScale is no longer an admin">
     The account that connected PlanetScale no longer has administrator rights there. Users and licences in PlanetScale no longer update in Caspian.
 
-    1. Open **Integrations**, click **PlanetScale**, then **Reconnect**.
-    2. Sign in with an account that is an admin in PlanetScale.
+    1. In PlanetScale, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **PlanetScale**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="PlanetScale does not accept the token">
     Check that the token has `read_organization` under **Organization access**. A token without it cannot list the members.

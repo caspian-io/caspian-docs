@@ -48,20 +48,20 @@ Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes it
   <Accordion title="Fleet sign-in expired">
     Caspian can no longer read Fleet, usually because the token was deleted together with its user. Click **Reconnect** and paste a new one. Your devices and their history stay.
 
-    1. Open **Integrations**, click **Fleet**, then **Reconnect**.
-    2. Sign in to Fleet with an admin account and approve Caspian.
+    1. In Fleet, create new credentials for Caspian as an admin.
+    2. Open **Integrations**, click **Fleet**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Fleet is missing a permission">
     A permission Caspian needs in Fleet was not given, or was taken away. Devices from Fleet no longer update in Caspian.
 
-    1. Open **Integrations**, click **Fleet**, then **Grant access**.
-    2. Approve every permission Fleet asks for.
+    1. In Fleet, create new credentials with every permission Caspian needs.
+    2. Open **Integrations**, click **Fleet**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Fleet is no longer an admin">
     The account that connected Fleet no longer has administrator rights there. Devices from Fleet no longer update in Caspian.
 
-    1. Open **Integrations**, click **Fleet**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Fleet.
+    1. In Fleet, sign in as an admin and create new credentials for Caspian.
+    2. Open **Integrations**, click **Fleet**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Fleet does not accept the token">
     Check that you copied the token of the API-only user, and that the user still has at least the role Observer. If you limited the user to some API endpoints, allow the ones for hosts, users, configuration and its own account.

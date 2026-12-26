@@ -37,20 +37,20 @@ Go to **Integrations**, click **Storyblok**, then **Disconnect**. Caspian stops 
   <Accordion title="Storyblok sign-in expired">
     The token expired, or someone deleted it. Create a new one, click **Storyblok** under **Integrations**, fill in the **API address** again, paste the token and click **Reconnect**. Your data stays.
 
-    1. Open **Integrations**, click **Storyblok**, then **Reconnect**.
-    2. Sign in to Storyblok with an admin account and approve Caspian.
+    1. In Storyblok, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Storyblok**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Storyblok is missing a permission">
     A permission Caspian needs in Storyblok was not given, or was taken away. Users and licences in Storyblok no longer update in Caspian.
 
-    1. Open **Integrations**, click **Storyblok**, then **Grant access**.
-    2. Approve every permission Storyblok asks for.
+    1. In Storyblok, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Storyblok**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Storyblok is no longer an admin">
     The account that connected Storyblok no longer has administrator rights there. Users and licences in Storyblok no longer update in Caspian.
 
-    1. Open **Integrations**, click **Storyblok**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Storyblok.
+    1. In Storyblok, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Storyblok**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Caspian says you are not an admin of the organization">
     The person who made the token is a member of your Storyblok organization, not an admin. Ask an admin to create the token, then connect again with it.

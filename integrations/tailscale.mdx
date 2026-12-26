@@ -35,20 +35,20 @@ Go to **Integrations**, click **Tailscale**, then **Disconnect**. Caspian stops 
   <Accordion title="Tailscale sign-in expired">
     Someone revoked or deleted the trust credential. Create a new one with **Read** on **Users**, click **Reconnect** and paste its client ID and secret. Your data stays.
 
-    1. Open **Integrations**, click **Tailscale**, then **Reconnect**.
-    2. Sign in to Tailscale with an admin account and approve Caspian.
+    1. In Tailscale, create new credentials for Caspian as an admin.
+    2. Open **Integrations**, click **Tailscale**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Tailscale is missing a permission">
     A permission Caspian needs in Tailscale was not given, or was taken away. Users and licences in Tailscale no longer update in Caspian.
 
-    1. Open **Integrations**, click **Tailscale**, then **Grant access**.
-    2. Approve every permission Tailscale asks for.
+    1. In Tailscale, create new credentials with every permission Caspian needs.
+    2. Open **Integrations**, click **Tailscale**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Tailscale is no longer an admin">
     The account that connected Tailscale no longer has administrator rights there. Users and licences in Tailscale no longer update in Caspian.
 
-    1. Open **Integrations**, click **Tailscale**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Tailscale.
+    1. In Tailscale, sign in as an admin and create new credentials for Caspian.
+    2. Open **Integrations**, click **Tailscale**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Tailscale refuses the credential">
     Check that the credential has **Read** on **Users**. A credential without it may not list the users.

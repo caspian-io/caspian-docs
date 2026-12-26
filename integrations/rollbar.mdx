@@ -37,20 +37,20 @@ Go to **Integrations**, click **Rollbar**, then **Disconnect**. Caspian stops re
   <Accordion title="Rollbar sign-in expired">
     Someone deleted the token or took away its scope **read**. Create a new one, click **Reconnect** and paste it. Your data stays.
 
-    1. Open **Integrations**, click **Rollbar**, then **Reconnect**.
-    2. Sign in to Rollbar with an admin account and approve Caspian.
+    1. In Rollbar, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Rollbar is missing a permission">
     A permission Caspian needs in Rollbar was not given, or was taken away. Users and licences in Rollbar no longer update in Caspian.
 
-    1. Open **Integrations**, click **Rollbar**, then **Grant access**.
-    2. Approve every permission Rollbar asks for.
+    1. In Rollbar, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Rollbar is no longer an admin">
     The account that connected Rollbar no longer has administrator rights there. Users and licences in Rollbar no longer update in Caspian.
 
-    1. Open **Integrations**, click **Rollbar**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Rollbar.
+    1. In Rollbar, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Rollbar does not accept the token">
     Use a token from the tab **Service** of the account's settings, with the scope **read**. The token of one project cannot list people, and Caspian says only that the token was refused.

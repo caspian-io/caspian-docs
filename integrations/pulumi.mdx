@@ -37,20 +37,20 @@ Go to **Integrations**, click **Pulumi**, then **Disconnect**. Caspian stops rea
   <Accordion title="Pulumi sign-in expired">
     Pulumi no longer accepts the token, for example because it expired or was deleted. Create a new token, paste it and click **Reconnect**. Your data stays.
 
-    1. Open **Integrations**, click **Pulumi**, then **Reconnect**.
-    2. Sign in to Pulumi with an admin account and approve Caspian.
+    1. In Pulumi, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Pulumi is missing a permission">
     A permission Caspian needs in Pulumi was not given, or was taken away. Users and licences in Pulumi no longer update in Caspian.
 
-    1. Open **Integrations**, click **Pulumi**, then **Grant access**.
-    2. Approve every permission Pulumi asks for.
+    1. In Pulumi, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Pulumi is no longer an admin">
     The account that connected Pulumi no longer has administrator rights there. Users and licences in Pulumi no longer update in Caspian.
 
-    1. Open **Integrations**, click **Pulumi**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Pulumi.
+    1. In Pulumi, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="An organization is missing">
     Caspian reads only organizations where the token's owner is an **Admin**. Make that person an Admin of the missing organization, or create the token as someone who is, then go to **Integrations**, click **Pulumi** and **Sync now**.

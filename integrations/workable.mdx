@@ -97,20 +97,20 @@ In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Cas
   <Accordion title="Workable sign-in expired">
     Workable no longer accepts the access Caspian was given, for example because it expired or was taken away. New hires, leavers and changes in Workable no longer reach Caspian.
 
-    1. Open **Integrations**, click **Workable**, then **Reconnect**.
-    2. Sign in to Workable with an admin account and approve Caspian.
+    1. In Workable, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Workable is missing a permission">
     A permission Caspian needs in Workable was not given, or was taken away. New hires, leavers and changes in Workable no longer reach Caspian.
 
-    1. Open **Integrations**, click **Workable**, then **Grant access**.
-    2. Approve every permission Workable asks for.
+    1. In Workable, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Workable is no longer an admin">
     The account that connected Workable no longer has administrator rights there. New hires, leavers and changes in Workable no longer reach Caspian.
 
-    1. Open **Integrations**, click **Workable**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Workable.
+    1. In Workable, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Workable shows an error, or Workable answers 401">
     The token was revoked or has expired. Generate a new token in Workable with the `r_jobs` and `r_candidates` scopes and connect again with it.

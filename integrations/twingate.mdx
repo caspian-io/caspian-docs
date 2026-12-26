@@ -35,20 +35,20 @@ Go to **Integrations**, click **Twingate**, then **Disconnect**. Caspian stops r
   <Accordion title="Twingate sign-in expired">
     Someone revoked the token. Create a new one, click **Reconnect** and paste it. Your data stays.
 
-    1. Open **Integrations**, click **Twingate**, then **Reconnect**.
-    2. Sign in to Twingate with an admin account and approve Caspian.
+    1. In Twingate, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Twingate**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Twingate is missing a permission">
     A permission Caspian needs in Twingate was not given, or was taken away. Users, groups and sign-ins from Twingate no longer update in Caspian.
 
-    1. Open **Integrations**, click **Twingate**, then **Grant access**.
-    2. Approve every permission Twingate asks for.
+    1. In Twingate, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Twingate**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Twingate is no longer an admin">
     The account that connected Twingate no longer has administrator rights there. Users, groups and sign-ins from Twingate no longer update in Caspian.
 
-    1. Open **Integrations**, click **Twingate**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Twingate.
+    1. In Twingate, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Twingate**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Twingate does not accept the token">
     Check that the **Network address** is the one you see in the Admin Console. If you filled in **Allowed Ranges**, Twingate refuses every other address: create a token with that field empty.

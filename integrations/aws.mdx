@@ -58,19 +58,19 @@ Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. 
     Amazon Web Services no longer accepts the access Caspian was given, for example because it expired or was taken away. Accounts and access in Amazon Web Services no longer update in Caspian.
 
     1. Open **Integrations**, click **Amazon Web Services**, then **Reconnect**.
-    2. Sign in to Amazon Web Services with an admin account and approve Caspian.
+    2. Sign in to the AWS management account and create the CloudFormation stack again.
   </Accordion>
   <Accordion title="Amazon Web Services is missing a permission">
     A permission Caspian needs in Amazon Web Services was not given, or was taken away. Accounts and access in Amazon Web Services no longer update in Caspian.
 
-    1. Open **Integrations**, click **Amazon Web Services**, then **Grant access**.
-    2. Approve every permission Amazon Web Services asks for.
+    1. Open **Integrations**, click **Amazon Web Services**, then **Reconnect**.
+    2. Sign in to the AWS management account and create the CloudFormation stack again.
   </Accordion>
   <Accordion title="The account that connected Amazon Web Services is no longer an admin">
     The account that connected Amazon Web Services no longer has administrator rights there. Accounts and access in Amazon Web Services no longer update in Caspian.
 
     1. Open **Integrations**, click **Amazon Web Services**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Amazon Web Services.
+    2. Sign in to the AWS management account and create the CloudFormation stack again.
   </Accordion>
   <Accordion title="Caspian does not find the role">
     If the stack finished, enter your 12-digit AWS account ID in the dialog. If you gave the stack another name, open **Renamed the stack?** and paste the role ARN from the stack's outputs.

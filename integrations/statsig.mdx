@@ -35,20 +35,20 @@ Go to **Integrations**, click **Statsig**, then **Disconnect**. Caspian stops re
   <Accordion title="Statsig sign-in expired">
     Statsig no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Statsig no longer update in Caspian.
 
-    1. Open **Integrations**, click **Statsig**, then **Reconnect**.
-    2. Sign in to Statsig with an admin account and approve Caspian.
+    1. In Statsig, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Statsig**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Statsig is missing a permission">
     A permission Caspian needs in Statsig was not given, or was taken away. Users and licences in Statsig no longer update in Caspian.
 
-    1. Open **Integrations**, click **Statsig**, then **Grant access**.
-    2. Approve every permission Statsig asks for.
+    1. In Statsig, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Statsig**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Statsig is no longer an admin">
     The account that connected Statsig no longer has administrator rights there. Users and licences in Statsig no longer update in Caspian.
 
-    1. Open **Integrations**, click **Statsig**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Statsig.
+    1. In Statsig, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Statsig**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Caspian asks for a key with Make Read Only turned off">
     Statsig shows a read-only key no members, or only the person who made it. Create a new key with **Make Read Only** off, click **Reconnect** and paste it. Caspian also asks this when you are the only member of the project: invite a colleague first.

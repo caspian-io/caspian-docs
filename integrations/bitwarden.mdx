@@ -37,20 +37,20 @@ Go to **Integrations**, click **Bitwarden**, then **Disconnect**. Caspian stops 
   <Accordion title="Bitwarden sign-in expired">
     Bitwarden no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from Bitwarden no longer update in Caspian.
 
-    1. Open **Integrations**, click **Bitwarden**, then **Reconnect**.
-    2. Sign in to Bitwarden with an admin account and approve Caspian.
+    1. In Bitwarden, create new credentials for Caspian as an admin.
+    2. Open **Integrations**, click **Bitwarden**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Bitwarden is missing a permission">
     A permission Caspian needs in Bitwarden was not given, or was taken away. Users, groups and sign-ins from Bitwarden no longer update in Caspian.
 
-    1. Open **Integrations**, click **Bitwarden**, then **Grant access**.
-    2. Approve every permission Bitwarden asks for.
+    1. In Bitwarden, create new credentials with every permission Caspian needs.
+    2. Open **Integrations**, click **Bitwarden**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Bitwarden is no longer an admin">
     The account that connected Bitwarden no longer has administrator rights there. Users, groups and sign-ins from Bitwarden no longer update in Caspian.
 
-    1. Open **Integrations**, click **Bitwarden**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Bitwarden.
+    1. In Bitwarden, sign in as an admin and create new credentials for Caspian.
+    2. Open **Integrations**, click **Bitwarden**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Bitwarden does not accept the key">
     Check that the client_id starts with `organization.`. A personal API key, which starts with `user.`, does not work. A key also stops when an Owner rotates it.

@@ -54,20 +54,20 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
   <Accordion title="Keeper sign-in expired">
     Keeper no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from Keeper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Keeper**, then **Reconnect**.
-    2. Sign in to Keeper with an admin account and approve Caspian.
+    1. In Keeper, create a new key for Caspian as an admin.
+    2. Open **Integrations**, click **Keeper**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Keeper is missing a permission">
     A permission Caspian needs in Keeper was not given, or was taken away. Users, groups and sign-ins from Keeper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Keeper**, then **Grant access**.
-    2. Approve every permission Keeper asks for.
+    1. In Keeper, create a new key with every permission Caspian needs.
+    2. Open **Integrations**, click **Keeper**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Keeper is no longer an admin">
     The account that connected Keeper no longer has administrator rights there. Users, groups and sign-ins from Keeper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Keeper**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Keeper.
+    1. In Keeper, sign in as an admin and create a new key for Caspian.
+    2. Open **Integrations**, click **Keeper**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Keeper does not accept the token">
     Check the **Region** and the **Node ID**. The token works only with the node it was made on. If you generated a new token on that node, the old one no longer works.

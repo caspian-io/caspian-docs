@@ -43,20 +43,20 @@ Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops
   <Accordion title="Salesforce sign-in expired">
     Salesforce no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Salesforce no longer update in Caspian.
 
-    1. Open **Integrations**, click **Salesforce**, then **Reconnect**.
-    2. Sign in to Salesforce with an admin account and approve Caspian.
+    1. In Salesforce, create new credentials for Caspian as an admin.
+    2. Open **Integrations**, click **Salesforce**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Salesforce is missing a permission">
     A permission Caspian needs in Salesforce was not given, or was taken away. Users and licences in Salesforce no longer update in Caspian.
 
-    1. Open **Integrations**, click **Salesforce**, then **Grant access**.
-    2. Approve every permission Salesforce asks for.
+    1. In Salesforce, create new credentials with every permission Caspian needs.
+    2. Open **Integrations**, click **Salesforce**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Salesforce is no longer an admin">
     The account that connected Salesforce no longer has administrator rights there. Users and licences in Salesforce no longer update in Caspian.
 
-    1. Open **Integrations**, click **Salesforce**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Salesforce.
+    1. In Salesforce, sign in as an admin and create new credentials for Caspian.
+    2. Open **Integrations**, click **Salesforce**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="This Salesforce user may not see everyone">
     Salesforce hides users the Caspian user may not see, so Caspian shows nobody rather than half a list. Check that the permission set has **View All Users** and **View Setup and Configuration**, and that it is assigned to the Caspian user.

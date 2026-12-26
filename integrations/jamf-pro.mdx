@@ -51,20 +51,20 @@ Go to **Integrations**, click **Jamf Pro**, then **Disconnect**. Caspian deletes
   <Accordion title="Jamf Pro sign-in expired">
     Jamf Pro no longer accepts the access Caspian was given, for example because it expired or was taken away. Devices from Jamf Pro no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jamf Pro**, then **Reconnect**.
-    2. Sign in to Jamf Pro with an admin account and approve Caspian.
+    1. In Jamf Pro, create new credentials for Caspian as an admin.
+    2. Open **Integrations**, click **Jamf Pro**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Jamf Pro is missing a permission">
     A permission Caspian needs in Jamf Pro was not given, or was taken away. Devices from Jamf Pro no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jamf Pro**, then **Grant access**.
-    2. Approve every permission Jamf Pro asks for.
+    1. In Jamf Pro, create new credentials with every permission Caspian needs.
+    2. Open **Integrations**, click **Jamf Pro**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Jamf Pro is no longer an admin">
     The account that connected Jamf Pro no longer has administrator rights there. Devices from Jamf Pro no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jamf Pro**, then **Reconnect**.
-    2. Sign in with an account that is an admin in Jamf Pro.
+    1. In Jamf Pro, sign in as an admin and create new credentials for Caspian.
+    2. Open **Integrations**, click **Jamf Pro**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Jamf Pro does not accept the client ID and secret">
     Check under **Settings › System › API roles and clients** that the API client is enabled and has the role you made. If you no longer have the secret, click **Rotate Client Secret** and paste the new one in Caspian.
