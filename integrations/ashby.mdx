@@ -1,6 +1,6 @@
 ---
 title: "Ashby"
-description: "Connect Ashby to Caspian so that everyone you hire gets an onboarding with their start date."
+description: "Connect Ashby to Caspian so that everyone you hire gets an onboarding with their start date, and see who has an Ashby account."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["hires", "departments", "hiring-managers", "start-dates"]} />
+<IntegrationData reads={["accounts", "roles", "hires", "departments", "hiring-managers", "start-dates"]} texts={{ roles: "The global role of each user, from Organization Admin to External Recruiter" }} />
 
 Caspian does not keep resumes, feedback, scorecards or pay, and never changes anything in Ashby.
 
@@ -47,9 +47,11 @@ When it worked, the Ashby dialog in Caspian shows a **Disconnect** button. Caspi
 
 To see your new hires, choose Ashby as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Ashby** under **HR System**. It saves by itself. New hires then show there with their start date, not people who started before the day you connected. Ashby does not know who leaves, so offboardings cannot come from it.
 
+Ashby's users show within a few minutes, under **Applications › Ashby › Users** and on each person, with their role. Caspian reads them again every few hours.
+
 ## Disconnect
 
-Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops reading Ashby and removes the hires it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Ashby itself. To end the key too, delete it in Ashby under **Admin › API Keys**.
+Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops reading Ashby and removes the hires it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Users seen only through Ashby disappear from Caspian. Nothing changes in Ashby itself. To end the key too, delete it in Ashby under **Admin › API Keys**.
 
 ## Something wrong?
 
@@ -62,6 +64,15 @@ Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops read
   </Accordion>
   <Accordion title="A hire shows without a start date">
     Caspian takes the date from the accepted offer in Ashby. Fill it in there. Caspian picks it up at the next read.
+  </Accordion>
+  <Accordion title="Caspian says the key may not read users">
+    The key is missing a permission. Create a new one with read on all five modules, also **Organization**, and paste it.
+  </Accordion>
+  <Accordion title="A user is missing, or shows Not linked">
+    A deactivated Ashby user does not count as an account. **Not linked** means the email in Ashby is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="A role such as Hiring Manager does not show">
+    Ashby gives Caspian the global role only, not the access roles for single jobs, departments or locations.
   </Accordion>
 </AccordionGroup>
 
