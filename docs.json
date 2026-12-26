@@ -99,6 +99,7 @@
           "integrations/freshdesk",
           "integrations/freshservice",
           "integrations/front",
+          "integrations/gainsight",
           "integrations/gemini",
           "integrations/github",
           "integrations/github-copilot",
