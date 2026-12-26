@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
 
-Caspian reads your teammates only. It never reads conversations, messages or contacts. Someone who still has to accept an invitation counts as a user too: Front does not tell them apart.
+Caspian reads your teammates only. It never reads conversations, messages or contacts. Someone who still has to accept an invitation counts as a user too: Front does not tell Caspian who that is.
 
 ## Connect Front
 
@@ -35,10 +35,10 @@ Go to **Integrations**, click **Front**, then **Disconnect**. Caspian stops read
 
 <AccordionGroup>
   <Accordion title="Front shows Reconnect">
-    The token was deleted in Front. Create a new one, click **Reconnect** and paste it. Your data stays.
+    The token was deleted in Front, or it has no **Read** permission for teammates. Create a new one as in the first step. Then go to **Integrations**, click **Front**, paste the token and click **Reconnect**. Your data stays.
   </Accordion>
-  <Accordion title="Front refused the read">
-    The token has no **Read** permission for teammates. Create a new token as in the first step, paste it and click **Reconnect**.
+  <Accordion title="Front refused the read: the credential lacks a permission it needs">
+    The token has no **Read** permission for teammates. Create a new token as in the first step. Then go to **Integrations**, click **Front**, paste the token and click **Reconnect**.
   </Accordion>
   <Accordion title="Someone is missing">
     Bots and visitors are not listed. A teammate who is blocked in Front is not in the list Caspian reads from Front. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Front**, then **Sync now**.
