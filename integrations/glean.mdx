@@ -1,0 +1,59 @@
+---
+title: "Glean"
+description: "Connect Glean to Caspian to see who uses Glean and which roles they have."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone who signed in to Glean at least once", roles: "Each user's roles in Glean" }} />
+
+Glean keeps a list of your whole company. Caspian only shows the people who really signed in. It never sees searches, chats or documents.
+
+## Connect Glean
+
+You need to be an **Admin** in Glean.
+
+<Steps>
+  <Step title="Create a token">
+    In Glean, open the **Admin console**, then **Platform › API tokens › Client API tokens**, and click **Add New Token**. Under **Permissions**, choose **User** and enter your own email. Under **Scopes**, select only **ENTITIES** and **PEOPLE**. Create the token and copy it: Glean shows it once.
+  </Step>
+  <Step title="Copy the server instance">
+    In the **Admin console**, open **About Glean** and copy the **Server instance (QE)**, for example `acme-be.glean.com`.
+  </Step>
+  <Step title="Paste both in Caspian">
+    Go to **Integrations** and click **Glean**. Fill in the **Server instance** and the **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Glean › Users** and on each person. Caspian only reads and never changes anything in Glean.
+
+## Disconnect
+
+Go to **Integrations**, click **Glean**, then **Disconnect**. Caspian stops reading Glean. Users seen only through Glean disappear from Caspian. Nothing changes in Glean itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Could not connect Glean">
+    Check the **Server instance** and the **API token**. The server instance ends in `-be.glean.com`. It is not `app.glean.com`. A token with **Global** permissions does not work: choose **User**.
+  </Accordion>
+  <Accordion title="Caspian says the token may not list the people">
+    The token lacks a scope, and Glean cannot change a token's scopes later. Create a new one with **ENTITIES** and **PEOPLE**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Caspian stopped reading Glean">
+    The token expired or was revoked. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who never signed in to Glean is not listed. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Glean**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Glean is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/glean/logo.png" />

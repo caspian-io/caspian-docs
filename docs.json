@@ -99,6 +99,7 @@
           "integrations/github",
           "integrations/github-copilot",
           "integrations/gitlab",
+          "integrations/glean",
           "integrations/google-chat",
           "integrations/google-cloud",
           "integrations/google-workspace",
