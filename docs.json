@@ -61,6 +61,7 @@
           "integrations/calendly",
           "integrations/chatgpt",
           "integrations/cisco-duo",
+          "integrations/clay",
           "integrations/clickup",
           "integrations/clockify",
           "integrations/close",
