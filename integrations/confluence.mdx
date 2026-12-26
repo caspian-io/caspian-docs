@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "licenses", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "plan", "workspace"]} texts={{ groups: "The groups your company made, and the linked users in them who can use Confluence" }} />
 
 Atlassian hides the email of almost everyone, so most accounts show only a name.
 
@@ -51,6 +51,11 @@ Go to **Integrations**, click **Confluence**, then **Disconnect**. This also dis
   </Accordion>
   <Accordion title="Someone is missing">
     From Confluence, Caspian lists only people who can use it now, not someone who is suspended or who only uses Jira. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Confluence**, then **Sync now**.
+  </Accordion>
+  <Accordion title="A group is missing or shows fewer people">
+    Caspian shows only the groups your company made, not the ones Atlassian makes itself, such as **confluence-users**. In a group, under **Users › Groups**, you see only the members who can use Confluence and whose account is linked to an active user. A group without any such member does not show.
+
+    To link an account, go to **Applications › Confluence › Users**. If it shows **Not linked**, click **Link to user** at the end of its row and choose the person.
   </Accordion>
   <Accordion title="Someone never accepted the invitation">
     Atlassian does not tell Caspian whether an invitation was accepted. The person can show in the list from the moment of the invitation.
