@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "plan", "workspace"]} texts={{ accounts: "Everyone with an account, by first name and email", roles: "Who is the owner and who is an admin" }} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ accounts: "Everyone with an account, by first name and email", roles: "Who is the owner and who is an admin", "last-used": "The last day each person made something, in the last 30 days" }} />
 
 ## Connect ElevenLabs
 
@@ -16,7 +16,7 @@ This works on every ElevenLabs plan, also Free. Create the key as a **workspace 
 
 <Steps>
   <Step title="Create a key">
-    In ElevenLabs, open [API keys](https://elevenlabs.io/app/developers/api-keys) and click **Create Key**. Name it Caspian and leave **Restrict Key** on. Under **Administration**, set **User** and **Workspace Members Read** to **Access**. Leave the rest on **No Access**. Click **Create Key** and copy the key.
+    In ElevenLabs, open [API keys](https://elevenlabs.io/app/developers/api-keys) and click **Create Key**. Name it Caspian and leave **Restrict Key** on. Under **Administration**, set **User**, **Workspace Analytics** and **Workspace Members Read** to **Access**, and **Workspace** to **Read**. Leave the rest on **No Access**. Click **Create Key** and copy the key.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **ElevenLabs**. Paste the key, which starts with `sk_`, under **API key**, then click **Connect**.
@@ -37,6 +37,9 @@ Go to **Integrations**, click **ElevenLabs**, then **Disconnect**. Caspian stops
   </Accordion>
   <Accordion title="Caspian says the key may not list the members">
     The key lacks a permission. Create a new one with **Workspace Members Read** on **Access**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Groups or Last used stay empty">
+    The key lacks a permission. In ElevenLabs, edit the key: **Workspace** on **Read** gives the groups, **Workspace Analytics** on **Access** gives the last use. Then click **Sync now** in Caspian. Last used also stays empty for someone who made nothing in the last 30 days. Signing in does not count.
   </Accordion>
   <Accordion title="Someone is missing">
     ElevenLabs does not give Caspian open invitations. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **ElevenLabs**, then **Sync now**.
