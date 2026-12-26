@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ accounts: "Everyone who has signed in to the Falcon console, by name and email" }} />
+<IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "workspace"]} texts={{ accounts: "Everyone who has signed in to the Falcon console, by name and email", groups: "Your Falcon profile groups and who is in them. A group with nobody in it does not show" }} />
 
-Caspian only reads console users. It never reads devices, detections or policies, and never changes anything in Falcon.
+Caspian only reads console users and their profile groups. It never reads devices, detections or policies, and never changes anything in Falcon.
 
 ## Connect CrowdStrike
 
