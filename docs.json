@@ -175,6 +175,7 @@
           "integrations/sendgrid",
           "integrations/sentinelone",
           "integrations/sentry",
+          "integrations/shopify",
           "integrations/shortcut",
           "integrations/sigma",
           "integrations/simplemdm",

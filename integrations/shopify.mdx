@@ -1,0 +1,62 @@
+---
+title: "Shopify"
+description: "Connect Shopify to Caspian to see who has a staff or collaborator account in your store, who owns it, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} texts={{ accounts: "Every staff and collaborator account of the store, by name and email", guests: "Collaborators: partners from outside your company", roles: "Who owns the store", plan: "The Shopify plan of the store", workspace: "The Shopify store that is connected" }} />
+
+Caspian never reads customers, orders or products, and never changes anything in Shopify. Shopify does not share the other roles you give people, or when they last signed in.
+
+## Connect Shopify
+
+Your store needs to be on **Advanced** or **Plus**. On Basic and Grow, Shopify does not share the list of staff. You need to be the **organization owner** or an **administrator** in Shopify.
+
+<Steps>
+  <Step title="Create an app for Caspian">
+    Open Shopify's [Dev Dashboard](https://dev.shopify.com/dashboard/) in the organization that owns the store. Go to **Apps**, click **Create app**, then **Start from Dev Dashboard**, and name the app Caspian.
+  </Step>
+  <Step title="Ask Shopify to turn on read_users">
+    [Contact Shopify Support](https://help.shopify.com/) and ask them to turn on the scope `read_users` for this app, so that it can list your staff. Shopify has to do this before the next step works.
+  </Step>
+  <Step title="Release and install the app">
+    In the app, open **Versions** and create a version with only the scope `read_users`. Click **Release**. Then click **Install app** and choose your store.
+  </Step>
+  <Step title="Paste it in Caspian">
+    In the app, open **Settings** and copy the client ID and the client secret. In Caspian, go to **Integrations** and click **Shopify**. Paste both. Under **Store address**, type the part before `.myshopify.com`, such as `acme` for `acme.myshopify.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your staff show in Caspian within a few minutes, under **Applications › Shopify › Users** and on each person. Someone who is only invited, or whose account is turned off, does not count as having access. One connection reads one store.
+
+## Disconnect
+
+Go to **Integrations**, click **Shopify**, then **Disconnect**. Caspian stops reading Shopify. Users seen only through Shopify disappear from Caspian. Nothing changes for your people in Shopify, so uninstall the app there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Shopify does not let me release the version">
+    Shopify has not turned on `read_users` for this app yet. Ask Shopify Support, and name the app and its client ID.
+  </Accordion>
+  <Accordion title="Shopify refused to list the staff">
+    Check that the store is on Advanced or Plus, and that the app's newest version has the scope `read_users`. If you added the scope after installing the app, approve the new version in the store first. Then connect again.
+  </Accordion>
+  <Accordion title="Shopify does not accept the client ID or secret">
+    Check that the store address is only the part before `.myshopify.com`, and that the app is installed on that store. The app and the store must belong to the same Shopify organization.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian lists the staff of the connected store only, not of your other stores. A new account shows after the next read, within three hours. To read now, go to **Integrations**, click **Shopify**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Shopify is not the email of anyone in your company, for example a private address or a partner's. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/shopify/logo.png" />
