@@ -21,7 +21,7 @@ Your store needs to be on **Advanced** or **Plus**. On Basic and Grow, Shopify d
     Open Shopify's [Dev Dashboard](https://dev.shopify.com/dashboard/) in the organization that owns the store. Go to **Apps**, click **Create app**, then **Start from Dev Dashboard**, and name the app Caspian.
   </Step>
   <Step title="Ask Shopify to turn on read_users">
-    [Contact Shopify Support](https://help.shopify.com/) and ask them to turn on the scope `read_users` for this app, so that it can list your staff. Shopify has to do this before the next step works.
+    [Contact Shopify Support](https://help.shopify.com/) and ask them to turn on the scope `read_users` for this app. Give them the store's `myshopify.com` address, the app's name and client ID, and the reason: Caspian lists who has a staff account. The client ID is in the app's **Settings**. Shopify has to do this before the next step works.
   </Step>
   <Step title="Release and install the app">
     In the app, open **Versions** and create a version with only the scope `read_users`. Click **Release**. Then click **Install app** and choose your store.
