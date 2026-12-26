@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "groups", "plan", "workspace"]} />
 
 ## Connect Asana
 
@@ -26,7 +26,7 @@ You need to be an **admin** of your company's organization in Asana.
     Asana opens in a new window. Sign in with your work email. Caspian reads every Asana workspace this account is a member of. It leaves out the workspaces where the account is only a guest.
   </Step>
   <Step title="Allow access">
-    Click **Allow**. Caspian reads who is in Asana, and adds or removes someone only when that is asked in Caspian. It does not read tasks or projects.
+    Click **Allow**. Caspian reads who is in Asana and in which teams, and adds or removes someone only when that is asked in Caspian. It does not read tasks or projects.
   </Step>
 </Steps>
 
@@ -47,6 +47,9 @@ Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops read
   </Accordion>
   <Accordion title="Someone is missing">
     A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Asana**, then **Sync now**. Is someone in another Asana workspace? Connect with an account that is a member of that workspace too.
+  </Accordion>
+  <Accordion title="A team is missing">
+    Asana shows a private team only to people who may see it. Ask someone in that team to add the person who connected Asana.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Asana is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
