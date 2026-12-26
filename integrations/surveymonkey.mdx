@@ -1,0 +1,79 @@
+---
+title: "SurveyMonkey"
+description: "Connect SurveyMonkey to Caspian to see who is in your SurveyMonkey team, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is the Primary Admin, an admin or a regular member", workspace: "The team that is connected" }} />
+
+Open invitations show too. SurveyMonkey does not say who holds which seat.
+
+Caspian never reads surveys, responses or contacts, and changes nothing in SurveyMonkey.
+
+## Connect SurveyMonkey
+
+You need a SurveyMonkey **team** plan, and you need to be the **Primary Admin** or an **Admin** of the team. An account on its own has no list of people.
+
+<Steps>
+  <Step title="Open SurveyMonkey in Caspian">
+    Go to **Integrations**, click **SurveyMonkey**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    SurveyMonkey opens in a new window. Sign in as the Primary Admin or an Admin of the team and click **Authorize**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › SurveyMonkey › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **SurveyMonkey**, then **Disconnect**. Caspian stops reading SurveyMonkey. Users seen only through SurveyMonkey disappear from Caspian. Nothing changes in SurveyMonkey itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="SurveyMonkey sign-in expired">
+    SurveyMonkey no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in SurveyMonkey no longer update in Caspian.
+
+    1. Open **Integrations**, click **SurveyMonkey**, then **Reconnect**.
+    2. Sign in to SurveyMonkey as the Primary Admin or an Admin of the SurveyMonkey team and approve Caspian.
+  </Accordion>
+  <Accordion title="SurveyMonkey is missing a permission">
+    A permission Caspian needs in SurveyMonkey was not given, or was taken away. Users and licences in SurveyMonkey no longer update in Caspian.
+
+    1. Open **Integrations**, click **SurveyMonkey**, then **Grant access**.
+    2. Approve every permission SurveyMonkey asks for.
+  </Accordion>
+  <Accordion title="The account that connected SurveyMonkey is not an admin">
+    Caspian reads SurveyMonkey with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in SurveyMonkey no longer update in Caspian.
+
+    1. Open **Integrations**, click **SurveyMonkey**, then **Reconnect**.
+    2. Sign in to SurveyMonkey as the Primary Admin or an Admin of the SurveyMonkey team.
+  </Accordion>
+  <Accordion title="SurveyMonkey updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in SurveyMonkey, so Caspian kept the previous list.
+
+    1. If they are still in SurveyMonkey, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect SurveyMonkey again.
+  </Accordion>
+  <Accordion title="The plan does not give the list of people">
+    Only a team plan has one. Check that the account that signed in belongs to your company's team, not to a plan of its own.
+  </Accordion>
+  <Accordion title="SurveyMonkey says the account is not in a team">
+    Someone signed in with a personal account. Click **Reconnect** and sign in as the Primary Admin or an Admin of the team.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **SurveyMonkey**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in SurveyMonkey is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/surveymonkey/logo.png" />

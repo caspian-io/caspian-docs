@@ -1,0 +1,90 @@
+---
+title: "Google Drive"
+description: "Connect Google Drive to Caspian to see who is in your shared drives, and to add or remove people."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "resources"]} texts={{ accounts: "Everyone in a shared drive, by name and email", roles: "The role in each drive: Viewer, Commenter, Contributor, Content manager or Manager", resources: "Your shared drives and their folders, and who can open them" }} />
+
+Caspian adds someone to a shared drive or folder, or removes them, only when that is asked in Caspian. It never opens files. Access that someone has through a Google group stays as it is.
+
+## Connect Google Drive
+
+You need to be a **Google Workspace admin** to see every shared drive of your company. With another account, Caspian sees only the shared drives where that account is a **Manager**.
+
+<Steps>
+  <Step title="Open Google Drive in Caspian">
+    Go to **Integrations**, click **Google Drive**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Google opens in a new window. Sign in as a Google Workspace admin and allow the access Caspian asks for. Google names all of Drive there, because it has no smaller permission for the members of shared drives.
+  </Step>
+</Steps>
+
+Your shared drives show in Caspian within a few minutes, and the people in them under **Applications › Google Drive › Users**.
+
+## Disconnect
+
+Go to **Integrations**, click **Google Drive**, then **Disconnect**. Caspian stops reading Google Drive. Users seen only through Google Drive disappear from Caspian. Nothing changes in Google Drive itself, so everyone keeps the access they have.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Google Drive sign-in expired">
+    Google Drive no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Google Drive no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Drive**, then **Reconnect**.
+    2. Sign in to Google Drive as a Google Workspace admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Google Drive is missing a permission">
+    A permission Caspian needs in Google Drive was not given, or was taken away. Users and licences in Google Drive no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Drive**, then **Grant access**.
+    2. Approve every permission Google Drive asks for.
+  </Accordion>
+  <Accordion title="The account that connected Google Drive is not an admin">
+    Caspian reads Google Drive with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Google Drive no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Drive**, then **Reconnect**.
+    2. Sign in to Google Drive as a Google Workspace admin.
+  </Accordion>
+  <Accordion title="Google Drive policies block Caspian">
+    A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Drive no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    2. Open **Integrations**, click **Google Drive**, then **Grant access**.
+  </Accordion>
+  <Accordion title="Google Drive session control signs Caspian out">
+    Google Cloud session control signs apps out after a set time, and Caspian with them. Users and licences in Google Drive no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as Trusted.
+    2. Open Security, then Access and data control, then Google Cloud session control, and choose Exempt Trusted apps.
+    3. Open **Integrations**, click **Google Drive**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Google Drive updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Google Drive, so Caspian kept the previous list.
+
+    1. If they are still in Google Drive, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Google Drive again.
+  </Accordion>
+  <Accordion title="Google says Caspian is not verified">
+    Google checks each permission an app asks for, and has not finished that for Drive yet. Your administrator can mark Caspian as trusted: in the Google Admin console, open **Security**, then **API controls**.
+  </Accordion>
+  <Accordion title="A shared drive is missing">
+    The account that connected is not a Google Workspace admin, and is not a Manager of that drive. Click **Reconnect** and sign in as an admin.
+  </Accordion>
+  <Accordion title="A folder in a shared drive is missing">
+    Google shows folders only to members of the drive, also to an admin. Add the account that connected to that shared drive.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Google Drive is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/google-drive/logo.png" />

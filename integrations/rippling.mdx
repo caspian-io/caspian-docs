@@ -1,0 +1,82 @@
+---
+title: "Rippling"
+description: "Connect Rippling to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days", "groups"]} texts={{ groups: "Teams and groups, and who is in them" }} />
+
+Caspian never stores personal email addresses, dates of birth or pay, and changes nothing in Rippling.
+
+## Connect Rippling
+
+You need to be an **admin** in Rippling, and your Rippling plan needs access to its API. Use an admin who stays: the token stops working when the person who made it leaves.
+
+<Steps>
+  <Step title="Create an API token">
+    In Rippling, open **Developer**, then **API credentials**, and create a token. Give it **read** access to workers, departments, teams, work locations, employment types, custom fields, legal entities and supergroups, and to nothing else. Copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Rippling**. If you see **Connection type**, choose **Rippling API token**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+  <Step title="Get changes sooner (optional)">
+    Caspian now shows a **Webhook URL** and a **Bearer token**. With them, a change in Rippling reaches Caspian within a minute instead of overnight. In Rippling's Workflow Studio, which needs Platform Pro, add a workflow that runs when a worker record changes and calls the URL with the header `Authorization: Bearer <token>`. Copy the bearer token now: Caspian shows it once. Then click **Done**.
+  </Step>
+</Steps>
+
+If **Connection type** offers **Sign in with Rippling**, you can choose that instead: sign in as an admin, check that Caspian names the right company, and click **Connect**.
+
+To see your new hires, choose Rippling as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Rippling** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day.
+
+## Disconnect
+
+Go to **Integrations**, click **Rippling**, then **Disconnect**. Caspian stops reading Rippling and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Rippling itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Rippling sign-in expired">
+    Rippling no longer accepts the access Caspian was given, for example because it expired or was taken away. New hires, leavers and changes in Rippling no longer reach Caspian.
+
+    1. Open **Integrations**, click **Rippling**, then **Reconnect**.
+    2. Sign in to Rippling as an admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Rippling is missing a permission">
+    A permission Caspian needs in Rippling was not given, or was taken away. New hires, leavers and changes in Rippling no longer reach Caspian.
+
+    1. Open **Integrations**, click **Rippling**, then **Grant access**.
+    2. Approve every permission Rippling asks for.
+  </Accordion>
+  <Accordion title="The account that connected Rippling is not an admin">
+    Caspian reads Rippling with the rights of the account that connected it, and that account does not have administrator rights there. New hires, leavers and changes in Rippling no longer reach Caspian.
+
+    1. Open **Integrations**, click **Rippling**, then **Reconnect**.
+    2. Sign in to Rippling as an admin.
+  </Accordion>
+  <Accordion title="Caspian can't read some Rippling fields">
+    The account Caspian reads Rippling with may not see every field. People reach Caspian without some of their details.
+
+    1. In Rippling, give the account Caspian reads with access to the missing fields.
+    2. Open **Integrations**, click **Rippling**, then **Check again**.
+  </Accordion>
+  <Accordion title="The token was last used many days ago">
+    Rippling takes a token away after 30 days without use. Caspian warns before that. Click **Sync now** to use it, or paste a new one with **Reconnect**.
+  </Accordion>
+  <Accordion title="Some employees are not matched to a user">
+    Go to **Integrations**, click **Rippling**, then **Match**, and choose who each person is.
+  </Accordion>
+  <Accordion title="Caspian asks to confirm the company">
+    After a sign-in with Rippling, Caspian names the company it found. Click **Connect** if it is yours, and **Cancel** if not.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Without the workflow in Rippling, a change shows the next day. To read now, go to **Integrations**, click **Rippling**, then **Sync now**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/rippling/logo.png" />
