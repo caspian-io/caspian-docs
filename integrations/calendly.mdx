@@ -8,20 +8,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace"]} />
 
 Caspian never reads meetings, contacts or calendars.
 
 ## Connect Calendly
 
-You need an account in your company's **Calendly organization**. Any role works.
+You need to be an **owner** or **admin** of your company's **Calendly organization**.
 
 <Steps>
   <Step title="Open Calendly in Caspian">
     Go to **Integrations**, click **Calendly**, then **Connect**.
   </Step>
   <Step title="Allow access">
-    Calendly opens in a new window. Sign in and click **Approve**. Caspian asks to read your organization and its users, and nothing else.
+    Calendly opens in a new window. Sign in and click **Approve**. Caspian asks to read your organization, its users and its groups, and nothing else.
   </Step>
 </Steps>
 
@@ -39,6 +39,9 @@ Go to **Integrations**, click **Calendly**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="Only one person shows">
     The account that connected is in a Calendly organization of its own. Click **Disconnect**, then connect again with an account from your company's organization.
+  </Accordion>
+  <Accordion title="The groups are missing">
+    Calendly gives all groups only to an owner or admin. If someone else connected, or if you connected before Caspian read groups, click **Disconnect** and connect again as an owner or admin. Groups are part of the Calendly plan Teams and up.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation in Calendly has no account yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Calendly**, then **Sync now**.
