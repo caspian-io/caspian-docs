@@ -14,7 +14,7 @@ Caspian does not keep resumes, feedback, scorecards or pay, and never changes an
 
 ## Connect Ashby
 
-You need to be an **admin** in Ashby.
+You need to be an **Organization Admin** in Ashby.
 
 <Steps>
   <Step title="Create an API key in Ashby">
@@ -65,8 +65,8 @@ Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops read
   <Accordion title="A hire shows without a start date">
     Caspian takes the date from the accepted offer in Ashby. Fill it in there. Caspian picks it up at the next read.
   </Accordion>
-  <Accordion title="Caspian says the key may not read users">
-    The key is missing a permission. Your hires still come in. In Ashby, go to **Admin › Integrations › API Credentials**, click the key, tick **read** on **Organization** and click **Save**. Then go to **Integrations** in Caspian, click **Ashby** and click **Sync now**.
+  <Accordion title="Caspian says the key may not read everything it needs">
+    The key is missing a permission. Until you add it, Caspian keeps what it had and new hires can be missing. In Ashby, go to **Admin › Integrations › API Credentials**, click the key, tick **read** on all five modules above and click **Save**. Then go to **Integrations** in Caspian, click **Ashby** and click **Sync now**.
   </Accordion>
   <Accordion title="A user is missing, or shows Not linked">
     A deactivated Ashby user does not count as an account. **Not linked** means the email in Ashby is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
