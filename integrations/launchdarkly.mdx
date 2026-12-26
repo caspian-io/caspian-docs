@@ -1,6 +1,6 @@
 ---
 title: "LaunchDarkly"
-description: "Connect LaunchDarkly to Caspian to see who is in your LaunchDarkly account, when they were last active and which accounts belong to people who left."
+description: "Connect LaunchDarkly to Caspian to see who is in your LaunchDarkly account and its teams, when they were last active and which accounts belong to people who left."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace"]} />
 
 ## Connect LaunchDarkly
 
@@ -16,7 +16,7 @@ You need to be an **Admin** of your LaunchDarkly account.
 
 <Steps>
   <Step title="Create a token">
-    In [LaunchDarkly](https://app.launchdarkly.com/), click the gear to open **Organization settings**, then **Authorization**. Click **Create token**, name it Caspian and choose the role **Reader**. On Enterprise, tick **This is a service token**, so the token keeps working when you leave. Click **Save token** and copy the token. LaunchDarkly shows it once.
+    In [LaunchDarkly](https://app.launchdarkly.com/), click **Settings**, then **Authorization**. Click **Create token**, name it Caspian and choose the role **Reader**. On Enterprise, tick **This is a service token**, so the token keeps working when you leave. Click **Save token** and copy the token. LaunchDarkly shows it once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **LaunchDarkly**. Paste the token, which starts with `api-`, under **Access token**. Under **Region**, choose **EU** if you open LaunchDarkly at `app.eu.launchdarkly.com`, otherwise **US**. Then click **Connect**.
