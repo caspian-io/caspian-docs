@@ -10,7 +10,7 @@ This page is about **Gainsight CS** (Customer Success). Gainsight PX, Customer C
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses"]} texts={{ accounts: "Everyone who can sign in, by name and email", roles: "Who is a Super Admin", licenses: "Full, Viewer+ Analytics or Viewer" }} />
+<IntegrationData reads={["accounts", "guests", "roles", "licenses"]} texts={{ accounts: "Everyone who can sign in, by name and email", guests: "Guest Partners, from outside your company", roles: "Who is a Super Admin", licenses: "Full, Viewer+ Analytics or Viewer" }} />
 
 Gainsight does not say in its documentation that any of this needs a certain plan. Caspian never reads your customers or their data, and never changes anything in Gainsight.
 
@@ -23,7 +23,7 @@ You need to be a **Super Admin** in Gainsight.
     Go to **Administration**, **Connectors 2.0** and click **Create Connection**. Choose the connector **Gainsight API** and name it **Caspian**.
   </Step>
   <Step title="Generate the credentials">
-    Set **Authentication Type** to **OAuth** and click **Generate OAuth Credentials**. Copy the **OAuth API Key** and the **OAuth API Secret**. Do not generate a new **Access Key**: Gainsight has only one, and a new one stops every other integration that uses it.
+    Set **Authentication Type** to **OAuth** and click **Generate OAuth Credentials**. Copy the **OAuth API Key** and the **OAuth API Secret**. These credentials can also change data in Gainsight. Caspian only reads. Do not generate a new **Access Key**: Gainsight has only one, and a new one stops every other integration that uses it.
   </Step>
   <Step title="Paste them in Caspian">
     In Caspian, go to **Integrations** and click **Gainsight**. Fill in the **Gainsight address**, for example `acme.gainsightcloud.com`, the **OAuth API Key** and the **OAuth API Secret**, then click **Connect**.
