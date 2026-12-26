@@ -18,7 +18,7 @@ You need **Coda Enterprise**, and you need to be an **organization admin**. Coda
 
 <Steps>
   <Step title="Create a token">
-    Open your [Coda account settings](https://docs.superhuman.com/account). Under **API connections**, click **Generate API token**. Name it Caspian and keep the permission on **Read only**. Copy the token.
+    Open your [Coda account settings](https://docs.superhuman.com/account). Under **API connections**, click **Generate API token**. Name it Caspian and keep the permission on **Read only**. Under **Scopes**, tick **Organizations** and choose your organization. Click **Generate token** and copy the token.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Coda**. Paste the token under **API token**, then click **Connect**.
@@ -39,8 +39,11 @@ Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops readi
   <Accordion title="Caspian says Coda gives its list of members only to an Enterprise organization">
     The workspace is not part of a Coda Enterprise organization. On Free, Pro and Business, Coda does not give the list, also not to a workspace admin. If your company has Coda Enterprise, let an organization admin create a token and connect again.
   </Accordion>
-  <Accordion title="Caspian asks for an organization admin">
-    The person who made the token is not an organization admin. Being a workspace admin is not enough. Let an organization admin create a token and connect again.
+  <Accordion title="Caspian says Coda refused the list of people in your organization">
+    The person who made the token is not an organization admin, or the token does not include your organization. Being a workspace admin is not enough. Let an organization admin create a new token, with **Organizations** ticked under **Scopes**, and connect again.
+  </Accordion>
+  <Accordion title="You do not see Organizations under Scopes">
+    Your Coda account is not in an Enterprise organization. Sign in to Coda with your work account, or ask an organization admin to create the token.
   </Accordion>
   <Accordion title="Your company has more than one workspace">
     Connect once. Caspian reads every workspace in your Coda organization. A workspace outside the organization is not read.
