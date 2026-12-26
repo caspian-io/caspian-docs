@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ groups: "Your public groups and queues, and who is in them", plan: "The Salesforce edition your company is on" }} />
 
 The role is the user's **profile** in Salesforce. Caspian never reads accounts, contacts, opportunities or other records. Customers and partners who sign in to one of your sites are not read, and neither are integration users.
 
@@ -48,6 +48,9 @@ Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops
   </Accordion>
   <Accordion title="Someone is missing">
     From Salesforce, Caspian lists only users who can sign in, not someone who is frozen or deactivated. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. If Salesforce does not let Caspian read who is frozen, frozen users show like everyone else. A frozen user still uses a license in Salesforce. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Salesforce**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Groups are missing">
+    Caspian counts who is in a public group or queue by name, by role or through another group. If one of them holds something else, such as a territory, Caspian cannot tell who is in it and does not update your groups.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Salesforce is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
