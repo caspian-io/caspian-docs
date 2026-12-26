@@ -1,6 +1,6 @@
 ---
 title: "Freshservice"
-description: "Connect Freshservice to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
+description: "Connect Freshservice to Caspian to see who is an agent, with which roles and in which groups, who holds a full-time seat, and when they were last active."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "licenses", "last-used", "workspace"]} />
 
-Caspian reads your agents only. It never sees your tickets, assets or requesters.
+Caspian reads your agents and their groups only, in every workspace. It never sees your tickets, assets or requesters.
 
 ## Connect Freshservice
 
@@ -43,6 +43,9 @@ Go to **Integrations**, click **Freshservice**, then **Disconnect**. Caspian sto
   </Accordion>
   <Accordion title="Someone has no seat">
     An occasional agent uses day passes, so holds no license.
+  </Accordion>
+  <Accordion title="Someone is not in a group">
+    Caspian shows the members of an agent group. Someone who only observes the group is not a member.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian reads active agents from Freshservice, not a deactivated agent or an employee who only raises tickets (a requester). A person can still show under **Users** when a sign-in or the Caspian agent names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Freshservice**, then **Sync now**.
