@@ -1,0 +1,65 @@
+---
+title: "Adyen"
+description: "Connect Adyen to Caspian to see who can sign in to your Customer Area, and with which roles."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone who can sign in to the Customer Area, by name and email", roles: "Every role each person has, such as Merchant admin", workspace: "The company account that is connected" }} />
+
+Caspian reads your colleagues' accounts in the Adyen Customer Area. It never reads payments, shoppers or payouts, and changes nothing in Adyen. Adyen does not share when someone last signed in.
+
+## Connect Adyen
+
+You need to be a **Merchant admin** of your company account in the **live** Customer Area. A key from the test environment does not work.
+
+<Steps>
+  <Step title="Create an API credential in Adyen">
+    In the [live Customer Area](https://ca-live.adyen.com/), select your **company** account, not a merchant account. Open **Developers**, then **API credentials**, and click **Create new credential**. Choose **Web service user** and click **Create credential**.
+  </Step>
+  <Step title="Choose what it may do">
+    Under **Permissions**, turn on only **Management API - Account read** and **Management API - Users read and write**. Turn every other role off: a new credential can also make payments, and Caspian does not need that.
+
+    Under **Accounts**, choose **Company account and all associated merchant accounts**. With only some merchant accounts, people can be missing.
+  </Step>
+  <Step title="Copy the API key">
+    Under **Server settings**, **Authentication**, open the **API key** tab and click **Generate API key**. Copy the key, then click **Save changes**. Adyen shows the key only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Adyen**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+<Note>
+  You don't see **Management API - Users read and write**? Adyen does not turn it on by default. Ask Adyen Support to add it to your account. Adyen has no role that only reads users, so this one can also change them. Caspian only reads.
+</Note>
+
+Your people show in Caspian within a few minutes, under **Applications › Adyen › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Adyen**, then **Disconnect**. Caspian stops reading Adyen. Users seen only through Adyen disappear from Caspian. Nothing changes in Adyen itself, so deactivate the API credential there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Adyen did not accept the key">
+    Check that the key comes from the live Customer Area and that you copied all of it. If you no longer have it, generate a new one.
+  </Accordion>
+  <Accordion title="Caspian says the credential may not list the users">
+    One of the two roles is missing. Open the credential in Adyen, add the role and click **Save changes**. Then go to **Integrations**, click **Adyen** and click **Sync now**.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Check that the credential has access to the company account and all merchant accounts. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Adyen**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Adyen is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/adyen/logo.png" />
