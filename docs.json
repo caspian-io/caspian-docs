@@ -121,6 +121,7 @@
           "integrations/jumpcloud",
           "integrations/kandji",
           "integrations/keeper",
+          "integrations/klaviyo",
           "integrations/knowbe4",
           "integrations/langsmith",
           "integrations/lastpass",

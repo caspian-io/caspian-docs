@@ -1,0 +1,70 @@
+---
+title: "Klaviyo"
+description: "Connect Klaviyo to Caspian to see who in your company has a Klaviyo account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles"]} texts={{ accounts: "The people Klaviyo lists through SCIM, by name and email", roles: "The Klaviyo role of each person, such as Admin or Analyst" }} />
+
+Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. A role your company made itself shows by its Custom SCIM ID.
+
+## Before you start
+
+Caspian reads Klaviyo through **SCIM**, the connection your identity provider (such as Okta or Microsoft Entra ID) uses to add people to Klaviyo. Klaviyo offers it on paid plans, with single sign-on (SSO) turned on. The Free plan does not have it.
+
+<Warning>
+  Connect Klaviyo only if your company already uses SCIM in Klaviyo. Do not turn SCIM on for Caspian. When it is on, roles are managed in your identity provider and can no longer be changed in Klaviyo.
+</Warning>
+
+## Connect Klaviyo
+
+<Steps>
+  <Step title="Find the SCIM key">
+    Use the same key that your identity provider uses for Klaviyo. It starts with `sm_`. An **Owner** or **Admin** made it in Klaviyo, under **Settings › Security › SCIM Provisioning**. Klaviyo shows it only once, so the person who set up SCIM may have saved it.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Klaviyo**. Paste the key under **SCIM key**. Click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Klaviyo › Users** and on each person.
+
+This key can also change users in Klaviyo. Caspian only reads. It never adds, changes or removes anyone in Klaviyo.
+
+Each Klaviyo account has its own key. If your company has more than one account, Caspian shows the people of the account whose key you paste.
+
+## Disconnect
+
+Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops reading Klaviyo. Users seen only through Klaviyo disappear from Caspian. Nothing changes in Klaviyo. Do not replace the key there: your identity provider still uses it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Klaviyo does not accept the key">
+    Check that the key starts with `sm_`. A private API key, which starts with `pk_`, does not work: it cannot list the people on your team. If someone replaced the SCIM key, the old one no longer works.
+  </Accordion>
+  <Accordion title="Nobody has the key anymore">
+    You can make a new one in Klaviyo with **Replace SCIM key**, but **your identity provider then stops adding and removing people in Klaviyo until it has the new key**. Make sure you can change the key there first. Paste the new key in your identity provider right away and test it, then paste it in Caspian.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows only the people Klaviyo lists through SCIM. Klaviyo does not say that people who were invited by hand are in that list, so someone can be missing, even if they use Klaviyo every day. Caspian never says that someone has no Klaviyo account only because they are not listed.
+
+    A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Klaviyo**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Someone who left still shows">
+    A person who is no longer in Klaviyo's list, or whose account is no longer active in Klaviyo, disappears from Caspian after the next read, within three hours. If a read fails or is incomplete, Caspian keeps the people it already knows until a read succeeds.
+
+    If someone still shows after that, check that your identity provider removed them from Klaviyo.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Klaviyo is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/klaviyo/logo.png" />
