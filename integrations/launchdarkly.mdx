@@ -38,6 +38,9 @@ Go to **Integrations**, click **LaunchDarkly**, then **Disconnect**. Caspian sto
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in the list Caspian reads from LaunchDarkly yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **LaunchDarkly**, then **Sync now**.
   </Accordion>
+  <Accordion title="Someone has no last used date">
+    LaunchDarkly has not seen that person yet, or they made the token. LaunchDarkly counts every read with someone's own token as their activity, so Caspian leaves their date out. A service token does not have this.
+  </Accordion>
   <Accordion title="An account shows Not linked">
     The email in LaunchDarkly is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
