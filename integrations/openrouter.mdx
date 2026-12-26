@@ -8,13 +8,13 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ "last-used": "The last day each person used OpenRouter, of the last 30 days" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace"]} texts={{ "groups": "Workspaces and who is in them", "last-used": "The last day each person used OpenRouter, of the last 30 days" }} />
 
 | In Caspian | Works |
 | --- | --- |
 | People | Yes |
 | Roles | Yes, the role in the organization |
-| Groups (OpenRouter workspaces) | Not yet |
+| Groups (OpenRouter workspaces) | Yes, who is in each workspace, up to 100 workspaces. Not the default workspace: everyone is in it |
 | Last used | Yes, the last 30 days. No date means no use in that time, or that it is not known |
 | Licences and seats | No. OpenRouter's API has none |
 | Removing someone from the organization | No. OpenRouter's API cannot do it. An organization admin removes them in OpenRouter |
@@ -27,7 +27,7 @@ This works for an OpenRouter organization, not for a personal account. Create th
 
 <Steps>
   <Step title="Create a key">
-    In OpenRouter, switch to your company's organization and open [Management API Keys](https://openrouter.ai/settings/management-keys). Click **New key**, name it Caspian and choose **Custom**. Set **Organization members**, **Organization settings** and **Activity** to **Read Only** and leave the rest on **None**. Copy the key.
+    In OpenRouter, switch to your company's organization and open [Management API Keys](https://openrouter.ai/settings/management-keys). Click **New key**, name it Caspian and choose **Custom**. Set **Organization members**, **Organization settings**, **Activity**, **Workspaces** and **Workspace members** to **Read Only** and leave the rest on **None**. Copy the key.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **OpenRouter**. Paste the key under **Management key**, then click **Connect**.
@@ -44,10 +44,13 @@ Go to **Integrations**, click **OpenRouter**, then **Disconnect**. Caspian stops
 
 <AccordionGroup>
   <Accordion title="Caspian says the key may not read the organization">
-    The key lacks a permission, or it is for one workspace. Create a new one for the organization with **Organization members**, **Organization settings** and **Activity** on **Read Only**, click **Reconnect** and paste it.
+    The key lacks a permission, or it is for one workspace. Create a new one for the organization with **Organization members**, **Organization settings**, **Activity**, **Workspaces** and **Workspace members** on **Read Only**, click **Reconnect** and paste it.
   </Accordion>
   <Accordion title="Nobody has a last used date">
-    The key may lack **Activity**. Create a new key with **Organization members**, **Organization settings** and **Activity** on **Read Only**. Then click **Disconnect** and connect again with the new key.
+    The key may lack **Activity**. Create a new key with **Organization members**, **Organization settings**, **Activity**, **Workspaces** and **Workspace members** on **Read Only**. Then click **Disconnect** and connect again with the new key.
+  </Accordion>
+  <Accordion title="The workspaces do not show as groups">
+    The key may lack **Workspaces** or **Workspace members**. Create a new key with all five permissions of [Create a key](#connect-openrouter) on **Read Only**. Then click **Disconnect** and connect again with the new key.
   </Accordion>
   <Accordion title="The connection stopped working">
     The key has expired or was deleted. Create a new one, click **Reconnect** and paste it.
