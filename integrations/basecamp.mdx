@@ -24,7 +24,7 @@ You need to be an **owner** or **administrator** of your company's Basecamp acco
     Basecamp opens in a new window. Sign in if it asks. Caspian reads every Basecamp account you own or administer, and no other.
   </Step>
   <Step title="Allow access">
-    Click **Yes, I'll allow access**. Caspian only reads.
+    Click **Yes, I'll allow access**. Basecamp has no read-only access, so this permission could also change things. Caspian only reads.
   </Step>
 </Steps>
 
@@ -34,11 +34,13 @@ Your users show in Caspian within a few minutes, under **Applications › Baseca
 
 Go to **Integrations**, click **Basecamp**, then **Disconnect**. Caspian stops reading Basecamp. Users seen only through Basecamp disappear from Caspian. Nothing changes in Basecamp itself.
 
+To end the access in Basecamp too, the person who connected resets their [Basecamp password](https://launchpad.37signals.com/forgot_password). This also disconnects other apps they connected to Basecamp the same way. Basecamp does not list Caspian under **Connected apps**, so you cannot end it there.
+
 ## Something wrong?
 
 <AccordionGroup>
   <Accordion title="Basecamp shows Reconnect">
-    Caspian lost its access, for example because the person who connected Basecamp is no longer an owner or administrator. Click **Reconnect** and sign in as one. Your data stays.
+    Caspian lost its access, for example because the person who connected Basecamp is no longer an owner or administrator, or reset their Basecamp password. Click **Reconnect** and sign in as one. Your data stays.
   </Accordion>
   <Accordion title="Someone never accepted the invitation">
     Basecamp does not tell Caspian whether an invitation was accepted. The person shows as an account from the moment of the invitation.
