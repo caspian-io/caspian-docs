@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace"]} texts={{ roles: "Who is App admin and who is User", licenses: "The paid seat of each account, on Business and Enterprise", "last-used": "When each person last used Loom", plan: "The plan of your Loom workspace" }} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ roles: "Who is App admin and who is User", licenses: "The paid seat of each account, on Business and Enterprise", groups: "The Atlassian groups that give Loom, and who is in each", "last-used": "When each person last used Loom", plan: "The plan of your Loom workspace" }} />
 
 Loom belongs to Atlassian, and your Atlassian organization knows who has Loom. So you connect that organization. Caspian shows only the people with Loom, from inside and outside your company.
 
@@ -22,7 +22,7 @@ You need to be an **organization admin** in Atlassian.
 
 <Steps>
   <Step title="Create a key">
-    Open [Atlassian Administration](https://admin.atlassian.com/) and choose the organization Loom is in. Go to **Organization settings › API keys** and click **Create API key**. Choose **API key with scopes**, name it Caspian, pick an expiration date and add **read:directories:admin** and **read:workspaces:admin**. Atlassian then shows the key and the **Organization ID**. Copy both: the key shows only once.
+    Open [Atlassian Administration](https://admin.atlassian.com/) and choose the organization Loom is in. Go to **Organization settings › API keys** and click **Create API key**. Choose **API key with scopes**, name it Caspian, pick an expiration date and add **read:directories:admin**, **read:groups:admin** and **read:workspaces:admin**. Atlassian then shows the key and the **Organization ID**. Copy both: the key shows only once.
   </Step>
   <Step title="Paste both in Caspian">
     Go to **Integrations** and click **Loom**. Paste the key under **API key** and the ID under **Organization ID**, then click **Connect**.
@@ -44,7 +44,7 @@ Go to **Integrations**, click **Loom**, then **Disconnect**. Caspian stops readi
     You may have more than one Atlassian organization. Find the one with Loom under **Apps**, and create the key there.
   </Accordion>
   <Accordion title="Atlassian does not accept the key">
-    The key has ended, was deleted, or misses a scope. Create a new one with **read:directories:admin** and **read:workspaces:admin**. Check that the **Organization ID** is the one Atlassian showed with that key.
+    The key has ended, was deleted, or misses a scope. Create a new one with **read:directories:admin**, **read:groups:admin** and **read:workspaces:admin**. Check that the **Organization ID** is the one Atlassian showed with that key.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian leaves out people who only have the role **User access admin**. They manage who gets Loom, but have no Loom themselves. It also leaves out people Atlassian has suspended.
