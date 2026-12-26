@@ -9,7 +9,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles", "workspace"]}
+  reads={["accounts", "guests", "roles", "workspace"]}
   texts={{
     accounts: "Everyone with a role on a subscription or on something in it, by name and email",
     roles: "The roles each person holds on a subscription, such as Owner, Contributor or Reader",
@@ -67,6 +67,9 @@ Go to **Integrations**, click **Microsoft Azure**, then **Disconnect**. Caspian 
   </Accordion>
   <Accordion title="A subscription is missing">
     Give Caspian's app the Reader role on that subscription too, then go to **Integrations**, click **Microsoft Azure**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Caspian says Azure no longer shows a subscription">
+    Caspian's app lost the Reader role on that subscription. The people and roles Caspian last read there stay in Caspian. Give the app the Reader role again, then click **Sync now**. If the subscription is gone for good, **Disconnect** Azure and **Connect** it again.
   </Accordion>
   <Accordion title="I cannot add a role assignment">
     The button is grey when you are not **Owner**, **User Access Administrator** or **Role Based Access Control Administrator** of the subscription. Ask somebody who is.
