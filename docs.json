@@ -116,6 +116,7 @@
           "integrations/hugging-face",
           "integrations/intercom",
           "integrations/jamf-pro",
+          "integrations/jasper",
           "integrations/jetbrains",
           "integrations/jira",
           "integrations/jumpcloud",
