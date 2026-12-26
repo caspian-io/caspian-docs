@@ -14,7 +14,7 @@ Coda is now called Superhuman Docs. It is the same product, with the same worksp
 
 ## Connect Coda
 
-You need to be a **workspace admin**. On the Enterprise plan, be an **organization admin**, so Caspian sees every workspace. On the Free plan, Coda does not give its list of members, so Caspian can show nobody.
+You need **Coda Enterprise**, and you need to be an **organization admin**. Coda gives its list of members only to Enterprise organizations, so a workspace on Free, Pro or Business cannot be connected.
 
 <Steps>
   <Step title="Create a token">
@@ -36,17 +36,17 @@ Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Caspian says Coda does not let this token list the members">
-    The workspace is on the Free plan, or the person who made the token is not a workspace admin. On a paid plan, let a workspace admin create a token, click **Reconnect** and paste it.
+  <Accordion title="Caspian says Coda gives its list of members only to an Enterprise organization">
+    The workspace is not part of a Coda Enterprise organization. On Free, Pro and Business, Coda does not give the list, also not to a workspace admin. If your company has Coda Enterprise, let an organization admin create a token and connect again.
   </Accordion>
   <Accordion title="Caspian asks for an organization admin">
-    Your workspace is part of a Coda organization. Let an organization admin create a token, click **Reconnect** and paste it.
+    The person who made the token is not an organization admin. Being a workspace admin is not enough. Let an organization admin create a token and connect again.
   </Accordion>
   <Accordion title="Your company has more than one workspace">
-    Without an organization, a token only reads the workspace of the person who made it. Connect the workspace your people are in.
+    Connect once. Caspian reads every workspace in your Coda organization. A workspace outside the organization is not read.
   </Accordion>
   <Accordion title="The connection stopped working">
-    The token was deleted, or the person who made it left. Create a new one, click **Reconnect** and paste it.
+    The token was deleted or expired, or the person who made it left. Create a new one, click **Reconnect** and paste it.
   </Accordion>
 </AccordionGroup>
 
