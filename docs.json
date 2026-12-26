@@ -71,6 +71,7 @@
           "integrations/confluence",
           "integrations/contentful",
           "integrations/crowdstrike",
+          "integrations/culture-amp",
           "integrations/cursor",
           "integrations/dashlane",
           "integrations/databricks",
