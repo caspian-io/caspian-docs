@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "licenses", "last-used", "plan", "workspace"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} />
 
 Caspian never reads your issues, projects or comments.
 
@@ -41,6 +41,9 @@ Go to **Integrations**, click **Linear**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="A private team is missing">
+    Linear shows a private team only to its members. To see it in Caspian, the Admin who connected Linear must be in that team. Then click **Sync now**.
+  </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who can use Linear now. Someone who has not accepted the invitation yet, or who is suspended, does not count. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Linear**, then **Sync now**.
   </Accordion>
