@@ -23,11 +23,15 @@
     "groups": [
       {
         "group": "Welcome",
-        "pages": ["index"]
+        "pages": [
+          "index"
+        ]
       },
       {
         "group": "Getting started",
-        "pages": ["getting-started/connect-identity-provider"]
+        "pages": [
+          "getting-started/connect-identity-provider"
+        ]
       },
       {
         "group": "Integrations",
@@ -226,11 +230,18 @@
       },
       {
         "group": "Access",
-        "pages": ["access/overview", "access/access-matrix", "access/default-apps", "access/agent-instructions"]
+        "pages": [
+          "access/overview",
+          "access/access-matrix",
+          "access/default-apps",
+          "access/agent-instructions"
+        ]
       },
       {
         "group": "Users",
-        "pages": ["users/groups"]
+        "pages": [
+          "users/groups"
+        ]
       },
       {
         "group": "Devices",
@@ -298,22 +309,42 @@
       },
       {
         "group": "Spend",
-        "pages": ["spend/overview"]
+        "pages": [
+          "spend/overview"
+        ]
       },
       {
         "group": "AI assistants",
-        "pages": ["ai-assistants/connect-mcp"]
+        "pages": [
+          "ai-assistants/connect-mcp"
+        ]
+      },
+      {
+        "group": "API & Webhooks",
+        "pages": [
+          "api/overview",
+          "api/webhooks"
+        ]
       },
       {
         "group": "Security & privacy",
-        "pages": ["security/overview", "browser-extension"]
+        "pages": [
+          "security/overview",
+          "browser-extension"
+        ]
       }
     ]
   },
   "navbar": {
     "links": [
-      { "label": "Support", "href": "mailto:support@getcaspian.io" },
-      { "label": "Trust", "href": "https://trust.getcaspian.io" }
+      {
+        "label": "Support",
+        "href": "mailto:support@getcaspian.io"
+      },
+      {
+        "label": "Trust",
+        "href": "https://trust.getcaspian.io"
+      }
     ],
     "primary": {
       "type": "button",

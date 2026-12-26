@@ -1,0 +1,36 @@
+---
+title: "Webhooks and SIEM"
+description: "Push Caspian access events and admin audit logs to HTTPS webhook endpoints or SIEM tools."
+---
+
+Caspian can push workspace events in real time to your own HTTPS endpoints or to a SIEM destination. Workspace Owners and Admins manage endpoints in Caspian under **Settings → API**.
+
+## Sources and event types
+
+Each workspace can have up to 20 active or disabled HTTPS endpoints on public hosts. When you create an endpoint, pick one source:
+
+- **Access events (`access_events`):** access, grant, request, review, credential, device and MDM events. Subscribe to all types or filter by type or family, such as `grant.*`, `access.*`, `request.*`, `review.*`, `device.*` and `mdm.*`.
+- **Admin audit log (`audit_log`):** every admin audit event in the workspace.
+
+## Payload format and signing
+
+Standard webhook endpoints receive a CloudEvents 1.0 structured JSON envelope (`application/json`) whose `data` field matches the REST API event object.
+
+Every standard delivery is signed using the [Standard Webhooks](https://www.standardwebhooks.com) specification with a per-endpoint signing secret (`whsec_...`). Caspian sends `webhook-id`, `webhook-timestamp` and `webhook-signature` headers. `webhook-id` is the event ID, so retries and manual redeliveries carry the same ID for safe deduplication.
+
+## SIEM destinations
+
+You can also stream the same access events or admin audit logs directly to:
+
+- **Splunk HEC**
+- **Datadog**
+- **JSON lines**
+
+SIEM destinations authenticate with the destination's own token, stored encrypted in Caspian.
+
+## Retries and delivery history
+
+- Events are delivered in `seq` order per endpoint.
+- Failed deliveries retry automatically up to 9 times with backoff over about two days.
+- After 15 consecutive failed deliveries, Caspian disables the endpoint automatically so you can fix it and re-enable it.
+- Delivery history and manual redelivery are available under **Settings → API**.
