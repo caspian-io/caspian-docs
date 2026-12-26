@@ -1,0 +1,55 @@
+---
+title: "Jasper"
+description: "Connect Jasper to Caspian to see who is in your Jasper workspace."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts"]} texts={{ accounts: "Everyone in the workspace, by name and email" }} />
+
+This is [Jasper](https://www.jasper.ai), the AI writing tool for marketing teams. Caspian never reads your documents, brand voices or knowledge, and changes nothing in Jasper. Jasper does not share roles, groups or when someone was last active.
+
+## Connect Jasper
+
+You need the Jasper **Business** plan: the Pro plan has no API. You also need to be an **Admin** or **IT Admin** of the workspace.
+
+<Steps>
+  <Step title="Create an API token in Jasper">
+    In Jasper, open **Settings** and go to **API Tokens**, or open [app.jasper.ai/settings/dev-tools/tokens](https://app.jasper.ai/settings/dev-tools/tokens). Create a token and copy it. If you don't see **API Tokens**, ask your Jasper account manager to turn on the API.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Jasper**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Jasper › Users** and on each person. One token reads one workspace.
+
+Jasper has no read-only token, so this one can also change things in Jasper. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Jasper**, then **Disconnect**. Caspian stops reading Jasper. Users seen only through Jasper disappear from Caspian. Nothing changes in Jasper itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Jasper did not accept the token">
+    Copy the token again, without spaces around it. If you no longer have it, create a new one in Jasper.
+  </Accordion>
+  <Accordion title="Caspian says it could not sync Jasper">
+    Usually this passes by itself: Caspian tries again. If it stays, check in Jasper that the token still exists. To use a new token, go to **Integrations** and click **Jasper**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new token.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Jasper**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Jasper is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/jasper/logo.png" />
