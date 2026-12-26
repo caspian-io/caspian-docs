@@ -18,7 +18,7 @@ You need to be an **admin** in Ashby.
 
 <Steps>
   <Step title="Create an API key in Ashby">
-    Open [Admin › API Keys](https://app.ashbyhq.com/admin/api/keys) and make a new key. Name it Caspian.
+    Open [Admin › Integrations › API Credentials](https://app.ashbyhq.com/admin/api/credentials) and make a new key. Name it Caspian.
   </Step>
   <Step title="Tick the permissions">
     Give the key **read** on these five modules:
@@ -51,13 +51,13 @@ Ashby's users show within a few minutes, under **Applications › Ashby › User
 
 ## Disconnect
 
-Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops reading Ashby and removes the hires it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Users seen only through Ashby disappear from Caspian. Nothing changes in Ashby itself. To end the key too, delete it in Ashby under **Admin › API Keys**.
+Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops reading Ashby and removes the hires it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Users seen only through Ashby disappear from Caspian. Nothing changes in Ashby itself. To end the key too, disable it in Ashby under **Admin › Integrations › API Credentials**.
 
 ## Something wrong?
 
 <AccordionGroup>
   <Accordion title="Ashby shows Reconnect">
-    The key no longer works, for example because it was deleted. Create a new key with the same permissions, click **Reconnect** and paste it.
+    The key no longer works, for example because it was disabled. Create a new key with the same permissions, click **Reconnect** and paste it. If the key does work, click **Sync now**.
   </Accordion>
   <Accordion title="A hire is missing">
     Caspian shows candidates marked as hired, until 30 days after their start date. A hire on a confidential job shows only if the key may read confidential jobs. Caspian reads Ashby every hour. To read now, open **Users › Onboardings** and click the **Ashby sync** label at the top.
@@ -66,7 +66,7 @@ Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops read
     Caspian takes the date from the accepted offer in Ashby. Fill it in there. Caspian picks it up at the next read.
   </Accordion>
   <Accordion title="Caspian says the key may not read users">
-    The key is missing a permission. Create a new one with read on all five modules, also **Organization**, and paste it.
+    The key is missing a permission. Your hires still come in. In Ashby, go to **Admin › Integrations › API Credentials**, click the key, tick **read** on **Organization** and click **Save**. Then go to **Integrations** in Caspian, click **Ashby** and click **Sync now**.
   </Accordion>
   <Accordion title="A user is missing, or shows Not linked">
     A deactivated Ashby user does not count as an account. **Not linked** means the email in Ashby is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
