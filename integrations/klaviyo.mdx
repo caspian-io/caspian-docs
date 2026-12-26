@@ -14,7 +14,7 @@ Caspian reads only the people on your team who sign in to Klaviyo. It never read
 
 ## Before you start
 
-Caspian reads Klaviyo through **SCIM**, the connection your identity provider (such as Okta or Microsoft Entra ID) uses to add people to Klaviyo. Klaviyo offers it on paid plans, with single sign-on (SSO) turned on. The Free plan does not have it.
+Caspian reads Klaviyo through **SCIM**, the connection your identity provider (such as Okta or Microsoft Entra ID) uses to add people to Klaviyo. Klaviyo offers it on paid plans and for portfolios, with single sign-on (SSO) turned on. The Free plan does not have it.
 
 <Warning>
   Connect Klaviyo only if your company already uses SCIM in Klaviyo. Do not turn SCIM on for Caspian. When it is on, roles are managed in your identity provider and can no longer be changed in Klaviyo.
@@ -24,7 +24,7 @@ Caspian reads Klaviyo through **SCIM**, the connection your identity provider (s
 
 <Steps>
   <Step title="Find the SCIM key">
-    Use the same key that your identity provider uses for Klaviyo. It starts with `sm_`. An **Owner** or **Admin** made it in Klaviyo, under **Settings › Security › SCIM Provisioning**. Klaviyo shows it only once, so the person who set up SCIM may have saved it.
+    Use the same key that your identity provider uses for Klaviyo. An **Owner** or **Admin** made it in Klaviyo, under **Settings › Security › SCIM Provisioning**. Klaviyo shows it only once, so the person who set up SCIM may have saved it.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Klaviyo**. Paste the key under **SCIM key**. Click **Connect**.
@@ -45,7 +45,7 @@ Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="Klaviyo does not accept the key">
-    Check that the key starts with `sm_`. A private API key, which starts with `pk_`, does not work: it cannot list the people on your team. If someone replaced the SCIM key, the old one no longer works.
+    Check that you pasted the SCIM key. A private API key, which starts with `pk_`, does not work: it cannot list the people on your team. If someone replaced the SCIM key, the old one no longer works.
   </Accordion>
   <Accordion title="Nobody has the key anymore">
     You can make a new one in Klaviyo with **Replace SCIM key**, but **your identity provider then stops adding and removing people in Klaviyo until it has the new key**. Make sure you can change the key there first. Paste the new key in your identity provider right away and test it, then paste it in Caspian.
