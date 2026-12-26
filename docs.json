@@ -168,6 +168,7 @@
           "integrations/render",
           "integrations/replit",
           "integrations/retool",
+          "integrations/ringcentral",
           "integrations/rollbar",
           "integrations/sage-hr",
           "integrations/salesforce",
