@@ -1,0 +1,91 @@
+---
+title: "Move from Iru to Caspian MDM"
+description: "Move Macs from Iru (formerly Kandji) to Caspian MDM, with or without Apple Business, and keep people's files."
+---
+
+*Updated 17 December 2026.*
+
+Iru was called Kandji until 22 October 2025 ([Iru: Kandji is now Iru](https://www.iru.com/newsroom/kandji-now-iru)). A Mac can be in only one MDM at a time. To move it to Caspian MDM, it leaves Iru first and then joins Caspian. For the three ways a Mac can move, see [Move your Macs to Caspian MDM](/devices/mdm/migrate).
+
+## Before you start
+
+- **Set up Caspian MDM first.** See [Set up Caspian MDM for Macs](/devices/mdm/set-up-caspian-mdm).
+- **Rebuild what Iru installs.** When a Mac leaves Iru, its Library items go away, and so do the Iru Agent and the apps deployed through Apps and Books. Add the Wi-Fi, VPN, certificates, settings and apps in Caspian first. See [Wi-Fi](/devices/mdm/wi-fi), [apps](/devices/mdm/apps) and [custom settings](/devices/mdm/custom-settings).
+- **Export the FileVault recovery keys and Activation Lock bypass codes.** In Iru, open **Devices** and select the Mac. Open the **Device Action Menu** (the three dots) at the top right of the record and select **View FileVault2 recovery key** ([Iru: Configure FileVault](https://docs.iru.com/en/endpoint/library/deployment-guides/apple/configure-filevault)). The same menu has the option to view the Activation Lock bypass code ([Iru: Activation Lock](https://docs.iru.com/en/endpoint/enrollment/apple/activation-lock)). Iru deletes these secrets when a device record is deleted, so save them first. Once a Mac is in Caspian MDM, Caspian keeps a new key.
+- **Tell people what they will see.** They get a notice on their Mac, or an email with a link, and a few clicks to make.
+
+## Macs in Apple Business
+
+In Apple Business, go to **Devices › Management Services** and look for the server that is Iru (or Kandji). It has the name you gave it when you connected Iru to Apple. Its Macs are the ones that joined Iru through Apple Business.
+
+### macOS 26 or later
+
+Apple Business can move these Macs without erasing them ([Apple: Migrate devices to a new management service](https://support.apple.com/guide/business/migrate-devices-to-a-new-management-service-axm3a49a769d/web)).
+
+1. In Apple Business, go to **Devices › Inventory** and select the Macs.
+2. Select **Assign Device Management** and choose Caspian.
+3. Select **Add Deadline** and pick a date. It must be more than 1 day and less than 90 days away. If you use apps bought in volume (Apps and Books), pick at most 30 days, and move the content token to Caspian too.
+4. Select **Continue**, then **Confirm**.
+
+See [Apple: Assign, reassign or unassign devices](https://support.apple.com/guide/business/assign-reassign-or-unassign-devices-axmf500c0851/web). Until the deadline, the person sees a notice on their Mac and can move it earlier. At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian. The person's files stay.
+
+### Older macOS
+
+An older Mac cannot switch MDM in Apple Business without being erased.
+
+1. Remove the Mac from Iru, as shown in the next section.
+2. In Apple Business, go to **Devices › Inventory**, select the Mac, select **Assign Device Management** and choose Caspian.
+3. Back up what the person needs, then erase the Mac. When it starts again, it joins Caspian like a new Mac.
+
+<Tip>
+  A Mac that can run macOS 26 can update first and then move without erasing.
+</Tip>
+
+Do this in the right order. A Mac that is still in Iru and still assigned to Iru in Apple Business goes back to Iru when it starts after an erase.
+
+## Macs not in Apple Business
+
+In Iru, deleting the device record removes the Mac from Iru. It does not erase the Mac ([Iru: Deleting a device record and uninstalling Iru Endpoint](https://docs.iru.com/en/endpoint/devices/device-record-management/deleting-a-device-record-and-uninstalling-iru-endpoint)).
+
+1. Make sure the Mac is on and online. It needs this to finish removing Iru.
+2. In Iru, open **Devices** and select the Mac.
+3. Open the **Device Action Menu** (the three dots) at the top right of the record.
+4. Select **Delete Device Record**.
+5. Type **DELETE** and select **Delete Device Record**.
+6. In Caspian, go to **Devices › MDM**, click the **macOS** card and, on the **Macs** tab, copy the **Enrollment link**.
+7. Send the link to the person. They open it on that Mac and follow the steps. See [Set up Caspian MDM: with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
+
+<Warning>
+  Do not choose **Erase Device**. It erases the Mac. Deleting the record does not.
+</Warning>
+
+On its next check-in, about every 15 minutes, the Mac removes the profiles Iru installed and the Iru Agent. Files stay. To move many Macs, select them on **Devices** and use the **Bulk Action Menu** and **Delete devices**.
+
+## Check it worked
+
+- In Caspian, the Mac shows under **Enrolled Macs** on the **Macs** tab of the **macOS MDM** dialog. The **How** column says **Apple Business** or **Link**.
+- In Iru, the Mac is gone from **Devices**. Deleting the record removes it, so there is no leftover record to clean up.
+- On the Mac, the Iru Agent is no longer installed.
+
+## Common questions
+
+<AccordionGroup>
+  <Accordion title="Do people keep their files?">
+    Yes, when the Mac moves with an Apple Business deadline or with the enrollment link. Only a Mac on an older macOS that moves through Apple Business is erased.
+  </Accordion>
+  <Accordion title="What if someone ignores the notice?">
+    At the deadline, macOS shows a full-screen prompt that cannot be dismissed, and the Mac moves to Caspian.
+  </Accordion>
+  <Accordion title="Can we move Macs in batches?">
+    Yes. Select a few Macs at a time in Apple Business, or delete a few device records and send the link to a few people at a time. Iru and Caspian keep working for their own Macs in the meantime.
+  </Accordion>
+  <Accordion title="What happens to FileVault and Activation Lock?">
+    Deleting a device record in Iru permanently removes its FileVault recovery key and Activation Lock bypass code. Save them first. Once a Mac is in Caspian MDM, Caspian keeps a new recovery key.
+  </Accordion>
+  <Accordion title="Can I undo deleting a device record?">
+    No. The record and its history are gone for good. The Mac can join again, but it has to enroll again.
+  </Accordion>
+  <Accordion title="A Mac was offline when I deleted it. What now?">
+    Iru finishes removing itself when the Mac is on and online again. Wait for that before you send the Caspian link.
+  </Accordion>
+</AccordionGroup>
