@@ -52,6 +52,7 @@
           "integrations/azure",
           "integrations/azure-devops",
           "integrations/bamboohr",
+          "integrations/basecamp",
           "integrations/better-stack",
           "integrations/bitbucket",
           "integrations/bitwarden",
