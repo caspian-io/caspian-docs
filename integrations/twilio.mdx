@@ -18,7 +18,7 @@ You need to be an **Organization Owner** or **Organization Admin** in Twilio.
 
 <Steps>
   <Step title="Create an OAuth application">
-    In the [Twilio Console](https://1console.twilio.com/), open **Settings › Organization settings › Organization API access** and click **Create OAuth application**. Choose **Client credentials** and select only these permissions: `managed-users/list`, `role-assignments/list` and `roles/list`. Finish the steps and copy the client ID and the client secret.
+    In [Twilio Admin](https://admin.twilio.com/), open **Applications › OAuth Apps** and click **Create OAuth application**. Choose **Client credentials** and select only these permissions: **managed-users** list, **role-assignments** list and **roles** list. Finish the steps and copy the client ID and the client secret.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Twilio**. Paste the **Client ID** and the **Client secret**, then click **Connect**.
@@ -29,7 +29,7 @@ Your users show in Caspian within a few minutes, under **Applications › Twilio
 
 ## Disconnect
 
-Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops reading Twilio. Users seen only through Twilio disappear from Caspian. Nothing changes in Twilio, so delete the OAuth application under **Organization API access** if you no longer need it.
+Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops reading Twilio. Users seen only through Twilio disappear from Caspian. Nothing changes in Twilio, so delete the OAuth application under **Applications › OAuth Apps** in Twilio Admin if you no longer need it.
 
 ## Something wrong?
 
@@ -38,10 +38,10 @@ Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops rea
     Use the client ID and client secret of an OAuth application of the organization. The Account SID and Auth Token of a Twilio account do not work here, because they cannot list people.
   </Accordion>
   <Accordion title="Caspian may not read users and roles">
-    Check that the OAuth application has all three permissions: `managed-users/list`, `role-assignments/list` and `roles/list`. Then connect Twilio again.
+    Check that the OAuth application has all three permissions: **managed-users** list, **role-assignments** list and **roles** list. Then connect Twilio again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Twilio lists only managed users. Someone from outside your verified domains who was invited to one account is an external user, and Twilio does not give their email. Someone you invited may show only after they accept. A user you deactivate in Twilio is not shown.
+    Twilio lists only managed users. Someone from outside your verified domains who was invited to one account is an external user, and Twilio does not give their email. Someone you invited shows only after they accept the invitation. A user you deactivate in Twilio is not shown.
 
     A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Twilio**, then **Sync now**.
   </Accordion>
