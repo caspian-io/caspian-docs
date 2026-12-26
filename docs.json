@@ -37,6 +37,7 @@
           "integrations/activecampaign",
           "integrations/adobe",
           "integrations/adp",
+          "integrations/aha",
           "integrations/aikido-security",
           "integrations/aircall",
           "integrations/airtable",
