@@ -49,11 +49,17 @@ Go to **Integrations**, click **SentinelOne**, then **Disconnect**. Caspian stop
     1. In SentinelOne, create a new token with every permission Caspian needs. See [Connect SentinelOne](#connect-sentinelone).
     2. Open **Integrations**, click **SentinelOne**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected SentinelOne is no longer an admin">
+  <Accordion title="The account that connected SentinelOne is not an admin">
     The account that connected SentinelOne no longer has administrator rights there. Users and licences in SentinelOne no longer update in Caspian.
 
     1. In SentinelOne, sign in as an admin and create a new token for Caspian. See [Connect SentinelOne](#connect-sentinelone).
     2. Open **Integrations**, click **SentinelOne**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="SentinelOne updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in SentinelOne, so Caspian kept the previous list.
+
+    1. If they are still in SentinelOne, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect SentinelOne again.
   </Accordion>
   <Accordion title="SentinelOne does not accept the token">
     Check that the console address is the one in your browser. Otherwise create a new token.

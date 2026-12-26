@@ -49,11 +49,17 @@ Go to **Integrations**, click **PlanetScale**, then **Disconnect**. Caspian stop
     1. In PlanetScale, create a new token with every permission Caspian needs. See [Connect PlanetScale](#connect-planetscale).
     2. Open **Integrations**, click **PlanetScale**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected PlanetScale is no longer an admin">
+  <Accordion title="The account that connected PlanetScale is not an admin">
     The account that connected PlanetScale no longer has administrator rights there. Users and licences in PlanetScale no longer update in Caspian.
 
     1. In PlanetScale, sign in as an admin and create a new token for Caspian. See [Connect PlanetScale](#connect-planetscale).
     2. Open **Integrations**, click **PlanetScale**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="PlanetScale updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in PlanetScale, so Caspian kept the previous list.
+
+    1. If they are still in PlanetScale, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect PlanetScale again.
   </Accordion>
   <Accordion title="PlanetScale does not accept the token">
     Check that the token has `read_organization` under **Organization access**. A token without it cannot list the members.

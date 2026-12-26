@@ -55,11 +55,17 @@ Go to **Integrations**, click **Confluence**, then **Disconnect**. This also dis
     1. Open **Integrations**, click **Confluence**, then **Grant access**.
     2. Approve every permission Confluence asks for.
   </Accordion>
-  <Accordion title="The account that connected Confluence is no longer an admin">
+  <Accordion title="The account that connected Confluence is not an admin">
     The account that connected Confluence no longer has administrator rights there. Users and licences in Confluence no longer update in Caspian.
 
     1. Open **Integrations**, click **Confluence**, then **Reconnect**.
     2. Sign in to Confluence as a site admin.
+  </Accordion>
+  <Accordion title="Confluence updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Confluence, so Caspian kept the previous list.
+
+    1. If they are still in Confluence, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Confluence again.
   </Accordion>
   <Accordion title="Nobody shows">
     Caspian reads who uses Confluence only through the account of a site admin. An older connection can also miss a right that Caspian needs now. In both cases, connect again as a site admin.

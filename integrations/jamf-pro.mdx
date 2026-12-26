@@ -60,11 +60,29 @@ Go to **Integrations**, click **Jamf Pro**, then **Disconnect**. Caspian deletes
     1. In Jamf Pro, create new credentials with every permission Caspian needs. See [Connect Jamf Pro](#connect-jamf-pro).
     2. Open **Integrations**, click **Jamf Pro**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Jamf Pro is no longer an admin">
+  <Accordion title="The account that connected Jamf Pro is not an admin">
     The account that connected Jamf Pro no longer has administrator rights there. Devices from Jamf Pro no longer update in Caspian.
 
     1. In Jamf Pro, sign in as an admin and create new credentials for Caspian. See [Connect Jamf Pro](#connect-jamf-pro).
     2. Open **Integrations**, click **Jamf Pro**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="A Jamf Pro setting blocks Caspian">
+    One setting in Jamf Pro keeps Caspian from reading it. Devices from Jamf Pro no longer update in Caspian.
+
+    1. Update Jamf Pro to a version whose API lists its users.
+    2. Open **Integrations**, click **Jamf Pro**, then **Check again**.
+  </Accordion>
+  <Accordion title="Caspian can't reach the Jamf Pro server">
+    Caspian reads Jamf Pro at the address given when it was connected, and that address does not answer. Devices from Jamf Pro no longer update in Caspian.
+
+    1. Check that the Jamf Pro server is online and answers on a public https address.
+    2. If its address changed, click Reconnect and enter the new one.
+  </Accordion>
+  <Accordion title="Jamf Pro updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Jamf Pro, so Caspian kept the previous list.
+
+    1. If they are still in Jamf Pro, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Jamf Pro again.
   </Accordion>
   <Accordion title="Jamf Pro does not accept the client ID and secret">
     Check under **Settings › System › API roles and clients** that the API client is enabled and has the role you made. If you no longer have the secret, click **Rotate Client Secret** and paste the new one in Caspian.

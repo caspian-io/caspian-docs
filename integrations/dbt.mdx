@@ -56,11 +56,17 @@ Go to **Integrations**, click **dbt**, then **Disconnect**. Caspian stops readin
     1. In dbt, create a new token with every permission Caspian needs. See [Connect dbt](#connect-dbt).
     2. Open **Integrations**, click **dbt**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected dbt is no longer an admin">
+  <Accordion title="The account that connected dbt is not an admin">
     The account that connected dbt no longer has administrator rights there. Users and licences in dbt no longer update in Caspian.
 
     1. In dbt, sign in as an admin and create a new token for Caspian. See [Connect dbt](#connect-dbt).
     2. Open **Integrations**, click **dbt**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="dbt updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in dbt, so Caspian kept the previous list.
+
+    1. If they are still in dbt, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect dbt again.
   </Accordion>
   <Accordion title="dbt refuses the token">
     Check the **Address**: each region, and many accounts, have their own. Open dbt, and copy the address from your browser without `https://` and without anything after `dbt.com`.

@@ -72,11 +72,30 @@ Go to **Integrations**, click **Google Cloud**, then **Disconnect**. Caspian sto
     1. In Google Cloud, create new credentials with every permission Caspian needs. See [Connect Google Cloud](#connect-google-cloud).
     2. Open **Integrations**, click **Google Cloud**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Google Cloud is no longer an admin">
+  <Accordion title="The account that connected Google Cloud is not an admin">
     The account that connected Google Cloud no longer has administrator rights there. Accounts and access in Google Cloud no longer update in Caspian.
 
     1. In Google Cloud, sign in as an admin and create new credentials for Caspian. See [Connect Google Cloud](#connect-google-cloud).
     2. Open **Integrations**, click **Google Cloud**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Google Cloud policies block Caspian">
+    A Google Workspace API control blocks apps that no administrator marked as trusted. Accounts and access in Google Cloud no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    2. Open **Integrations**, click **Google Cloud**, then **Grant access**.
+  </Accordion>
+  <Accordion title="Google Cloud session control signs Caspian out">
+    Google Cloud session control signs apps out after a set time, and Caspian with them. Accounts and access in Google Cloud no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as Trusted.
+    2. Open Security, then Access and data control, then Google Cloud session control, and choose Exempt Trusted apps.
+    3. Open **Integrations**, click **Google Cloud**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Google Cloud updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Google Cloud, so Caspian kept the previous list.
+
+    1. If they are still in Google Cloud, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Google Cloud again.
   </Accordion>
   <Accordion title="Google does not let me create a key">
     Google blocks keys for service accounts in new organizations. You can allow them for this one project:

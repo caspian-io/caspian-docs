@@ -43,20 +43,26 @@ Go to **Integrations**, click **Otter**, then **Disconnect**. Caspian stops read
   <Accordion title="Otter sign-in expired">
     Otter no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Otter no longer update in Caspian.
 
-    1. Open **Integrations**, click **Otter**, then **Reconnect**.
-    2. Sign in to Otter as an admin and approve Caspian.
+    1. In Otter, create a new key for Caspian as an admin. See [Connect Otter](#connect-otter).
+    2. Open **Integrations**, click **Otter**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Otter is missing a permission">
     A permission Caspian needs in Otter was not given, or was taken away. Users and licences in Otter no longer update in Caspian.
 
-    1. Open **Integrations**, click **Otter**, then **Grant access**.
-    2. Approve every permission Otter asks for.
+    1. In Otter, create a new key with every permission Caspian needs. See [Connect Otter](#connect-otter).
+    2. Open **Integrations**, click **Otter**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Otter is no longer an admin">
+  <Accordion title="The account that connected Otter is not an admin">
     The account that connected Otter no longer has administrator rights there. Users and licences in Otter no longer update in Caspian.
 
-    1. Open **Integrations**, click **Otter**, then **Reconnect**.
-    2. Sign in to Otter as an admin.
+    1. In Otter, sign in as an admin and create a new key for Caspian. See [Connect Otter](#connect-otter).
+    2. Open **Integrations**, click **Otter**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Otter updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Otter, so Caspian kept the previous list.
+
+    1. If they are still in Otter, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Otter again.
   </Accordion>
   <Accordion title="Otter did not accept the key">
     Copy the key again, without spaces around it. If you no longer have it, create a new one: Otter does not show a key a second time.

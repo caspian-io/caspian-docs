@@ -44,11 +44,17 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
     1. In Mixpanel, create new credentials with every permission Caspian needs. See [Connect Mixpanel](#connect-mixpanel).
     2. Open **Integrations**, click **Mixpanel**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Mixpanel is no longer an admin">
+  <Accordion title="The account that connected Mixpanel is not an admin">
     The account that connected Mixpanel no longer has administrator rights there. Users and licences in Mixpanel no longer update in Caspian.
 
     1. In Mixpanel, sign in as an admin and create new credentials for Caspian. See [Connect Mixpanel](#connect-mixpanel).
     2. Open **Integrations**, click **Mixpanel**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Mixpanel updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Mixpanel, so Caspian kept the previous list.
+
+    1. If they are still in Mixpanel, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Mixpanel again.
   </Accordion>
   <Accordion title="Caspian asks for the role Admin">
     A service account with the role Member cannot see the list of users. Create a new one with the organization role **Admin**, paste its username and secret and click **Connect**. If Mixpanel was connected before, the button says **Reconnect**.

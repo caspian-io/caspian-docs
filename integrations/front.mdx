@@ -46,11 +46,17 @@ Go to **Integrations**, click **Front**, then **Disconnect**. Caspian stops read
     1. In Front, create a new token with every permission Caspian needs. See [Connect Front](#connect-front).
     2. Open **Integrations**, click **Front**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Front is no longer an admin">
+  <Accordion title="The account that connected Front is not an admin">
     The account that connected Front no longer has administrator rights there. Users and licences in Front no longer update in Caspian.
 
     1. In Front, sign in as an admin and create a new token for Caspian. See [Connect Front](#connect-front).
     2. Open **Integrations**, click **Front**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Front updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Front, so Caspian kept the previous list.
+
+    1. If they are still in Front, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Front again.
   </Accordion>
   <Accordion title="Someone is missing">
     Bots and visitors are not listed. A teammate who is blocked in Front is not in the list Caspian reads from Front. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Front**, then **Sync now**.

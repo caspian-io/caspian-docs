@@ -100,11 +100,30 @@ The list of people and the spaces have their own **Disconnect**, in the window u
     1. Open **Integrations**, click **Google Chat**, then **Grant access**.
     2. Approve every permission Google Chat asks for.
   </Accordion>
-  <Accordion title="The account that connected Google Chat is no longer an admin">
+  <Accordion title="The account that connected Google Chat is not an admin">
     The account that connected Google Chat no longer has administrator rights there. Users and licences in Google Chat no longer update in Caspian.
 
     1. Open **Integrations**, click **Google Chat**, then **Reconnect**.
     2. Sign in to Google Chat as an admin.
+  </Accordion>
+  <Accordion title="Google Chat policies block Caspian">
+    A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Chat no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    2. Open **Integrations**, click **Google Chat**, then **Grant access**.
+  </Accordion>
+  <Accordion title="Google Chat session control signs Caspian out">
+    Google Cloud session control signs apps out after a set time, and Caspian with them. Users and licences in Google Chat no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as Trusted.
+    2. Open Security, then Access and data control, then Google Cloud session control, and choose Exempt Trusted apps.
+    3. Open **Integrations**, click **Google Chat**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Google Chat updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Google Chat, so Caspian kept the previous list.
+
+    1. If they are still in Google Chat, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Google Chat again.
   </Accordion>
   <Accordion title="Caspian was removed from Google Chat">
     Somebody removed Caspian from Google Chat. Caspian can no longer message people in Google Chat.

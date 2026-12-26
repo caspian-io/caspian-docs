@@ -63,11 +63,17 @@ Go to **Integrations**, click **Keeper**, then **Disconnect**. Caspian stops rea
     1. In Keeper, create a new token with every permission Caspian needs. See [Connect Keeper](#connect-keeper).
     2. Open **Integrations**, click **Keeper**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Keeper is no longer an admin">
+  <Accordion title="The account that connected Keeper is not an admin">
     The account that connected Keeper no longer has administrator rights there. Users, groups and sign-ins from Keeper no longer update in Caspian.
 
     1. In Keeper, sign in as an admin and create a new token for Caspian. See [Connect Keeper](#connect-keeper).
     2. Open **Integrations**, click **Keeper**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Keeper updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Keeper, so Caspian kept the previous list.
+
+    1. If they are still in Keeper, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Keeper again.
   </Accordion>
   <Accordion title="Keeper does not accept the token">
     Check the **Region** and the **Node ID**. The token works only with the node it was made on. If you generated a new token on that node, the old one no longer works.

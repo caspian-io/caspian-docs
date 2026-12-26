@@ -46,11 +46,17 @@ Go to **Integrations**, click **SonarQube Cloud**, then **Disconnect**. Caspian 
     1. In SonarQube Cloud, create a new token with every permission Caspian needs. See [Connect SonarQube Cloud](#connect-sonarqube-cloud).
     2. Open **Integrations**, click **SonarQube Cloud**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected SonarQube Cloud is no longer an admin">
+  <Accordion title="The account that connected SonarQube Cloud is not an admin">
     The account that connected SonarQube Cloud no longer has administrator rights there. Users and licences in SonarQube Cloud no longer update in Caspian.
 
     1. In SonarQube Cloud, sign in as an admin and create a new token for Caspian. See [Connect SonarQube Cloud](#connect-sonarqube-cloud).
     2. Open **Integrations**, click **SonarQube Cloud**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="SonarQube Cloud updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in SonarQube Cloud, so Caspian kept the previous list.
+
+    1. If they are still in SonarQube Cloud, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect SonarQube Cloud again.
   </Accordion>
   <Accordion title="SonarQube Cloud does not accept the token">
     Check the region first: a token works in its own region only. Then check that the token was not revoked and has not expired.

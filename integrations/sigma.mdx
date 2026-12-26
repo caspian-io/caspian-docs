@@ -53,11 +53,17 @@ Go to **Integrations**, click **Sigma**, then **Disconnect**. Caspian stops read
     1. In Sigma, create new credentials with every permission Caspian needs. See [Connect Sigma](#connect-sigma).
     2. Open **Integrations**, click **Sigma**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Sigma is no longer an admin">
+  <Accordion title="The account that connected Sigma is not an admin">
     The account that connected Sigma no longer has administrator rights there. Users and licences in Sigma no longer update in Caspian.
 
     1. In Sigma, sign in as an admin and create new credentials for Caspian. See [Connect Sigma](#connect-sigma).
     2. Open **Integrations**, click **Sigma**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Sigma updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Sigma, so Caspian kept the previous list.
+
+    1. If they are still in Sigma, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Sigma again.
   </Accordion>
   <Accordion title="Sigma did not accept the values">
     Copy the client ID and the secret again, without spaces around them. If you no longer have the secret, create new credentials: Sigma does not show it a second time.

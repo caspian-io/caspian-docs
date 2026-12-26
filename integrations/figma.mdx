@@ -54,11 +54,17 @@ Go to **Integrations**, click **Figma**, then **Disconnect**. Caspian stops read
     1. In Figma, create a new token with every permission Caspian needs. See [Connect Figma](#connect-figma).
     2. Open **Integrations**, click **Figma**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Figma is no longer an admin">
+  <Accordion title="The account that connected Figma is not an admin">
     The account that connected Figma no longer has administrator rights there. Users and licences in Figma no longer update in Caspian.
 
     1. In Figma, sign in as an admin and create a new token for Caspian. See [Connect Figma](#connect-figma).
     2. Open **Integrations**, click **Figma**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Figma updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Figma, so Caspian kept the previous list.
+
+    1. If they are still in Figma, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Figma again.
   </Accordion>
   <Accordion title="Someone is missing">
     Figma only gives Caspian the people who were added through SCIM. Someone who was invited by hand is not on that list. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Figma**, then **Sync now**.

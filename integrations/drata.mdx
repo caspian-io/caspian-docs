@@ -78,11 +78,23 @@ Go to **Integrations**, click **Drata**, then **Disconnect**. Caspian stops read
     1. In Drata, create new credentials with every permission Caspian needs. See [Connect Drata](#connect-drata).
     2. Open **Integrations**, click **Drata**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Drata is no longer an admin">
+  <Accordion title="The account that connected Drata is not an admin">
     The account that connected Drata no longer has administrator rights there. Controls from Drata no longer update in Caspian.
 
     1. In Drata, sign in as an admin and create new credentials for Caspian. See [Connect Drata](#connect-drata).
     2. Open **Integrations**, click **Drata**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="A Drata setting blocks Caspian">
+    One setting in Drata keeps Caspian from reading it. Controls from Drata no longer update in Caspian.
+
+    1. In Drata, sign in as an admin and accept the terms and conditions.
+    2. Open **Integrations**, click **Drata**, then **Check again**.
+  </Accordion>
+  <Accordion title="Drata updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Drata, so Caspian kept the previous list.
+
+    1. If they are still in Drata, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Drata again.
   </Accordion>
   <Accordion title="Drata is not in Integrations">
     Drata is not on for every workspace yet. Write to us and we tell you when it is there for yours.

@@ -46,11 +46,17 @@ Go to **Integrations**, click **Lucid**, then **Disconnect**. Caspian stops read
     1. In Lucid, create a new key with every permission Caspian needs. See [Connect Lucid](#connect-lucid).
     2. Open **Integrations**, click **Lucid**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Lucid is no longer an admin">
+  <Accordion title="The account that connected Lucid is not an admin">
     The account that connected Lucid no longer has administrator rights there. Users and licences in Lucid no longer update in Caspian.
 
     1. In Lucid, sign in as an admin and create a new key for Caspian. See [Connect Lucid](#connect-lucid).
     2. Open **Integrations**, click **Lucid**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Lucid updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Lucid, so Caspian kept the previous list.
+
+    1. If they are still in Lucid, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Lucid again.
   </Accordion>
   <Accordion title="Caspian says the key may not list users">
     The key misses the grant **AccountAdmin**, or its owner is no account admin. Make a new key and connect again.

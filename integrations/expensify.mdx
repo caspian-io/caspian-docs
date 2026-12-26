@@ -56,11 +56,17 @@ Go to **Integrations**, click **Expensify**, then **Disconnect**. Caspian stops 
     1. In Expensify, create new credentials with every permission Caspian needs. See [Connect Expensify](#connect-expensify).
     2. Open **Integrations**, click **Expensify**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Expensify is no longer an admin">
+  <Accordion title="The account that connected Expensify is not an admin">
     The account that connected Expensify no longer has administrator rights there. Users and licences in Expensify no longer update in Caspian.
 
     1. In Expensify, sign in as an admin and create new credentials for Caspian. See [Connect Expensify](#connect-expensify).
     2. Open **Integrations**, click **Expensify**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Expensify updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Expensify, so Caspian kept the previous list.
+
+    1. If they are still in Expensify, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Expensify again.
   </Accordion>
   <Accordion title="Expensify does not know the workspace">
     The Workspace ID is wrong, or the person who made the credentials is not a Workspace admin of that workspace. Check the ID in the workspace's address and make the credentials as one of its admins.

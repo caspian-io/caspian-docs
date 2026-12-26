@@ -46,11 +46,17 @@ Go to **Integrations**, click **Guru**, then **Disconnect**. Caspian stops readi
     1. In Guru, create new credentials with every permission Caspian needs. See [Connect Guru](#connect-guru).
     2. Open **Integrations**, click **Guru**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Guru is no longer an admin">
+  <Accordion title="The account that connected Guru is not an admin">
     The account that connected Guru no longer has administrator rights there. Users and licences in Guru no longer update in Caspian.
 
     1. In Guru, sign in as an admin and create new credentials for Caspian. See [Connect Guru](#connect-guru).
     2. Open **Integrations**, click **Guru**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Guru updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Guru, so Caspian kept the previous list.
+
+    1. If they are still in Guru, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Guru again.
   </Accordion>
   <Accordion title="Guru does not accept the token">
     The email must be the one of the person the token belongs to. A token stops when an Admin revokes or reissues it. Create a new one and connect again.

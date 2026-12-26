@@ -49,11 +49,17 @@ Go to **Integrations**, click **Cisco Duo**, then **Disconnect**. Caspian stops 
     1. In Cisco Duo, create new credentials with every permission Caspian needs. See [Connect Cisco Duo](#connect-cisco-duo).
     2. Open **Integrations**, click **Cisco Duo**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Cisco Duo is no longer an admin">
+  <Accordion title="The account that connected Cisco Duo is not an admin">
     The account that connected Cisco Duo no longer has administrator rights there. Users, groups and sign-ins from Cisco Duo no longer update in Caspian.
 
     1. In Cisco Duo, sign in as an admin and create new credentials for Caspian. See [Connect Cisco Duo](#connect-cisco-duo).
     2. Open **Integrations**, click **Cisco Duo**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Cisco Duo updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Cisco Duo, so Caspian kept the previous list.
+
+    1. If they are still in Cisco Duo, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Cisco Duo again.
   </Accordion>
   <Accordion title="Duo does not accept the keys">
     Copy all three values again from the same **Admin API** application. Keys of another kind of Duo application do not work.

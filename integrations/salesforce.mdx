@@ -52,11 +52,17 @@ Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops
     1. In Salesforce, create new credentials with every permission Caspian needs. See [Connect Salesforce](#connect-salesforce).
     2. Open **Integrations**, click **Salesforce**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Salesforce is no longer an admin">
+  <Accordion title="The account that connected Salesforce is not an admin">
     The account that connected Salesforce no longer has administrator rights there. Users and licences in Salesforce no longer update in Caspian.
 
     1. In Salesforce, sign in as an admin and create new credentials for Caspian. See [Connect Salesforce](#connect-salesforce).
     2. Open **Integrations**, click **Salesforce**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Salesforce updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Salesforce, so Caspian kept the previous list.
+
+    1. If they are still in Salesforce, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Salesforce again.
   </Accordion>
   <Accordion title="This Salesforce user may not see everyone">
     Salesforce hides users the Caspian user may not see, so Caspian shows nobody rather than half a list. Check that the permission set has **View All Users** and **View Setup and Configuration**, and that it is assigned to the Caspian user.

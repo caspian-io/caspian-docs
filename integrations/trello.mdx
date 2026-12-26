@@ -52,11 +52,17 @@ Go to **Integrations**, click **Trello**, then **Disconnect**. Caspian stops rea
     1. In Trello, create a new key with every permission Caspian needs. See [Connect Trello](#connect-trello).
     2. Open **Integrations**, click **Trello**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Trello is no longer an admin">
+  <Accordion title="The account that connected Trello is not an admin">
     The account that connected Trello no longer has administrator rights there. Users and licences in Trello no longer update in Caspian.
 
     1. In Trello, sign in as an admin and create a new key for Caspian. See [Connect Trello](#connect-trello).
     2. Open **Integrations**, click **Trello**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Trello updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Trello, so Caspian kept the previous list.
+
+    1. If they are still in Trello, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Trello again.
   </Accordion>
   <Accordion title="Caspian says the organization has no managed accounts">
     Verify your domain in Atlassian Administration and claim the accounts on it, then click **Sync now** on Trello in **Integrations**.

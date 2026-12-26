@@ -44,11 +44,17 @@ Go to **Integrations**, click **LaunchDarkly**, then **Disconnect**. Caspian sto
     1. In LaunchDarkly, create a new token with every permission Caspian needs. See [Connect LaunchDarkly](#connect-launchdarkly).
     2. Open **Integrations**, click **LaunchDarkly**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected LaunchDarkly is no longer an admin">
+  <Accordion title="The account that connected LaunchDarkly is not an admin">
     The account that connected LaunchDarkly no longer has administrator rights there. Users and licences in LaunchDarkly no longer update in Caspian.
 
     1. In LaunchDarkly, sign in as an admin and create a new token for Caspian. See [Connect LaunchDarkly](#connect-launchdarkly).
     2. Open **Integrations**, click **LaunchDarkly**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="LaunchDarkly updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in LaunchDarkly, so Caspian kept the previous list.
+
+    1. If they are still in LaunchDarkly, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect LaunchDarkly again.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in the list Caspian reads from LaunchDarkly yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **LaunchDarkly**, then **Sync now**.

@@ -44,11 +44,17 @@ Go to **Integrations**, click **PagerDuty**, then **Disconnect**. Caspian stops 
     1. In PagerDuty, create a new key with every permission Caspian needs. See [Connect PagerDuty](#connect-pagerduty).
     2. Open **Integrations**, click **PagerDuty**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected PagerDuty is no longer an admin">
+  <Accordion title="The account that connected PagerDuty is not an admin">
     The account that connected PagerDuty no longer has administrator rights there. Users and licences in PagerDuty no longer update in Caspian.
 
     1. In PagerDuty, sign in as an admin and create a new key for Caspian. See [Connect PagerDuty](#connect-pagerduty).
     2. Open **Integrations**, click **PagerDuty**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="PagerDuty updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in PagerDuty, so Caspian kept the previous list.
+
+    1. If they are still in PagerDuty, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect PagerDuty again.
   </Accordion>
   <Accordion title="PagerDuty does not accept the key">
     Check the region first: a key works in one region only. Otherwise create a new key under **API Access Keys**. A key from your own profile is not the right one.

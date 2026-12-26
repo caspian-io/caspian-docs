@@ -46,11 +46,17 @@ Go to **Integrations**, click **Twilio**, then **Disconnect**. Caspian stops rea
     1. In Twilio, create new credentials with every permission Caspian needs. See [Connect Twilio](#connect-twilio).
     2. Open **Integrations**, click **Twilio**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Twilio is no longer an admin">
+  <Accordion title="The account that connected Twilio is not an admin">
     The account that connected Twilio no longer has administrator rights there. Users and licences in Twilio no longer update in Caspian.
 
     1. In Twilio, sign in as an admin and create new credentials for Caspian. See [Connect Twilio](#connect-twilio).
     2. Open **Integrations**, click **Twilio**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Twilio updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Twilio, so Caspian kept the previous list.
+
+    1. If they are still in Twilio, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Twilio again.
   </Accordion>
   <Accordion title="Twilio does not accept the credentials">
     Use the client ID and client secret of an OAuth application of the organization. The Account SID and Auth Token of a Twilio account do not work here, because they cannot list people.

@@ -49,20 +49,26 @@ Go to **Integrations**, click **Clay**, then **Disconnect**. Caspian stops readi
   <Accordion title="Clay sign-in expired">
     Clay refused the key. Most often a new key was made, which stops the old one. Your data stays.
 
-    1. Open **Integrations**, click **Clay**, then **Reconnect**.
-    2. Sign in to Clay as an admin and approve Caspian.
+    1. In Clay, create a new key for Caspian as an admin. See [Connect Clay](#connect-clay).
+    2. Open **Integrations**, click **Clay**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Clay is missing a permission">
     A permission Caspian needs in Clay was not given, or was taken away. Users and licences in Clay no longer update in Caspian.
 
-    1. Open **Integrations**, click **Clay**, then **Grant access**.
-    2. Approve every permission Clay asks for.
+    1. In Clay, create a new key with every permission Caspian needs. See [Connect Clay](#connect-clay).
+    2. Open **Integrations**, click **Clay**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Clay is no longer an admin">
+  <Accordion title="The account that connected Clay is not an admin">
     The account that connected Clay no longer has administrator rights there. Users and licences in Clay no longer update in Caspian.
 
-    1. Open **Integrations**, click **Clay**, then **Reconnect**.
-    2. Sign in to Clay as an admin.
+    1. In Clay, sign in as an admin and create a new key for Caspian. See [Connect Clay](#connect-clay).
+    2. Open **Integrations**, click **Clay**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Clay updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Clay, so Caspian kept the previous list.
+
+    1. If they are still in Clay, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Clay again.
   </Accordion>
   <Accordion title="Caspian does not accept the key">
     Clay has two kinds of keys. The one under **API and CLI** cannot read people. Use the **API key (legacy)** under **Settings › Account**.

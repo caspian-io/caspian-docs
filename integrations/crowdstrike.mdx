@@ -49,11 +49,17 @@ Go to **Integrations**, click **CrowdStrike**, then **Disconnect**. Caspian stop
     1. In CrowdStrike, create new credentials with every permission Caspian needs. See [Connect CrowdStrike](#connect-crowdstrike).
     2. Open **Integrations**, click **CrowdStrike**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected CrowdStrike is no longer an admin">
+  <Accordion title="The account that connected CrowdStrike is not an admin">
     The account that connected CrowdStrike no longer has administrator rights there. Users and licences in CrowdStrike no longer update in Caspian.
 
     1. In CrowdStrike, sign in as an admin and create new credentials for Caspian. See [Connect CrowdStrike](#connect-crowdstrike).
     2. Open **Integrations**, click **CrowdStrike**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="CrowdStrike updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in CrowdStrike, so Caspian kept the previous list.
+
+    1. If they are still in CrowdStrike, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect CrowdStrike again.
   </Accordion>
   <Accordion title="Falcon does not accept the client">
     Check the base URL first: a client of one cloud does not work on another. Leave `https://` off, and check that the client ID and the secret are each in their own field.

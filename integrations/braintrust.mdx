@@ -52,11 +52,17 @@ Go to **Integrations**, click **Braintrust**, then **Disconnect**. Caspian stops
     1. In Braintrust, create a new token with every permission Caspian needs. See [Connect Braintrust](#connect-braintrust).
     2. Open **Integrations**, click **Braintrust**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Braintrust is no longer an admin">
+  <Accordion title="The account that connected Braintrust is not an admin">
     The account that connected Braintrust no longer has administrator rights there. Users and licences in Braintrust no longer update in Caspian.
 
     1. In Braintrust, sign in as an admin and create a new token for Caspian. See [Connect Braintrust](#connect-braintrust).
     2. Open **Integrations**, click **Braintrust**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Braintrust updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Braintrust, so Caspian kept the previous list.
+
+    1. If they are still in Braintrust, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Braintrust again.
   </Accordion>
   <Accordion title="Caspian says the token may not read the people and permission groups">
     The service account of the token is not in the group **Owners**. In Braintrust, add it under **Settings › Permissions**, or create a new token in that group. Then connect or sync again.

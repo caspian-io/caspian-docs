@@ -55,11 +55,17 @@ Go to **Integrations**, click **OpenRouter**, then **Disconnect**. Caspian stops
     1. In OpenRouter, create a new key with every permission Caspian needs. See [Connect OpenRouter](#connect-openrouter).
     2. Open **Integrations**, click **OpenRouter**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected OpenRouter is no longer an admin">
+  <Accordion title="The account that connected OpenRouter is not an admin">
     The account that connected OpenRouter no longer has administrator rights there. Users and licences in OpenRouter no longer update in Caspian.
 
     1. In OpenRouter, sign in as an admin and create a new key for Caspian. See [Connect OpenRouter](#connect-openrouter).
     2. Open **Integrations**, click **OpenRouter**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="OpenRouter updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in OpenRouter, so Caspian kept the previous list.
+
+    1. If they are still in OpenRouter, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect OpenRouter again.
   </Accordion>
   <Accordion title="Caspian says the key may not read the organization">
     The key lacks a permission, or it is for one workspace. Create a new one for the organization with **Organization members**, **Organization settings**, **Activity**, **Workspaces** and **Workspace members** on **Read Only**, click **Reconnect** and paste it.

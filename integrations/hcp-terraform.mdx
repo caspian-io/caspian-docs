@@ -48,11 +48,17 @@ Go to **Integrations**, click **HCP Terraform**, then **Disconnect**. Caspian st
     1. In HCP Terraform, create a new token with every permission Caspian needs. See [Connect HCP Terraform](#connect-hcp-terraform).
     2. Open **Integrations**, click **HCP Terraform**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected HCP Terraform is no longer an admin">
+  <Accordion title="The account that connected HCP Terraform is not an admin">
     The account that connected HCP Terraform no longer has administrator rights there. Users and licences in HCP Terraform no longer update in Caspian.
 
     1. In HCP Terraform, sign in as an admin and create a new token for Caspian. See [Connect HCP Terraform](#connect-hcp-terraform).
     2. Open **Integrations**, click **HCP Terraform**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="HCP Terraform updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in HCP Terraform, so Caspian kept the previous list.
+
+    1. If they are still in HCP Terraform, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect HCP Terraform again.
   </Accordion>
   <Accordion title="The given credentials were found to be invalid">
     **Connect** shows this when HCP Terraform does not know the token: it was mistyped, cut short, deleted or has expired. Create a new team token for the **owners** team, copy it whole and paste it under **API token**.

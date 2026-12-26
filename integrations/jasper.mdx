@@ -39,20 +39,26 @@ Go to **Integrations**, click **Jasper**, then **Disconnect**. Caspian stops rea
   <Accordion title="Jasper sign-in expired">
     Jasper no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Jasper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jasper**, then **Reconnect**.
-    2. Sign in to Jasper as an admin and approve Caspian.
+    1. In Jasper, create a new token for Caspian as an admin. See [Connect Jasper](#connect-jasper).
+    2. Open **Integrations**, click **Jasper**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Jasper is missing a permission">
     A permission Caspian needs in Jasper was not given, or was taken away. Users and licences in Jasper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jasper**, then **Grant access**.
-    2. Approve every permission Jasper asks for.
+    1. In Jasper, create a new token with every permission Caspian needs. See [Connect Jasper](#connect-jasper).
+    2. Open **Integrations**, click **Jasper**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Jasper is no longer an admin">
+  <Accordion title="The account that connected Jasper is not an admin">
     The account that connected Jasper no longer has administrator rights there. Users and licences in Jasper no longer update in Caspian.
 
-    1. Open **Integrations**, click **Jasper**, then **Reconnect**.
-    2. Sign in to Jasper as an admin.
+    1. In Jasper, sign in as an admin and create a new token for Caspian. See [Connect Jasper](#connect-jasper).
+    2. Open **Integrations**, click **Jasper**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Jasper updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Jasper, so Caspian kept the previous list.
+
+    1. If they are still in Jasper, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Jasper again.
   </Accordion>
   <Accordion title="Jasper did not accept the token">
     Copy the token again, without spaces around it. If you no longer have it, create a new one in Jasper.

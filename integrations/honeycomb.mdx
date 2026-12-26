@@ -44,11 +44,17 @@ Go to **Integrations**, click **Honeycomb**, then **Disconnect**. Caspian stops 
     1. In Honeycomb, create a new key with every permission Caspian needs. See [Connect Honeycomb](#connect-honeycomb).
     2. Open **Integrations**, click **Honeycomb**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Honeycomb is no longer an admin">
+  <Accordion title="The account that connected Honeycomb is not an admin">
     The account that connected Honeycomb no longer has administrator rights there. Users and licences in Honeycomb no longer update in Caspian.
 
     1. In Honeycomb, sign in as an admin and create a new key for Caspian. See [Connect Honeycomb](#connect-honeycomb).
     2. Open **Integrations**, click **Honeycomb**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Honeycomb updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Honeycomb, so Caspian kept the previous list.
+
+    1. If they are still in Honeycomb, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Honeycomb again.
   </Accordion>
   <Accordion title="Honeycomb does not accept the key">
     Check the **API address** first: a key of a team in the EU works only with `api.eu1.honeycomb.io`. Then check that it is a management key with **Users** on **Read**, and that you pasted both the Key ID and the Key Secret.

@@ -46,11 +46,17 @@ Go to **Integrations**, click **Bitwarden**, then **Disconnect**. Caspian stops 
     1. In Bitwarden, create new credentials with every permission Caspian needs. See [Connect Bitwarden](#connect-bitwarden).
     2. Open **Integrations**, click **Bitwarden**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Bitwarden is no longer an admin">
+  <Accordion title="The account that connected Bitwarden is not an admin">
     The account that connected Bitwarden no longer has administrator rights there. Users, groups and sign-ins from Bitwarden no longer update in Caspian.
 
     1. In Bitwarden, sign in as an admin and create new credentials for Caspian. See [Connect Bitwarden](#connect-bitwarden).
     2. Open **Integrations**, click **Bitwarden**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Bitwarden updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Bitwarden, so Caspian kept the previous list.
+
+    1. If they are still in Bitwarden, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Bitwarden again.
   </Accordion>
   <Accordion title="Bitwarden does not accept the key">
     Check that the client_id starts with `organization.`. A personal API key, which starts with `user.`, does not work. A key also stops when an Owner rotates it.

@@ -57,11 +57,23 @@ Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes it
     1. In Fleet, create new credentials with every permission Caspian needs. See [Connect Fleet](#connect-fleet).
     2. Open **Integrations**, click **Fleet**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Fleet is no longer an admin">
+  <Accordion title="The account that connected Fleet is not an admin">
     The account that connected Fleet no longer has administrator rights there. Devices from Fleet no longer update in Caspian.
 
     1. In Fleet, sign in as an admin and create new credentials for Caspian. See [Connect Fleet](#connect-fleet).
     2. Open **Integrations**, click **Fleet**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Caspian can't reach the Fleet server">
+    Caspian reads Fleet at the address given when it was connected, and that address does not answer. Devices from Fleet no longer update in Caspian.
+
+    1. Check that the Fleet server is online and answers on a public https address.
+    2. If its address changed, click Reconnect and enter the new one.
+  </Accordion>
+  <Accordion title="Fleet updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Fleet, so Caspian kept the previous list.
+
+    1. If they are still in Fleet, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Fleet again.
   </Accordion>
   <Accordion title="Fleet does not accept the token">
     Check that you copied the token of the API-only user, and that the user still has at least the role Observer. If you limited the user to some API endpoints, allow the ones for hosts, users, configuration and its own account.

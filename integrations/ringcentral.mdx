@@ -51,11 +51,17 @@ Go to **Integrations**, click **RingCentral**, then **Disconnect**. Caspian stop
     1. In RingCentral, create new credentials with every permission Caspian needs. See [Connect RingCentral](#connect-ringcentral).
     2. Open **Integrations**, click **RingCentral**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected RingCentral is no longer an admin">
+  <Accordion title="The account that connected RingCentral is not an admin">
     The account that connected RingCentral no longer has administrator rights there. Users and licences in RingCentral no longer update in Caspian.
 
     1. In RingCentral, sign in as an admin and create new credentials for Caspian. See [Connect RingCentral](#connect-ringcentral).
     2. Open **Integrations**, click **RingCentral**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="RingCentral updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in RingCentral, so Caspian kept the previous list.
+
+    1. If they are still in RingCentral, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect RingCentral again.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian reads users only, not shared lines, rooms or queues. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **RingCentral**, then **Sync now**.

@@ -57,11 +57,17 @@ Go to **Integrations**, click **New Relic**, then **Disconnect**. Caspian stops 
     1. In New Relic, create a new key with every permission Caspian needs. See [Connect New Relic](#connect-new-relic).
     2. Open **Integrations**, click **New Relic**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected New Relic is no longer an admin">
+  <Accordion title="The account that connected New Relic is not an admin">
     The account that connected New Relic no longer has administrator rights there. Users and licences in New Relic no longer update in Caspian.
 
     1. In New Relic, sign in as an admin and create a new key for Caspian. See [Connect New Relic](#connect-new-relic).
     2. Open **Integrations**, click **New Relic**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="New Relic updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in New Relic, so Caspian kept the previous list.
+
+    1. If they are still in New Relic, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect New Relic again.
   </Accordion>
   <Accordion title="New Relic does not accept the key">
     Check the region first: a key of one region does not work in the other. Then check that it is a **User** key, which starts with `NRAK-`, and not a license key.

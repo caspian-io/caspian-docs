@@ -44,11 +44,17 @@ Go to **Integrations**, click **SendGrid**, then **Disconnect**. Caspian stops r
     1. In SendGrid, create a new key with every permission Caspian needs. See [Connect SendGrid](#connect-sendgrid).
     2. Open **Integrations**, click **SendGrid**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected SendGrid is no longer an admin">
+  <Accordion title="The account that connected SendGrid is not an admin">
     The account that connected SendGrid no longer has administrator rights there. Users and licences in SendGrid no longer update in Caspian.
 
     1. In SendGrid, sign in as an admin and create a new key for Caspian. See [Connect SendGrid](#connect-sendgrid).
     2. Open **Integrations**, click **SendGrid**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="SendGrid updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in SendGrid, so Caspian kept the previous list.
+
+    1. If they are still in SendGrid, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect SendGrid again.
   </Accordion>
   <Accordion title="Caspian says the key may not list the teammates or read the account">
     The key is missing a permission. Create a new one with **Read Access** to **Teammates** and **User Account**, click **Reconnect** and paste it.

@@ -48,11 +48,17 @@ Go to **Integrations**, click **Toggl 2.0**, then **Disconnect**. Caspian stops 
     1. In Toggl 2.0, create a new token with every permission Caspian needs. See [Connect Toggl 2.0](#connect-toggl-2-0).
     2. Open **Integrations**, click **Toggl 2.0**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Toggl 2.0 is no longer an admin">
+  <Accordion title="The account that connected Toggl 2.0 is not an admin">
     The account that connected Toggl 2.0 no longer has administrator rights there. Users and licences in Toggl 2.0 no longer update in Caspian.
 
     1. In Toggl 2.0, sign in as an admin and create a new token for Caspian. See [Connect Toggl 2.0](#connect-toggl-2-0).
     2. Open **Integrations**, click **Toggl 2.0**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Toggl 2.0 updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Toggl 2.0, so Caspian kept the previous list.
+
+    1. If they are still in Toggl 2.0, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Toggl 2.0 again.
   </Accordion>
   <Accordion title="Caspian asks for the token of an owner or admin">
     Toggl gives the whole list of people only to an organization owner or admin. Ask one of them to create the token.

@@ -45,20 +45,26 @@ Go to **Integrations**, click **Stripe**, then **Disconnect**. Caspian stops rea
   <Accordion title="Stripe sign-in expired">
     Stripe no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Stripe no longer update in Caspian.
 
-    1. Open **Integrations**, click **Stripe**, then **Reconnect**.
-    2. Sign in to Stripe as an admin and approve Caspian.
+    1. In Stripe, create a new key for Caspian as an admin. See [Connect Stripe](#connect-stripe).
+    2. Open **Integrations**, click **Stripe**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Stripe is missing a permission">
     A permission Caspian needs in Stripe was not given, or was taken away. Users and licences in Stripe no longer update in Caspian.
 
-    1. Open **Integrations**, click **Stripe**, then **Grant access**.
-    2. Approve every permission Stripe asks for.
+    1. In Stripe, create a new key with every permission Caspian needs. See [Connect Stripe](#connect-stripe).
+    2. Open **Integrations**, click **Stripe**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Stripe is no longer an admin">
+  <Accordion title="The account that connected Stripe is not an admin">
     The account that connected Stripe no longer has administrator rights there. Users and licences in Stripe no longer update in Caspian.
 
-    1. Open **Integrations**, click **Stripe**, then **Reconnect**.
-    2. Sign in to Stripe as an admin.
+    1. In Stripe, sign in as an admin and create a new key for Caspian. See [Connect Stripe](#connect-stripe).
+    2. Open **Integrations**, click **Stripe**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Stripe updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Stripe, so Caspian kept the previous list.
+
+    1. If they are still in Stripe, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Stripe again.
   </Accordion>
   <Accordion title="Stripe does not accept the key">
     Copy the key again, without spaces around it. A secret key or a restricted key does not work: those read payments and customers, not your team. If someone rotated the SCIM key, the old one no longer works.

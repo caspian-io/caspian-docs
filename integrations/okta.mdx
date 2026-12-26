@@ -69,11 +69,17 @@ Go to **Integrations**, click **Okta**, then **Disconnect**. Caspian stops readi
     1. In Okta, create new credentials with every permission Caspian needs. See [Connect Okta](#connect-okta).
     2. Open **Integrations**, click **Okta**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Okta is no longer an admin">
+  <Accordion title="The account that connected Okta is not an admin">
     The account that connected Okta no longer has administrator rights there. Users, groups and sign-ins from Okta no longer update in Caspian.
 
     1. In Okta, sign in as an admin and create new credentials for Caspian. See [Connect Okta](#connect-okta).
     2. Open **Integrations**, click **Okta**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Okta updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Okta, so Caspian kept the previous list.
+
+    1. If they are still in Okta, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Okta again.
   </Accordion>
   <Accordion title="Caspian does not accept the domain">
     Use the address where your company signs in to Okta, such as `acme.okta.com`, not your own custom domain.

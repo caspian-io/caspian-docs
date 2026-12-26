@@ -47,11 +47,17 @@ Go to **Integrations**, click **Make**, then **Disconnect**. Caspian stops readi
     1. In Make, create a new token with every permission Caspian needs. See [Connect Make](#connect-make).
     2. Open **Integrations**, click **Make**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Make is no longer an admin">
+  <Accordion title="The account that connected Make is not an admin">
     The account that connected Make no longer has administrator rights there. Users and licences in Make no longer update in Caspian.
 
     1. In Make, sign in as an admin and create a new token for Caspian. See [Connect Make](#connect-make).
     2. Open **Integrations**, click **Make**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Make updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Make, so Caspian kept the previous list.
+
+    1. If they are still in Make, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Make again.
   </Accordion>
   <Accordion title="Caspian says there is more than one organization">
     The person who made the token is an admin of several Make organizations. Create the token as someone who is an admin of only your company's organization.

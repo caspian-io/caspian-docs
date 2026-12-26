@@ -69,11 +69,17 @@ Go to **Integrations**, click **Greenhouse**, then **Disconnect**. Caspian stops
     1. In Greenhouse, create new credentials with every permission Caspian needs. See [Connect Greenhouse](#connect-greenhouse).
     2. Open **Integrations**, click **Greenhouse**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Greenhouse is no longer an admin">
+  <Accordion title="The account that connected Greenhouse is not an admin">
     The account that connected Greenhouse no longer has administrator rights there. New hires, leavers and changes in Greenhouse no longer reach Caspian.
 
     1. In Greenhouse, sign in as an admin and create new credentials for Caspian. See [Connect Greenhouse](#connect-greenhouse).
     2. Open **Integrations**, click **Greenhouse**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Greenhouse updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Greenhouse, so Caspian kept the previous list.
+
+    1. If they are still in Greenhouse, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Greenhouse again.
   </Accordion>
   <Accordion title="Greenhouse rejects the client ID and secret">
     Check that the client key is in **Client ID** and the secret in **Client secret**. Check too that the credential is of the type **Harvest v3 (OAuth)**. If you lost the secret, open the credential in Greenhouse and make a new one with **Rotate secret**.

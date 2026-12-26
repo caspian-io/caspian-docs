@@ -58,11 +58,17 @@ Go to **Integrations**, click **JumpCloud**, then **Disconnect**. Caspian delete
     1. In JumpCloud, create new credentials with every permission Caspian needs. See [Connect JumpCloud](#connect-jumpcloud).
     2. Open **Integrations**, click **JumpCloud**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected JumpCloud is no longer an admin">
+  <Accordion title="The account that connected JumpCloud is not an admin">
     The account that connected JumpCloud no longer has administrator rights there. Devices from JumpCloud no longer update in Caspian.
 
     1. In JumpCloud, sign in as an admin and create new credentials for Caspian. See [Connect JumpCloud](#connect-jumpcloud).
     2. Open **Integrations**, click **JumpCloud**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="JumpCloud updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in JumpCloud, so Caspian kept the previous list.
+
+    1. If they are still in JumpCloud, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect JumpCloud again.
   </Accordion>
   <Accordion title="JumpCloud does not accept the client ID and secret">
     Check that each value is in its own field, that the service account is active and that its role is **Read Only** or higher.

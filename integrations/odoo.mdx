@@ -50,11 +50,17 @@ Go to **Integrations**, click **Odoo**, then **Disconnect**. Caspian stops readi
     1. In Odoo, create a new key with every permission Caspian needs. See [Connect Odoo](#connect-odoo).
     2. Open **Integrations**, click **Odoo**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Odoo is no longer an admin">
+  <Accordion title="The account that connected Odoo is not an admin">
     The account that connected Odoo no longer has administrator rights there. Users and licences in Odoo no longer update in Caspian.
 
     1. In Odoo, sign in as an admin and create a new key for Caspian. See [Connect Odoo](#connect-odoo).
     2. Open **Integrations**, click **Odoo**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Odoo updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Odoo, so Caspian kept the previous list.
+
+    1. If they are still in Odoo, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Odoo again.
   </Accordion>
   <Accordion title="Odoo did not accept the values">
     Check that **Address** is the one in your browser when Odoo is open, without a path. Then check that your Odoo is version 19 or newer, and create a new key: the old one may have ended.

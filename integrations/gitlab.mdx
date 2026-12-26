@@ -53,11 +53,17 @@ Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops rea
     1. Open **Integrations**, click **GitLab**, then **Grant access**.
     2. Approve every permission GitLab asks for.
   </Accordion>
-  <Accordion title="The account that connected GitLab is no longer an admin">
+  <Accordion title="The account that connected GitLab is not an admin">
     The account that connected GitLab no longer has administrator rights there. Users and licences in GitLab no longer update in Caspian.
 
     1. Open **Integrations**, click **GitLab**, then **Reconnect**.
     2. Sign in to GitLab as an Owner.
+  </Accordion>
+  <Accordion title="GitLab updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in GitLab, so Caspian kept the previous list.
+
+    1. If they are still in GitLab, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect GitLab again.
   </Accordion>
   <Accordion title="An account shows Not linked">
     GitLab gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. It also happens when nobody in **Users** has the email GitLab gives. If you know whose account it is, click **Link to user** at the end of the row and choose the person. Or the person chooses a **Public email** in their GitLab profile: Caspian finds them at the next read, within three hours.

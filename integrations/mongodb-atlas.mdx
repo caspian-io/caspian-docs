@@ -46,11 +46,17 @@ Go to **Integrations**, click **MongoDB Atlas**, then **Disconnect**. Caspian st
     1. In MongoDB Atlas, create new credentials with every permission Caspian needs. See [Connect MongoDB Atlas](#connect-mongodb-atlas).
     2. Open **Integrations**, click **MongoDB Atlas**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected MongoDB Atlas is no longer an admin">
+  <Accordion title="The account that connected MongoDB Atlas is not an admin">
     The account that connected MongoDB Atlas no longer has administrator rights there. Users and licences in MongoDB Atlas no longer update in Caspian.
 
     1. In MongoDB Atlas, sign in as an admin and create new credentials for Caspian. See [Connect MongoDB Atlas](#connect-mongodb-atlas).
     2. Open **Integrations**, click **MongoDB Atlas**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="MongoDB Atlas updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in MongoDB Atlas, so Caspian kept the previous list.
+
+    1. If they are still in MongoDB Atlas, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect MongoDB Atlas again.
   </Accordion>
   <Accordion title="MongoDB Atlas refuses the service account">
     Check that it has the role **Organization Read Only**. If your organization requires an IP access list for the API, MongoDB refuses Caspian until its address is on that list. Write to us and we send you the address.

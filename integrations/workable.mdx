@@ -106,11 +106,23 @@ In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Cas
     1. In Workable, create a new token with every permission Caspian needs. See [Connect Workable](#connect-workable).
     2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Workable is no longer an admin">
+  <Accordion title="The account that connected Workable is not an admin">
     The account that connected Workable no longer has administrator rights there. New hires, leavers and changes in Workable no longer reach Caspian.
 
     1. In Workable, sign in as an admin and create a new token for Caspian. See [Connect Workable](#connect-workable).
     2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="A Workable setting blocks Caspian">
+    One setting in Workable keeps Caspian from reading it. New hires, leavers and changes in Workable no longer reach Caspian.
+
+    1. In Workable, give someone the HR admin role.
+    2. Open **Integrations**, click **Workable**, then **Check again**.
+  </Accordion>
+  <Accordion title="Workable updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Workable, so Caspian kept the previous list.
+
+    1. If they are still in Workable, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Workable again.
   </Accordion>
   <Accordion title="Workable shows an error, or Workable answers 401">
     The token was revoked or has expired. Generate a new token in Workable with the `r_jobs` and `r_candidates` scopes and connect again with it.

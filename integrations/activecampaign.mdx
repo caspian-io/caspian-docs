@@ -48,11 +48,17 @@ Go to **Integrations**, click **ActiveCampaign**, then **Disconnect**. Caspian s
     1. In ActiveCampaign, create a new key with every permission Caspian needs. See [Connect ActiveCampaign](#connect-activecampaign).
     2. Open **Integrations**, click **ActiveCampaign**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected ActiveCampaign is no longer an admin">
+  <Accordion title="The account that connected ActiveCampaign is not an admin">
     The account that connected ActiveCampaign no longer has administrator rights there. Users and licences in ActiveCampaign no longer update in Caspian.
 
     1. In ActiveCampaign, sign in as an admin and create a new key for Caspian. See [Connect ActiveCampaign](#connect-activecampaign).
     2. Open **Integrations**, click **ActiveCampaign**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="ActiveCampaign updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in ActiveCampaign, so Caspian kept the previous list.
+
+    1. If they are still in ActiveCampaign, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect ActiveCampaign again.
   </Accordion>
   <Accordion title="Caspian does not accept the address">
     Copy it again from **Settings › Developer**. It ends in `.api-us1.com` or `.activehosted.com`. Leave out `https://` and anything after `.com`.

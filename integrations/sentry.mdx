@@ -49,11 +49,17 @@ Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops rea
     1. In Sentry, create a new token with every permission Caspian needs. See [Connect Sentry](#connect-sentry).
     2. Open **Integrations**, click **Sentry**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Sentry is no longer an admin">
+  <Accordion title="The account that connected Sentry is not an admin">
     The account that connected Sentry no longer has administrator rights there. Users and licences in Sentry no longer update in Caspian.
 
     1. In Sentry, sign in as an admin and create a new token for Caspian. See [Connect Sentry](#connect-sentry).
     2. Open **Integrations**, click **Sentry**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Sentry updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Sentry, so Caspian kept the previous list.
+
+    1. If they are still in Sentry, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Sentry again.
   </Accordion>
   <Accordion title="Sentry does not accept the token">
     Create a new token, and check that **Organization**, **Member**, **Team** and **Project** are all set to **Read**.

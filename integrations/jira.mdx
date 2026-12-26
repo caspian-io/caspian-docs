@@ -55,11 +55,17 @@ Go to **Integrations**, click **Jira**, then **Disconnect**. Caspian stops readi
     1. Open **Integrations**, click **Jira**, then **Grant access**.
     2. Approve every permission Jira asks for.
   </Accordion>
-  <Accordion title="The account that connected Jira is no longer an admin">
+  <Accordion title="The account that connected Jira is not an admin">
     The account that connected Jira no longer has administrator rights there. Users and licences in Jira no longer update in Caspian.
 
     1. Open **Integrations**, click **Jira**, then **Reconnect**.
     2. Sign in to Jira as a site admin.
+  </Accordion>
+  <Accordion title="Jira updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Jira, so Caspian kept the previous list.
+
+    1. If they are still in Jira, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Jira again.
   </Accordion>
   <Accordion title="Nobody shows">
     Jira shows its people only to a site admin. Connect again with the account of a site admin.

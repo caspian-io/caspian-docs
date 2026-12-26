@@ -51,7 +51,7 @@ Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian
     1. Open **Integrations**, click **Google Workspace**, then **Grant access**.
     2. Approve every permission Google Workspace asks for.
   </Accordion>
-  <Accordion title="The account that connected Google Workspace is no longer an admin">
+  <Accordion title="The account that connected Google Workspace is not an admin">
     The sign-in no longer works, for example because the person who connected it left or is no longer an administrator. Click **Reconnect** and sign in as a super administrator. Your data stays.
 
     1. Open **Integrations**, click **Google Workspace**, then **Reconnect**.
@@ -62,6 +62,19 @@ Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian
 
     1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
     2. Open **Integrations**, click **Google Workspace**, then **Grant access**.
+  </Accordion>
+  <Accordion title="Google Workspace session control signs Caspian out">
+    Google Cloud session control signs apps out after a set time, and Caspian with them. Users, groups and sign-ins from Google Workspace no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as Trusted.
+    2. Open Security, then Access and data control, then Google Cloud session control, and choose Exempt Trusted apps.
+    3. Open **Integrations**, click **Google Workspace**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Google Workspace updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Google Workspace, so Caspian kept the previous list.
+
+    1. If they are still in Google Workspace, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Google Workspace again.
   </Accordion>
   <Accordion title="Google says access is blocked">
     Your Google Workspace blocks apps that no administrator has allowed. A super administrator can allow Caspian:

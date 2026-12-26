@@ -46,11 +46,17 @@ Go to **Integrations**, click **Buildkite**, then **Disconnect**. Caspian stops 
     1. In Buildkite, create a new token with every permission Caspian needs. See [Connect Buildkite](#connect-buildkite).
     2. Open **Integrations**, click **Buildkite**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Buildkite is no longer an admin">
+  <Accordion title="The account that connected Buildkite is not an admin">
     The account that connected Buildkite no longer has administrator rights there. Users and licences in Buildkite no longer update in Caspian.
 
     1. In Buildkite, sign in as an admin and create a new token for Caspian. See [Connect Buildkite](#connect-buildkite).
     2. Open **Integrations**, click **Buildkite**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Buildkite updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Buildkite, so Caspian kept the previous list.
+
+    1. If they are still in Buildkite, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Buildkite again.
   </Accordion>
   <Accordion title="Buildkite does not accept the token">
     Make a token for only your company's organization, with **Read Organizations** ticked. A token that reaches more than one organization, or one whose trial ended without a plan, is refused.

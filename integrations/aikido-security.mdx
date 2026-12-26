@@ -53,11 +53,17 @@ Go to **Integrations**, click **Aikido Security**, then **Disconnect**. Caspian 
     1. In Aikido Security, create new credentials with every permission Caspian needs. See [Connect Aikido Security](#connect-aikido-security).
     2. Open **Integrations**, click **Aikido Security**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Aikido Security is no longer an admin">
+  <Accordion title="The account that connected Aikido Security is not an admin">
     The account that connected Aikido Security no longer has administrator rights there. Users and licences in Aikido Security no longer update in Caspian.
 
     1. In Aikido Security, sign in as an admin and create new credentials for Caspian. See [Connect Aikido Security](#connect-aikido-security).
     2. Open **Integrations**, click **Aikido Security**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Aikido Security updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Aikido Security, so Caspian kept the previous list.
+
+    1. If they are still in Aikido Security, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Aikido Security again.
   </Accordion>
   <Accordion title="Caspian says the free plan does not let it read the users">
     Aikido gives its user list to paid plans only. Upgrade the workspace in Aikido, then connect again with the client ID and secret. If Aikido Security was already connected, click **Sync now** instead.

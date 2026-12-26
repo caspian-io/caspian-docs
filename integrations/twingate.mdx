@@ -44,11 +44,17 @@ Go to **Integrations**, click **Twingate**, then **Disconnect**. Caspian stops r
     1. In Twingate, create a new token with every permission Caspian needs. See [Connect Twingate](#connect-twingate).
     2. Open **Integrations**, click **Twingate**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Twingate is no longer an admin">
+  <Accordion title="The account that connected Twingate is not an admin">
     The account that connected Twingate no longer has administrator rights there. Users, groups and sign-ins from Twingate no longer update in Caspian.
 
     1. In Twingate, sign in as an admin and create a new token for Caspian. See [Connect Twingate](#connect-twingate).
     2. Open **Integrations**, click **Twingate**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Twingate updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Twingate, so Caspian kept the previous list.
+
+    1. If they are still in Twingate, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Twingate again.
   </Accordion>
   <Accordion title="Twingate does not accept the token">
     Check that the **Network address** is the one you see in the Admin Console. If you filled in **Allowed Ranges**, Twingate refuses every other address: create a token with that field empty.

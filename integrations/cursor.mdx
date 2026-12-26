@@ -52,11 +52,17 @@ Go to **Integrations**, click **Cursor**, then **Disconnect**. Caspian stops rea
     1. In Cursor, create new credentials with every permission Caspian needs. See [Connect Cursor](#connect-cursor).
     2. Open **Integrations**, click **Cursor**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Cursor is no longer an admin">
+  <Accordion title="The account that connected Cursor is not an admin">
     The account that connected Cursor no longer has administrator rights there. Users and licences in Cursor no longer update in Caspian.
 
     1. In Cursor, sign in as an admin and create new credentials for Caspian. See [Connect Cursor](#connect-cursor).
     2. Open **Integrations**, click **Cursor**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Cursor updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Cursor, so Caspian kept the previous list.
+
+    1. If they are still in Cursor, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Cursor again.
   </Accordion>
   <Accordion title="Cursor does not accept the key">
     Check that **Team key** was on when you made the key, and that it may **View members**. A personal key does not work.

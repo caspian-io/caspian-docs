@@ -61,11 +61,17 @@ Go to **Integrations**, click **Zoho CRM**, then **Disconnect**. Caspian stops r
     1. Open **Integrations**, click **Zoho CRM**, then **Grant access**.
     2. Approve every permission Zoho CRM asks for.
   </Accordion>
-  <Accordion title="The account that connected Zoho CRM is no longer an admin">
+  <Accordion title="The account that connected Zoho CRM is not an admin">
     The account that connected Zoho CRM no longer has administrator rights there. Users and licences in Zoho CRM no longer update in Caspian.
 
     1. Open **Integrations**, click **Zoho CRM**, then **Reconnect**.
     2. Sign in to Zoho CRM as a Zoho CRM user with the Administrator profile.
+  </Accordion>
+  <Accordion title="Zoho CRM updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Zoho CRM, so Caspian kept the previous list.
+
+    1. If they are still in Zoho CRM, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Zoho CRM again.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian does not list deleted or deactivated users, users who have not accepted their invitation, Client Portal users (your customers) and Zoho's support users. They can still show under **Users** when another source, such as your sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Zoho CRM**, then **Sync now**.

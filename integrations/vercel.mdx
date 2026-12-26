@@ -50,11 +50,17 @@ Go to **Integrations**, click **Vercel**, then **Disconnect**. Caspian stops rea
     1. In Vercel, create a new token with every permission Caspian needs. See [Connect Vercel](#connect-vercel).
     2. Open **Integrations**, click **Vercel**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Vercel is no longer an admin">
+  <Accordion title="The account that connected Vercel is not an admin">
     The account that connected Vercel no longer has administrator rights there. Users and licences in Vercel no longer update in Caspian.
 
     1. In Vercel, sign in as an admin and create a new token for Caspian. See [Connect Vercel](#connect-vercel).
     2. Open **Integrations**, click **Vercel**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Vercel updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Vercel, so Caspian kept the previous list.
+
+    1. If they are still in Vercel, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Vercel again.
   </Accordion>
   <Accordion title="Vercel does not accept the token">
     Create a new token and check that your company's team is chosen under **Scope**.

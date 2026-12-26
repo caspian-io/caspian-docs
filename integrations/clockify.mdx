@@ -46,11 +46,17 @@ Go to **Integrations**, click **Clockify**, then **Disconnect**. Caspian stops r
     1. In Clockify, create a new key with every permission Caspian needs. See [Connect Clockify](#connect-clockify).
     2. Open **Integrations**, click **Clockify**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Clockify is no longer an admin">
+  <Accordion title="The account that connected Clockify is not an admin">
     The account that connected Clockify no longer has administrator rights there. Users and licences in Clockify no longer update in Caspian.
 
     1. In Clockify, sign in as an admin and create a new key for Caspian. See [Connect Clockify](#connect-clockify).
     2. Open **Integrations**, click **Clockify**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Clockify updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Clockify, so Caspian kept the previous list.
+
+    1. If they are still in Clockify, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Clockify again.
   </Accordion>
   <Accordion title="Clockify does not accept the key">
     Check the region first: a key of one region does not work in another. After you move a workspace to another region, create a new key.

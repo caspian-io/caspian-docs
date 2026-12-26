@@ -56,11 +56,17 @@ Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops
     1. Open **Integrations**, click **Contentful**, then **Grant access**.
     2. Approve every permission Contentful asks for.
   </Accordion>
-  <Accordion title="The account that connected Contentful is no longer an admin">
+  <Accordion title="The account that connected Contentful is not an admin">
     The account that connected Contentful no longer has administrator rights there. Users and licences in Contentful no longer update in Caspian.
 
     1. Open **Integrations**, click **Contentful**, then **Reconnect**.
     2. Sign in to Contentful as an Owner or Admin of the Contentful organization who is an admin of every space.
+  </Accordion>
+  <Accordion title="Contentful updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Contentful, so Caspian kept the previous list.
+
+    1. If they are still in Contentful, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Contentful again.
   </Accordion>
   <Accordion title="Caspian cannot look into a space">
     The person who connected is not an admin of that space. In Contentful, open **Organization settings › Users**, click that person, and make them an admin of the space. Then go to **Integrations**, click **Contentful**, and click **Sync now**.

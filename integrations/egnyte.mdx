@@ -46,11 +46,17 @@ Go to **Integrations**, click **Egnyte**, then **Disconnect**. Caspian stops rea
     1. Open **Integrations**, click **Egnyte**, then **Grant access**.
     2. Approve every permission Egnyte asks for.
   </Accordion>
-  <Accordion title="The account that connected Egnyte is no longer an admin">
+  <Accordion title="The account that connected Egnyte is not an admin">
     The account that connected Egnyte no longer has administrator rights there. Users and licences in Egnyte no longer update in Caspian.
 
     1. Open **Integrations**, click **Egnyte**, then **Reconnect**.
     2. Sign in to Egnyte as an Egnyte admin.
+  </Accordion>
+  <Accordion title="Egnyte updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Egnyte, so Caspian kept the previous list.
+
+    1. If they are still in Egnyte, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Egnyte again.
   </Accordion>
   <Accordion title="Egnyte shows a page that does not exist">
     The domain is not right. Open Egnyte, copy the part of the address before `.egnyte.com` and connect again.

@@ -46,11 +46,17 @@ Go to **Integrations**, click **Productboard**, then **Disconnect**. Caspian sto
     1. In Productboard, create a new token with every permission Caspian needs. See [Connect Productboard](#connect-productboard).
     2. Open **Integrations**, click **Productboard**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Productboard is no longer an admin">
+  <Accordion title="The account that connected Productboard is not an admin">
     The account that connected Productboard no longer has administrator rights there. Users and licences in Productboard no longer update in Caspian.
 
     1. In Productboard, sign in as an admin and create a new token for Caspian. See [Connect Productboard](#connect-productboard).
     2. Open **Integrations**, click **Productboard**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Productboard updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Productboard, so Caspian kept the previous list.
+
+    1. If they are still in Productboard, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Productboard again.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation, or whose account is disabled, is not in the list Caspian reads from Productboard. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Productboard**, then **Sync now**.

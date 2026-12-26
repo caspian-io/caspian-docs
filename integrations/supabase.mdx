@@ -46,11 +46,17 @@ Go to **Integrations**, click **Supabase**, then **Disconnect**. Caspian stops r
     1. Open **Integrations**, click **Supabase**, then **Grant access**.
     2. Approve every permission Supabase asks for.
   </Accordion>
-  <Accordion title="The account that connected Supabase is no longer an admin">
+  <Accordion title="The account that connected Supabase is not an admin">
     The account that connected Supabase no longer has administrator rights there. Users and licences in Supabase no longer update in Caspian.
 
     1. Open **Integrations**, click **Supabase**, then **Reconnect**.
     2. Sign in to Supabase as an organization Owner.
+  </Accordion>
+  <Accordion title="Supabase updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Supabase, so Caspian kept the previous list.
+
+    1. If they are still in Supabase, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Supabase again.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Supabase**, then **Sync now**.

@@ -46,11 +46,17 @@ Go to **Integrations**, click **Pulumi**, then **Disconnect**. Caspian stops rea
     1. In Pulumi, create a new token with every permission Caspian needs. See [Connect Pulumi](#connect-pulumi).
     2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Pulumi is no longer an admin">
+  <Accordion title="The account that connected Pulumi is not an admin">
     The account that connected Pulumi no longer has administrator rights there. Users and licences in Pulumi no longer update in Caspian.
 
     1. In Pulumi, sign in as an admin and create a new token for Caspian. See [Connect Pulumi](#connect-pulumi).
     2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Pulumi updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Pulumi, so Caspian kept the previous list.
+
+    1. If they are still in Pulumi, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Pulumi again.
   </Accordion>
   <Accordion title="An organization is missing">
     Caspian reads only organizations where the token's owner is an **Admin**. Make that person an Admin of the missing organization, or create the token as someone who is, then go to **Integrations**, click **Pulumi** and **Sync now**.

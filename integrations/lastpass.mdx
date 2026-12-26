@@ -49,11 +49,17 @@ Go to **Integrations**, click **LastPass**, then **Disconnect**. Caspian stops r
     1. In LastPass, create new credentials with every permission Caspian needs. See [Connect LastPass](#connect-lastpass).
     2. Open **Integrations**, click **LastPass**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected LastPass is no longer an admin">
+  <Accordion title="The account that connected LastPass is not an admin">
     The account that connected LastPass no longer has administrator rights there. Users, groups and sign-ins from LastPass no longer update in Caspian.
 
     1. In LastPass, sign in as an admin and create new credentials for Caspian. See [Connect LastPass](#connect-lastpass).
     2. Open **Integrations**, click **LastPass**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="LastPass updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in LastPass, so Caspian kept the previous list.
+
+    1. If they are still in LastPass, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect LastPass again.
   </Accordion>
   <Accordion title="LastPass does not accept the hash">
     Copy the account number and the hash again from **Advanced › Enterprise API**. A hash stops working when an admin resets it.

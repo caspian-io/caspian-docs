@@ -70,11 +70,17 @@ Go to **Integrations**, click **Claude**, then **Disconnect**. Caspian stops rea
     1. In Claude, create a new key with every permission Caspian needs. See [Connect Claude](#connect-claude).
     2. Open **Integrations**, click **Claude**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Claude is no longer an admin">
+  <Accordion title="The account that connected Claude is not an admin">
     The account that connected Claude no longer has administrator rights there. Users and licences in Claude no longer update in Caspian.
 
     1. In Claude, sign in as an admin and create a new key for Caspian. See [Connect Claude](#connect-claude).
     2. Open **Integrations**, click **Claude**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Claude updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Claude, so Caspian kept the previous list.
+
+    1. If they are still in Claude, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Claude again.
   </Accordion>
   <Accordion title="Claude does not accept the key">
     Check that it is an admin key and not a key to use Claude models. In Claude Enterprise, create a new key with **read:members**.

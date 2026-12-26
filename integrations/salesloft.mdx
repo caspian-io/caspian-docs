@@ -46,11 +46,17 @@ Go to **Integrations**, click **Salesloft**, then **Disconnect**. Caspian stops 
     1. In Salesloft, create new credentials with every permission Caspian needs. See [Connect Salesloft](#connect-salesloft).
     2. Open **Integrations**, click **Salesloft**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Salesloft is no longer an admin">
+  <Accordion title="The account that connected Salesloft is not an admin">
     The account that connected Salesloft no longer has administrator rights there. Users and licences in Salesloft no longer update in Caspian.
 
     1. In Salesloft, sign in as an admin and create new credentials for Caspian. See [Connect Salesloft](#connect-salesloft).
     2. Open **Integrations**, click **Salesloft**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Salesloft updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Salesloft, so Caspian kept the previous list.
+
+    1. If they are still in Salesloft, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Salesloft again.
   </Accordion>
   <Accordion title="Salesloft does not accept the values">
     Check that the application has the grant type **Client Credentials**. One with **Authorization Code** does not work here.

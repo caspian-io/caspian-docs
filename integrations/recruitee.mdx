@@ -103,11 +103,17 @@ In Caspian, go to **Integrations**, click **Recruitee**, then **Disconnect**. Ca
     1. In Recruitee, create a new token with every permission Caspian needs. See [Connect Recruitee](#connect-recruitee).
     2. Open **Integrations**, click **Recruitee**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Recruitee is no longer an admin">
+  <Accordion title="The account that connected Recruitee is not an admin">
     The account that connected Recruitee no longer has administrator rights there. New hires, leavers and changes in Recruitee no longer reach Caspian.
 
     1. In Recruitee, sign in as an admin and create a new token for Caspian. See [Connect Recruitee](#connect-recruitee).
     2. Open **Integrations**, click **Recruitee**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Recruitee updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Recruitee, so Caspian kept the previous list.
+
+    1. If they are still in Recruitee, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Recruitee again.
   </Accordion>
   <Accordion title="Connect fails, or Recruitee shows an error">
     The token was deleted, or the company ID does not belong to it. Create a new personal API token and copy the company ID from the same page, then connect again.

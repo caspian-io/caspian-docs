@@ -49,11 +49,17 @@ Go to **Integrations**, click **Dashlane**, then **Disconnect**. Caspian stops r
     1. In Dashlane, create a new key with every permission Caspian needs. See [Connect Dashlane](#connect-dashlane).
     2. Open **Integrations**, click **Dashlane**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Dashlane is no longer an admin">
+  <Accordion title="The account that connected Dashlane is not an admin">
     The account that connected Dashlane no longer has administrator rights there. Users, groups and sign-ins from Dashlane no longer update in Caspian.
 
     1. In Dashlane, sign in as an admin and create a new key for Caspian. See [Connect Dashlane](#connect-dashlane).
     2. Open **Integrations**, click **Dashlane**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Dashlane updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Dashlane, so Caspian kept the previous list.
+
+    1. If they are still in Dashlane, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Dashlane again.
   </Accordion>
   <Accordion title="Dashlane does not accept the key">
     Copy the whole key, from `DLP_` to the end, without the word `Bearer`. If you no longer have it, create a new one. A key stops working when an admin revokes it.

@@ -51,11 +51,17 @@ Go to **Integrations**, click **Azure DevOps**, then **Disconnect**. Caspian sto
     1. In Azure DevOps, create a new token with every permission Caspian needs. See [Connect Azure DevOps](#connect-azure-devops).
     2. Open **Integrations**, click **Azure DevOps**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Azure DevOps is no longer an admin">
+  <Accordion title="The account that connected Azure DevOps is not an admin">
     The account that connected Azure DevOps no longer has administrator rights there. Users and licences in Azure DevOps no longer update in Caspian.
 
     1. In Azure DevOps, sign in as an admin and create a new token for Caspian. See [Connect Azure DevOps](#connect-azure-devops).
     2. Open **Integrations**, click **Azure DevOps**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Azure DevOps updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Azure DevOps, so Caspian kept the previous list.
+
+    1. If they are still in Azure DevOps, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Azure DevOps again.
   </Accordion>
   <Accordion title="Caspian says the token may not list users">
     The token misses a permission. Create a new one with **Read** under **Member Entitlement Management** and connect again.

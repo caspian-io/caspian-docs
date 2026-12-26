@@ -44,11 +44,17 @@ Go to **Integrations**, click **Smartsheet**, then **Disconnect**. Caspian stops
     1. In Smartsheet, create a new token with every permission Caspian needs. See [Connect Smartsheet](#connect-smartsheet).
     2. Open **Integrations**, click **Smartsheet**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Smartsheet is no longer an admin">
+  <Accordion title="The account that connected Smartsheet is not an admin">
     The account that connected Smartsheet no longer has administrator rights there. Users and licences in Smartsheet no longer update in Caspian.
 
     1. In Smartsheet, sign in as an admin and create a new token for Caspian. See [Connect Smartsheet](#connect-smartsheet).
     2. Open **Integrations**, click **Smartsheet**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Smartsheet updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Smartsheet, so Caspian kept the previous list.
+
+    1. If they are still in Smartsheet, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Smartsheet again.
   </Accordion>
   <Accordion title="Smartsheet shows no button for a token">
     If **API Access** says **Upgrade for Smartsheet API**, your plan gives no access tokens. A free trial of Business does not give them either.

@@ -46,11 +46,17 @@ Go to **Integrations**, click **monday.com**, then **Disconnect**. Caspian stops
     1. In monday.com, create a new token with every permission Caspian needs. See [Connect monday.com](#connect-monday-com).
     2. Open **Integrations**, click **monday.com**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected monday.com is no longer an admin">
+  <Accordion title="The account that connected monday.com is not an admin">
     The account that connected monday.com no longer has administrator rights there. Users and licences in monday.com no longer update in Caspian.
 
     1. In monday.com, sign in as an admin and create a new token for Caspian. See [Connect monday.com](#connect-monday-com).
     2. Open **Integrations**, click **monday.com**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="monday.com updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in monday.com, so Caspian kept the previous list.
+
+    1. If they are still in monday.com, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect monday.com again.
   </Accordion>
   <Accordion title="Caspian asks for the token of an admin">
     The token belongs to someone who is not an admin. Ask an admin to copy theirs.

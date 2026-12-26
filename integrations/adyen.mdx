@@ -49,20 +49,26 @@ Go to **Integrations**, click **Adyen**, then **Disconnect**. Caspian stops read
   <Accordion title="Adyen sign-in expired">
     Adyen no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Adyen no longer update in Caspian.
 
-    1. Open **Integrations**, click **Adyen**, then **Reconnect**.
-    2. Sign in to Adyen as an admin and approve Caspian.
+    1. In Adyen, create a new key for Caspian as an admin. See [Connect Adyen](#connect-adyen).
+    2. Open **Integrations**, click **Adyen**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Adyen is missing a permission">
     A permission Caspian needs in Adyen was not given, or was taken away. Users and licences in Adyen no longer update in Caspian.
 
-    1. Open **Integrations**, click **Adyen**, then **Grant access**.
-    2. Approve every permission Adyen asks for.
+    1. In Adyen, create a new key with every permission Caspian needs. See [Connect Adyen](#connect-adyen).
+    2. Open **Integrations**, click **Adyen**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Adyen is no longer an admin">
+  <Accordion title="The account that connected Adyen is not an admin">
     The account that connected Adyen no longer has administrator rights there. Users and licences in Adyen no longer update in Caspian.
 
-    1. Open **Integrations**, click **Adyen**, then **Reconnect**.
-    2. Sign in to Adyen as an admin.
+    1. In Adyen, sign in as an admin and create a new key for Caspian. See [Connect Adyen](#connect-adyen).
+    2. Open **Integrations**, click **Adyen**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Adyen updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Adyen, so Caspian kept the previous list.
+
+    1. If they are still in Adyen, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Adyen again.
   </Accordion>
   <Accordion title="Adyen did not accept the key">
     Check that the key comes from the live Customer Area and that you copied all of it. If you no longer have it, generate a new one.

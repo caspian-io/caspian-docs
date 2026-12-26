@@ -44,11 +44,17 @@ Go to **Integrations**, click **Tailscale**, then **Disconnect**. Caspian stops 
     1. In Tailscale, create new credentials with every permission Caspian needs. See [Connect Tailscale](#connect-tailscale).
     2. Open **Integrations**, click **Tailscale**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Tailscale is no longer an admin">
+  <Accordion title="The account that connected Tailscale is not an admin">
     The account that connected Tailscale no longer has administrator rights there. Users and licences in Tailscale no longer update in Caspian.
 
     1. In Tailscale, sign in as an admin and create new credentials for Caspian. See [Connect Tailscale](#connect-tailscale).
     2. Open **Integrations**, click **Tailscale**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Tailscale updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Tailscale, so Caspian kept the previous list.
+
+    1. If they are still in Tailscale, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Tailscale again.
   </Accordion>
   <Accordion title="Tailscale refuses the credential">
     Check that the credential has **Read** on **Users**. A credential without it may not list the users.

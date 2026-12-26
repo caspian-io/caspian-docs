@@ -42,20 +42,26 @@ Go to **Integrations**, click **Gainsight**, then **Disconnect**. Caspian stops 
   <Accordion title="Gainsight sign-in expired">
     Someone deleted the connection in Gainsight or changed its credentials. Your data stays.
 
-    1. Open **Integrations**, click **Gainsight**, then **Reconnect**.
-    2. Sign in to Gainsight as an admin and approve Caspian.
+    1. In Gainsight, create new credentials for Caspian as an admin. See [Connect Gainsight](#connect-gainsight).
+    2. Open **Integrations**, click **Gainsight**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Gainsight is missing a permission">
     A permission Caspian needs in Gainsight was not given, or was taken away. Users and licences in Gainsight no longer update in Caspian.
 
-    1. Open **Integrations**, click **Gainsight**, then **Grant access**.
-    2. Approve every permission Gainsight asks for.
+    1. In Gainsight, create new credentials with every permission Caspian needs. See [Connect Gainsight](#connect-gainsight).
+    2. Open **Integrations**, click **Gainsight**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Gainsight is no longer an admin">
+  <Accordion title="The account that connected Gainsight is not an admin">
     The account that connected Gainsight no longer has administrator rights there. Users and licences in Gainsight no longer update in Caspian.
 
-    1. Open **Integrations**, click **Gainsight**, then **Reconnect**.
-    2. Sign in to Gainsight as an admin.
+    1. In Gainsight, sign in as an admin and create new credentials for Caspian. See [Connect Gainsight](#connect-gainsight).
+    2. Open **Integrations**, click **Gainsight**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Gainsight updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Gainsight, so Caspian kept the previous list.
+
+    1. If they are still in Gainsight, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Gainsight again.
   </Accordion>
   <Accordion title="Could not connect Gainsight">
     Gainsight did not accept what you pasted. Check the address, the **OAuth API Key** and the **OAuth API Secret**. The address ends in `gainsightcloud.com`; a domain of your own in front of Gainsight does not work here.

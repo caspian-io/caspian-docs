@@ -48,11 +48,17 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
     1. In Bitbucket, create new credentials with every permission Caspian needs. See [Connect Bitbucket](#connect-bitbucket).
     2. Open **Integrations**, click **Bitbucket**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Bitbucket is no longer an admin">
+  <Accordion title="The account that connected Bitbucket is not an admin">
     The account that connected Bitbucket no longer has administrator rights there. Users and licences in Bitbucket no longer update in Caspian.
 
     1. In Bitbucket, sign in as an admin and create new credentials for Caspian. See [Connect Bitbucket](#connect-bitbucket).
     2. Open **Integrations**, click **Bitbucket**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Bitbucket updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Bitbucket, so Caspian kept the previous list.
+
+    1. If they are still in Bitbucket, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Bitbucket again.
   </Accordion>
   <Accordion title="Bitbucket does not accept the token">
     Use the email address of the Atlassian account that created the token, and a token made with **Create API token with scopes** for the app Bitbucket, with both scopes `read:workspace:bitbucket` and `read:user:bitbucket`. A token cannot get another scope later: create a new one. An app password does not work: Atlassian is retiring them.

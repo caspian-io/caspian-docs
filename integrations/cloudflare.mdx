@@ -53,11 +53,17 @@ Go to **Integrations**, click **Cloudflare**, then **Disconnect**. Caspian stops
     1. In Cloudflare, create a new token with every permission Caspian needs. See [Connect Cloudflare](#connect-cloudflare).
     2. Open **Integrations**, click **Cloudflare**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Cloudflare is no longer an admin">
+  <Accordion title="The account that connected Cloudflare is not an admin">
     The account that connected Cloudflare no longer has administrator rights there. Accounts and access in Cloudflare no longer update in Caspian.
 
     1. In Cloudflare, sign in as an admin and create a new token for Caspian. See [Connect Cloudflare](#connect-cloudflare).
     2. Open **Integrations**, click **Cloudflare**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Cloudflare updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Cloudflare, so Caspian kept the previous list.
+
+    1. If they are still in Cloudflare, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Cloudflare again.
   </Accordion>
   <Accordion title="Cloudflare does not accept the token">
     Check that it is an **account** token, with **Account Settings** on **Read**. A token from your own profile that reaches several accounts does not work.

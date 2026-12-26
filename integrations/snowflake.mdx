@@ -60,11 +60,17 @@ Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops 
     1. In Snowflake, create a new token with every permission Caspian needs. See [Connect Snowflake](#connect-snowflake).
     2. Open **Integrations**, click **Snowflake**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Snowflake is no longer an admin">
+  <Accordion title="The account that connected Snowflake is not an admin">
     The account that connected Snowflake no longer has administrator rights there. Users and licences in Snowflake no longer update in Caspian.
 
     1. In Snowflake, sign in as an admin and create a new token for Caspian. See [Connect Snowflake](#connect-snowflake).
     2. Open **Integrations**, click **Snowflake**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Snowflake updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Snowflake, so Caspian kept the previous list.
+
+    1. If they are still in Snowflake, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Snowflake again.
   </Accordion>
   <Accordion title="Snowflake did not accept these values">
     Check that you pasted the whole **token_secret**, that the **Account identifier** is the one from **View account details**, with the hyphen, and that the network policy of the user CASPIAN allows `18.159.182.148`.

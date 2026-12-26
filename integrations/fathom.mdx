@@ -43,20 +43,26 @@ Go to **Integrations**, click **Fathom**, then **Disconnect**. Caspian stops rea
   <Accordion title="Fathom sign-in expired">
     Fathom refused the key. Most often it was deleted, or the person who made it was deactivated. Your data stays.
 
-    1. Open **Integrations**, click **Fathom**, then **Reconnect**.
-    2. Sign in to Fathom as an admin and approve Caspian.
+    1. In Fathom, create a new key for Caspian as an admin. See [Connect Fathom](#connect-fathom).
+    2. Open **Integrations**, click **Fathom**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Fathom is missing a permission">
     A permission Caspian needs in Fathom was not given, or was taken away. Users and licences in Fathom no longer update in Caspian.
 
-    1. Open **Integrations**, click **Fathom**, then **Grant access**.
-    2. Approve every permission Fathom asks for.
+    1. In Fathom, create a new key with every permission Caspian needs. See [Connect Fathom](#connect-fathom).
+    2. Open **Integrations**, click **Fathom**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Fathom is no longer an admin">
+  <Accordion title="The account that connected Fathom is not an admin">
     The account that connected Fathom no longer has administrator rights there. Users and licences in Fathom no longer update in Caspian.
 
-    1. Open **Integrations**, click **Fathom**, then **Reconnect**.
-    2. Sign in to Fathom as an admin.
+    1. In Fathom, sign in as an admin and create a new key for Caspian. See [Connect Fathom](#connect-fathom).
+    2. Open **Integrations**, click **Fathom**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Fathom updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Fathom, so Caspian kept the previous list.
+
+    1. If they are still in Fathom, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Fathom again.
   </Accordion>
   <Accordion title="Fathom lists its users only for an Account Admin">
     The person who made the key is not an Account Admin, or no longer is. In Fathom, an Account Admin can change that under **Settings › Users**. Then click **Sync now** in Caspian. Or click **Disconnect** and connect with the key of an Account Admin.

@@ -56,11 +56,17 @@ Go to **Integrations**, click **Databricks**, then **Disconnect**. Caspian stops
     1. In Databricks, create new credentials with every permission Caspian needs. See [Connect Databricks](#connect-databricks).
     2. Open **Integrations**, click **Databricks**, then **Reconnect** and paste the new credentials.
   </Accordion>
-  <Accordion title="The account that connected Databricks is no longer an admin">
+  <Accordion title="The account that connected Databricks is not an admin">
     The account that connected Databricks no longer has administrator rights there. Users and licences in Databricks no longer update in Caspian.
 
     1. In Databricks, sign in as an admin and create new credentials for Caspian. See [Connect Databricks](#connect-databricks).
     2. Open **Integrations**, click **Databricks**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Databricks updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Databricks, so Caspian kept the previous list.
+
+    1. If they are still in Databricks, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Databricks again.
   </Accordion>
   <Accordion title="Could not connect Databricks">
     Databricks did not accept what you pasted. Check the **Client ID**, the **Secret** and the **Account ID**, and that the secret has the scope **scim** and has not expired. Create a new secret if you lost it.

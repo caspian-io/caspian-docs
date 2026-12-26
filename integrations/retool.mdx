@@ -46,11 +46,17 @@ Go to **Integrations**, click **Retool**, then **Disconnect**. Caspian stops rea
     1. In Retool, create a new token with every permission Caspian needs. See [Connect Retool](#connect-retool).
     2. Open **Integrations**, click **Retool**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Retool is no longer an admin">
+  <Accordion title="The account that connected Retool is not an admin">
     The account that connected Retool no longer has administrator rights there. Users and licences in Retool no longer update in Caspian.
 
     1. In Retool, sign in as an admin and create a new token for Caspian. See [Connect Retool](#connect-retool).
     2. Open **Integrations**, click **Retool**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Retool updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Retool, so Caspian kept the previous list.
+
+    1. If they are still in Retool, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Retool again.
   </Accordion>
   <Accordion title="There is no scope for users">
     Retool gives the list of users only on the **Enterprise** plan. On **Free**, **Team** and **Business**, Caspian cannot read your users, even if Retool lets you choose the scope.

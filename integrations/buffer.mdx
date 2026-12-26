@@ -43,7 +43,7 @@ Go to **Integrations**, click **Buffer**, then **Disconnect**. Caspian stops rea
     Caspian lost its access, for example because the person who connected left the organization. Click **Reconnect** and sign in with an account that is still in it. Your data stays.
 
     1. Open **Integrations**, click **Buffer**, then **Reconnect**.
-    2. Sign in to Buffer as an admin and approve Caspian.
+    2. Sign in to Buffer as any member of the company's Buffer organization and approve Caspian.
   </Accordion>
   <Accordion title="Buffer is missing a permission">
     A permission Caspian needs in Buffer was not given, or was taken away. Users and licences in Buffer no longer update in Caspian.
@@ -51,11 +51,23 @@ Go to **Integrations**, click **Buffer**, then **Disconnect**. Caspian stops rea
     1. Open **Integrations**, click **Buffer**, then **Grant access**.
     2. Approve every permission Buffer asks for.
   </Accordion>
-  <Accordion title="The account that connected Buffer is no longer an admin">
+  <Accordion title="The account that connected Buffer is not an admin">
     The account that connected Buffer no longer has administrator rights there. Users and licences in Buffer no longer update in Caspian.
 
     1. Open **Integrations**, click **Buffer**, then **Reconnect**.
-    2. Sign in to Buffer as an admin.
+    2. Sign in to Buffer as any member of the company's Buffer organization.
+  </Accordion>
+  <Accordion title="A Buffer setting blocks Caspian">
+    One setting in Buffer keeps Caspian from reading it. Users and licences in Buffer no longer update in Caspian.
+
+    1. In Buffer, open Settings, then Team Members, and give every member a role.
+    2. Open **Integrations**, click **Buffer**, then **Check again**.
+  </Accordion>
+  <Accordion title="Buffer updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Buffer, so Caspian kept the previous list.
+
+    1. If they are still in Buffer, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Buffer again.
   </Accordion>
   <Accordion title="Caspian says Buffer names only some of the members">
     Someone has no role in Buffer. In Buffer, open **Settings**, then **Team Members**, and give everyone a role. Then go to **Integrations**, click **Buffer**, and click **Sync now**. Until then Caspian keeps the last full list.

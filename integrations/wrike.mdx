@@ -44,11 +44,17 @@ Go to **Integrations**, click **Wrike**, then **Disconnect**. Caspian stops read
     1. In Wrike, create a new token with every permission Caspian needs. See [Connect Wrike](#connect-wrike).
     2. Open **Integrations**, click **Wrike**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Wrike is no longer an admin">
+  <Accordion title="The account that connected Wrike is not an admin">
     The account that connected Wrike no longer has administrator rights there. Users and licences in Wrike no longer update in Caspian.
 
     1. In Wrike, sign in as an admin and create a new token for Caspian. See [Connect Wrike](#connect-wrike).
     2. Open **Integrations**, click **Wrike**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Wrike updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Wrike, so Caspian kept the previous list.
+
+    1. If they are still in Wrike, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Wrike again.
   </Accordion>
   <Accordion title="The plan is empty">
     Caspian shows the plan only when Wrike names it Free or Business. For other plans, Wrike gives an older name that is no longer sold.

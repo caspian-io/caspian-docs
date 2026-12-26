@@ -48,11 +48,17 @@ Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops readi
     1. In Coda, create a new token with every permission Caspian needs. See [Connect Coda](#connect-coda).
     2. Open **Integrations**, click **Coda**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Coda is no longer an admin">
+  <Accordion title="The account that connected Coda is not an admin">
     The account that connected Coda no longer has administrator rights there. Users and licences in Coda no longer update in Caspian.
 
     1. In Coda, sign in as an admin and create a new token for Caspian. See [Connect Coda](#connect-coda).
     2. Open **Integrations**, click **Coda**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Coda updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Coda, so Caspian kept the previous list.
+
+    1. If they are still in Coda, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Coda again.
   </Accordion>
   <Accordion title="Caspian says Coda gives its list of members only to an Enterprise organization">
     The workspace is not part of a Coda Enterprise organization. On Free, Pro and Business, Coda does not give the list, also not to a workspace admin. If your company has Coda Enterprise, let an organization admin create a token and connect again.

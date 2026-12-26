@@ -49,11 +49,17 @@ Go to **Integrations**, click **GitHub Copilot**, then **Disconnect**. Caspian s
     1. In GitHub Copilot, create a new token with every permission Caspian needs. See [Connect GitHub Copilot](#connect-github-copilot).
     2. Open **Integrations**, click **GitHub Copilot**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected GitHub Copilot is no longer an admin">
+  <Accordion title="The account that connected GitHub Copilot is not an admin">
     The account that connected GitHub Copilot no longer has administrator rights there. Users and licences in GitHub Copilot no longer update in Caspian.
 
     1. In GitHub Copilot, sign in as an admin and create a new token for Caspian. See [Connect GitHub Copilot](#connect-github-copilot).
     2. Open **Integrations**, click **GitHub Copilot**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="GitHub Copilot updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in GitHub Copilot, so Caspian kept the previous list.
+
+    1. If they are still in GitHub Copilot, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect GitHub Copilot again.
   </Accordion>
   <Accordion title="GitHub Copilot does not accept the token">
     Check that it is a **classic** token, made by an owner of the organization, with **read:org** and **user:email**. A fine-grained token does not work.

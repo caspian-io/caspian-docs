@@ -51,11 +51,17 @@ Go to **Integrations**, click **HubSpot**, then **Disconnect**. Caspian stops re
     1. Open **Integrations**, click **HubSpot**, then **Grant access**.
     2. Approve every permission HubSpot asks for.
   </Accordion>
-  <Accordion title="The account that connected HubSpot is no longer an admin">
+  <Accordion title="The account that connected HubSpot is not an admin">
     The account that connected HubSpot no longer has administrator rights there. Users and licences in HubSpot no longer update in Caspian.
 
     1. Open **Integrations**, click **HubSpot**, then **Reconnect**.
     2. Sign in to HubSpot as a Super Admin.
+  </Accordion>
+  <Accordion title="HubSpot updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in HubSpot, so Caspian kept the previous list.
+
+    1. If they are still in HubSpot, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect HubSpot again.
   </Accordion>
   <Accordion title="Caspian shows people who are invited or deactivated in HubSpot">
     HubSpot's user list names them like everyone else, so Caspian counts them as people with an account. Remove a deactivated user in HubSpot, and they leave the list in Caspian after the next sync.

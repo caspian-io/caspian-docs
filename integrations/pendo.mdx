@@ -54,11 +54,17 @@ Go to **Integrations**, click **Pendo**, then **Disconnect**. Caspian stops read
     1. In Pendo, create a new key with every permission Caspian needs. See [Connect Pendo](#connect-pendo).
     2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected Pendo is no longer an admin">
+  <Accordion title="The account that connected Pendo is not an admin">
     The account that connected Pendo no longer has administrator rights there. Users and licences in Pendo no longer update in Caspian.
 
     1. In Pendo, sign in as an admin and create a new key for Caspian. See [Connect Pendo](#connect-pendo).
     2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Pendo updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Pendo, so Caspian kept the previous list.
+
+    1. If they are still in Pendo, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Pendo again.
   </Accordion>
   <Accordion title="Pendo does not accept the key">
     Check that the **Region** is the address you open Pendo on. An integration key does not work: it reads your product's visitors, not the people on your team. If someone made a new SCIM key, the old one no longer works.

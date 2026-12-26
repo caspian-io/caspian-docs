@@ -48,11 +48,17 @@ Go to **Integrations**, click **OpenAI**, then **Disconnect**. Caspian stops rea
     1. In OpenAI, create a new key with every permission Caspian needs. See [Connect OpenAI](#connect-openai).
     2. Open **Integrations**, click **OpenAI**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected OpenAI is no longer an admin">
+  <Accordion title="The account that connected OpenAI is not an admin">
     The account that connected OpenAI no longer has administrator rights there. Users and licences in OpenAI no longer update in Caspian.
 
     1. In OpenAI, sign in as an admin and create a new key for Caspian. See [Connect OpenAI](#connect-openai).
     2. Open **Integrations**, click **OpenAI**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="OpenAI updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in OpenAI, so Caspian kept the previous list.
+
+    1. If they are still in OpenAI, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect OpenAI again.
   </Accordion>
   <Accordion title="OpenAI does not accept the key">
     Check that it is an admin key from **Admin keys**, not a project API key. A restricted admin key needs **Organization Administration: Read**. Such a key lists the people, but not the organization's name or custom roles: choose **Read only** to see those too.

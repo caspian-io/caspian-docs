@@ -58,11 +58,17 @@ Go to **Integrations**, click **Airtable**, then **Disconnect**. Caspian stops r
     1. In Airtable, create a new token with every permission Caspian needs. See [Connect Airtable](#connect-airtable).
     2. Open **Integrations**, click **Airtable**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected Airtable is no longer an admin">
+  <Accordion title="The account that connected Airtable is not an admin">
     The account that connected Airtable no longer has administrator rights there. Users and licences in Airtable no longer update in Caspian.
 
     1. In Airtable, sign in as an admin and create a new token for Caspian. See [Connect Airtable](#connect-airtable).
     2. Open **Integrations**, click **Airtable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Airtable updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Airtable, so Caspian kept the previous list.
+
+    1. If they are still in Airtable, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Airtable again.
   </Accordion>
   <Accordion title="Airtable does not accept the token">
     The token was deleted or misses a scope. Create a new one with **schema.bases:read**, **workspacesAndBases:read** and **user.email:read**, and **Add all resources** under **Access**.

@@ -46,11 +46,23 @@ Go to **Integrations**, click **GitHub**, then **Disconnect**. Caspian stops rea
     1. Open **Integrations**, click **GitHub**, then **Grant access**.
     2. Approve every permission GitHub asks for.
   </Accordion>
-  <Accordion title="The account that connected GitHub is no longer an admin">
+  <Accordion title="The account that connected GitHub is not an admin">
     The account that connected GitHub no longer has administrator rights there. Users and licences in GitHub no longer update in Caspian.
 
     1. Open **Integrations**, click **GitHub**, then **Reconnect**.
     2. Sign in to GitHub as an organization owner.
+  </Accordion>
+  <Accordion title="A GitHub setting blocks Caspian">
+    One setting in GitHub keeps Caspian from reading it. Users and licences in GitHub no longer update in Caspian.
+
+    1. Install Caspian's GitHub App on the company's organization, not on a personal account.
+    2. Open **Integrations**, click **GitHub**, then **Check again**.
+  </Accordion>
+  <Accordion title="GitHub updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in GitHub, so Caspian kept the previous list.
+
+    1. If they are still in GitHub, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect GitHub again.
   </Accordion>
   <Accordion title="Caspian App is not installed yet">
     Connect only works after an owner installed **Caspian App** on the organization. Do step 1 first, then click **Connect** again.

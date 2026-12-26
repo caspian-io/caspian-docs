@@ -47,11 +47,17 @@ Go to **Integrations**, click **JetBrains**, then **Disconnect**. Caspian stops 
     1. In JetBrains, create a new token with every permission Caspian needs. See [Connect JetBrains](#connect-jetbrains).
     2. Open **Integrations**, click **JetBrains**, then **Reconnect** and paste the new token.
   </Accordion>
-  <Accordion title="The account that connected JetBrains is no longer an admin">
+  <Accordion title="The account that connected JetBrains is not an admin">
     The account that connected JetBrains no longer has administrator rights there. Users and licences in JetBrains no longer update in Caspian.
 
     1. In JetBrains, sign in as an admin and create a new token for Caspian. See [Connect JetBrains](#connect-jetbrains).
     2. Open **Integrations**, click **JetBrains**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="JetBrains updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in JetBrains, so Caspian kept the previous list.
+
+    1. If they are still in JetBrains, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect JetBrains again.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who hold a licence. Someone without one, or with AI access from your shared AI credits only, is not in JetBrains' API. A new licence shows after the next read, within three hours. To read now, go to **Integrations**, click **JetBrains**, then **Sync now**.

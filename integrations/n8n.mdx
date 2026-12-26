@@ -44,11 +44,17 @@ Go to **Integrations**, click **n8n**, then **Disconnect**. Caspian stops readin
     1. In n8n, create a new key with every permission Caspian needs. See [Connect n8n](#connect-n8n).
     2. Open **Integrations**, click **n8n**, then **Reconnect** and paste the new key.
   </Accordion>
-  <Accordion title="The account that connected n8n is no longer an admin">
+  <Accordion title="The account that connected n8n is not an admin">
     The account that connected n8n no longer has administrator rights there. Users and licences in n8n no longer update in Caspian.
 
     1. In n8n, sign in as an admin and create a new key for Caspian. See [Connect n8n](#connect-n8n).
     2. Open **Integrations**, click **n8n**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="n8n updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in n8n, so Caspian kept the previous list.
+
+    1. If they are still in n8n, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect n8n again.
   </Accordion>
   <Accordion title="Caspian cannot reach the server">
     Caspian connects from the internet. A server that answers only on your own network or VPN does not work. Also check that **Hostname** holds only the address, without a path.

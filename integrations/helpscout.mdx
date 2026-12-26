@@ -46,11 +46,17 @@ Go to **Integrations**, click **Help Scout**, then **Disconnect**. Caspian stops
     1. Open **Integrations**, click **Help Scout**, then **Grant access**.
     2. Approve every permission Help Scout asks for.
   </Accordion>
-  <Accordion title="The account that connected Help Scout is no longer an admin">
+  <Accordion title="The account that connected Help Scout is not an admin">
     The account that connected Help Scout no longer has administrator rights there. Users and licences in Help Scout no longer update in Caspian.
 
     1. Open **Integrations**, click **Help Scout**, then **Reconnect**.
     2. Sign in to Help Scout as a Help Scout user with the Access API permission, not a Light User.
+  </Accordion>
+  <Accordion title="Help Scout updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Help Scout, so Caspian kept the previous list.
+
+    1. If they are still in Help Scout, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Help Scout again.
   </Accordion>
   <Accordion title="Caspian asks for an App ID and an App Secret">
     Your Caspian does not have the new sign-in yet. In Help Scout, open your profile at the top right, then **My Apps**. Click **Create App**, name it Caspian and enter `https://app.getcaspian.io` as the redirection URL. Copy the **App ID** and the **App Secret** into Caspian and click **Connect**. Keep the secret like a password: it carries all API rights of the person who made the app.
