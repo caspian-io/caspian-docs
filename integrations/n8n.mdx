@@ -1,6 +1,6 @@
 ---
 title: "n8n"
-description: "Connect n8n to Caspian to see who is in your n8n and what role each person has."
+description: "Connect n8n to Caspian to see who is in your n8n and what role each person has, and which projects they are in."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "workspace"]} texts={{ groups: "Your n8n team projects and who is in them" }} />
 
 ## Connect n8n
 
@@ -16,7 +16,7 @@ This works on n8n Cloud and on your own server. The free trial of n8n Cloud has 
 
 <Steps>
   <Step title="Create a key">
-    In n8n, open **Settings**, then **n8n API**, and click **Create an API key**. Name it Caspian and pick an expiration date. When n8n asks for scopes, select only `user:list`. Copy the key.
+    In n8n, open **Settings**, then **n8n API**, and click **Create an API key**. Name it Caspian and pick an expiration date. When n8n asks for scopes, select `user:list`. To also see your projects, add `project:list`. To see the names of roles you made yourself, add `role:list`. Copy the key.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **n8n**. Under **Hostname**, fill in only the address of the server, without `https://` or a path, for example `acme.app.n8n.cloud`. Paste the key under **API key**, then click **Connect**.
@@ -40,6 +40,9 @@ Go to **Integrations**, click **n8n**, then **Disconnect**. Caspian stops readin
   </Accordion>
   <Accordion title="The connection stopped working">
     The key has expired, or the person who made it left n8n. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Projects are missing">
+    The key needs `project:list`. Create a new one with it, click **Reconnect** and paste it. Team projects need n8n Cloud, or your own server on Business or Enterprise. Personal projects do not show.
   </Accordion>
   <Accordion title="A blocked user shows as active">
     n8n does not tell Caspian who is blocked. Remove the user in n8n to see them go in Caspian.
