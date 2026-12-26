@@ -1,0 +1,81 @@
+---
+title: "Microsoft Azure"
+description: "Connect Microsoft Azure to Caspian to see who has access to your Azure subscriptions, and with which role."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "guests", "roles", "workspace"]}
+  texts={{
+    accounts: "Everyone with a role on a subscription or on something in it, by name and email",
+    roles: "The roles each person holds on a subscription, such as Owner, Contributor or Reader",
+    workspace: "The Azure subscriptions Caspian can read",
+  }}
+/>
+
+Connecting Azure also adds it to your **Applications**. The people show there under **Microsoft Azure › Users**, and on each person. Somebody who gets a role through a Microsoft Entra group counts too. Somebody with a role on only a resource group or a resource shows without a role.
+
+Caspian does not show:
+
+- accounts that are disabled in Microsoft Entra
+- apps and managed identities
+- roles that somebody may activate later in Privileged Identity Management
+- people who get their role through a group of another company
+- subscriptions where Caspian's app does not have the Reader role
+
+So somebody who is not in the list can still have access in Azure.
+
+Caspian only reads. It cannot change a role or anything else in Azure.
+
+## Connect Microsoft Azure
+
+Caspian reads Azure through your Microsoft connection, so connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) first. In Azure you need to be **Owner**, **User Access Administrator** or **Role Based Access Control Administrator** of the subscription.
+
+<Steps>
+  <Step title="Open Microsoft Azure in Caspian">
+    Go to **Integrations** and click **Microsoft Azure**. The window shows the name of Caspian's app in your Azure. You need it in the next step.
+  </Step>
+  <Step title="Give Caspian the Reader role">
+    In the Azure portal, open **Subscriptions** and choose a subscription. Open **Access control (IAM)**, then **Add › Add role assignment**. Choose the role **Reader** and click **Next**. Click **Select members**, search for the name of Caspian's app and select it. Click **Review + assign**.
+  </Step>
+  <Step title="Do the same for your other subscriptions">
+    Caspian reads only the subscriptions where its app has the Reader role.
+  </Step>
+  <Step title="Connect">
+    Go back to Caspian and click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes. After that, Caspian reads Azure every three hours. To read it now, go to **Integrations**, click **Microsoft Azure**, then **Sync now**.
+
+## Disconnect
+
+Go to **Integrations**, click **Microsoft Azure**, then **Disconnect**. Caspian stops reading Azure. Your Microsoft Entra or Microsoft 365 connection stays. To take away Caspian's access as well, remove the Reader role from its app under **Access control (IAM)** in Azure.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian asks to connect Microsoft first">
+    Connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) for the company that owns the subscription, then try again.
+  </Accordion>
+  <Accordion title="Azure shows Caspian no subscription yet">
+    Check under **Access control (IAM) › Role assignments** that Caspian's app has the Reader role on the subscription. A new role can take a few minutes to work, so wait and click **Connect** again.
+  </Accordion>
+  <Accordion title="A subscription is missing">
+    Give Caspian's app the Reader role on that subscription too, then go to **Integrations**, click **Microsoft Azure**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Caspian says Azure no longer shows a subscription">
+    Caspian's app lost the Reader role on that subscription. The people and roles Caspian last read there stay in Caspian. Give the app the Reader role again, then click **Sync now**. If the subscription is gone for good, **Disconnect** Azure and **Connect** it again.
+  </Accordion>
+  <Accordion title="I cannot add a role assignment">
+    The button is grey when you are not **Owner**, **User Access Administrator** or **Role Based Access Control Administrator** of the subscription. Ask somebody who is.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/azure/logo.svg" />
