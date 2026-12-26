@@ -11,7 +11,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 <IntegrationData
   reads={["accounts", "last-used", "workspace"]}
   texts={{
-    accounts: "Every member, by name and email",
+    accounts: "The members Otter lists, by name and email",
     "last-used": "When each member last created, viewed or annotated a conversation",
   }}
 />
@@ -51,6 +51,11 @@ Go to **Integrations**, click **Otter**, then **Disconnect**. Caspian stops read
   </Accordion>
   <Accordion title="Someone is missing">
     A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Otter**, then **Sync now**. Someone who is deactivated in Otter, or has not accepted the invitation yet, does not show.
+
+    Otter does not say whether its list also holds members who have not used it in the last 30 days, so one of them can be missing.
+  </Accordion>
+  <Accordion title="Someone who left still shows">
+    Caspian removes a person when they are deactivated in Otter. It never treats someone as gone only because Otter no longer lists them, so a deleted account stays. To clear it, click **Disconnect**, wait until **Applications › Otter › Users** is empty, then connect again.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Otter is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
