@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used"]} texts={{ groups: "Your directory groups in Cursor and who is in them" }} />
 
 Caspian never reads code or chats.
 
@@ -20,7 +20,7 @@ Every Cursor team works, also a free one. You need to be a **team admin**. Curso
   <Step title="Create a key in Cursor">
     Open [API Keys](https://grok.com/dashboard/api-keys) in the Cursor dashboard and click **Create API key**. Choose the type **Grok Build** and keep **Team key** on. Name it Caspian and choose when it expires.
 
-    Under **Permissions**, turn on **View members** and **View member usage**. Caspian needs nothing else. Cursor may send you an email to confirm the key.
+    Under **Permissions**, turn on **View members** and **View member usage**. To also see your groups, turn on **View directory groups**. Caspian needs nothing else. Cursor may send you an email to confirm the key.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Cursor**. Paste the key under **API key**, then click **Connect**.
@@ -44,7 +44,10 @@ Go to **Integrations**, click **Cursor**, then **Disconnect**. Caspian stops rea
     Check that **Team key** was on when you made the key, and that it may **View members**. A personal key does not work.
   </Accordion>
   <Accordion title="Last used is empty">
-    Cursor only tells who was active in the last 30 days. Is it empty for everyone? Then Cursor may not have given any usage yet, or the key may not view it. Check that the key has **View member usage**, and create a new one if it does not.
+    Cursor only tells who was active in the last 30 days. Is it empty for everyone? Then Cursor may not have given any usage yet, which can take some hours, or the key may not view it. Check that the key has **View member usage**, and create a new one if it does not.
+  </Accordion>
+  <Accordion title="Groups are missing">
+    Check that the key has **View directory groups**, and create a new one if it does not. A group that only admins can see in Cursor does not show in Caspian. If more than 20 groups have members, Caspian shows none of them.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who was invited shows once they accept. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cursor**, then **Sync now**.
