@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ groups: "Your Zoom groups and who is in them", plan: "The Zoom plan your company is on" }} />
 
 Caspian never reads meetings, recordings or chats.
 
@@ -20,8 +20,8 @@ You need to be the **owner** or an **admin** of the Zoom account. Caspian connec
   <Step title="Make an app in Zoom">
     Open [Create an app](https://marketplace.zoom.us/develop/create) in the Zoom App Marketplace, choose **Server to server OAuth app** and name it Caspian. Fill in the company name and the contact under **Information**.
   </Step>
-  <Step title="Give it two permissions">
-    Under **Scopes**, add `user:read:list_users:admin` and `user:read:user:admin`: with them, Caspian can only read users. Then open **Activation** and activate the app.
+  <Step title="Give it permissions">
+    Under **Scopes**, add `user:read:list_users:admin` and `user:read:user:admin`: with them, Caspian can only read users. To also see your groups, add `group:read:list_groups:admin`. To also see your plan, add `billing:read:plan_usage:admin`. Then open **Activation** and activate the app.
   </Step>
   <Step title="Paste it in Caspian">
     Open **App Credentials** in Zoom. In Caspian, go to **Integrations** and click **Zoom**. Paste the **Account ID**, the **Client ID** and the **Client secret**, then click **Connect**.
@@ -42,6 +42,9 @@ Go to **Integrations**, click **Zoom**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="Last used is a few days old">
     Zoom updates the last sign-in at most once every three days.
+  </Accordion>
+  <Accordion title="Groups or the plan are missing">
+    Each needs its own permission in the Zoom app. In the Zoom App Marketplace, open your Caspian app and add `group:read:list_groups:admin` for groups or `billing:read:plan_usage:admin` for the plan under **Scopes**. Then click **Sync now** in Caspian. A free Zoom account has no groups. Caspian does not show Zoom's education plans.
   </Accordion>
   <Accordion title="Someone is missing">
     A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Zoom**, then **Sync now**.
