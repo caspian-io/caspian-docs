@@ -16,7 +16,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 | The permission groups each person is in, as roles | Starter: **Owners** only. Pro: also **Engineers** and **Viewers**. Enterprise: also your own groups |
 | Organization name | All plans |
 
-Braintrust does not share the plan, seats or last activity, so Caspian does not show them. Caspian never changes anything in Braintrust.
+Someone who still has to accept an invitation counts as a user too: Braintrust does not tell them apart. Service accounts are left out. Braintrust does not share the plan, seats or last activity, so Caspian does not show them. Caspian never changes anything in Braintrust.
 
 ## Connect Braintrust
 
@@ -24,7 +24,7 @@ Create the token as an **organization owner**.
 
 <Steps>
   <Step title="Create a service token">
-    In Braintrust, open [Service tokens](https://www.braintrust.dev/app/~/configuration/service-tokens) in the settings of your company's organization. Click **Service token**, name it Caspian and assign the permission group **Owners**: Braintrust shows the groups to nobody else. Click **Create** and copy the token.
+    In Braintrust, open [Service tokens](https://www.braintrust.dev/app/~/configuration/service-tokens) in the settings of your company's organization. Click **Service token**, name the service account and the token Caspian and choose the permission group **Owners**: Braintrust shows the groups to nobody else. Choose an **Expiration**: on that day Caspian stops reading until you paste a new token. Click **Create** and copy the token.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Braintrust**. Under **API address**, fill in the API URL from **Settings › Data plane**, without `https://`: `api.braintrust.dev` or `api-eu.braintrust.dev`. Paste the token under **Service token**, then click **Connect**.
@@ -41,7 +41,7 @@ Go to **Integrations**, click **Braintrust**, then **Disconnect**. Caspian stops
 
 <AccordionGroup>
   <Accordion title="Caspian says the token may not read the people and permission groups">
-    The token is not in the group **Owners**. Create a new one in that group, click **Reconnect** and paste it.
+    The service account of the token is not in the group **Owners**. In Braintrust, add it under **Settings › Permissions**, or create a new token in that group. Then connect or sync again.
   </Accordion>
   <Accordion title="Your organization has an API URL of its own">
     Braintrust runs in your own cloud then. Caspian does not connect to that yet.
