@@ -206,7 +206,6 @@
           "integrations/tailscale",
           "integrations/teamleader-orbit",
           "integrations/teamtailor",
-          "integrations/teamwork",
           "integrations/todoist",
           "integrations/toggl-2",
           "integrations/trello",
