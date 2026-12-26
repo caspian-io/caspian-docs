@@ -101,6 +101,7 @@
           "integrations/gorgias",
           "integrations/grafana-cloud",
           "integrations/grammarly",
+          "integrations/granola",
           "integrations/greenhouse",
           "integrations/guru",
           "integrations/gusto",
