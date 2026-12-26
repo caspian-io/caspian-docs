@@ -1,0 +1,62 @@
+---
+title: "Fathom"
+description: "Connect Fathom, the AI meeting notetaker, to Caspian to see who has an account, who administers it, and who is in which team."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups"]} texts={{ roles: "Who is an Account Admin and who is a Team Admin" }} />
+
+| What Caspian reads | In Fathom |
+| --- | --- |
+| People: name and email of everyone who can sign in | **Settings › Users**. Someone who is deactivated, or did not accept the invitation yet, does not show in Caspian |
+| Roles: Account Admin and Team Admin | **Settings access** in the same list |
+| Teams and who is in them | **Team** in the same list. Caspian reads them for companies with up to 20 teams |
+
+Fathom does not share your plan, who holds a paid seat, or when someone last used it. Caspian never reads meetings, recordings, summaries or transcripts, and never changes anything in Fathom.
+
+## Connect Fathom
+
+You need to be an **Account Admin** in Fathom. Fathom shows the whole list of users only to them, not to a Team Admin.
+
+<Steps>
+  <Step title="Create an API key in Fathom">
+    In Fathom, click **Settings**. On **My Settings**, find **API Access** and click **Add**. Choose **Generate Api Key**, name it Caspian and click **Create API Client**. Copy the **API Key**, not the Webhook Secret: Fathom shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Fathom**. Paste the key under **API key** and click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Fathom › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Fathom**, then **Disconnect**. Caspian stops reading Fathom. Users seen only through Fathom disappear from Caspian. Nothing changes in Fathom itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Fathom lists its users only for an Account Admin">
+    The person who made the key is not an Account Admin, or no longer is. In Fathom, an Account Admin can change that under **Settings › Users**. Then click **Sync now** in Caspian. Or click **Disconnect** and connect with the key of an Account Admin.
+  </Accordion>
+  <Accordion title="Caspian does not accept the key">
+    Check that you copied the **API Key** and not the Webhook Secret. If you are not sure, create a new key and paste that one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    People who are deactivated or did not accept their invitation yet have no access, so they do not show. To read again now, go to **Integrations**, click **Fathom**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Fathom shows Reconnect">
+    Fathom refused the key. Most often it was deleted, or the person who made it was deactivated. Create a new key, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Fathom is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/fathom/logo.png" />

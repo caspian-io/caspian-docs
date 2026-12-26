@@ -87,6 +87,7 @@
           "integrations/elevenlabs",
           "integrations/expensify",
           "integrations/factorial",
+          "integrations/fathom",
           "integrations/figma",
           "integrations/fivetran",
           "integrations/fleet",
