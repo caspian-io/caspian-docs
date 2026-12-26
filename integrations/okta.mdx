@@ -28,7 +28,13 @@ You need to be a **Super Administrator** in Okta, and an owner or admin of your 
   <Step title="Let it read">
     On the tab **Okta API Scopes**, click **Grant** for `okta.apps.read`, `okta.users.read`, `okta.logs.read`, `okta.groups.read`, `okta.roles.read`, `okta.policies.read` and `okta.domains.read`. On the tab **Admin roles**, assign **Read-Only Administrator**.
 
-    Do you use partner realms? Also grant `okta.realms.read`. Read-Only Administrator may not read realms, so under **Security** > **Administrators** > **Roles**, create a role with the permission **View realms**, and assign it to the app too, for all realms. Then your partners show as guests.
+    Do you use partner realms? Also grant `okta.realms.read`. Read-Only Administrator may not read realms, so give the app a role of your own that may:
+
+    1. In **Security › Administrators**, tab **Roles**, click **Create new role**. Give it the permission **View realms** (`okta.realms.read`) and save it. Never tick **Manage realms**: that lets the app change your realms.
+    2. On the tab **Resources**, click **Create new resource set**. Add the resource type **Realms**, choose all realms, and save it.
+    3. Back in the app, on the tab **Admin roles**, click **Edit assignments**, choose your new role and the resource set with your realms, and save.
+
+    Then your partners show as guests.
   </Step>
   <Step title="Fill it in in Caspian">
     Go to **Integrations** and click **Okta**. Enter your **Okta domain**, such as `acme.okta.com`, and copy the **Client ID** from the tab **General** of the app. Paste the private key under **Private key (JWK)** and click **Connect**.
