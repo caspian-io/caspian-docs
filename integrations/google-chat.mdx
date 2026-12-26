@@ -62,7 +62,7 @@ Caspian does not show a list of spaces or their members yet.
 You need:
 
 - [Google Workspace](/integrations/google-workspace) connected in Caspian by a **super administrator**, for the same organization.
-- A **Google Workspace administrator** who may manage Google Chat.
+- A **Google Workspace administrator** who may manage Google Chat and has Google Chat turned on for their own account.
 
 <Steps>
   <Step title="Open the connection">
@@ -75,7 +75,7 @@ You need:
     Sign in as the administrator. If Google warns that it has not verified the app, open the details of the warning and click **Go to getcaspian.io (unsafe)**.
   </Step>
   <Step title="Allow both permissions">
-    Allow both permissions on Google's screen and continue. Caspian then shows your Google Workspace domain and who connected it, and **Provisioning** says **Connected**.
+    Allow both permissions on Google's screen and continue. Caspian then shows your Google Workspace domain and who connected it, and **Provisioning** says **Connected**. The list of people follows by itself. **Sync now** reads it again at once.
   </Step>
 </Steps>
 
@@ -103,8 +103,11 @@ The list of people and the spaces have their own **Disconnect**, in the window u
   <Accordion title="Caspian says This Google account may not manage Google Chat">
     You signed in with an account that has no administrator rights for Google Chat. Connect again as a Google Workspace administrator who may manage it.
   </Accordion>
-  <Accordion title="Caspian says Not connected. Try again">
-    The Google sign-in was closed or refused. Click **Try again**, sign in as an administrator and allow both permissions.
+  <Accordion title="Caspian says This Google account does not have Google Chat">
+    Google Chat is turned off for the account you signed in with. Connect again as an administrator who has Google Chat, or turn it on for this account in the Google Admin console first.
+  </Accordion>
+  <Accordion title="Caspian says Waiting for the sign-in, or Not connected">
+    The Google window is still open, was closed, or the permissions were refused. Close that window if it is still open, click **Try again**, sign in as an administrator and allow both permissions.
   </Accordion>
 </AccordionGroup>
 
