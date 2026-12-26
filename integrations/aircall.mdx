@@ -1,6 +1,6 @@
 ---
 title: "Aircall"
-description: "Connect Aircall to Caspian to see who has an account."
+description: "Connect Aircall to Caspian to see who has an account and which teams they are in."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "workspace"]} />
+<IntegrationData reads={["accounts", "groups", "workspace"]} />
 
-Caspian reads your users only. It never reads calls, recordings or contacts.
+Caspian reads your users and teams. It never reads calls, recordings or contacts.
 
 ## Connect Aircall
 
