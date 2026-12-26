@@ -1,0 +1,62 @@
+---
+title: "Otter"
+description: "Connect Otter to Caspian to see who is in your Otter workspace and when they last used it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "last-used", "workspace"]}
+  texts={{
+    accounts: "Every member, by name and email",
+    "last-used": "When each member last created, viewed or annotated a conversation",
+  }}
+/>
+
+This is [Otter.ai](https://otter.ai), the meeting notetaker. Caspian never reads your recordings, transcripts, summaries or notes, and changes nothing in Otter. Otter does not share who is an admin, who holds which seat, or your plan.
+
+## Connect Otter
+
+You need **Otter Enterprise** and must be an **admin** of the workspace. Otter gives no API keys on Basic, Pro and Business, so those can't be connected.
+
+<Steps>
+  <Step title="Create an API key in Otter">
+    In Otter, open **Integrations**, then **Developer**, and click **Create key**. Copy the key: Otter shows it once. You can have two keys at a time. If you don't see **Developer**, ask your Otter account manager to turn on the Public API.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Otter**. Paste the **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Otter › Users** and on each person. The key belongs to the admin who created it, so choose an admin who stays.
+
+## Disconnect
+
+Go to **Integrations**, click **Otter**, then **Disconnect**. Caspian stops reading Otter. Users seen only through Otter disappear from Caspian. Nothing changes in Otter itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Otter did not accept the key">
+    Copy the key again, without spaces around it. If you no longer have it, create a new one: Otter does not show a key a second time.
+  </Accordion>
+  <Accordion title="Caspian says the key may not list the members">
+    The person who created the key is not an admin of the workspace. Let an admin create a key, and connect with that one.
+  </Accordion>
+  <Accordion title="Caspian says it could not sync Otter">
+    Usually this passes by itself: Caspian tries again. If it stays, check in Otter that the key still exists and that its owner is still an admin. To use a new key, go to **Integrations** and click **Otter**. Click **Reconnect** if you see it, otherwise **Disconnect**, and connect with the new key.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Otter**, then **Sync now**. Someone who is deactivated in Otter, or has not accepted the invitation yet, does not show.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Otter is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/otter/logo.png" />

@@ -149,6 +149,7 @@
           "integrations/onelogin",
           "integrations/openai",
           "integrations/openrouter",
+          "integrations/otter",
           "integrations/outreach",
           "integrations/pagerduty",
           "integrations/pendo",
