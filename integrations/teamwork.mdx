@@ -1,0 +1,61 @@
+---
+title: "Teamwork.com"
+description: "See who has a Teamwork.com account, who administers the site, who takes a seat and which teams each person is in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+<Note>Teamwork.com is coming soon. You cannot connect it in Caspian yet.</Note>
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ guests: "Client users and people from other companies on your site", roles: "Who is the site owner and who is a site administrator", licenses: "Who is a standard user", groups: "Teams with members, also teams made inside one project", "last-used": "When each account last signed in", workspace: "The Teamwork.com site that is connected" }} />
+
+Caspian never reads your projects, tasks or messages. Contacts, who cannot sign in to Teamwork.com, are not listed.
+
+## Connect Teamwork.com
+
+Sign in as a **site administrator** or the **site owner**. Teamwork.com shows other people only part of the list.
+
+<Steps>
+  <Step title="Open Teamwork.com in Caspian">
+    Go to **Integrations**, click **Teamwork.com**, then **Connect**.
+  </Step>
+  <Step title="Sign in to Teamwork.com">
+    Teamwork.com opens in a new window. Sign in and choose your company's site if it asks. Caspian reads that site and no other.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow**. The screen says **Read and write your Teamwork data**, because Teamwork.com has no read-only access. Caspian only reads.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Teamwork.com › Users** and on each person. Compare the list with **People** in Teamwork.com.
+
+## Disconnect
+
+Go to **Integrations**, click **Teamwork.com**, then **Disconnect**. Caspian stops reading Teamwork.com. Users seen only through Teamwork.com disappear from Caspian. Nothing changes in Teamwork.com itself, so everyone keeps the same access.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Teamwork.com shows everyone only to a site administrator">
+    The person who connected is not a site administrator, or no longer is one. Connect Teamwork.com again as a **site administrator**.
+  </Accordion>
+  <Accordion title="Most people have no role">
+    That is right. Caspian shows only the site owner and site administrators. What other people may do is set per project in Teamwork.com.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Teamwork.com**, then **Sync now**. Someone added as a contact is never listed.
+  </Accordion>
+  <Accordion title="A team is missing">
+    A team without members does not show. Add someone to it in Teamwork.com, then click **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Teamwork.com is not the email of anyone in your company, for example a client or a shared address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/teamwork/logo.png" />
