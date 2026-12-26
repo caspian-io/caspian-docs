@@ -36,6 +36,24 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Bitbucket sign-in expired">
+    Caspian can no longer read Bitbucket, for example because the token expired or was revoked. Your data stays.
+
+    1. In Bitbucket, create new credentials for Caspian as an admin. See [Connect Bitbucket](#connect-bitbucket).
+    2. Open **Integrations**, click **Bitbucket**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Bitbucket is missing a permission">
+    A permission Caspian needs in Bitbucket was not given, or was taken away. Users and licences in Bitbucket no longer update in Caspian.
+
+    1. In Bitbucket, create new credentials with every permission Caspian needs. See [Connect Bitbucket](#connect-bitbucket).
+    2. Open **Integrations**, click **Bitbucket**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Bitbucket is no longer an admin">
+    The account that connected Bitbucket no longer has administrator rights there. Users and licences in Bitbucket no longer update in Caspian.
+
+    1. In Bitbucket, sign in as an admin and create new credentials for Caspian. See [Connect Bitbucket](#connect-bitbucket).
+    2. Open **Integrations**, click **Bitbucket**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Bitbucket does not accept the token">
     Use the email address of the Atlassian account that created the token, and a token made with **Create API token with scopes** for the app Bitbucket, with both scopes `read:workspace:bitbucket` and `read:user:bitbucket`. A token cannot get another scope later: create a new one. An app password does not work: Atlassian is retiring them.
   </Accordion>
@@ -44,9 +62,6 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone Bitbucket lists as a member of the workspace. Bitbucket also lists someone who was added but has not accepted the invitation yet. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Bitbucket**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Bitbucket shows Reconnect">
-    Caspian can no longer read Bitbucket, for example because the token expired or was revoked. Create a new token and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="Accounts show Not linked">
     Bitbucket shares only the email address of the person who connected. For everyone else, click **Link to user** at the end of the row and choose the person.

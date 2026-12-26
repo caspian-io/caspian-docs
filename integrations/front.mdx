@@ -34,8 +34,23 @@ Go to **Integrations**, click **Front**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Front shows Reconnect">
-    The token was deleted in Front. Create a new one, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Front sign-in expired">
+    The token was deleted in Front. Your data stays.
+
+    1. In Front, create a new token for Caspian as an admin. See [Connect Front](#connect-front).
+    2. Open **Integrations**, click **Front**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Front is missing a permission">
+    A permission Caspian needs in Front was not given, or was taken away. Users and licences in Front no longer update in Caspian.
+
+    1. In Front, create a new token with every permission Caspian needs. See [Connect Front](#connect-front).
+    2. Open **Integrations**, click **Front**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Front is no longer an admin">
+    The account that connected Front no longer has administrator rights there. Users and licences in Front no longer update in Caspian.
+
+    1. In Front, sign in as an admin and create a new token for Caspian. See [Connect Front](#connect-front).
+    2. Open **Integrations**, click **Front**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Someone is missing">
     Bots and visitors are not listed. A teammate who is blocked in Front is not in the list Caspian reads from Front. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Front**, then **Sync now**.

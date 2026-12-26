@@ -81,6 +81,30 @@ Go to **Integrations**, click **Workday**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Workday sign-in expired">
+    The refresh token or the client no longer works. Create a new refresh token, click **Reconnect** and fill in all fields again. Without the client secret, register a new client first.
+
+    1. In Workday, create new credentials for Caspian as an admin. See [Connect Workday](#connect-workday).
+    2. Open **Integrations**, click **Workday**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Workday is missing a permission">
+    A permission Caspian needs in Workday was not given, or was taken away. New hires, leavers and changes in Workday no longer reach Caspian.
+
+    1. In Workday, create new credentials with every permission Caspian needs. See [Connect Workday](#connect-workday).
+    2. Open **Integrations**, click **Workday**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Workday is no longer an admin">
+    The account that connected Workday no longer has administrator rights there. New hires, leavers and changes in Workday no longer reach Caspian.
+
+    1. In Workday, sign in as an admin and create new credentials for Caspian. See [Connect Workday](#connect-workday).
+    2. Open **Integrations**, click **Workday**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Caspian can't read some Workday fields">
+    The account Caspian reads Workday with may not see every field. People reach Caspian without some of their details.
+
+    1. In Workday, give the account Caspian reads with access to the missing fields.
+    2. Open **Integrations**, click **Workday**, then **Check again**.
+  </Accordion>
   <Accordion title="Workday rejects the values">
     Check the host first: only the part between `https://` and the next `/`. Then check that the refresh token was made for the client you registered in the third step.
   </Accordion>
@@ -92,9 +116,6 @@ Go to **Integrations**, click **Workday**, then **Disconnect**. Caspian stops re
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Workday every 6 hours. To read now, open **Users › Onboardings** and click the **Workday sync** label at the top. You see that label once Workday is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="Workday shows Reconnect">
-    The refresh token or the client no longer works. Create a new refresh token, click **Reconnect** and fill in all fields again. Without the client secret, register a new client first.
   </Accordion>
 </AccordionGroup>
 

@@ -40,6 +40,24 @@ Go to **Integrations**, click **LangSmith**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="LangSmith sign-in expired">
+    LangSmith no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in LangSmith no longer update in Caspian.
+
+    1. In LangSmith, create a new key for Caspian as an admin. See [Connect LangSmith](#connect-langsmith).
+    2. Open **Integrations**, click **LangSmith**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="LangSmith is missing a permission">
+    A permission Caspian needs in LangSmith was not given, or was taken away. Users and licences in LangSmith no longer update in Caspian.
+
+    1. In LangSmith, create a new key with every permission Caspian needs. See [Connect LangSmith](#connect-langsmith).
+    2. Open **Integrations**, click **LangSmith**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected LangSmith is no longer an admin">
+    The account that connected LangSmith no longer has administrator rights there. Users and licences in LangSmith no longer update in Caspian.
+
+    1. In LangSmith, sign in as an admin and create a new key for Caspian. See [Connect LangSmith](#connect-langsmith).
+    2. Open **Integrations**, click **LangSmith**, then **Reconnect** and paste the new key.
+  </Accordion>
   <Accordion title="Caspian says LangSmith does not let the key read the organization">
     The key is for one workspace, has expired or was deleted. Create a new service key for the **Full Organization**, click **Reconnect** and paste it.
   </Accordion>

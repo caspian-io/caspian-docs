@@ -44,14 +44,29 @@ Go to **Integrations**, click **Expensify**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Expensify sign-in expired">
+    The credentials no longer work, for example because new ones were created. Your data stays.
+
+    1. In Expensify, create new credentials for Caspian as an admin. See [Connect Expensify](#connect-expensify).
+    2. Open **Integrations**, click **Expensify**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Expensify is missing a permission">
+    A permission Caspian needs in Expensify was not given, or was taken away. Users and licences in Expensify no longer update in Caspian.
+
+    1. In Expensify, create new credentials with every permission Caspian needs. See [Connect Expensify](#connect-expensify).
+    2. Open **Integrations**, click **Expensify**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Expensify is no longer an admin">
+    The account that connected Expensify no longer has administrator rights there. Users and licences in Expensify no longer update in Caspian.
+
+    1. In Expensify, sign in as an admin and create new credentials for Caspian. See [Connect Expensify](#connect-expensify).
+    2. Open **Integrations**, click **Expensify**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Expensify does not know the workspace">
     The Workspace ID is wrong, or the person who made the credentials is not a Workspace admin of that workspace. Check the ID in the workspace's address and make the credentials as one of its admins.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows every member of the workspace. Expensify does not say whether someone accepted the invitation, so an invited person shows like a member. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Expensify**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Expensify shows Reconnect">
-    The credentials no longer work, for example because new ones were created. Copy the new ones, click **Reconnect** and paste them. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Expensify is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

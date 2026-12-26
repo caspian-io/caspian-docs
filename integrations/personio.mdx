@@ -59,6 +59,24 @@ Go to **Integrations**, click **Personio**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Personio sign-in expired">
+    The client ID and secret no longer work, for example because the integration was deleted. Make a new custom integration, click **Reconnect** and paste its values.
+
+    1. In Personio, create new credentials for Caspian as an admin. See [Connect Personio](#connect-personio).
+    2. Open **Integrations**, click **Personio**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Personio is missing a permission">
+    A permission Caspian needs in Personio was not given, or was taken away. New hires, leavers and changes in Personio no longer reach Caspian.
+
+    1. In Personio, create new credentials with every permission Caspian needs. See [Connect Personio](#connect-personio).
+    2. Open **Integrations**, click **Personio**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Personio is no longer an admin">
+    The account that connected Personio no longer has administrator rights there. New hires, leavers and changes in Personio no longer reach Caspian.
+
+    1. In Personio, sign in as an admin and create new credentials for Caspian. See [Connect Personio](#connect-personio).
+    2. Open **Integrations**, click **Personio**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="There is no Create custom integration button">
     Your Personio plan or your role does not include it. Ask Personio support which of the two it is.
   </Accordion>
@@ -70,9 +88,6 @@ Go to **Integrations**, click **Personio**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Personio every 6 hours. To read now, open **Users › Onboardings** and click the **Personio sync** label at the top. You see that label once Personio is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="Personio shows Reconnect">
-    The client ID and secret no longer work, for example because the integration was deleted. Make a new custom integration, click **Reconnect** and paste its values.
   </Accordion>
 </AccordionGroup>
 

@@ -36,8 +36,23 @@ Go to **Integrations**, click **Railway**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Railway shows Reconnect">
-    Someone deleted the token, or it no longer reaches the workspace. Create a new token for the same workspace, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Railway sign-in expired">
+    Someone deleted the token, or it no longer reaches the workspace. Create a new token for the same workspace. Your data stays.
+
+    1. In Railway, create a new token for Caspian as an admin. See [Connect Railway](#connect-railway).
+    2. Open **Integrations**, click **Railway**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Railway is missing a permission">
+    A permission Caspian needs in Railway was not given, or was taken away. Users and licences in Railway no longer update in Caspian.
+
+    1. In Railway, create a new token with every permission Caspian needs. See [Connect Railway](#connect-railway).
+    2. Open **Integrations**, click **Railway**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Railway is no longer an admin">
+    The account that connected Railway no longer has administrator rights there. Users and licences in Railway no longer update in Caspian.
+
+    1. In Railway, sign in as an admin and create a new token for Caspian. See [Connect Railway](#connect-railway).
+    2. Open **Integrations**, click **Railway**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Caspian says the token reaches more than one workspace">
     The token was made with **No workspace**. Create a new one, choose your workspace and connect again.

@@ -39,8 +39,23 @@ Go to **Integrations**, click **Attio**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Attio shows Reconnect">
+  <Accordion title="Attio sign-in expired">
     Caspian lost its access, for example because someone removed Caspian under **Settings › Apps & integrations** in Attio. Click **Reconnect** and sign in as a workspace admin. Your data stays.
+
+    1. Open **Integrations**, click **Attio**, then **Reconnect**.
+    2. Sign in to Attio as a workspace admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Attio is missing a permission">
+    A permission Caspian needs in Attio was not given, or was taken away. Users and licences in Attio no longer update in Caspian.
+
+    1. Open **Integrations**, click **Attio**, then **Grant access**.
+    2. Approve every permission Attio asks for.
+  </Accordion>
+  <Accordion title="The account that connected Attio is no longer an admin">
+    The account that connected Attio no longer has administrator rights there. Users and licences in Attio no longer update in Caspian.
+
+    1. Open **Integrations**, click **Attio**, then **Reconnect**.
+    2. Sign in to Attio as a workspace admin.
   </Accordion>
   <Accordion title="Someone suspended in Attio has no access in Caspian">
     A suspended member has no access to the workspace, so Caspian does not count them as using Attio. They can still show under **Users** when your sign-in logs name them, without a role. When you reactivate them in Attio, they come back after the next sync.

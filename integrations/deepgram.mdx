@@ -32,6 +32,24 @@ Go to **Integrations**, click **Deepgram**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Deepgram sign-in expired">
+    Deepgram no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Deepgram no longer update in Caspian.
+
+    1. In Deepgram, create a new key for Caspian as an admin. See [Connect Deepgram](#connect-deepgram).
+    2. Open **Integrations**, click **Deepgram**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Deepgram is missing a permission">
+    A permission Caspian needs in Deepgram was not given, or was taken away. Users and licences in Deepgram no longer update in Caspian.
+
+    1. In Deepgram, create a new key with every permission Caspian needs. See [Connect Deepgram](#connect-deepgram).
+    2. Open **Integrations**, click **Deepgram**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Deepgram is no longer an admin">
+    The account that connected Deepgram no longer has administrator rights there. Users and licences in Deepgram no longer update in Caspian.
+
+    1. In Deepgram, sign in as an admin and create a new key for Caspian. See [Connect Deepgram](#connect-deepgram).
+    2. Open **Integrations**, click **Deepgram**, then **Reconnect** and paste the new key.
+  </Accordion>
   <Accordion title="Caspian says the key may not list the members">
     The key has too low a role. Create a new one with the role **Admin**, click **Reconnect** and paste it.
   </Accordion>

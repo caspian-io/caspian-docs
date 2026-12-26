@@ -43,11 +43,26 @@ Go to **Integrations**, click **Fivetran**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Fivetran sign-in expired">
+    The key expired, or someone deleted it or its service user. Create a new key, click **Reconnect** and paste the key and the secret. Your data stays.
+
+    1. In Fivetran, create new credentials for Caspian as an admin. See [Connect Fivetran](#connect-fivetran).
+    2. Open **Integrations**, click **Fivetran**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Fivetran is missing a permission">
+    A permission Caspian needs in Fivetran was not given, or was taken away. Users and licences in Fivetran no longer update in Caspian.
+
+    1. In Fivetran, create new credentials with every permission Caspian needs. See [Connect Fivetran](#connect-fivetran).
+    2. Open **Integrations**, click **Fivetran**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Fivetran is no longer an admin">
+    The account that connected Fivetran no longer has administrator rights there. Users and licences in Fivetran no longer update in Caspian.
+
+    1. In Fivetran, sign in as an admin and create new credentials for Caspian. See [Connect Fivetran](#connect-fivetran).
+    2. Open **Integrations**, click **Fivetran**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Could not connect Fivetran">
     Fivetran did not accept the key or the secret. Check that you copied the **API key** and the **API secret**, not the third value, and that the key has not expired. Create a new key if you lost the secret.
-  </Accordion>
-  <Accordion title="Fivetran shows Reconnect">
-    The key expired, or someone deleted it or its service user. Create a new key, click **Reconnect** and paste the key and the secret. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     A service user is not listed, because it is a program. Someone who has not accepted the invitation yet, or who is deactivated in Fivetran, is not in the list Caspian reads from Fivetran. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Fivetran**, then **Sync now**.

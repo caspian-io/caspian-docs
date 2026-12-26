@@ -34,8 +34,23 @@ Go to **Integrations**, click **monday.com**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="monday.com shows Reconnect">
-    The token was regenerated, or its person was deactivated. Copy the token of an admin, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="monday.com sign-in expired">
+    The token was regenerated, or its person was deactivated. Copy the token of an admin. Your data stays.
+
+    1. In monday.com, create a new token for Caspian as an admin. See [Connect monday.com](#connect-monday-com).
+    2. Open **Integrations**, click **monday.com**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="monday.com is missing a permission">
+    A permission Caspian needs in monday.com was not given, or was taken away. Users and licences in monday.com no longer update in Caspian.
+
+    1. In monday.com, create a new token with every permission Caspian needs. See [Connect monday.com](#connect-monday-com).
+    2. Open **Integrations**, click **monday.com**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected monday.com is no longer an admin">
+    The account that connected monday.com no longer has administrator rights there. Users and licences in monday.com no longer update in Caspian.
+
+    1. In monday.com, sign in as an admin and create a new token for Caspian. See [Connect monday.com](#connect-monday-com).
+    2. Open **Integrations**, click **monday.com**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Caspian asks for the token of an admin">
     The token belongs to someone who is not an admin. Ask an admin to copy theirs.

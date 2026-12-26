@@ -44,14 +44,29 @@ Go to **Integrations**, click **Shortcut**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Shortcut sign-in expired">
+    The token no longer works, for example because it was deleted or because the person who made it left the workspace. Your data stays.
+
+    1. In Shortcut, create a new token for Caspian as an admin. See [Connect Shortcut](#connect-shortcut).
+    2. Open **Integrations**, click **Shortcut**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Shortcut is missing a permission">
+    A permission Caspian needs in Shortcut was not given, or was taken away. Users and licences in Shortcut no longer update in Caspian.
+
+    1. In Shortcut, create a new token with every permission Caspian needs. See [Connect Shortcut](#connect-shortcut).
+    2. Open **Integrations**, click **Shortcut**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Shortcut is no longer an admin">
+    The account that connected Shortcut no longer has administrator rights there. Users and licences in Shortcut no longer update in Caspian.
+
+    1. In Shortcut, sign in as an admin and create a new token for Caspian. See [Connect Shortcut](#connect-shortcut).
+    2. Open **Integrations**, click **Shortcut**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Another workspace shows up">
     A Shortcut token reads the workspace it was made in. Open the right workspace in Shortcut, create a token there and connect again with that one.
   </Accordion>
   <Accordion title="Someone is missing">
     From Shortcut, Caspian lists only people who can use it now, not someone who has not accepted the invitation yet, a disabled or deactivated account, a person imported from another tool, or an agent. A person can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Shortcut**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Shortcut shows Reconnect">
-    The token no longer works, for example because it was deleted or because the person who made it left the workspace. Create a new token, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Shortcut is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

@@ -34,8 +34,23 @@ Go to **Integrations**, click **Pulumi**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Pulumi shows Reconnect">
-    Pulumi no longer accepts the token, for example because it expired or was deleted. Create a new token, paste it and click **Reconnect**. Your data stays.
+  <Accordion title="Pulumi sign-in expired">
+    Pulumi no longer accepts the token, for example because it expired or was deleted. Your data stays.
+
+    1. In Pulumi, create a new token for Caspian as an admin. See [Connect Pulumi](#connect-pulumi).
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Pulumi is missing a permission">
+    A permission Caspian needs in Pulumi was not given, or was taken away. Users and licences in Pulumi no longer update in Caspian.
+
+    1. In Pulumi, create a new token with every permission Caspian needs. See [Connect Pulumi](#connect-pulumi).
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Pulumi is no longer an admin">
+    The account that connected Pulumi no longer has administrator rights there. Users and licences in Pulumi no longer update in Caspian.
+
+    1. In Pulumi, sign in as an admin and create a new token for Caspian. See [Connect Pulumi](#connect-pulumi).
+    2. Open **Integrations**, click **Pulumi**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="An organization is missing">
     Caspian reads only organizations where the token's owner is an **Admin**. Make that person an Admin of the missing organization, or create the token as someone who is, then go to **Integrations**, click **Pulumi** and **Sync now**.

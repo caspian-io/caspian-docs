@@ -58,6 +58,24 @@ Go to **Integrations**, click **Claude**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Claude sign-in expired">
+    Claude no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Claude no longer update in Caspian.
+
+    1. In Claude, create a new key for Caspian as an admin. See [Connect Claude](#connect-claude).
+    2. Open **Integrations**, click **Claude**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Claude is missing a permission">
+    A permission Caspian needs in Claude was not given, or was taken away. Users and licences in Claude no longer update in Caspian.
+
+    1. In Claude, create a new key with every permission Caspian needs. See [Connect Claude](#connect-claude).
+    2. Open **Integrations**, click **Claude**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Claude is no longer an admin">
+    The account that connected Claude no longer has administrator rights there. Users and licences in Claude no longer update in Caspian.
+
+    1. In Claude, sign in as an admin and create a new key for Caspian. See [Connect Claude](#connect-claude).
+    2. Open **Integrations**, click **Claude**, then **Reconnect** and paste the new key.
+  </Accordion>
   <Accordion title="Claude does not accept the key">
     Check that it is an admin key and not a key to use Claude models. In Claude Enterprise, create a new key with **read:members**.
   </Accordion>

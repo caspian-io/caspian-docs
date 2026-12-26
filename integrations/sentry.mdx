@@ -37,14 +37,29 @@ Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Sentry sign-in expired">
+    Caspian can no longer read Sentry. For example, the token was deleted, or its creator is no longer an Owner or Manager. Paste a new token from an Owner or Manager. Your data stays.
+
+    1. In Sentry, create a new token for Caspian as an admin. See [Connect Sentry](#connect-sentry).
+    2. Open **Integrations**, click **Sentry**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Sentry is missing a permission">
+    A permission Caspian needs in Sentry was not given, or was taken away. Users and licences in Sentry no longer update in Caspian.
+
+    1. In Sentry, create a new token with every permission Caspian needs. See [Connect Sentry](#connect-sentry).
+    2. Open **Integrations**, click **Sentry**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Sentry is no longer an admin">
+    The account that connected Sentry no longer has administrator rights there. Users and licences in Sentry no longer update in Caspian.
+
+    1. In Sentry, sign in as an admin and create a new token for Caspian. See [Connect Sentry](#connect-sentry).
+    2. Open **Integrations**, click **Sentry**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Sentry does not accept the token">
     Create a new token, and check that **Organization**, **Member**, **Team** and **Project** are all set to **Read**.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who accepted their invitation. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Sentry**, then **Sync now**. If a whole organization is missing, the token's creator is not an Owner or Manager there.
-  </Accordion>
-  <Accordion title="Sentry shows Reconnect">
-    Caspian can no longer read Sentry. For example, the token was deleted, or its creator is no longer an Owner or Manager. Paste a new token from an Owner or Manager and click **Reconnect**. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Sentry is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

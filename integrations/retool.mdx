@@ -34,6 +34,24 @@ Go to **Integrations**, click **Retool**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Retool sign-in expired">
+    Retool no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Retool no longer update in Caspian.
+
+    1. In Retool, create a new token for Caspian as an admin. See [Connect Retool](#connect-retool).
+    2. Open **Integrations**, click **Retool**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Retool is missing a permission">
+    A permission Caspian needs in Retool was not given, or was taken away. Users and licences in Retool no longer update in Caspian.
+
+    1. In Retool, create a new token with every permission Caspian needs. See [Connect Retool](#connect-retool).
+    2. Open **Integrations**, click **Retool**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Retool is no longer an admin">
+    The account that connected Retool no longer has administrator rights there. Users and licences in Retool no longer update in Caspian.
+
+    1. In Retool, sign in as an admin and create a new token for Caspian. See [Connect Retool](#connect-retool).
+    2. Open **Integrations**, click **Retool**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="There is no scope for users">
     Retool gives the list of users only on the **Enterprise** plan. On **Free**, **Team** and **Business**, Caspian cannot read your users, even if Retool lets you choose the scope.
   </Accordion>

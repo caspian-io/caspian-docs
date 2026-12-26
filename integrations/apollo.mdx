@@ -36,6 +36,24 @@ Go to **Integrations**, click **Apollo**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Apollo sign-in expired">
+    Apollo no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Apollo no longer update in Caspian.
+
+    1. Open **Integrations**, click **Apollo**, then **Reconnect**.
+    2. Sign in to Apollo as an Apollo user with the Admin permission profile and approve Caspian.
+  </Accordion>
+  <Accordion title="Apollo is missing a permission">
+    A permission Caspian needs in Apollo was not given, or was taken away. Users and licences in Apollo no longer update in Caspian.
+
+    1. Open **Integrations**, click **Apollo**, then **Grant access**.
+    2. Approve every permission Apollo asks for.
+  </Accordion>
+  <Accordion title="The account that connected Apollo is no longer an admin">
+    The account that connected Apollo no longer has administrator rights there. Users and licences in Apollo no longer update in Caspian.
+
+    1. Open **Integrations**, click **Apollo**, then **Reconnect**.
+    2. Sign in to Apollo as an Apollo user with the Admin permission profile.
+  </Accordion>
   <Accordion title="Caspian says this Apollo user may not list the users">
     The person who connected does not have the **Admin** permission profile. Click **Connect**, or **Reconnect** if Apollo was connected before, and sign in as someone who has it.
   </Accordion>

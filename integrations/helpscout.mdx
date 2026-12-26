@@ -34,14 +34,29 @@ Go to **Integrations**, click **Help Scout**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Help Scout sign-in expired">
+    Caspian lost its access, for example because the person who connected left or lost the **Access API** permission. Click **Reconnect** and sign in as someone who has it. Your data stays.
+
+    1. Open **Integrations**, click **Help Scout**, then **Reconnect**.
+    2. Sign in to Help Scout as a Help Scout user with the Access API permission, not a Light User and approve Caspian.
+  </Accordion>
+  <Accordion title="Help Scout is missing a permission">
+    A permission Caspian needs in Help Scout was not given, or was taken away. Users and licences in Help Scout no longer update in Caspian.
+
+    1. Open **Integrations**, click **Help Scout**, then **Grant access**.
+    2. Approve every permission Help Scout asks for.
+  </Accordion>
+  <Accordion title="The account that connected Help Scout is no longer an admin">
+    The account that connected Help Scout no longer has administrator rights there. Users and licences in Help Scout no longer update in Caspian.
+
+    1. Open **Integrations**, click **Help Scout**, then **Reconnect**.
+    2. Sign in to Help Scout as a Help Scout user with the Access API permission, not a Light User.
+  </Accordion>
   <Accordion title="Caspian asks for an App ID and an App Secret">
     Your Caspian does not have the new sign-in yet. In Help Scout, open your profile at the top right, then **My Apps**. Click **Create App**, name it Caspian and enter `https://app.getcaspian.io` as the redirection URL. Copy the **App ID** and the **App Secret** into Caspian and click **Connect**. Keep the secret like a password: it carries all API rights of the person who made the app.
   </Accordion>
   <Accordion title="You clicked Deny">
     Help Scout stays open on its own page. Close that window, then click **Try again** in Caspian.
-  </Accordion>
-  <Accordion title="Help Scout shows Reconnect">
-    Caspian lost its access, for example because the person who connected left or lost the **Access API** permission. Click **Reconnect** and sign in as someone who has it. Your data stays.
   </Accordion>
   <Accordion title="A new user who has not accepted yet shows as a normal user">
     Help Scout does not tell Caspian who still has to accept an invitation.

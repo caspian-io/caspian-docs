@@ -32,8 +32,23 @@ Go to **Integrations**, click **Wrike**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Wrike shows Reconnect">
-    Wrike stops the token when the admin who made it resets their password or is deactivated. Create a new token, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Wrike sign-in expired">
+    Wrike stops the token when the admin who made it resets their password or is deactivated. Your data stays.
+
+    1. In Wrike, create a new token for Caspian as an admin. See [Connect Wrike](#connect-wrike).
+    2. Open **Integrations**, click **Wrike**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Wrike is missing a permission">
+    A permission Caspian needs in Wrike was not given, or was taken away. Users and licences in Wrike no longer update in Caspian.
+
+    1. In Wrike, create a new token with every permission Caspian needs. See [Connect Wrike](#connect-wrike).
+    2. Open **Integrations**, click **Wrike**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Wrike is no longer an admin">
+    The account that connected Wrike no longer has administrator rights there. Users and licences in Wrike no longer update in Caspian.
+
+    1. In Wrike, sign in as an admin and create a new token for Caspian. See [Connect Wrike](#connect-wrike).
+    2. Open **Integrations**, click **Wrike**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="The plan is empty">
     Caspian shows the plan only when Wrike names it Free or Business. For other plans, Wrike gives an older name that is no longer sold.

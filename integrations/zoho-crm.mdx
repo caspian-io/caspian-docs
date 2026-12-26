@@ -49,8 +49,23 @@ Go to **Integrations**, click **Zoho CRM**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Zoho CRM shows Reconnect">
-    Caspian can no longer read Zoho CRM, for example because the person who connected left or removed Caspian in their Zoho account. Click **Reconnect** and sign in again as an administrator. Your data stays.
+  <Accordion title="Zoho CRM sign-in expired">
+    Caspian can no longer read Zoho CRM, for example because the person who connected left or removed Caspian in their Zoho account. Your data stays.
+
+    1. Open **Integrations**, click **Zoho CRM**, then **Reconnect**.
+    2. Sign in to Zoho CRM as a Zoho CRM user with the Administrator profile and approve Caspian.
+  </Accordion>
+  <Accordion title="Zoho CRM is missing a permission">
+    A permission Caspian needs in Zoho CRM was not given, or was taken away. Users and licences in Zoho CRM no longer update in Caspian.
+
+    1. Open **Integrations**, click **Zoho CRM**, then **Grant access**.
+    2. Approve every permission Zoho CRM asks for.
+  </Accordion>
+  <Accordion title="The account that connected Zoho CRM is no longer an admin">
+    The account that connected Zoho CRM no longer has administrator rights there. Users and licences in Zoho CRM no longer update in Caspian.
+
+    1. Open **Integrations**, click **Zoho CRM**, then **Reconnect**.
+    2. Sign in to Zoho CRM as a Zoho CRM user with the Administrator profile.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian does not list deleted or deactivated users, users who have not accepted their invitation, Client Portal users (your customers) and Zoho's support users. They can still show under **Users** when another source, such as your sign-in logs, names them, without a role. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Zoho CRM**, then **Sync now**.

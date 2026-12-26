@@ -91,9 +91,27 @@ Workable is a recruiting system, so it only starts onboardings. Leavers and depa
 
 In Caspian, go to **Integrations**, click **Workable**, then **Disconnect**. Caspian stops reading Workable and forgets the hires and onboardings it read from it. To stop access from Workable's side too, revoke the token in Workable under the profile menu › **Integrations**.
 
-## Troubleshooting
+## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Workable sign-in expired">
+    Workable no longer accepts the access Caspian was given, for example because it expired or was taken away. New hires, leavers and changes in Workable no longer reach Caspian.
+
+    1. In Workable, create a new token for Caspian as an admin. See [Connect Workable](#connect-workable).
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Workable is missing a permission">
+    A permission Caspian needs in Workable was not given, or was taken away. New hires, leavers and changes in Workable no longer reach Caspian.
+
+    1. In Workable, create a new token with every permission Caspian needs. See [Connect Workable](#connect-workable).
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Workable is no longer an admin">
+    The account that connected Workable no longer has administrator rights there. New hires, leavers and changes in Workable no longer reach Caspian.
+
+    1. In Workable, sign in as an admin and create a new token for Caspian. See [Connect Workable](#connect-workable).
+    2. Open **Integrations**, click **Workable**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Workable shows an error, or Workable answers 401">
     The token was revoked or has expired. Generate a new token in Workable with the `r_jobs` and `r_candidates` scopes and connect again with it.
   </Accordion>

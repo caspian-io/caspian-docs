@@ -44,6 +44,24 @@ Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Contentful sign-in expired">
+    Caspian has no access anymore. Click **Reconnect** and sign in with an Owner or Admin. Your data stays.
+
+    1. Open **Integrations**, click **Contentful**, then **Reconnect**.
+    2. Sign in to Contentful as an Owner or Admin of the Contentful organization who is an admin of every space and approve Caspian.
+  </Accordion>
+  <Accordion title="Contentful is missing a permission">
+    A permission Caspian needs in Contentful was not given, or was taken away. Users and licences in Contentful no longer update in Caspian.
+
+    1. Open **Integrations**, click **Contentful**, then **Grant access**.
+    2. Approve every permission Contentful asks for.
+  </Accordion>
+  <Accordion title="The account that connected Contentful is no longer an admin">
+    The account that connected Contentful no longer has administrator rights there. Users and licences in Contentful no longer update in Caspian.
+
+    1. Open **Integrations**, click **Contentful**, then **Reconnect**.
+    2. Sign in to Contentful as an Owner or Admin of the Contentful organization who is an admin of every space.
+  </Accordion>
   <Accordion title="Caspian cannot look into a space">
     The person who connected is not an admin of that space. In Contentful, open **Organization settings › Users**, click that person, and make them an admin of the space. Then go to **Integrations**, click **Contentful**, and click **Sync now**.
   </Accordion>
@@ -52,9 +70,6 @@ Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted their invitation does not count yet. On every plan below Premium, someone in no space is not in the list either: add them to a space in Contentful, or check them there by hand.
-  </Accordion>
-  <Accordion title="Contentful shows Reconnect">
-    Caspian has no access anymore. Click **Reconnect** and sign in with an Owner or Admin. Your data stays.
   </Accordion>
 </AccordionGroup>
 

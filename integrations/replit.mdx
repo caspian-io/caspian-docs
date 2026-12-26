@@ -32,8 +32,23 @@ Go to **Integrations**, click **Replit**, then **Disconnect**. Caspian stops rea
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Replit shows Reconnect">
-    The key expired or was revoked. Replit also revokes a key when the person who made it is no longer an account admin. Create a new key, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Replit sign-in expired">
+    The key expired or was revoked. Replit also revokes a key when the person who made it is no longer an account admin. Your data stays.
+
+    1. In Replit, create a new key for Caspian as an admin. See [Connect Replit](#connect-replit).
+    2. Open **Integrations**, click **Replit**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Replit is missing a permission">
+    A permission Caspian needs in Replit was not given, or was taken away. Users and licences in Replit no longer update in Caspian.
+
+    1. In Replit, create a new key with every permission Caspian needs. See [Connect Replit](#connect-replit).
+    2. Open **Integrations**, click **Replit**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Replit is no longer an admin">
+    The account that connected Replit no longer has administrator rights there. Users and licences in Replit no longer update in Caspian.
+
+    1. In Replit, sign in as an admin and create a new key for Caspian. See [Connect Replit](#connect-replit).
+    2. Open **Integrations**, click **Replit**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows people who accepted their invitation and are not disabled in Replit. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Replit**, then **Sync now**.

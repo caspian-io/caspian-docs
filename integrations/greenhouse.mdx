@@ -57,6 +57,24 @@ Go to **Integrations**, click **Greenhouse**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Greenhouse sign-in expired">
+    The credential no longer works, for example because it was removed or its secret was changed. Click **Reconnect** and paste the new values.
+
+    1. In Greenhouse, create new credentials for Caspian as an admin. See [Connect Greenhouse](#connect-greenhouse).
+    2. Open **Integrations**, click **Greenhouse**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Greenhouse is missing a permission">
+    A permission Caspian needs in Greenhouse was not given, or was taken away. New hires, leavers and changes in Greenhouse no longer reach Caspian.
+
+    1. In Greenhouse, create new credentials with every permission Caspian needs. See [Connect Greenhouse](#connect-greenhouse).
+    2. Open **Integrations**, click **Greenhouse**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Greenhouse is no longer an admin">
+    The account that connected Greenhouse no longer has administrator rights there. New hires, leavers and changes in Greenhouse no longer reach Caspian.
+
+    1. In Greenhouse, sign in as an admin and create new credentials for Caspian. See [Connect Greenhouse](#connect-greenhouse).
+    2. Open **Integrations**, click **Greenhouse**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Greenhouse rejects the client ID and secret">
     Check that the client key is in **Client ID** and the secret in **Client secret**. Check too that the credential is of the type **Harvest v3 (OAuth)**. If you lost the secret, open the credential in Greenhouse and make a new one with **Rotate secret**.
   </Accordion>
@@ -65,9 +83,6 @@ Go to **Integrations**, click **Greenhouse**, then **Disconnect**. Caspian stops
   </Accordion>
   <Accordion title="The start date is wrong">
     Caspian takes the start date from the accepted offer in Greenhouse. Change it there. Caspian picks it up at the next read.
-  </Accordion>
-  <Accordion title="Greenhouse shows Reconnect">
-    The credential no longer works, for example because it was removed or its secret was changed. Click **Reconnect** and paste the new values.
   </Accordion>
 </AccordionGroup>
 

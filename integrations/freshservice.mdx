@@ -38,6 +38,24 @@ Go to **Integrations**, click **Freshservice**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Freshservice sign-in expired">
+    Freshservice no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Freshservice no longer update in Caspian.
+
+    1. In Freshservice, create new credentials for Caspian as an admin. See [Connect Freshservice](#connect-freshservice).
+    2. Open **Integrations**, click **Freshservice**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Freshservice is missing a permission">
+    A permission Caspian needs in Freshservice was not given, or was taken away. Users and licences in Freshservice no longer update in Caspian.
+
+    1. In Freshservice, create new credentials with every permission Caspian needs. See [Connect Freshservice](#connect-freshservice).
+    2. Open **Integrations**, click **Freshservice**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Freshservice is no longer an admin">
+    The account that connected Freshservice no longer has administrator rights there. Users and licences in Freshservice no longer update in Caspian.
+
+    1. In Freshservice, sign in as an admin and create new credentials for Caspian. See [Connect Freshservice](#connect-freshservice).
+    2. Open **Integrations**, click **Freshservice**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Freshservice does not accept the key">
     The key belongs to an agent who is not an Account Admin, its owner reset it or was deactivated, or the address is not the one of your account. Copy the current key of an Account Admin and connect again.
   </Accordion>

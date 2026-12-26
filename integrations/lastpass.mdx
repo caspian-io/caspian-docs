@@ -37,6 +37,24 @@ Go to **Integrations**, click **LastPass**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="LastPass sign-in expired">
+    LastPass no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from LastPass no longer update in Caspian.
+
+    1. In LastPass, create new credentials for Caspian as an admin. See [Connect LastPass](#connect-lastpass).
+    2. Open **Integrations**, click **LastPass**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="LastPass is missing a permission">
+    A permission Caspian needs in LastPass was not given, or was taken away. Users, groups and sign-ins from LastPass no longer update in Caspian.
+
+    1. In LastPass, create new credentials with every permission Caspian needs. See [Connect LastPass](#connect-lastpass).
+    2. Open **Integrations**, click **LastPass**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected LastPass is no longer an admin">
+    The account that connected LastPass no longer has administrator rights there. Users, groups and sign-ins from LastPass no longer update in Caspian.
+
+    1. In LastPass, sign in as an admin and create new credentials for Caspian. See [Connect LastPass](#connect-lastpass).
+    2. Open **Integrations**, click **LastPass**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="LastPass does not accept the hash">
     Copy the account number and the hash again from **Advanced › Enterprise API**. A hash stops working when an admin resets it.
   </Accordion>

@@ -46,6 +46,24 @@ Go to **Integrations**, click **Adyen**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Adyen sign-in expired">
+    Adyen no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Adyen no longer update in Caspian.
+
+    1. Open **Integrations**, click **Adyen**, then **Reconnect**.
+    2. Sign in to Adyen as an admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Adyen is missing a permission">
+    A permission Caspian needs in Adyen was not given, or was taken away. Users and licences in Adyen no longer update in Caspian.
+
+    1. Open **Integrations**, click **Adyen**, then **Grant access**.
+    2. Approve every permission Adyen asks for.
+  </Accordion>
+  <Accordion title="The account that connected Adyen is no longer an admin">
+    The account that connected Adyen no longer has administrator rights there. Users and licences in Adyen no longer update in Caspian.
+
+    1. Open **Integrations**, click **Adyen**, then **Reconnect**.
+    2. Sign in to Adyen as an admin.
+  </Accordion>
   <Accordion title="Adyen did not accept the key">
     Check that the key comes from the live Customer Area and that you copied all of it. If you no longer have it, generate a new one.
   </Accordion>

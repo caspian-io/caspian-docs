@@ -56,8 +56,23 @@ Go to **Integrations**, click **Ashby**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Ashby shows Reconnect">
-    The key no longer works, for example because it was disabled. Create a new key with the same permissions, click **Reconnect** and paste it. If the key does work, click **Sync now**.
+  <Accordion title="Ashby sign-in expired">
+    The key no longer works, for example because it was disabled. Create a new key with the same permissions. If the key does work, click **Sync now**.
+
+    1. In Ashby, create new credentials for Caspian as an admin. See [Connect Ashby](#connect-ashby).
+    2. Open **Integrations**, click **Ashby**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Ashby is missing a permission">
+    A permission Caspian needs in Ashby was not given, or was taken away. New hires, leavers and changes in Ashby no longer reach Caspian.
+
+    1. In Ashby, create new credentials with every permission Caspian needs. See [Connect Ashby](#connect-ashby).
+    2. Open **Integrations**, click **Ashby**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Ashby is no longer an admin">
+    The account that connected Ashby no longer has administrator rights there. New hires, leavers and changes in Ashby no longer reach Caspian.
+
+    1. In Ashby, sign in as an admin and create new credentials for Caspian. See [Connect Ashby](#connect-ashby).
+    2. Open **Integrations**, click **Ashby**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="A hire is missing">
     Caspian shows candidates marked as hired, until 30 days after their start date. A hire on a confidential job shows only if the key may read confidential jobs. Caspian reads Ashby every hour. To read now, open **Users › Onboardings** and click the **Ashby sync** label at the top.

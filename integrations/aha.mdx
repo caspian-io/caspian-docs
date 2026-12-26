@@ -42,6 +42,24 @@ Go to **Integrations**, click **Aha!**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Aha! sign-in expired">
+    Aha! refused the key. Most often it was deleted, or the person who made it was disabled. Your data stays.
+
+    1. In Aha!, create a new key for Caspian as an admin. See [Connect Aha!](#connect-aha).
+    2. Open **Integrations**, click **Aha!**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Aha! is missing a permission">
+    A permission Caspian needs in Aha! was not given, or was taken away. Users and licences in Aha! no longer update in Caspian.
+
+    1. In Aha!, create a new key with every permission Caspian needs. See [Connect Aha!](#connect-aha).
+    2. Open **Integrations**, click **Aha!**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Aha! is no longer an admin">
+    The account that connected Aha! no longer has administrator rights there. Users and licences in Aha! no longer update in Caspian.
+
+    1. In Aha!, sign in as an admin and create a new key for Caspian. See [Connect Aha!](#connect-aha).
+    2. Open **Integrations**, click **Aha!**, then **Reconnect** and paste the new key.
+  </Accordion>
   <Accordion title="There is no Generate API key button">
     Your company does not allow API keys. An Aha! administrator can allow them under **Settings › Account › Security and single sign-on › Developer governance**.
   </Accordion>
@@ -53,9 +71,6 @@ Go to **Integrations**, click **Aha!**, then **Disconnect**. Caspian stops readi
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian lists the users of the Aha! account. People who only use an ideas portal are not users, and people who are disabled or did not accept their invitation yet have no access, so they do not show. A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Aha!**, then **Sync now**.
-  </Accordion>
-  <Accordion title="Aha! shows Reconnect">
-    Aha! refused the key. Most often it was deleted, or the person who made it was disabled. Create a new key, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Aha! is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

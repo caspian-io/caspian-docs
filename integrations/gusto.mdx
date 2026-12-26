@@ -44,14 +44,35 @@ Go to **Integrations**, click **Gusto**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Gusto sign-in expired">
+    Caspian can no longer read Gusto, for example because Caspian was removed there.
+
+    1. Open **Integrations**, click **Gusto**, then **Reconnect**.
+    2. Sign in to Gusto as the primary admin or a full admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Gusto is missing a permission">
+    A permission Caspian needs in Gusto was not given, or was taken away. New hires, leavers and changes in Gusto no longer reach Caspian.
+
+    1. Open **Integrations**, click **Gusto**, then **Grant access**.
+    2. Approve every permission Gusto asks for.
+  </Accordion>
+  <Accordion title="The account that connected Gusto is no longer an admin">
+    The account that connected Gusto no longer has administrator rights there. New hires, leavers and changes in Gusto no longer reach Caspian.
+
+    1. Open **Integrations**, click **Gusto**, then **Reconnect**.
+    2. Sign in to Gusto as the primary admin or a full admin.
+  </Accordion>
+  <Accordion title="Caspian can't read some Gusto fields">
+    The account Caspian reads Gusto with may not see every field. People reach Caspian without some of their details.
+
+    1. In Gusto, give the account Caspian reads with access to the missing fields.
+    2. Open **Integrations**, click **Gusto**, then **Check again**.
+  </Accordion>
   <Accordion title="Caspian says it may not read employees or contractors">
     The person who connected cannot see everyone in Gusto. Connect Gusto again as the primary admin or a full admin.
   </Accordion>
   <Accordion title="A new hire is missing">
     Caspian reads Gusto every 6 hours. To read now, open **Users › Onboardings** and click the **Gusto sync** label at the top. You see that label once Gusto is chosen under **HR System**.
-  </Accordion>
-  <Accordion title="Gusto shows Reconnect">
-    Caspian can no longer read Gusto, for example because Caspian was removed there. Click **Reconnect** and sign in again.
   </Accordion>
 </AccordionGroup>
 

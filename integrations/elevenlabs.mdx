@@ -32,8 +32,23 @@ Go to **Integrations**, click **ElevenLabs**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="ElevenLabs shows Reconnect">
-    The key was deleted, or the person who made it left the workspace. Create a new key, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="ElevenLabs sign-in expired">
+    The key was deleted, or the person who made it left the workspace. Your data stays.
+
+    1. In ElevenLabs, create a new key for Caspian as an admin. See [Connect ElevenLabs](#connect-elevenlabs).
+    2. Open **Integrations**, click **ElevenLabs**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="ElevenLabs is missing a permission">
+    A permission Caspian needs in ElevenLabs was not given, or was taken away. Users and licences in ElevenLabs no longer update in Caspian.
+
+    1. In ElevenLabs, create a new key with every permission Caspian needs. See [Connect ElevenLabs](#connect-elevenlabs).
+    2. Open **Integrations**, click **ElevenLabs**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected ElevenLabs is no longer an admin">
+    The account that connected ElevenLabs no longer has administrator rights there. Users and licences in ElevenLabs no longer update in Caspian.
+
+    1. In ElevenLabs, sign in as an admin and create a new key for Caspian. See [Connect ElevenLabs](#connect-elevenlabs).
+    2. Open **Integrations**, click **ElevenLabs**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Caspian says the key may not list the members">
     The key lacks a permission. Create a new one with **Workspace Members Read** on **Access**, click **Reconnect** and paste it.

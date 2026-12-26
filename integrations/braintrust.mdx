@@ -40,6 +40,24 @@ Go to **Integrations**, click **Braintrust**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Braintrust sign-in expired">
+    Braintrust no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Braintrust no longer update in Caspian.
+
+    1. In Braintrust, create a new token for Caspian as an admin. See [Connect Braintrust](#connect-braintrust).
+    2. Open **Integrations**, click **Braintrust**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Braintrust is missing a permission">
+    A permission Caspian needs in Braintrust was not given, or was taken away. Users and licences in Braintrust no longer update in Caspian.
+
+    1. In Braintrust, create a new token with every permission Caspian needs. See [Connect Braintrust](#connect-braintrust).
+    2. Open **Integrations**, click **Braintrust**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Braintrust is no longer an admin">
+    The account that connected Braintrust no longer has administrator rights there. Users and licences in Braintrust no longer update in Caspian.
+
+    1. In Braintrust, sign in as an admin and create a new token for Caspian. See [Connect Braintrust](#connect-braintrust).
+    2. Open **Integrations**, click **Braintrust**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Caspian says the token may not read the people and permission groups">
     The service account of the token is not in the group **Owners**. In Braintrust, add it under **Settings › Permissions**, or create a new token in that group. Then connect or sync again.
   </Accordion>

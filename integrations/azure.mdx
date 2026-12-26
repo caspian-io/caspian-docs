@@ -59,6 +59,18 @@ Go to **Integrations**, click **Microsoft Azure**, then **Disconnect**. Caspian 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Microsoft Azure sign-in expired">
+    Microsoft Azure no longer accepts the access Caspian was given, for example because it expired or was taken away. Accounts and access in Microsoft Azure no longer update in Caspian.
+
+    1. On Integrations, check that Microsoft Entra or Microsoft 365 is connected.
+    2. Open **Integrations**, click **Microsoft Azure**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Microsoft Azure is missing a permission">
+    A permission Caspian needs in Microsoft Azure was not given, or was taken away. Accounts and access in Microsoft Azure no longer update in Caspian.
+
+    1. In the Azure portal, give Caspian's app the Reader role on every subscription.
+    2. Open **Integrations**, click **Microsoft Azure**, then **Grant access**.
+  </Accordion>
   <Accordion title="Caspian asks to connect Microsoft first">
     Connect [Microsoft Entra](/integrations/microsoft-entra) or [Microsoft 365](/integrations/microsoft-365) for the company that owns the subscription, then try again.
   </Accordion>

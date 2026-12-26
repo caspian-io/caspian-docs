@@ -41,11 +41,26 @@ Go to **Integrations**, click **Cloudflare**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Cloudflare sign-in expired">
+    The token expired, or someone deleted it. Your data stays.
+
+    1. In Cloudflare, create a new token for Caspian as an admin. See [Connect Cloudflare](#connect-cloudflare).
+    2. Open **Integrations**, click **Cloudflare**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Cloudflare is missing a permission">
+    A permission Caspian needs in Cloudflare was not given, or was taken away. Accounts and access in Cloudflare no longer update in Caspian.
+
+    1. In Cloudflare, create a new token with every permission Caspian needs. See [Connect Cloudflare](#connect-cloudflare).
+    2. Open **Integrations**, click **Cloudflare**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Cloudflare is no longer an admin">
+    The account that connected Cloudflare no longer has administrator rights there. Accounts and access in Cloudflare no longer update in Caspian.
+
+    1. In Cloudflare, sign in as an admin and create a new token for Caspian. See [Connect Cloudflare](#connect-cloudflare).
+    2. Open **Integrations**, click **Cloudflare**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Cloudflare does not accept the token">
     Check that it is an **account** token, with **Account Settings** on **Read**. A token from your own profile that reaches several accounts does not work.
-  </Accordion>
-  <Accordion title="Cloudflare shows Reconnect">
-    The token expired, or someone deleted it. Create a new token, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in the list Caspian reads from Cloudflare yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Cloudflare**, then **Sync now**.

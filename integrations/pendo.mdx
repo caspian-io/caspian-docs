@@ -42,6 +42,24 @@ Go to **Integrations**, click **Pendo**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Pendo sign-in expired">
+    Pendo no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Pendo no longer update in Caspian.
+
+    1. In Pendo, create a new key for Caspian as an admin. See [Connect Pendo](#connect-pendo).
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Pendo is missing a permission">
+    A permission Caspian needs in Pendo was not given, or was taken away. Users and licences in Pendo no longer update in Caspian.
+
+    1. In Pendo, create a new key with every permission Caspian needs. See [Connect Pendo](#connect-pendo).
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Pendo is no longer an admin">
+    The account that connected Pendo no longer has administrator rights there. Users and licences in Pendo no longer update in Caspian.
+
+    1. In Pendo, sign in as an admin and create a new key for Caspian. See [Connect Pendo](#connect-pendo).
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+  </Accordion>
   <Accordion title="Pendo does not accept the key">
     Check that the **Region** is the address you open Pendo on. An integration key does not work: it reads your product's visitors, not the people on your team. If someone made a new SCIM key, the old one no longer works.
   </Accordion>

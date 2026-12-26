@@ -32,8 +32,23 @@ Go to **Integrations**, click **Smartsheet**, then **Disconnect**. Caspian stops
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Smartsheet shows Reconnect">
-    Someone revoked the token, or the person who made it was deactivated or is no longer a System Admin. Create a new token as a System Admin, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Smartsheet sign-in expired">
+    Someone revoked the token, or the person who made it was deactivated or is no longer a System Admin. Create a new token as a System Admin. Your data stays.
+
+    1. In Smartsheet, create a new token for Caspian as an admin. See [Connect Smartsheet](#connect-smartsheet).
+    2. Open **Integrations**, click **Smartsheet**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Smartsheet is missing a permission">
+    A permission Caspian needs in Smartsheet was not given, or was taken away. Users and licences in Smartsheet no longer update in Caspian.
+
+    1. In Smartsheet, create a new token with every permission Caspian needs. See [Connect Smartsheet](#connect-smartsheet).
+    2. Open **Integrations**, click **Smartsheet**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Smartsheet is no longer an admin">
+    The account that connected Smartsheet no longer has administrator rights there. Users and licences in Smartsheet no longer update in Caspian.
+
+    1. In Smartsheet, sign in as an admin and create a new token for Caspian. See [Connect Smartsheet](#connect-smartsheet).
+    2. Open **Integrations**, click **Smartsheet**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Smartsheet shows no button for a token">
     If **API Access** says **Upgrade for Smartsheet API**, your plan gives no access tokens. A free trial of Business does not give them either.

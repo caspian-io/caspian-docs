@@ -41,14 +41,41 @@ Go to **Integrations**, click **Slack**, then **Disconnect**. Caspian stops read
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Slack sign-in expired">
+    Caspian lost its access, for example because the person who connected Slack left the workspace. Click **Reconnect** and sign in as a Workspace Owner or Admin. Your data stays.
+
+    1. Open **Integrations**, click **Slack**, then **Reconnect**.
+    2. Sign in to Slack as a Workspace Owner or Admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Slack is missing a permission">
+    A permission Caspian needs in Slack was not given, or was taken away. Users and licences in Slack no longer update in Caspian.
+
+    1. Open **Integrations**, click **Slack**, then **Grant access**.
+    2. Approve every permission Slack asks for.
+  </Accordion>
+  <Accordion title="The account that connected Slack is no longer an admin">
+    The account that connected Slack no longer has administrator rights there. Users and licences in Slack no longer update in Caspian.
+
+    1. Open **Integrations**, click **Slack**, then **Reconnect**.
+    2. Sign in to Slack as a Workspace Owner or Admin.
+  </Accordion>
+  <Accordion title="Caspian was removed from Slack">
+    Somebody removed Caspian from Slack. Caspian can no longer message people in Slack.
+
+    1. Open **Integrations**, click **Slack**, then **Add again**.
+    2. Approve Caspian in Slack.
+  </Accordion>
+  <Accordion title="Caspian can't hear @Caspian in Slack channels">
+    Caspian was added to Slack without the permissions that let it read mentions in channels. Mentions of @Caspian in channels go unanswered.
+
+    1. Open **Integrations**, click **Slack**, then **Grant access**.
+    2. Approve the new permissions in Slack.
+  </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows members and guests of the connected workspace, not bots and not people of another company in a shared channel. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Slack**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Slack is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
-  </Accordion>
-  <Accordion title="Slack shows Reconnect">
-    Caspian lost its access, for example because the person who connected Slack left the workspace. Click **Reconnect** and sign in as a Workspace Owner or Admin. Your data stays.
   </Accordion>
 </AccordionGroup>
 

@@ -37,6 +37,24 @@ Go to **Integrations**, click **SimpleMDM**, then **Disconnect**. Caspian delete
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="SimpleMDM sign-in expired">
+    Caspian can no longer read SimpleMDM, usually because the key was deleted. Your devices and their history stay.
+
+    1. In SimpleMDM, create new credentials for Caspian as an admin. See [Connect SimpleMDM](#connect-simplemdm).
+    2. Open **Integrations**, click **SimpleMDM**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="SimpleMDM is missing a permission">
+    A permission Caspian needs in SimpleMDM was not given, or was taken away. Devices from SimpleMDM no longer update in Caspian.
+
+    1. In SimpleMDM, create new credentials with every permission Caspian needs. See [Connect SimpleMDM](#connect-simplemdm).
+    2. Open **Integrations**, click **SimpleMDM**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected SimpleMDM is no longer an admin">
+    The account that connected SimpleMDM no longer has administrator rights there. Devices from SimpleMDM no longer update in Caspian.
+
+    1. In SimpleMDM, sign in as an admin and create new credentials for Caspian. See [Connect SimpleMDM](#connect-simplemdm).
+    2. Open **Integrations**, click **SimpleMDM**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="SimpleMDM does not accept the key">
     Check that you copied the whole key and that it may read Account and Devices.
   </Accordion>
@@ -45,9 +63,6 @@ Go to **Integrations**, click **SimpleMDM**, then **Disconnect**. Caspian delete
   </Accordion>
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address SimpleMDM has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
-  </Accordion>
-  <Accordion title="SimpleMDM shows Reconnect or a failed sync">
-    Caspian can no longer read SimpleMDM, usually because the key was deleted. Click **Reconnect** and paste a new one. Your devices and their history stay.
   </Accordion>
 </AccordionGroup>
 

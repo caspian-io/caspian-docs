@@ -34,6 +34,24 @@ Go to **Integrations**, click **SonarQube Cloud**, then **Disconnect**. Caspian 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="SonarQube Cloud sign-in expired">
+    The token expired or was revoked, or the person who made it left the organization. Your data stays.
+
+    1. In SonarQube Cloud, create a new token for Caspian as an admin. See [Connect SonarQube Cloud](#connect-sonarqube-cloud).
+    2. Open **Integrations**, click **SonarQube Cloud**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="SonarQube Cloud is missing a permission">
+    A permission Caspian needs in SonarQube Cloud was not given, or was taken away. Users and licences in SonarQube Cloud no longer update in Caspian.
+
+    1. In SonarQube Cloud, create a new token with every permission Caspian needs. See [Connect SonarQube Cloud](#connect-sonarqube-cloud).
+    2. Open **Integrations**, click **SonarQube Cloud**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected SonarQube Cloud is no longer an admin">
+    The account that connected SonarQube Cloud no longer has administrator rights there. Users and licences in SonarQube Cloud no longer update in Caspian.
+
+    1. In SonarQube Cloud, sign in as an admin and create a new token for Caspian. See [Connect SonarQube Cloud](#connect-sonarqube-cloud).
+    2. Open **Integrations**, click **SonarQube Cloud**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="SonarQube Cloud does not accept the token">
     Check the region first: a token works in its own region only. Then check that the token was not revoked and has not expired.
   </Accordion>
@@ -42,9 +60,6 @@ Go to **Integrations**, click **SonarQube Cloud**, then **Disconnect**. Caspian 
   </Accordion>
   <Accordion title="Someone is missing">
     A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **SonarQube Cloud**, then **Sync now**.
-  </Accordion>
-  <Accordion title="SonarQube Cloud shows Reconnect">
-    The token expired or was revoked, or the person who made it left the organization. Create a new token, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in SonarQube Cloud is not the email of anyone in your company, for example the private address of a GitHub account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

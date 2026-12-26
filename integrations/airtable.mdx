@@ -46,6 +46,24 @@ Go to **Integrations**, click **Airtable**, then **Disconnect**. Caspian stops r
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Airtable sign-in expired">
+    Airtable no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Airtable no longer update in Caspian.
+
+    1. In Airtable, create a new token for Caspian as an admin. See [Connect Airtable](#connect-airtable).
+    2. Open **Integrations**, click **Airtable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Airtable is missing a permission">
+    A permission Caspian needs in Airtable was not given, or was taken away. Users and licences in Airtable no longer update in Caspian.
+
+    1. In Airtable, create a new token with every permission Caspian needs. See [Connect Airtable](#connect-airtable).
+    2. Open **Integrations**, click **Airtable**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Airtable is no longer an admin">
+    The account that connected Airtable no longer has administrator rights there. Users and licences in Airtable no longer update in Caspian.
+
+    1. In Airtable, sign in as an admin and create a new token for Caspian. See [Connect Airtable](#connect-airtable).
+    2. Open **Integrations**, click **Airtable**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Airtable does not accept the token">
     The token was deleted or misses a scope. Create a new one with **schema.bases:read**, **workspacesAndBases:read** and **user.email:read**, and **Add all resources** under **Access**.
   </Accordion>

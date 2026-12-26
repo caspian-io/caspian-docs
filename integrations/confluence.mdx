@@ -43,6 +43,24 @@ Go to **Integrations**, click **Confluence**, then **Disconnect**. This also dis
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Confluence sign-in expired">
+    Confluence no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Confluence no longer update in Caspian.
+
+    1. Open **Integrations**, click **Confluence**, then **Reconnect**.
+    2. Sign in to Confluence as a site admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Confluence is missing a permission">
+    A permission Caspian needs in Confluence was not given, or was taken away. Users and licences in Confluence no longer update in Caspian.
+
+    1. Open **Integrations**, click **Confluence**, then **Grant access**.
+    2. Approve every permission Confluence asks for.
+  </Accordion>
+  <Accordion title="The account that connected Confluence is no longer an admin">
+    The account that connected Confluence no longer has administrator rights there. Users and licences in Confluence no longer update in Caspian.
+
+    1. Open **Integrations**, click **Confluence**, then **Reconnect**.
+    2. Sign in to Confluence as a site admin.
+  </Accordion>
   <Accordion title="Nobody shows">
     Caspian reads who uses Confluence only through the account of a site admin. An older connection can also miss a right that Caspian needs now. In both cases, connect again as a site admin.
   </Accordion>

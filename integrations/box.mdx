@@ -43,6 +43,24 @@ Go to **Integrations**, click **Box**, then **Disconnect**. Caspian stops readin
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Box sign-in expired">
+    Box no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Box no longer update in Caspian.
+
+    1. In Box, create new credentials for Caspian as an admin. See [Connect Box](#connect-box).
+    2. Open **Integrations**, click **Box**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Box is missing a permission">
+    A permission Caspian needs in Box was not given, or was taken away. Users and licences in Box no longer update in Caspian.
+
+    1. In Box, create new credentials with every permission Caspian needs. See [Connect Box](#connect-box).
+    2. Open **Integrations**, click **Box**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Box is no longer an admin">
+    The account that connected Box no longer has administrator rights there. Users and licences in Box no longer update in Caspian.
+
+    1. In Box, sign in as an admin and create new credentials for Caspian. See [Connect Box](#connect-box).
+    2. Open **Integrations**, click **Box**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Box does not accept the values">
     Check that the app is authorized: in the Box Admin Console, open **Platform**, then **Platform Apps**. The app must be both authorized and enabled. Check also that the Enterprise ID holds only digits.
   </Accordion>

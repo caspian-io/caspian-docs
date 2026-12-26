@@ -39,11 +39,26 @@ Go to **Integrations**, click **Gainsight**, then **Disconnect**. Caspian stops 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Gainsight sign-in expired">
+    Someone deleted the connection in Gainsight or changed its credentials. Your data stays.
+
+    1. Open **Integrations**, click **Gainsight**, then **Reconnect**.
+    2. Sign in to Gainsight as an admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Gainsight is missing a permission">
+    A permission Caspian needs in Gainsight was not given, or was taken away. Users and licences in Gainsight no longer update in Caspian.
+
+    1. Open **Integrations**, click **Gainsight**, then **Grant access**.
+    2. Approve every permission Gainsight asks for.
+  </Accordion>
+  <Accordion title="The account that connected Gainsight is no longer an admin">
+    The account that connected Gainsight no longer has administrator rights there. Users and licences in Gainsight no longer update in Caspian.
+
+    1. Open **Integrations**, click **Gainsight**, then **Reconnect**.
+    2. Sign in to Gainsight as an admin.
+  </Accordion>
   <Accordion title="Could not connect Gainsight">
     Gainsight did not accept what you pasted. Check the address, the **OAuth API Key** and the **OAuth API Secret**. The address ends in `gainsightcloud.com`; a domain of your own in front of Gainsight does not work here.
-  </Accordion>
-  <Accordion title="Gainsight shows Reconnect">
-    Someone deleted the connection in Gainsight or changed its credentials. Generate new OAuth credentials, click **Reconnect** and paste them. Your data stays.
   </Accordion>
   <Accordion title="Caspian shows fewer people than Gainsight">
     Gainsight also lists people who cannot sign in: **Internal Collaborators**, colleagues who can only be mentioned, and **External** users, customers a page was shared with. They have no access, so Caspian leaves them out. Someone who is inactive in Gainsight has no access either.

@@ -37,6 +37,24 @@ Go to **Integrations**, click **Auth0**, then **Disconnect**. Nobody loses a rol
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Auth0 sign-in expired">
+    Auth0 no longer accepts the access Caspian was given, for example because it expired or was taken away. Users, groups and sign-ins from Auth0 no longer update in Caspian.
+
+    1. In Auth0, create new credentials for Caspian as an admin. See [Connect Auth0](#connect-auth0).
+    2. Open **Integrations**, click **Auth0**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Auth0 is missing a permission">
+    A permission Caspian needs in Auth0 was not given, or was taken away. Users, groups and sign-ins from Auth0 no longer update in Caspian.
+
+    1. In Auth0, create new credentials with every permission Caspian needs. See [Connect Auth0](#connect-auth0).
+    2. Open **Integrations**, click **Auth0**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Auth0 is no longer an admin">
+    The account that connected Auth0 no longer has administrator rights there. Users, groups and sign-ins from Auth0 no longer update in Caspian.
+
+    1. In Auth0, sign in as an admin and create new credentials for Caspian. See [Connect Auth0](#connect-auth0).
+    2. Open **Integrations**, click **Auth0**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Auth0 rejects the client ID and secret">
     Copy the **Client Secret** again and check that the application has access to the **Auth0 Management API**. Check also that the **Domain** is the one on the **Settings** tab, such as `acme.eu.auth0.com`.
   </Accordion>

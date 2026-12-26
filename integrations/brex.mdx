@@ -32,8 +32,23 @@ Go to **Integrations**, click **Brex**, then **Disconnect**. Caspian stops readi
 ## Something wrong?
 
 <AccordionGroup>
-  <Accordion title="Brex shows Reconnect">
-    Someone revoked the token, or the person who made it is no longer active in Brex. Create a new token, click **Reconnect** and paste it. Your data stays.
+  <Accordion title="Brex sign-in expired">
+    Someone revoked the token, or the person who made it is no longer active in Brex. Your data stays.
+
+    1. In Brex, create a new token for Caspian as an admin. See [Connect Brex](#connect-brex).
+    2. Open **Integrations**, click **Brex**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Brex is missing a permission">
+    A permission Caspian needs in Brex was not given, or was taken away. Users and licences in Brex no longer update in Caspian.
+
+    1. In Brex, create a new token with every permission Caspian needs. See [Connect Brex](#connect-brex).
+    2. Open **Integrations**, click **Brex**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Brex is no longer an admin">
+    The account that connected Brex no longer has administrator rights there. Users and licences in Brex no longer update in Caspian.
+
+    1. In Brex, sign in as an admin and create a new token for Caspian. See [Connect Brex](#connect-brex).
+    2. Open **Integrations**, click **Brex**, then **Reconnect** and paste the new token.
   </Accordion>
   <Accordion title="Caspian says the token may not read users or companies">
     The token misses one of the two rights, or the person who made it is not an admin. Create a new token as an account admin, with **Read** for users and for companies.

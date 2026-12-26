@@ -34,11 +34,26 @@ Go to **Integrations**, click **Rollbar**, then **Disconnect**. Caspian stops re
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Rollbar sign-in expired">
+    Someone deleted the token or took away its scope **read**. Your data stays.
+
+    1. In Rollbar, create a new token for Caspian as an admin. See [Connect Rollbar](#connect-rollbar).
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Rollbar is missing a permission">
+    A permission Caspian needs in Rollbar was not given, or was taken away. Users and licences in Rollbar no longer update in Caspian.
+
+    1. In Rollbar, create a new token with every permission Caspian needs. See [Connect Rollbar](#connect-rollbar).
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Rollbar is no longer an admin">
+    The account that connected Rollbar no longer has administrator rights there. Users and licences in Rollbar no longer update in Caspian.
+
+    1. In Rollbar, sign in as an admin and create a new token for Caspian. See [Connect Rollbar](#connect-rollbar).
+    2. Open **Integrations**, click **Rollbar**, then **Reconnect** and paste the new token.
+  </Accordion>
   <Accordion title="Rollbar does not accept the token">
     Use a token from the tab **Service** of the account's settings, with the scope **read**. The token of one project cannot list people, and Caspian says only that the token was refused.
-  </Accordion>
-  <Accordion title="Rollbar shows Reconnect">
-    Someone deleted the token or took away its scope **read**. Create a new one, click **Reconnect** and paste it. Your data stays.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows everyone on the **Members** page of the account. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Rollbar**, then **Sync now**.

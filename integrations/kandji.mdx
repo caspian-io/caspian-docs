@@ -37,6 +37,24 @@ Go to **Integrations**, click **Iru (Kandji)**, then **Disconnect**. Caspian del
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Iru (Kandji) sign-in expired">
+    Caspian can no longer read Iru, usually because the token was deleted. Your devices and their history stay.
+
+    1. In Iru (Kandji), create new credentials for Caspian as an admin. See [Connect Iru](#connect-iru).
+    2. Open **Integrations**, click **Iru (Kandji)**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Iru (Kandji) is missing a permission">
+    A permission Caspian needs in Iru (Kandji) was not given, or was taken away. Devices from Iru (Kandji) no longer update in Caspian.
+
+    1. In Iru (Kandji), create new credentials with every permission Caspian needs. See [Connect Iru](#connect-iru).
+    2. Open **Integrations**, click **Iru (Kandji)**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Iru (Kandji) is no longer an admin">
+    The account that connected Iru (Kandji) no longer has administrator rights there. Devices from Iru (Kandji) no longer update in Caspian.
+
+    1. In Iru (Kandji), sign in as an admin and create new credentials for Caspian. See [Connect Iru](#connect-iru).
+    2. Open **Integrations**, click **Iru (Kandji)**, then **Reconnect** and paste the new credentials.
+  </Accordion>
   <Accordion title="Iru does not accept the token">
     Check that the token may read **Device list**, **Device details** and **Application list**. In Iru you can change that later in the **API tokens** tab.
   </Accordion>
@@ -48,9 +66,6 @@ Go to **Integrations**, click **Iru (Kandji)**, then **Disconnect**. Caspian del
   </Accordion>
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address Iru has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
-  </Accordion>
-  <Accordion title="Iru shows Reconnect or a failed sync">
-    Caspian can no longer read Iru, usually because the token was deleted. Click **Reconnect** and paste a new one. Your devices and their history stay.
   </Accordion>
 </AccordionGroup>
 
