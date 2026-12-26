@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace"]} texts={{ groups: "Your user groups and who is in them, on Postman Enterprise", "last-used": "The last day each person used Postman, on Postman Enterprise" }} />
 
 ## Connect Postman
 
@@ -37,6 +37,9 @@ Go to **Integrations**, click **Postman**, then **Disconnect**. Caspian stops re
   </Accordion>
   <Accordion title="Someone is missing">
     Someone who has not accepted the invitation is not in Postman's list yet, and a guest who only sees a shared collection is not in the team. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Postman**, then **Sync now**.
+  </Accordion>
+  <Accordion title="Groups or last used are empty">
+    Postman gives these only on its Enterprise plan. On a new Enterprise plan or trial, the last day can stay empty at first.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Postman is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
