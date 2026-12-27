@@ -1,6 +1,6 @@
 ---
 title: "Default Apps"
-description: "Give an app automatically to every new hire of a group, during onboarding."
+description: "Give an app automatically to the new hires of a group, during onboarding only."
 ---
 
 *Updated 27 December 2026.*
@@ -9,13 +9,29 @@ description: "Give an app automatically to every new hire of a group, during onb
 
 A **Default App** belongs to a group. Every new hire in that group gets the app during onboarding. A Default App of **Everyone** goes to all new hires.
 
-It is for new hires only. People who are in the group already, or who join it later, do not get the app from it.
+<Warning>
+  A Default App works during onboarding only. Someone who is added to the group in any other way does not get the app automatically.
+</Warning>
+
+## Who gets the app
+
+| Situation | Gets the app automatically? |
+| --- | --- |
+| A new hire is onboarded in Caspian, in this group | **Yes** |
+| Someone is already in the group when the Default App is turned on | No |
+| Someone moves to the group later, for example after a change of team | No |
+| The identity provider or the HR tool adds someone to the group, without an onboarding in Caspian | No |
+| Someone is added to the group by hand | No |
+
+In every **No** case, [give the app by hand](#give-the-app-without-an-onboarding).
+
+An onboarding shows the Default Apps of the new hire's groups already selected. Deselect an app there when this new hire does not need it.
 
 ## Turn it on
 
 1. In Caspian, go to **Access Management**.
 2. Click the cell of a group and an app.
-3. Click **Automatically Give &lt;App&gt; to New Hires in &lt;Group&gt;**.
+3. Click **Automatically Give to &lt;Group&gt; During Onboarding**.
 4. Turn the switch on.
 5. Fill in the two fields below when needed, then click **Save**.
 
@@ -26,10 +42,10 @@ It is for new hires only. People who are in the group already, or who join it la
 
 A small arrow in a cell of the Access Matrix marks a Default App.
 
-## Give the app to people already in the group
+## Give the app without an onboarding
 
-Click the cell of the group and the app, then **No Access**. Click a person to give the app to that person.
+In the Access Matrix, click the cell of the group and the app, then **No Access**. Click **Give Access** next to the person.
 
 ## Turn it off
 
-Open the Default App again, turn the switch off and click **Save**. Nobody loses the app. New hires who start after that no longer get it.
+Open the Default App again, turn the switch off and click **Save**. Nobody loses the app. New onboardings no longer select it.
