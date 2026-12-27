@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "workspace", "api-keys"]} texts={{ "api-keys": "API tokens of the account and Access service tokens, only when Caspian's token may read them. Caspian never sees the token itself" }} />
 
 Caspian never reads domains or traffic, and never changes anything in Cloudflare.
 

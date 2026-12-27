@@ -9,11 +9,12 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles", "last-used", "workspace"]}
+  reads={["accounts", "roles", "last-used", "workspace", "api-keys"]}
   texts={{
     accounts: "Every active user, by name and email",
     roles: "Admin, Default or Team Only",
     "last-used": "When each user last signed in to Aikido",
+    "api-keys": "IDE tokens, each with its owner and last use. Caspian never sees the token itself",
   }}
 />
 

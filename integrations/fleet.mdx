@@ -9,9 +9,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles", "last-used", "plan", "workspace", "devices", "software", "disk-encryption"]}
+  reads={["accounts", "roles", "last-used", "plan", "workspace", "devices", "software", "disk-encryption", "service-accounts"]}
   texts={{
-    accounts: "Every Fleet user, by name and email. API-only users show without an email",
+    accounts: "Every Fleet user, by name and email.",
     roles: "The global role of each user: Admin, Maintainer, Observer and the others",
     plan: "Fleet Free or Fleet Premium",
     workspace: "The Fleet server that is connected",
@@ -57,8 +57,8 @@ Go to **Integrations**, click **Fleet**, then **Disconnect**. Caspian deletes it
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address Fleet has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
   </Accordion>
-  <Accordion title="A Fleet user is missing or has no email">
-    A new Fleet user shows after the next read, within three hours. To read now, go to **Integrations**, click **Fleet**, then **Sync now**. An open invitation is not a user yet, so it shows once the person accepts. API-only users have no real email in Fleet, so Caspian shows them without one, as **Not linked**. To link one to a person, open **Applications › Fleet › Users**, click **Link to user** at the end of the row and choose the person.
+  <Accordion title="A Fleet user is missing">
+    A new Fleet user shows after the next read, within three hours. To read now, go to **Integrations**, click **Fleet**, then **Sync now**. An open invitation is not a user yet, so it shows once the person accepts. API-only users are service accounts, so they are not under **Users**.
   </Accordion>
   <Accordion title="Fleet shows Reconnect or a failed sync">
     Caspian can no longer read Fleet, usually because the token was deleted together with its user. Click **Reconnect** and paste a new one. Your devices and their history stay.

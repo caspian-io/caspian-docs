@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "service-accounts", "api-keys"]} texts={{ "service-accounts": "API service apps, with their scopes", "api-keys": "The public keys of API service apps. Caspian never sees the private key" }} />
 
 Caspian also finds the apps in Okta and who has each one. It only reads, unless you allow a change as described below.
 

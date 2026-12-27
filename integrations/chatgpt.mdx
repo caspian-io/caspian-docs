@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used"]} texts={{ roles: "Owner, Admin, Member or Analytics viewer", licenses: "ChatGPT or Codex", "last-used": "The last day each member used ChatGPT, of the last 30 days" }} />
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "service-accounts", "api-keys", "ai-agents"]} texts={{ roles: "Owner, Admin, Member or Analytics viewer", licenses: "ChatGPT or Codex", "last-used": "The last day each member used ChatGPT, of the last 30 days", "service-accounts": "Service accounts, only when the admin key may read them", "api-keys": "The access tokens of service accounts, only when the admin key may read them. Caspian never sees the token itself", "ai-agents": "Workspace Agents and who owns them, only when the admin key may read them" }} />
 
 Caspian lists the active members of the workspace. It also reads open invitations, but does not list those people as users until they accept. It never reads chats, GPTs or files, and never changes anything in ChatGPT.
 
@@ -45,7 +45,7 @@ Go to **Integrations**, click **ChatGPT**, then **Disconnect**. Caspian stops re
     Check that the key comes from the ChatGPT Admin Console, was made in the same workspace as the workspace ID, and has **Users** read. A key also stops when it expires, when someone revokes it, or when the person who made it loses their role in the workspace. Then create a new key and connect again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Someone who has not accepted the invitation is not listed as a ChatGPT member yet. Neither is someone who is removed or inactive in ChatGPT. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Service accounts are not listed. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
+    Someone who has not accepted the invitation is not listed as a ChatGPT member yet. Neither is someone who is removed or inactive in ChatGPT. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Service accounts are not under **Users**. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **ChatGPT**, then **Sync now**.
   </Accordion>
   <Accordion title="Last used is empty">
     The key needs **Enterprise analytics API: Read**, and OpenAI has to turn on usage data for your workspace. No date can also mean that the person did not use ChatGPT in the last 30 days. Use from today usually shows the next day. For a workspace with more than 3,333 members, Caspian does not read last use from ChatGPT.
