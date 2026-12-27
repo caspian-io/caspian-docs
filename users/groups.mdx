@@ -7,7 +7,7 @@ description: "Groups of people from the identity provider and HR tools, or made 
 
 ## What it is
 
-A **user group** is a named set of people. Access rules give apps to groups: each group is a row in the **Access Matrix**, and onboarding and **Default Apps** pick groups too. Caspian shows the groups on the **Groups** tab of **Users**.
+A **user group** is a named set of people. Access rules give apps to groups: each group is a row in the **Access Matrix**, and onboarding and **Automatic Apps** pick groups too. Caspian shows the groups on the **Groups** tab of **Users**.
 
 There are three kinds of group:
 
@@ -23,7 +23,7 @@ A Caspian group can fill itself from a **Condition**: one or more rules on what 
 
 When people sync from the identity provider or an HR tool, Caspian checks the condition again: a person who now matches joins the group, and one who no longer matches leaves it. The group's access rules then give or take back access as they do for any group change.
 
-[Default Apps](/access/default-apps) are different: they are given during onboarding only. Someone who joins the group without an onboarding does not get its Default Apps.
+[Automatic apps](/access/default-apps) are different: they are given during onboarding only. Someone who joins the group without an onboarding does not get its automatic apps.
 
 People added by hand stay in the group whatever the condition says. A group with no condition holds only the people added by hand.
 
@@ -48,8 +48,8 @@ A group that is not useful in Caspian, such as a synced mailing group, can be hi
 A hidden group:
 
 - stays at the bottom of **Users** › **Groups**, greyed out, so it can be shown again;
-- no longer appears anywhere else: not in the Access Matrix, onboarding, Default Apps or group pickers.
+- no longer appears anywhere else: not in the Access Matrix, onboarding, Automatic Apps or group pickers.
 
-Hiding a group removes its access rules: the group's Access Matrix row and the Default Apps given to that group stop existing. Nobody loses an account in an app. Access the group used to give is then outside the rules for each person no other group or rule covers, and the Access report counts it under **Outside the rules**. A person another group still gives the app to keeps it under that group's rule.
+Hiding a group removes its access rules: the group's Access Matrix row and the automatic apps of that group stop existing. Nobody loses an account in an app. Access the group used to give is then outside the rules for each person no other group or rule covers, and the Access report counts it under **Outside the rules**. A person another group still gives the app to keeps it under that group's rule.
 
 **Show Group** brings the group back everywhere, without its old rules. Add new rules in the Access Matrix if the group needs them.
