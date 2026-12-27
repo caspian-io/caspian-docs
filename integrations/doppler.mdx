@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "workspace", "service-accounts"]} texts={{ "service-accounts": "Service accounts, when the audit token may read them" }} />
 
 Caspian never sees your secrets: the audit token it uses cannot read them.
 

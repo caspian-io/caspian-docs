@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace", "service-accounts"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
 
 ## Connect Mixpanel
 
@@ -63,7 +63,7 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
     Copy both again in full. The username ends in `.mp-service-account`. If you no longer have the secret, or the service account has expired, create a new one.
   </Accordion>
   <Accordion title="Someone is missing">
-    Someone who has not accepted the invitation in Mixpanel has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so Caspian does not list them.
+    Someone who has not accepted the invitation in Mixpanel has no access yet. They show after they accept, at the next read, within three hours. To read now, go to **Integrations**, click **Mixpanel**, then **Sync now**. Service accounts are not people, so they are not under **Users**.
   </Accordion>
   <Accordion title="A team is missing">
     Caspian reads the teams together with the users. A team you just made shows after the next read, or after **Sync now**. Someone who has not accepted the invitation yet is not shown in a team.

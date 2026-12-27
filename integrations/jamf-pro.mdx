@@ -9,11 +9,12 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles", "workspace", "devices", "software", "disk-encryption"]}
+  reads={["accounts", "roles", "workspace", "devices", "software", "disk-encryption", "service-accounts"]}
   texts={{
     accounts: "The user accounts that sign in to Jamf Pro, by name and email",
     roles: "The privilege set of an account with full access: Administrator, Auditor, Enrollment Only or Custom",
     workspace: "The Jamf Pro server that is connected",
+    "service-accounts": "API clients, only when the API role may read them",
   }}
 />
 

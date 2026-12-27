@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used"]} texts={{ roles: "Every role of each user, for example Admin, Developer or Viewer", "last-used": "When each user last signed in" }} />
+<IntegrationData reads={["accounts", "roles", "last-used", "service-accounts", "api-keys"]} texts={{ roles: "Every role of each user, for example Admin, Developer or Viewer", "last-used": "When each user last signed in", "api-keys": "Which users have an API key. Caspian never sees the key itself" }} />
 
 Your Looker can be on Google's address or on one of your own. Looker Studio is another product and is not read. Caspian never reads dashboards, Looks, models or the data behind them, and never changes anything in Looker.
 
@@ -68,7 +68,7 @@ Go to **Integrations**, click **Looker**, then **Disconnect**. Caspian stops rea
     The account of the key is not an admin. Give it the **Admin** role in Looker, then connect again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Users of dashboards you embed in your own product, service accounts and Looker's own support staff are not listed. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Looker**, then **Sync now**.
+    Users of dashboards you embed in your own product, service accounts and Looker's own support staff are not under **Users**. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Looker**, then **Sync now**.
   </Accordion>
   <Accordion title="Does this use up my API calls?">
     Yes, on Looker (Google Cloud core), which allows a number of admin API calls per month: 1,000 on the Standard edition, 10,000 on Enterprise and 100,000 on Embed. Caspian makes about 750 a month for a Looker with fewer than 500 users, and three more each time you click **Sync now** or open Looker in Integrations. On the Standard edition that leaves about 250 for your own scripts and other tools, so check what they use before you connect.

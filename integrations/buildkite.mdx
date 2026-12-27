@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is an administrator and who is a member" }} />
+<IntegrationData reads={["accounts", "roles", "workspace", "api-keys"]} texts={{ roles: "Who is an administrator and who is a member", "api-keys": "Agent tokens, only when Caspian's token may read them. Caspian never sees the agent token itself" }} />
 
-Caspian only reads the name of your organization and its members. It never reads pipelines, builds, logs or agents, and never changes anything in Buildkite.
+Caspian never reads pipelines, builds or logs, and never changes anything in Buildkite.
 
 ## Connect Buildkite
 
