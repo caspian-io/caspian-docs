@@ -189,6 +189,7 @@
           "integrations/sendgrid",
           "integrations/sentinelone",
           "integrations/sentry",
+          "integrations/servicenow",
           "integrations/shopify",
           "integrations/shortcut",
           "integrations/sigma",

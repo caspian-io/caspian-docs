@@ -9,14 +9,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles"]}
+  reads={["accounts", "roles", "service-accounts", "api-keys"]}
   texts={{
     accounts: "Everyone who holds a permission set on one of your AWS accounts, by name and email",
     roles: "The permission sets each person holds, on which AWS account",
+    "service-accounts": "IAM users that only have keys, when the stack gives Caspian security audit access",
+    "api-keys": "The keys of IAM users, when the stack gives Caspian security audit access. Caspian never sees the key itself",
   }}
 />
 
-Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. People without a permission set are not listed; a permission set someone gets through an Identity Center group counts too. IAM users and root users are not read.
+Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. People without a permission set are not listed; a permission set someone gets through an Identity Center group counts too. IAM users and root users are not listed as people.
 
 ## Connect AWS
 

@@ -9,11 +9,12 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "guests", "roles", "last-used"]}
+  reads={["accounts", "guests", "roles", "last-used", "api-keys"]}
   texts={{
     guests: "People whose email is outside your verified domains in Docker",
     roles: "Who is an Owner, Editor or Member",
     "last-used": "When each account last signed in or used Docker Desktop, on Docker Business with Insights turned on",
+    "api-keys": "Access tokens of the organization, only when Caspian's token may read them. Caspian never sees the token itself",
   }}
 />
 
