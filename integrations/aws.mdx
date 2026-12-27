@@ -9,16 +9,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData
-  reads={["accounts", "roles", "service-accounts", "api-keys"]}
+  reads={["accounts", "roles", "service-accounts", "api-keys", "ai-agents"]}
   texts={{
     accounts: "Everyone who holds a permission set on one of your AWS accounts, by name and email",
     roles: "The permission sets each person holds, on which AWS account",
-    "service-accounts": "IAM users that only have keys, when the stack gives Caspian security audit access",
-    "api-keys": "The keys of IAM users, when the stack gives Caspian security audit access. Caspian never sees the key itself",
+    "service-accounts": "IAM users that only have keys, and IAM roles that something outside the account may take, such as GitHub Actions",
+    "api-keys": "The keys of IAM users, also those for one AWS service, such as Amazon Bedrock. Caspian never sees the key itself",
+    "ai-agents": "Bedrock agents and AgentCore runtimes, in every region the account has on",
   }}
 />
 
 Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. People without a permission set are not listed; a permission set someone gets through an Identity Center group counts too. IAM users and root users are not listed as people.
+
+Service accounts, API keys and AI agents are read from every AWS account you connect, also one without IAM Identity Center.
 
 ## Connect AWS
 
@@ -43,9 +46,10 @@ You sign in to AWS through IAM Identity Center? Use the **SSO** tab: enter your 
 The stack gives Caspian one role, and the dialog always creates it the same way:
 
 - **Read** IAM Identity Center: its users, group memberships, permission sets and who holds them, and the accounts in your organization. That is what Caspian shows.
+- **Read** the account's service accounts, keys and AI agents: names, dates and whether a key is on, never a key itself.
 - **Assign and remove permission sets**, but only the ones you tag `caspian-grantable=true` in IAM Identity Center. Caspian does this only when someone approves an access request in Caspian, and CloudTrail records the approver's email on every change. Never on the account the stack runs in.
 
-Caspian cannot read your bills or your security settings, and it cannot create IAM users or change a permission set. Tag no permission set and Caspian only reads.
+Caspian cannot read your bills or the rest of your security settings, and it cannot create IAM users or change a permission set. Tag no permission set and Caspian only reads.
 
 Your people show in Caspian within a few minutes, under **Applications › AWS › Users** and on each person.
 
@@ -64,6 +68,9 @@ Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. 
   </Accordion>
   <Accordion title="No people show up">
     The stack runs in an account that is not the management account or the Identity Center delegated administrator. Create it there.
+  </Accordion>
+  <Accordion title="No service accounts, keys or AI agents show up">
+    A stack made before 27 December 2026 does not let Caspian read them. In CloudFormation, delete the Caspian stack, disconnect AWS in Caspian and connect it again.
   </Accordion>
   <Accordion title="A person shows Not linked">
     The email in Identity Center is not the work email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
