@@ -1,27 +1,35 @@
 ---
 title: "Default Apps"
-description: "Give an app to everyone who joins a group from now on: new employees and people added to the group later."
+description: "Give an app automatically to every new hire of a group, during onboarding."
 ---
 
-*Updated 13 December 2026.*
+*Updated 27 December 2026.*
 
 ## What it is
 
-A **Default App** belongs to a group. Everyone who joins that group gets the app from then on:
+A **Default App** belongs to a group. Every new hire in that group gets the app during onboarding. A Default App of **Everyone** goes to all new hires.
 
-- **New employees**, during onboarding.
-- **Existing people** who are added to the group later, by the identity provider or HR sync, or by hand.
+It is for new hires only. People who are in the group already, or who join it later, do not get the app from it.
 
-[Agent Instructions](/access/agent-instructions) on a Default App apply to everyone it gives the app to.
+## Turn it on
 
-## Open it
+1. In Caspian, go to **Access Management**.
+2. Click the cell of a group and an app.
+3. Click **Automatically Give &lt;App&gt; to New Hires in &lt;Group&gt;**.
+4. Turn the switch on.
+5. Fill in the two fields below when needed, then click **Save**.
 
-In Caspian, go to **Access Management** and open **Access Matrix**. Click the cell of a group and an app, then the **Default App?** card.
+| Field | What it does |
+| --- | --- |
+| **Role or Team** | The role, seat or team in the app, such as "admin" or "Pro seat". Leave it empty for the default role. See [Role or Team](/access/agent-instructions). |
+| **Assign Task To** | The user or group that gives the app. With a group, every member sees the task and one of them does it. Starts on the app's owner, or on the workspace's admins and owners when the app has none. |
 
-## People already in the group
+A small arrow in a cell of the Access Matrix marks a Default App.
 
-People who are already in the group when the Default App is made do not get the app automatically. The Default App dialog lists them under **Already in &lt;Group&gt;**. Click **Give Access** next to a person to give the app to that person.
+## Give the app to people already in the group
 
-## Remove a Default App
+Click the cell of the group and the app, then **No Access**. Click a person to give the app to that person.
 
-Removing a Default App takes nobody's access away. People who have the app keep it; only people who join the group afterwards no longer get it.
+## Turn it off
+
+Open the Default App again, turn the switch off and click **Save**. Nobody loses the app. New hires who start after that no longer get it.
