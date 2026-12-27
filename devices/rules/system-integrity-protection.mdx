@@ -1,5 +1,5 @@
 ---
-title: "System protections need to be on"
+title: "System protections are on"
 description: "The protections built into the system stay on, so malware cannot quietly take over the device."
 ---
 
@@ -26,7 +26,7 @@ Caspian checks that System Integrity Protection, Gatekeeper, app integrity check
 1. Turn Gatekeeper on: open **System Settings › Privacy & Security** and under **Security** set **Allow applications from** to **App Store & Known Developers**.
 2. Turn System Integrity Protection and Full Security back on: shut the Mac down, hold the power button until **Options** appears and open it. In **Utilities › Terminal**, type `csrutil enable`, which turns System Integrity Protection back on. For Full Security, open **Utilities › Startup Security Utility**, choose the disk and pick **Full Security**. Then restart.
 3. Fix folder permissions in Terminal as an administrator. For a home folder, `sudo chmod 700 /Users/<name>` lets only its owner open it. For an app that everyone can change, `sudo chmod -R o-w /Applications/<App>.app` takes that right away.
-4. Send a configuration profile from the company's MDM that keeps Gatekeeper on. For this rule, Caspian counts Gatekeeper only when such a profile sets it.
+4. Send a configuration profile from the company's MDM that keeps Gatekeeper on. For this setting, Caspian counts Gatekeeper only when such a profile sets it.
 
 ## What the person using the device does
 

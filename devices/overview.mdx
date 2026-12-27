@@ -1,16 +1,38 @@
 ---
 title: "Devices"
-description: "How Caspian shows company devices and their posture."
+description: "Every company device in one list: computers, phones and servers, who has each one, and what needs attention."
 ---
 
-Devices lists the devices Caspian detects, with owner, platform and posture. They come from connected device management tools such as [Iru (Kandji)](/integrations/kandji), [JumpCloud](/integrations/jumpcloud), [SimpleMDM](/integrations/simplemdm), [Hexnode](/integrations/hexnode) and [Fleet](/integrations/fleet), and from the Caspian endpoint agent.
+## What it is
 
-On the Devices page you can:
+**Devices** lists every company device Caspian knows about: computers, phones, tablets and servers. A device shows up from any of these sources:
 
-- see each device's owner and platform;
-- check whether devices meet the posture policies set for the workspace;
-- see policy violations and notify the device owner.
+- **The Caspian app** on a Mac or Windows PC. See [Install the Caspian app](/devices/install-caspian-app).
+- **A connected MDM:** [Fleet](/integrations/fleet), [JumpCloud](/integrations/jumpcloud) or [Hexnode](/integrations/hexnode). An Iru (Kandji), Jamf Pro or SimpleMDM connection made earlier stays.
+- **Sign-ins** to Google Workspace, Microsoft Entra or Okta. These devices have no Caspian app and no MDM yet.
+- **[Caspian MDM](/devices/mdm/overview)**, coming soon.
 
-Employees see their own laptop under Home, with the checks it needs to pass and a step to fix each one.
+## Read the list
 
-Caspian can also manage company devices itself. See [Caspian MDM](/devices/mdm/overview).
+The columns are **Device**, **OS**, **Assigned To**, **Serial Number**, **Group** and **Findings**. An icon shows the type of each device, and hovering over the operating system icon shows its name. The **Filter** button narrows the list, for example by **Type** (Computer, Phone, Tablet, Server or Other), **Assigned To** or **Operating System**.
+
+A sign-in to Google Workspace names no device, so Caspian names it after the user and the model, such as "Anna's iPhone 16". A server that users sign in to Google from is in the list too.
+
+Click a device to open it: its findings and details, its **Applications**, and the countries it signed in from under **Sign-In Locations**.
+
+## Add a device
+
+Click **Connect Device**:
+
+- **Install Manually:** download the Caspian app, or copy the download link for a user. Good for small teams.
+- **Deploy via MDM:** download the installers, the Mac configuration profile and the Windows install command, and roll them out with the MDM in use.
+
+A computer without the Caspian app has a finding on the device, **Doesn't have the Caspian app installed**. Caspian cannot see what is installed on it, or whether it is encrypted and up to date, until the app runs there.
+
+## Hide a device
+
+The eye icon next to a device's name hides it, for example a test machine. A hidden device moves to the bottom of the list in grey, no longer counts and raises no finding. The same icon shows it again. Only a device without the Caspian app and outside Caspian MDM can be hidden, and it comes back by itself once either reaches it.
+
+## Groups and checks
+
+Every device is in one [device group](/devices/groups). The group decides which [checks](/devices/checks) the device must pass. Users see their own device under Home, with a step to fix each check that fails.
