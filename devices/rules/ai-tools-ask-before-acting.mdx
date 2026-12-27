@@ -1,0 +1,32 @@
+---
+title: "Claude Code and Codex ask before acting"
+description: "Claude Code and Codex ask before they run commands or change files, so an AI coding tool cannot quietly delete files, leak secrets or push code on a laptop that holds company data."
+---
+
+*macOS only.*
+
+## What it means
+
+Claude Code and Codex ask before they run commands or change files. Claude Code must not skip its permission prompts. Codex must not run without approval or with full disk access.
+
+## Why it matters
+
+An AI coding tool that never asks can delete files, leak secrets or push code from a laptop that holds company data.
+
+## How Caspian checks
+
+Caspian checks each user's Claude Code and Codex settings on the device: Claude Code must not skip its permission prompts and Codex must not run without approval or with full disk access.
+
+## How to fix
+
+**In short:** Make Claude Code and Codex ask before they run commands or change files.
+
+### On a Mac
+
+1. For Claude Code, remove `"defaultMode": "bypassPermissions"` from `~/.claude/settings.json`.
+2. For Codex, set `approval_policy` to `"on-request"` in `~/.codex/config.toml` and remove `sandbox_mode = "danger-full-access"`.
+
+## Related
+
+- [All device rules](/devices/rules)
+- [Device Groups](/devices/groups)

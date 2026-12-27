@@ -30,6 +30,10 @@
         "pages": ["getting-started/connect-identity-provider"]
       },
       {
+        "group": "Findings",
+        "pages": ["findings"]
+      },
+      {
         "group": "Integrations",
         "pages": [
           "integrations/overview",
@@ -239,14 +243,16 @@
       },
       {
         "group": "Users",
-        "pages": ["users/groups"]
+        "pages": ["users/groups", "app-usage"]
       },
       {
         "group": "Devices",
         "pages": [
           "devices/overview",
+          "devices/install-caspian-app",
           "devices/checks",
           "devices/groups",
+          "devices/browser-extensions",
           "devices/device-actions",
           {
             "group": "Device Rules",
@@ -286,7 +292,26 @@
               "devices/rules/gatekeeper",
               "devices/rules/find-my",
               "devices/rules/signed-apps",
-              "devices/rules/required-profiles"
+              "devices/rules/required-profiles",
+              "devices/rules/login-banner",
+              "devices/rules/sleep-settings",
+              "devices/rules/location-services",
+              "devices/rules/bonjour-advertising",
+              "devices/rules/time-machine-backup",
+              "devices/rules/icloud-sync",
+              "devices/rules/media-sharing",
+              "devices/rules/auto-login-off",
+              "devices/rules/guest-account-off",
+              "devices/rules/only-company-admins",
+              "devices/rules/automatic-updates-on",
+              "devices/rules/content-caching-off",
+              "devices/rules/ai-tools-ask-before-acting",
+              "devices/rules/no-blocked-ai-app",
+              "devices/rules/local-model-servers",
+              "devices/rules/security-agent-approved",
+              "devices/rules/outside-accounts",
+              "devices/rules/risky-code",
+              "devices/rules/internet-sharing-off"
             ]
           },
           {
