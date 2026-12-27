@@ -1,0 +1,77 @@
+---
+title: "ADP"
+description: "Connect ADP Workforce Now to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+Caspian also reads where each person works. It does not keep pay or private details such as home addresses, and never changes anything in ADP.
+
+Custom fields in ADP are not read.
+
+## Connect ADP
+
+This works with **ADP Workforce Now**. Your company also needs **ADP API Central**, a paid add-on that a Workforce Now administrator buys in ADP Marketplace. You need to be able to make a project in it.
+
+<Steps>
+  <Step title="Create a project in ADP API Central">
+    Sign in to ADP API Central, open **Projects** and click **Create a project**. Name it Caspian, choose the use case **Worker Demographic Data (Read Only)** and click **Create Project**.
+
+    Then open **APIs** in the project. If the Workers API is not there, click **Add more APIs** and add it with the permission to read workers. Without it, Caspian cannot read ADP. Ask your Workforce Now administrator to let the project see every worker.
+  </Step>
+  <Step title="Get the certificate and the private key">
+    In the project, open **Credentials** and click **Manage certificate**, then **Request certificate**. Follow the steps and save the private key right away: ADP shows it only once. When the certificate is ready, download it. This can take a while.
+  </Step>
+  <Step title="Copy the client ID and the client secret">
+    Both are under **Credentials** in the same project. Turn on **Show secret** to see the client secret.
+  </Step>
+  <Step title="Fill in the form in Caspian">
+    Go to **Integrations** and click **ADP**. Fill in **Client ID** and **Client secret**. Open the certificate and the private key in a text editor and paste each one whole in **Certificate** and **Private key**, with the lines that say BEGIN and END. Click **Connect**.
+
+    <Frame>
+      <img src="/images/adp/adp-connect.png" alt="The ADP dialog in Caspian with the fields for the client ID, client secret, certificate and private key" />
+    </Frame>
+  </Step>
+</Steps>
+
+When it worked, the ADP dialog in Caspian shows a **Disconnect** button. Caspian reads ADP right away, and then every 6 hours.
+
+To see your new hires, choose ADP as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **ADP** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+
+The certificate works for two years. After that, Caspian can no longer read ADP. Request a new one in the same project before it ends. When the ADP dialog in Caspian shows **Reconnect**, fill in all four fields with the new certificate and key and click it. Do not disconnect ADP for this: that removes its people, onboardings and offboardings from Caspian.
+
+## Disconnect
+
+Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops reading ADP and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in ADP itself. To end the access too, delete the project in ADP API Central.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="ADP rejects the values">
+    The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work. Change it with `openssl pkcs8 -topk8 -nocrypt -in old.key -out new.key` and paste the new one.
+  </Accordion>
+  <Accordion title="ADP is connected but cannot read yet, and lacks a permission">
+    The project may not read your workers. In ADP API Central, open **APIs** in the project, click **Add more APIs** and add the Workers API with the permission to read workers. Also ask your Workforce Now administrator to check that the project may see every worker. Caspian does not try again by itself here. Open **ADP** under **Integrations**, fill in all four fields again and click **Reconnect**. If you do not see **Reconnect**, choose ADP under **HR System** ([see above](#connect-adp)) and open **Users › Onboardings**. Caspian reads ADP again when that page opens. If the label still says **ADP sync failed**, wait a few minutes and reload the page.
+  </Accordion>
+  <Accordion title="Caspian says ADP showed no workers">
+    ADP answers, but gives an empty list. Ask your Workforce Now administrator to check that the project may see every worker. You do not have to connect again, even if Caspian says so: it tries again by itself after about 30 minutes.
+  </Accordion>
+  <Accordion title="People are missing">
+    The project may see only a part of your company. Ask your Workforce Now administrator to check that it may see every worker. While people are missing, Caspian adds and updates the people it can read, but does not remove anybody.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Caspian reads ADP every 6 hours. To read now, open **Users › Onboardings** and click the **ADP sync** label at the top. You see that label once ADP is chosen under **HR System**.
+  </Accordion>
+  <Accordion title="ADP shows Reconnect">
+    Caspian can no longer read ADP, for example because the certificate is older than two years, the client secret changed or the project may no longer read workers. Fix that in ADP API Central. Then fill in all four fields again and click **Reconnect**.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/adp/logo.png" />

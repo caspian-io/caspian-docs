@@ -1,0 +1,51 @@
+---
+title: "Brex"
+description: "Connect Brex to Caspian to see who has a Brex account, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+## Connect Brex
+
+You need to be an **account admin** in Brex. If your company has no Brex business account, a **card admin** does it.
+
+<Steps>
+  <Step title="Create a token">
+    In [Brex](https://dashboard.brex.com/settings/developer), open **Developer**, then **Settings**, and click **Create Token**. Brex may ask you to accept its API agreement first. Name the token Caspian. Choose **Read** for users and for companies, and leave everything else off. Click **Allow Access** and copy the token: Brex shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Brex**. Paste the token, which starts with `bxt_`, under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Brex › Users** and on each person. Caspian only reads, and never sees cards, expenses, transactions or balances. One connection reads one Brex account.
+
+## Disconnect
+
+Go to **Integrations**, click **Brex**, then **Disconnect**. Caspian stops reading Brex. Users seen only through Brex disappear from Caspian. Nothing changes in Brex itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Brex shows Reconnect">
+    Someone revoked the token, or the person who made it is no longer active in Brex. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian says the token may not read users or companies">
+    The token misses one of the two rights, or the person who made it is not an admin. Create a new token as an account admin, with **Read** for users and for companies.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation, is suspended, or came in from your HR system and was never invited cannot use Brex, so they are not in the list Caspian reads from Brex. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Brex does not always say whether someone accepted, so a person whose activation is pending can show. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Brex**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Brex is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/brex/logo.png" />

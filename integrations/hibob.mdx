@@ -5,7 +5,7 @@ description: "Connect HiBob to Caspian so that joiners, movers and leavers in Bo
 
 import { AppLogo } from "/snippets/app-logo.jsx"
 
-*Updated 23 December 2026.*
+*Updated 25 December 2026.*
 
 ## Overview
 
@@ -157,6 +157,9 @@ Caspian can no longer read Bob from that moment. After its next read it shows th
   </Accordion>
   <Accordion title="Connect fails after HiBob was disconnected">
     Disconnecting HiBob in Caspian leaves the app installed in Bob. For 25 days you can connect again without a new install. After that, first uninstall Caspian in Bob › **Marketplace** › **Manage apps**.
+  </Accordion>
+  <Accordion title="Bob says “App is already installed”">
+    Bob allows one Caspian install per company, and another Caspian workspace already holds it. To keep that workspace connected, click **HiBob says Caspian is already installed?** in the HiBob window in Caspian, then **Get a Code**, and follow the steps. If nobody uses that workspace anymore, uninstall Caspian in Bob › **Marketplace** › **Manage apps**, then click **Connect** again.
   </Accordion>
   <Accordion title="Someone shows twice, or is not matched to their accounts">
     Caspian matches people on their work email. Check that the work email in Bob is the one in the identity provider.

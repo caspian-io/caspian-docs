@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace"]} />
 
 Caspian never reads logs, metrics or dashboards.
 
@@ -46,6 +46,9 @@ Go to **Integrations**, click **Datadog**, then **Disconnect**. Caspian stops re
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian shows active users, not invitations nobody accepted and not deactivated users. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Datadog**, then **Sync now**.
+  </Accordion>
+  <Accordion title="The teams are missing">
+    The application key is limited to certain scopes. Give it the scopes `user_access_read` and `teams_read`, or create a key without scopes. Then click **Sync now**.
   </Accordion>
   <Accordion title="Datadog shows Reconnect">
     Caspian can no longer read Datadog, for example because a key was deleted, or because the person who made the application key was deactivated. Paste new keys and click **Reconnect**. Your data stays.

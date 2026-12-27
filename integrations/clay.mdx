@@ -1,0 +1,68 @@
+---
+title: "Clay"
+description: "Connect Clay to Caspian to see who is in your Clay workspace and with which role."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+This is Clay from clay.com, the tool for sales data.
+
+| What Caspian reads | In Clay |
+| --- | --- |
+| People: name and email | **Settings › Team**. Someone marked **Pending** did not accept the invitation yet and does not show in Caspian |
+| Role: Admin, Editor, Viewer or Sales Rep | **Role** in the same list |
+| Workspace name | Every workspace where you are an Admin. One where you have another role is never read |
+
+Clay has no paid seats per person, and does not share when someone was last in. Caspian never reads your tables, leads or campaigns, and never changes anything in Clay.
+
+## Connect Clay
+
+You need to be an **Admin** of the Clay workspace.
+
+<Steps>
+  <Step title="Get your key in Clay">
+    In Clay, open **Settings**, then **Account**. Under **API key (legacy)**, create a key and copy it. Clay shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Clay**. Paste the key under **API key (legacy)**, then click **Connect**.
+  </Step>
+</Steps>
+
+<Warning>
+  Everyone has one legacy key. If you already use yours somewhere else, for example in Zapier, paste that same key. When you make a new one, the old one stops working everywhere.
+</Warning>
+
+Your people show in Caspian within a few minutes, under **Applications › Clay › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Clay**, then **Disconnect**. Caspian stops reading Clay. Users seen only through Clay disappear from Caspian. Nothing changes in Clay itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the key">
+    Clay has two kinds of keys. The one under **API and CLI** cannot read people. Use the **API key (legacy)** under **Settings › Account**.
+  </Accordion>
+  <Accordion title="Caspian says the person is not an admin">
+    The person who made the key is not an Admin of a Clay workspace. Ask an Admin to make you one under **Settings › Team**, or connect with the key of an Admin.
+  </Accordion>
+  <Accordion title="Clay shows Reconnect">
+    Clay refused the key. Most often a new key was made, which stops the old one. Click **Reconnect** and paste the new key. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who did not accept the invitation yet does not show. Someone new shows after the next read, within three hours. To read now, go to **Integrations**, click **Clay**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Clay is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/clay/logo.png" />

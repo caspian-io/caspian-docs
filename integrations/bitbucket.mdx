@@ -8,7 +8,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone in the workspace, by name" }} />
 
 Caspian reads every Bitbucket workspace that the connecting person administers: everyone in it, with their workspace permission (Admin, Member or Collaborator). Someone in two of those workspaces shows once, with the permission of each. Bitbucket does not share members' email addresses, seats, the plan or when someone was last active.
 
@@ -37,13 +37,13 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
 
 <AccordionGroup>
   <Accordion title="Bitbucket does not accept the token">
-    Use the email address of the Atlassian account that created the token, and a token made with **Create API token with scopes** for the app Bitbucket. An app password does not work: Atlassian is retiring them.
+    Use the email address of the Atlassian account that created the token, and a token made with **Create API token with scopes** for the app Bitbucket, with both scopes `read:workspace:bitbucket` and `read:user:bitbucket`. A token cannot get another scope later: create a new one. An app password does not work: Atlassian is retiring them.
   </Accordion>
   <Accordion title="A workspace is missing">
     Caspian reads only the workspaces where the person who made the token is an admin. A workspace where they are only a member belongs to someone else. Make the token as an admin of that workspace, or make them an admin there. A personal workspace (from before February 2023) is skipped when the person also administers a shared workspace.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows members, not invitations nobody accepted. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Bitbucket**, then **Sync now**.
+    Caspian shows everyone Bitbucket lists as a member of the workspace. Bitbucket also lists someone who was added but has not accepted the invitation yet. A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **Bitbucket**, then **Sync now**.
   </Accordion>
   <Accordion title="Bitbucket shows Reconnect">
     Caspian can no longer read Bitbucket, for example because the token expired or was revoked. Create a new token and click **Reconnect**. Your data stays.

@@ -51,14 +51,14 @@ Go to **Integrations**, click **Snowflake**, then **Disconnect**. Caspian stops 
   <Accordion title="Snowflake shows Reconnect">
     The token expired, or someone removed it or the user CASPIAN. Run the last line again with another token name, click **Reconnect** and paste the new token. Your data stays.
   </Accordion>
-  <Accordion title="Caspian says the credentials are invalid">
-    Check that the network policy of the user CASPIAN allows `18.159.182.148`, and that the **Account identifier** is the one from **View account details**, with the hyphen.
+  <Accordion title="Snowflake did not accept these values">
+    Check that you pasted the whole **token_secret**, that the **Account identifier** is the one from **View account details**, with the hyphen, and that the network policy of the user CASPIAN allows `18.159.182.148`.
   </Accordion>
   <Accordion title="Caspian asks for MONITOR USER">
     The role of the token may not see the users. Run `GRANT MONITOR USER ON ACCOUNT TO ROLE CASPIAN_READER;` as ACCOUNTADMIN and connect again.
   </Accordion>
   <Accordion title="Someone is missing">
-    A disabled user has no access and is not listed, and neither is a service user, because it is a program. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Snowflake**, then **Sync now**.
+    A service user or an AI agent (type `SERVICE_AGENT`) is not listed, because it is a program. Someone who is disabled in Snowflake has no access and is not in the list Caspian reads from Snowflake. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Snowflake**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Snowflake is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.

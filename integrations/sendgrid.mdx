@@ -1,0 +1,48 @@
+---
+title: "SendGrid"
+description: "Connect SendGrid to Caspian to see who is in your SendGrid account and what role each teammate has."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+## Connect SendGrid
+
+Create the key as the **owner** or an **admin** of the SendGrid account.
+
+<Steps>
+  <Step title="Create a key">
+    In [SendGrid](https://app.sendgrid.com/settings/api_keys), open **Settings › API Keys** and click **Create API Key**. Name it Caspian and choose **Custom Access**. Give **Read Access** to **Teammates** and **User Account**, and leave everything else at **No Access**. Click **Create & View** and copy the key now, because SendGrid shows it only once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **SendGrid**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your teammates show in Caspian within a few minutes, under **Applications › SendGrid › Users** and on each person, with their role: Owner, Admin or Teammate. Caspian also shows whether the account is free or paid. Caspian never reads email, contacts, templates or statistics, and never changes anything in SendGrid.
+
+## Disconnect
+
+Go to **Integrations**, click **SendGrid**, then **Disconnect**. Caspian stops reading SendGrid. Users seen only through SendGrid disappear from Caspian. Nothing changes in SendGrid itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not list the teammates or read the account">
+    The key is missing a permission. Create a new one with **Read Access** to **Teammates** and **User Account**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The key was deleted. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Your company has more than one SendGrid account">
+    A key belongs to one account. Connect the account your people are in.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sendgrid/logo.png" />

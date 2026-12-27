@@ -1,0 +1,58 @@
+---
+title: "Coda"
+description: "Connect Coda to Caspian to see who is in your Coda workspace, with which role, and when they last used it."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} />
+
+Coda is now called Superhuman Docs. It is the same product, with the same workspaces.
+
+## Connect Coda
+
+You need **Coda Enterprise**, and you need to be an **organization admin**. Coda gives its list of members only to Enterprise organizations, so a workspace on Free, Pro or Business cannot be connected.
+
+<Steps>
+  <Step title="Create a token">
+    Open your [Coda account settings](https://docs.superhuman.com/account). Under **API connections**, click **Generate API token**. Name it Caspian and keep the permission on **Read only**. Under **Scopes**, tick **Organizations** and choose your organization. Click **Generate token** and copy the token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Coda**. Paste the token under **API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Members show in Caspian within a few minutes, under **Applications › Coda › Users** and on each person, with their role: Doc Maker (Workspace admin), Doc Maker or Editor. Caspian never reads your docs, and never changes anything in Coda.
+
+Someone who is not a member but got a single doc shared with them is not in the list.
+
+## Disconnect
+
+Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops reading Coda. Users seen only through Coda disappear from Caspian. Nothing changes in Coda itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says Coda gives its list of members only to an Enterprise organization">
+    The workspace is not part of a Coda Enterprise organization. On Free, Pro and Business, Coda does not give the list, also not to a workspace admin. If your company has Coda Enterprise, let an organization admin create a token and connect again.
+  </Accordion>
+  <Accordion title="Caspian says Coda refused the list of people in your organization">
+    The person who made the token is not an organization admin, or the token does not include your organization. Being a workspace admin is not enough. Let an organization admin create a new token, with **Organizations** ticked under **Scopes**, and connect again.
+  </Accordion>
+  <Accordion title="You do not see Organizations under Scopes">
+    Your Coda account is not in an Enterprise organization. Sign in to Coda with your work account, or ask an organization admin to create the token.
+  </Accordion>
+  <Accordion title="Your company has more than one workspace">
+    Connect once. Caspian reads every workspace in your Coda organization. A workspace outside the organization is not read.
+  </Accordion>
+  <Accordion title="The connection stopped working">
+    The token was deleted or expired, or the person who made it left. Create a new one, click **Reconnect** and paste it.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/coda/logo.png" />

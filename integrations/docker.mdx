@@ -1,0 +1,66 @@
+---
+title: "Docker"
+description: "Connect Docker to Caspian to see who is in your Docker organization, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData
+  reads={["accounts", "guests", "roles", "last-used"]}
+  texts={{
+    guests: "People whose email is outside your verified domains in Docker",
+    roles: "Who is an Owner, Editor or Member",
+    "last-used": "When each account last signed in or used Docker Desktop, on Docker Business with Insights turned on",
+  }}
+/>
+
+## Connect Docker
+
+You need a **Docker Team** or **Docker Business** subscription, and you need to be an **Owner** of the organization. Docker Personal and Docker Pro have no organization to read.
+
+<Steps>
+  <Step title="Create an access token">
+    Sign in to [Docker Home](https://app.docker.com/) and choose your organization. Open **Identity & auth**, then **Access tokens**, and click **Generate access token**. Use Caspian as the label.
+  </Step>
+  <Step title="Let it read the members">
+    Open **Organization** and choose only **Member Read**. With it, Caspian can list the members and cannot open your repositories. Click **Generate token** and copy it. Docker shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Docker**. Under **Organization**, type the name your images start with: `mycompany` in `mycompany/image`. Paste the token under **Access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › Docker › Users** and on each person. Caspian never reads images or repositories, and never changes anything in Docker. One connection reads one organization.
+
+If you gave the token an expiration date, create a new token before that day. Then go to **Integrations**, click **Docker**, **Disconnect**, and connect again with the new token.
+
+## Disconnect
+
+Go to **Integrations**, click **Docker**, then **Disconnect**. Caspian stops reading Docker. Users seen only through Docker disappear from Caspian. Nothing changes in Docker itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Docker does not accept the organization or the token">
+    Type the organization's name in small letters, as in the address of its page on Docker Hub, not the name it shows. Use a token of the organization itself: a personal access token does not work here.
+  </Accordion>
+  <Accordion title="Caspian says the token may not read the members">
+    The token misses **Member Read**. In Docker Home, open the menu at the end of the token's row, click **Edit**, choose **Member Read** under **Organization** and save. Then connect again.
+  </Accordion>
+  <Accordion title="Docker shows Reconnect">
+    The token reached its expiration date, or someone deactivated or deleted it. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Someone who has not accepted the invitation shows after they accept. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Docker**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Docker is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/docker/logo.png" />

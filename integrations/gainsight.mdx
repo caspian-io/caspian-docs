@@ -1,0 +1,58 @@
+---
+title: "Gainsight"
+description: "Connect Gainsight to Caspian to see who can sign in to Gainsight CS, which license each person holds and who is a Super Admin."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+This page is about **Gainsight CS** (Customer Success). Gainsight PX, Customer Communities, Skilljar and Staircase AI are separate products with their own users, and Caspian does not read them.
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "licenses"]} texts={{ accounts: "Everyone who can sign in, by name and email", guests: "Guest Partners, from outside your company", roles: "Who is a Super Admin", licenses: "Full, Viewer+ Analytics or Viewer" }} />
+
+Gainsight does not say in its documentation that any of this needs a certain plan. Caspian never reads your customers or their data, and never changes anything in Gainsight.
+
+## Connect Gainsight
+
+You need to be a **Super Admin** in Gainsight.
+
+<Steps>
+  <Step title="Create a connection in Gainsight">
+    Go to **Administration**, **Connectors 2.0** and click **Create Connection**. Choose the connector **Gainsight API** and name it **Caspian**.
+  </Step>
+  <Step title="Generate the credentials">
+    Set **Authentication Type** to **OAuth** and click **Generate OAuth Credentials**. Copy the **OAuth API Key** and the **OAuth API Secret**. These credentials can also change data in Gainsight. Caspian only reads. Do not generate a new **Access Key**: Gainsight has only one, and a new one stops every other integration that uses it.
+  </Step>
+  <Step title="Paste them in Caspian">
+    In Caspian, go to **Integrations** and click **Gainsight**. Fill in the **Gainsight address**, for example `acme.gainsightcloud.com`, the **OAuth API Key** and the **OAuth API Secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Gainsight › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Gainsight**, then **Disconnect**. Caspian stops reading Gainsight. Users seen only through Gainsight disappear from Caspian. Nothing changes in Gainsight itself, so delete the connection **Caspian** in **Connectors 2.0** if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Could not connect Gainsight">
+    Gainsight did not accept what you pasted. Check the address, the **OAuth API Key** and the **OAuth API Secret**. The address ends in `gainsightcloud.com`; a domain of your own in front of Gainsight does not work here.
+  </Accordion>
+  <Accordion title="Gainsight shows Reconnect">
+    Someone deleted the connection in Gainsight or changed its credentials. Generate new OAuth credentials, click **Reconnect** and paste them. Your data stays.
+  </Accordion>
+  <Accordion title="Caspian shows fewer people than Gainsight">
+    Gainsight also lists people who cannot sign in: **Internal Collaborators**, colleagues who can only be mentioned, and **External** users, customers a page was shared with. They have no access, so Caspian leaves them out. Someone who is inactive in Gainsight has no access either.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Gainsight is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/gainsight/logo.png" />

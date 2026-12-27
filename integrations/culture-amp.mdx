@@ -1,0 +1,60 @@
+---
+title: "Culture Amp"
+description: "Connect Culture Amp to Caspian so that new hires get an onboarding and people who leave get an offboarding."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "start-dates", "last-days"]} texts={{ people: "Every employee, with name and work email", "last-days": "The end date of each person who leaves" }} />
+
+Culture Amp keeps departments, managers and job titles as demographics, next to private ones such as gender. Caspian does not read those. It never reads surveys or reviews, does not keep birth dates, and never changes anything in Culture Amp.
+
+If you do not see **Culture Amp** under **Integrations** yet, write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+## Connect Culture Amp
+
+You need to be an **Account administrator** in Culture Amp. Every Culture Amp plan can do this.
+
+<Steps>
+  <Step title="Make an API credential in Culture Amp">
+    In Culture Amp, open **Settings**, then **API** under **Account**. Create an API credential with only the **employees-read** permission. Copy the client ID and the client secret.
+  </Step>
+  <Step title="Paste it in Caspian">
+    In Caspian, go to **Integrations** and click **Culture Amp**. Paste the **Client ID** and the **Client secret**, then click **Connect**.
+  </Step>
+</Steps>
+
+Caspian reads Culture Amp right away, and then every 6 hours.
+
+To see your new hires, choose Culture Amp as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Culture Amp** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their end date.
+
+If another HR system fills Culture Amp, connect that one to Caspian instead: it knows more about each person, and sooner.
+
+## Give people who leave an end date
+
+Culture Amp does not tell Caspian that someone was deactivated. Caspian sees a person leave only when they have an **end date** in Culture Amp.
+
+## Disconnect
+
+Go to **Integrations**, click **Culture Amp**, then **Disconnect**. Caspian stops reading Culture Amp and removes the people it read, with the onboardings and offboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Culture Amp itself: delete the API credential there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian does not accept the credential">
+    Check that you copied the whole client ID and client secret, and that the credential has the **employees-read** permission. If you no longer have the secret, create a new credential.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    The hire must be in Culture Amp, with a start date. Caspian reads every 6 hours. To read now, open **Users › Onboardings** and click the **Culture Amp sync** label at the top.
+  </Accordion>
+  <Accordion title="Someone who left still shows as working">
+    Give them an end date in Culture Amp. Deactivating them there is not enough.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/culture-amp/logo.png" />

@@ -1,0 +1,59 @@
+---
+title: "Retool"
+description: "Connect Retool to Caspian to see who is in your Retool, who is an admin and when each person was last active."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "last-used"]} texts={{ roles: "Who is an admin", "last-used": "When each user was last active" }} />
+
+Your Retool can be on `retool.com`, on a domain of your own or on your own server. Caspian never reads apps, workflows, resources or the data behind them, and never changes anything in Retool.
+
+## Connect Retool
+
+You need to be a **Retool admin**, on Retool's **Enterprise** plan. Your own server must answer on `https` at a public address, without a port of its own such as `:3000`.
+
+<Steps>
+  <Step title="Create a token">
+    In Retool, open **Settings**, then **Retool API**, and click **Create new**. Name it **Caspian**. Under **Scopes**, select only **Read** for **Users**. Create the token and copy it: Retool shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Retool**. Under **Retool address**, fill in only the address, without `https://` or a path, for example `acme.retool.com`. Paste the token under **Access token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Retool › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Retool**, then **Disconnect**. Caspian stops reading Retool. Users seen only through Retool disappear from Caspian. Nothing changes in Retool itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="There is no scope for users">
+    Retool gives the list of users only on the **Enterprise** plan. On **Free**, **Team** and **Business**, Caspian cannot read your users, even if Retool lets you choose the scope.
+  </Accordion>
+  <Accordion title="Could not connect Retool">
+    Check the **Retool address** and the **Access token**. The token needs **Read** for **Users**, and Retool must be on the **Enterprise** plan. An address with a port of its own does not work. Caspian connects from the internet, so a Retool that answers only on your own network or VPN does not work.
+  </Accordion>
+  <Accordion title="Caspian says the token may not list the users">
+    The token lacks a permission, or your Retool is no longer on the **Enterprise** plan. Create a new token with **Read** for **Users**, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    People who only see a Retool app embedded in your own product are not listed, and neither are open invitations. To read now, go to **Integrations**, click **Retool**, then **Sync now**.
+  </Accordion>
+  <Accordion title="There are people from outside the company">
+    People in Retool's **External Users** group, such as customers and suppliers, can be in the list too.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Retool is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/retool/logo.png" />

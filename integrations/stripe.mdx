@@ -1,0 +1,63 @@
+---
+title: "Stripe"
+description: "Connect Stripe to Caspian to see who is on the team of your Stripe account."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts"]} texts={{ accounts: "The people on your Stripe team, by name and email" }} />
+
+This is about the colleagues who sign in to your Stripe Dashboard, not the people who pay you. Caspian never reads your customers, payments, invoices or bank details, and changes nothing in Stripe. Stripe does not share roles or the last sign-in this way.
+
+## Before you start
+
+Caspian reads your team through **SCIM**, the connection an identity provider such as Okta or Microsoft Entra ID uses to add people to Stripe. Stripe offers it only on a live account, not in a sandbox, and only after you [set up single sign-on](https://docs.stripe.com/get-started/account/sso).
+
+You need to be an **Administrator** or **Super Administrator** in Stripe.
+
+## Connect Stripe
+
+<Steps>
+  <Step title="Get the SCIM API key in Stripe">
+    Open [**Settings › Team and security › SCIM provisioning**](https://dashboard.stripe.com/settings/security/scim-provisioning). If it is off, click **Enable**. People who already have access keep it. Copy the **SCIM API key**.
+
+    If your identity provider already uses SCIM with Stripe, use the same key. If your accounts are in a Stripe organization, use the key of the organization.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Stripe**. Paste the key under **SCIM API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+People show in Caspian within a few minutes, under **Applications › Stripe › Users** and on each person.
+
+This key can also add and remove people in Stripe. Caspian only reads.
+
+## Disconnect
+
+Go to **Integrations**, click **Stripe**, then **Disconnect**. Caspian stops reading Stripe. Users seen only through Stripe disappear from Caspian. Nothing changes in Stripe. If no identity provider uses SCIM with Stripe, you can disable SCIM provisioning there, which deletes the key.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Stripe does not accept the key">
+    Copy the key again, without spaces around it. A secret key or a restricted key does not work: those read payments and customers, not your team. If someone rotated the SCIM key, the old one no longer works.
+  </Accordion>
+  <Accordion title="Nobody has the key anymore">
+    You can rotate it in Stripe, under **Developers › API keys**. If an identity provider uses the key, **it stops adding and removing people in Stripe until it has the new key**. Paste the new key there right away, then in Caspian.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Stripe does not say whether people who were invited by hand are always in this list. Caspian never says that someone has no Stripe account only because they are not listed.
+
+    A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Stripe**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Stripe is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/stripe/logo.png" />

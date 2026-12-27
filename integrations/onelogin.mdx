@@ -1,0 +1,53 @@
+---
+title: "OneLogin"
+description: "Connect OneLogin to Caspian to see who has a OneLogin user, when they last signed in, and which users belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ "last-used": "When each person last signed in to OneLogin", workspace: "The OneLogin address that is connected" }} />
+
+Caspian only reads users. It does not read who administers OneLogin or which apps a person can open there, and never changes anything in OneLogin.
+
+## Connect OneLogin
+
+You need to be the **account owner** or an **administrator** of OneLogin.
+
+<Steps>
+  <Step title="Create an API credential">
+    In OneLogin, open **Developers › API Credentials** and click **New Credential**. Name it Caspian, choose the scope **Read Users** and click **Save**. Copy the client ID and the client secret.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **OneLogin**. Paste the client ID and the client secret. Under **OneLogin address**, type the part before `.onelogin.com`, such as `acme` for `acme.onelogin.com`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your people show in Caspian within a few minutes, under **Applications › OneLogin › Users** and on each person. Someone whose OneLogin user is not activated or is suspended does not count as having access.
+
+## Disconnect
+
+Go to **Integrations**, click **OneLogin**, then **Disconnect**. Caspian stops reading OneLogin. Users seen only through OneLogin disappear from Caspian. Nothing changes for your people in OneLogin, so delete the credential there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="OneLogin does not accept the credential">
+    Check that the client ID and the client secret are each in their own field, and that the address is only the part before `.onelogin.com`. The scope must be **Read Users**.
+  </Accordion>
+  <Accordion title="OneLogin shows Reconnect or stops updating">
+    The credential was deleted or turned off, or the person who made it no longer has a OneLogin user. A credential stops working together with its maker's user. Create a new one, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **OneLogin**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in OneLogin is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/onelogin/logo.png" />

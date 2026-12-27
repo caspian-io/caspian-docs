@@ -10,7 +10,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 <IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} />
 
-Caspian also reads the name of your Webex organization. **Licensed** means the person has a paid or trial license from your subscription. The free licenses that everyone in Webex gets do not count. Open invitations and suspended people are not listed, so a license held by someone who never accepted the invitation is not counted. Caspian never reads messages, meetings or calls.
+Caspian also reads the name of your Webex organization. **Licensed** means the person has a paid or trial license from your subscription. The free licenses that everyone in Webex gets do not count. Someone who has not accepted the invitation, or who is suspended, is not in the list Caspian reads from Webex, so a license they hold is not counted. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Caspian never reads messages, meetings or calls.
 
 ## Connect Webex
 

@@ -1,0 +1,54 @@
+---
+title: "Granola"
+description: "Connect Granola to Caspian to see who is in your Granola workspace and who is an admin."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles"]} />
+
+## Connect Granola
+
+This works on **Granola Enterprise**, once Granola has turned on the Analytics API for your workspace. Granola Basic and Business do not give a list of members. Do it as a **workspace admin** in Granola.
+
+<Steps>
+  <Step title="Ask Granola for the Analytics API">
+    Open the [Granola admin portal](https://admin.granola.ai/workspaces/current/integrations-and-api/api-keys), then **Integrations & API**, then **API keys**. If you do not see **Analytics API keys**, ask Granola at [hey@granola.so](mailto:hey@granola.so) to turn on the Analytics API.
+  </Step>
+  <Step title="Create the key">
+    Check the workspace name at the top of the admin portal. Under **Analytics API keys**, create a key, name it Caspian and copy it.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Granola**. Paste the key under **Analytics API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian under **Applications › Granola › Users** and on each person. An Analytics API key cannot read notes or transcripts, and Caspian never changes anything in Granola.
+
+## Disconnect
+
+Go to **Integrations**, click **Granola**, then **Disconnect**. Caspian stops reading Granola. Users seen only through Granola disappear from Caspian. Nothing changes in Granola itself, so revoke the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Caspian says the key may not read the members">
+    It is another kind of key, such as a personal or workspace API key. Create a key under **Analytics API keys** and connect again with that one.
+  </Accordion>
+  <Accordion title="Caspian says it takes the Enterprise plan">
+    Your workspace is not on Granola Enterprise, or an IP restriction in Granola keeps Caspian out. Check both in the Granola admin portal.
+  </Accordion>
+  <Accordion title="Someone new is missing, or someone who left is still there">
+    Granola renews its list about every six hours. Wait for that, then go to **Integrations**, click **Granola**, then **Sync now**. Someone who has not accepted the invitation is not a member yet.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Granola is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/granola/logo.png" />

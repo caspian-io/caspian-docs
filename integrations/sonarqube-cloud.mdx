@@ -1,0 +1,56 @@
+---
+title: "SonarQube Cloud"
+description: "Connect SonarQube Cloud to Caspian to see who is in your organizations, who is an administrator and when each person last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace"]} texts={{ "last-used": "When each account last signed in", plan: "The plan, when your organization is on Free" }} />
+
+Caspian never reads code, projects or issues, and changes nothing in SonarQube Cloud (formerly SonarCloud).
+
+## Connect SonarQube Cloud
+
+Every plan works, also Free. You need to be an **administrator** of your organization.
+
+<Steps>
+  <Step title="Create a token in SonarQube Cloud">
+    In SonarQube Cloud, open the account menu at the top right, then **My account › Access tokens** ([EU](https://sonarcloud.io/account/access-tokens), [US](https://sonarqube.us/account/access-tokens), [Australia](https://sonarqube.au/account/access-tokens)). Name the token Caspian, choose how long it lasts and click **Generate Token**. Copy the token: SonarQube Cloud shows it once.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **SonarQube Cloud**. Paste the token under **Personal access token**. Under **Region**, choose **EU** if you open SonarQube Cloud at `sonarcloud.io`, **US** for `sonarqube.us` or **Australia** for `sonarqube.au`. Then click **Connect**.
+  </Step>
+</Steps>
+
+Your members show in Caspian within a few minutes, under **Applications › SonarQube Cloud › Users** and on each person. Caspian reads every organization you are in with that account.
+
+## Disconnect
+
+Go to **Integrations**, click **SonarQube Cloud**, then **Disconnect**. Caspian stops reading SonarQube Cloud. Users seen only through SonarQube Cloud disappear from Caspian. Nothing changes in SonarQube Cloud itself, so revoke the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="SonarQube Cloud does not accept the token">
+    Check the region first: a token works in its own region only. Then check that the token was not revoked and has not expired.
+  </Accordion>
+  <Accordion title="The groups are missing">
+    SonarQube Cloud shows groups to administrators only. When you are in several organizations, you need to be an administrator of each one. Caspian never shows the built-in group Members. With more than 100 groups in total, Caspian shows none.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new member shows after the next read, within three hours. To read now, go to **Integrations**, click **SonarQube Cloud**, then **Sync now**.
+  </Accordion>
+  <Accordion title="SonarQube Cloud shows Reconnect">
+    The token expired or was revoked, or the person who made it left the organization. Create a new token, click **Reconnect** and paste it. Your data stays.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in SonarQube Cloud is not the email of anyone in your company, for example the private address of a GitHub account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/sonarqube-cloud/logo.png" />

@@ -1,6 +1,6 @@
 ---
 title: "Lucid"
-description: "Connect Lucid to Caspian to see who has an account for Lucidchart and Lucidspark, and with which admin roles."
+description: "Connect Lucid to Caspian to see who has an account for Lucidchart and Lucidspark, with which admin roles, and who holds a license."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -8,9 +8,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "workspace"]} />
+<IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
 
-Caspian reads the users of your account only. It never sees your documents or boards.
+Caspian reads the users and licenses of your account only. It never sees your documents or boards.
 
 ## Connect Lucid
 
@@ -18,7 +18,7 @@ You need to be the **account owner** or an **account admin**, on a Team or Enter
 
 <Steps>
   <Step title="Make an API key">
-    Open [lucid.app/developer](https://lucid.app/developer#/apikeys) and click **Create API key**. Name it Caspian and give it only the grant **AccountAdmin**. Copy the key: Lucid shows it once.
+    Open [lucid.app/developer](https://lucid.app/developer#/apikeys) and click **Create API key**. Name it Caspian and give it the grant **AccountAdmin**. To also see who holds a license, add **Licenses: Admin**. Copy the key: Lucid shows it once.
   </Step>
   <Step title="Paste it in Caspian">
     Go to **Integrations** and click **Lucid**. Paste the key under **API key** and click **Connect**.
@@ -43,8 +43,11 @@ Go to **Integrations**, click **Lucid**, then **Disconnect**. Caspian stops read
   <Accordion title="Someone shows no role">
     Lucid only names admin roles. Everyone else has none.
   </Accordion>
+  <Accordion title="Nobody shows a license">
+    The key misses the grant **Licenses: Admin**. Make a new key with both grants and connect again. Lucid does not name the product, so Caspian shows **Lucid license**.
+  </Accordion>
   <Accordion title="Someone is missing">
-    Someone whose account is off is not listed. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Lucid**, then **Sync now**.
+    Someone whose account is off in Lucid is not in the list Caspian reads from Lucid. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Lucid**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Lucid is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
