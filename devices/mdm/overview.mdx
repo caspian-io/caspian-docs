@@ -20,15 +20,15 @@ Caspian MDM is that service, built into Caspian. It works with Apple's own devic
 
 ## Where it lives
 
-Caspian MDM has no page of its own. Everything sits on the **Devices** page:
+Caspian MDM lives under **Devices**:
 
 | Where | What it covers |
 | --- | --- |
-| **Configure Caspian MDM** at the top of **Devices** (it reads **Caspian MDM Configured** once set up) | Connect Apple, set up Apple Business, renew them, and delete Caspian MDM. |
+| **Devices › MDM**, the **macOS** card | Connect Apple, set up Apple Business, add Macs with the enrollment link, renew, and remove Caspian MDM. |
 | **Controls** under Devices: **Platform SSO**, **Admin on Request** and **Wi-Fi** (macOS only) | How new devices sign in, which rights people get, and the company network. |
 | **Controls**: **Required apps need to be installed** | Apps Caspian installs on the chosen devices, new and already in use. |
 | **Controls**: **Create Control** | Settings and scripts that go to devices beyond the built-in ones. |
-| A control's **Devices** tab: **Enroll in Caspian MDM** beside a device another MDM manages | Bring a device over from another MDM. |
+| [Move your Macs to Caspian MDM](/devices/mdm/migrate) | Bring Macs over from another MDM, with a guide for each MDM. |
 
 <Note>
   Until the Apple Push Certificate is connected, the controls that need Caspian MDM cannot be turned **On**, and the list says what is missing.
@@ -36,14 +36,14 @@ Caspian MDM has no page of its own. Everything sits on the **Devices** page:
 
 ## Where to start
 
-Start with **Configure Caspian MDM** at the top of **Devices**. If another MDM manages the devices today, move them next. The controls can be set up in any order after that.
+Start with the **macOS** card on **Devices › MDM**. If another MDM manages the devices today, move them next. The controls can be set up in any order after that.
 
 <CardGroup cols={2}>
   <Card title="Set up Caspian MDM" href="/devices/mdm/set-up-caspian-mdm">
-    Connect the Apple Push Certificate and Apple Business, and make Caspian the default for new devices.
+    Connect Caspian to Apple once, then add your Macs with a link or through Apple Business.
   </Card>
-  <Card title="Move devices to Caspian MDM" href="/devices/mdm/move-devices">
-    Bring devices over from Jamf Pro, Hexnode, Iru (Kandji), Microsoft Intune or Apple Business without a wipe.
+  <Card title="Move your Macs to Caspian MDM" href="/devices/mdm/migrate">
+    Move Macs from Jamf Pro, Iru (formerly Kandji), Microsoft Intune or another MDM, with a guide for each MDM.
   </Card>
   <Card title="Work account sign-in" href="/devices/mdm/work-account-sign-in">
     People sign in to their device with their Okta, Microsoft Entra or Google Workspace account.
@@ -66,12 +66,12 @@ Start with **Configure Caspian MDM** at the top of **Devices**. If another MDM m
     No. Caspian also reads devices from other MDMs it connects to and from the Caspian app on each device. Caspian MDM is what lets Caspian send settings and apps to devices and set up new ones by itself.
   </Accordion>
   <Accordion title="Can a device be in two MDMs at once?">
-    No. A device can be in only one MDM, so a device that another MDM manages has to leave it before Caspian MDM can manage it. A [move](/devices/mdm/move-devices) does that without a wipe.
+    No. A device can be in only one MDM, so a device that another MDM manages has to leave it before Caspian MDM can manage it. A [move](/devices/mdm/migrate) does that without a wipe.
   </Accordion>
   <Accordion title="Who can change these settings?">
     Only owners and admins of the Caspian workspace.
   </Accordion>
   <Accordion title="Can I stop using Caspian MDM later?">
-    Yes. In the **Caspian MDM** dialog, click **Delete** under **Delete Caspian MDM**. See [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm#remove-caspian-mdm) for what it removes and the one step left in Apple Business.
+    Yes. In the **macOS MDM** dialog, click **Remove macOS MDM**. See [Set up Caspian MDM](/devices/mdm/set-up-caspian-mdm#remove-caspian-mdm) for what it removes and the one step left in Apple Business.
   </Accordion>
 </AccordionGroup>
