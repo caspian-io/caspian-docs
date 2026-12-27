@@ -1,0 +1,86 @@
+---
+title: "Zapier"
+description: "Connect Zapier to Caspian to see who is in your Zapier account and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts"]} />
+
+Zapier gives Caspian the name and email address of each member. It does not say who is an admin, who holds a seat or when someone was last active.
+
+Caspian never reads Zaps, connections or the data that runs through them, and changes nothing in Zapier.
+
+## Connect Zapier
+
+You need the **Enterprise** plan of Zapier, and you need to be an **owner** or **admin** of the account. Zapier's Free, Professional and Team plans give no list of members.
+
+<Steps>
+  <Step title="Copy the SCIM token">
+    In Zapier, open [Settings › User provisioning](https://zapier.com/app/settings/provisioning). If user provisioning is off, click **Enable**. Copy the SCIM token.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Zapier**. Paste the token under **SCIM token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Zapier › Users** and on each person.
+
+<Note>
+  Zapier has one SCIM token at a time. If your identity provider already adds people to Zapier, use the token it uses. A new token replaces the old one, so your identity provider needs the new one too. The token can also add and remove members. Caspian only reads.
+</Note>
+
+## Disconnect
+
+Go to **Integrations**, click **Zapier**, then **Disconnect**. Caspian stops reading Zapier. Users seen only through Zapier disappear from Caspian. Nothing changes in Zapier itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Zapier sign-in expired">
+    Zapier no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Zapier no longer update in Caspian.
+
+    A new token replaces the current one. If your identity provider uses the same token to add people to Zapier, paste the new one there too.
+
+    1. In Zapier, create a new token for Caspian as an admin. See [Connect Zapier](#connect-zapier).
+    2. Open **Integrations**, click **Zapier**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Zapier is missing a permission">
+    A permission Caspian needs in Zapier was not given, or was taken away. Users and licences in Zapier no longer update in Caspian.
+
+    A new token replaces the current one. If your identity provider uses the same token to add people to Zapier, paste the new one there too.
+
+    1. In Zapier, create a new token with every permission Caspian needs. See [Connect Zapier](#connect-zapier).
+    2. Open **Integrations**, click **Zapier**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Zapier is not an admin">
+    Caspian reads Zapier with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Zapier no longer update in Caspian.
+
+    A new token replaces the current one. If your identity provider uses the same token to add people to Zapier, paste the new one there too.
+
+    1. In Zapier, sign in as an admin and create a new token for Caspian. See [Connect Zapier](#connect-zapier).
+    2. Open **Integrations**, click **Zapier**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Zapier updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Zapier, so Caspian kept the previous list.
+
+    1. If they are still in Zapier, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Zapier again.
+  </Accordion>
+  <Accordion title="There is no User provisioning page">
+    It exists only on the Enterprise plan, for an owner or admin of the account.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Zapier leaves deactivated members out of the list. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Zapier**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Zapier is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/zapier/logo.png" />

@@ -1,0 +1,79 @@
+---
+title: "Heroku"
+description: "Connect Heroku to Caspian to see who is in your Heroku teams, with which role, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "workspace"]} texts={{ guests: "Collaborators, who only have access to single apps", roles: "The role in the team: owner, admin, member, viewer or collaborator", workspace: "Every team that is connected" }} />
+
+Caspian reads every Heroku team of the account that connects. Heroku does not say when someone was last active, and has no seats per person.
+
+Caspian never reads code, config vars or logs, and changes nothing in Heroku.
+
+## Connect Heroku
+
+You need an account that is a member of **every Heroku team** of your company. A team that account is not in stays out of Caspian.
+
+<Steps>
+  <Step title="Open Heroku in Caspian">
+    Go to **Integrations**, click **Heroku**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Heroku opens in a new window. Sign in with the account that is in every team and click **Allow**. Heroku asks for read access only.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Heroku › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Heroku**, then **Disconnect**. Caspian stops reading Heroku. Users seen only through Heroku disappear from Caspian. Nothing changes in Heroku itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Heroku sign-in expired">
+    Heroku no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Heroku no longer update in Caspian.
+
+    1. Open **Integrations**, click **Heroku**, then **Reconnect**.
+    2. Sign in to Heroku as a member of every Heroku team of the company and approve Caspian.
+  </Accordion>
+  <Accordion title="Heroku is missing a permission">
+    A permission Caspian needs in Heroku was not given, or was taken away. Users and licences in Heroku no longer update in Caspian.
+
+    1. Open **Integrations**, click **Heroku**, then **Grant access**.
+    2. Approve every permission Heroku asks for.
+  </Accordion>
+  <Accordion title="The account that connected Heroku is not an admin">
+    Caspian reads Heroku with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Heroku no longer update in Caspian.
+
+    1. Open **Integrations**, click **Heroku**, then **Reconnect**.
+    2. Sign in to Heroku as a member of every Heroku team of the company.
+  </Accordion>
+  <Accordion title="Heroku updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Heroku, so Caspian kept the previous list.
+
+    1. If they are still in Heroku, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Heroku again.
+  </Accordion>
+  <Accordion title="Heroku says the account is in no team">
+    The account that signed in has only apps of its own. Sign in with an account that is a member of your company's team.
+  </Accordion>
+  <Accordion title="Heroku refuses the people of a team">
+    That team does not allow other apps to sign in. Ask an admin of the team to allow third-party OAuth access in the team's **Settings** in Heroku, then click **Sync now** in Caspian.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Check that the account that connected is in that person's team. An invitation that nobody accepted is not in the list. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Heroku**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Heroku is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/heroku/logo.png" />

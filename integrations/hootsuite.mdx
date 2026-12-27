@@ -1,0 +1,76 @@
+---
+title: "Hootsuite"
+description: "Connect Hootsuite to Caspian to see who is in your Hootsuite organization, with which permission, and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "The permission level of each person in the organization", workspace: "The organization that is connected" }} />
+
+Hootsuite does not say who holds a paid seat, or when someone was last active.
+
+Caspian never reads posts, messages or social accounts, and changes nothing in Hootsuite.
+
+## Connect Hootsuite
+
+You need to be a **Super Admin** or **Admin** of the Hootsuite organization. An account without an organization has no list of people.
+
+<Steps>
+  <Step title="Open Hootsuite in Caspian">
+    Go to **Integrations**, click **Hootsuite**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Hootsuite opens in a new window. Sign in as a Super Admin or Admin and click **Allow**. The window names more than Caspian does, because Hootsuite has no read-only choice. Caspian only reads.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Hootsuite › Users** and on each person.
+
+## Disconnect
+
+Go to **Integrations**, click **Hootsuite**, then **Disconnect**. Caspian stops reading Hootsuite. Users seen only through Hootsuite disappear from Caspian. Nothing changes in Hootsuite itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Hootsuite sign-in expired">
+    Hootsuite no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Hootsuite no longer update in Caspian.
+
+    1. Open **Integrations**, click **Hootsuite**, then **Reconnect**.
+    2. Sign in to Hootsuite as a Super Admin or Admin of the Hootsuite organization and approve Caspian.
+  </Accordion>
+  <Accordion title="Hootsuite is missing a permission">
+    A permission Caspian needs in Hootsuite was not given, or was taken away. Users and licences in Hootsuite no longer update in Caspian.
+
+    1. Open **Integrations**, click **Hootsuite**, then **Grant access**.
+    2. Approve every permission Hootsuite asks for.
+  </Accordion>
+  <Accordion title="The account that connected Hootsuite is not an admin">
+    Caspian reads Hootsuite with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Hootsuite no longer update in Caspian.
+
+    1. Open **Integrations**, click **Hootsuite**, then **Reconnect**.
+    2. Sign in to Hootsuite as a Super Admin or Admin of the Hootsuite organization.
+  </Accordion>
+  <Accordion title="Hootsuite updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Hootsuite, so Caspian kept the previous list.
+
+    1. If they are still in Hootsuite, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Hootsuite again.
+  </Accordion>
+  <Accordion title="Hootsuite gives no list of members">
+    The account that signed in is not a Super Admin or Admin of the organization. Click **Reconnect** and sign in as one.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Hootsuite**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Hootsuite is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/hootsuite/logo.png" />

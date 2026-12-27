@@ -1,0 +1,73 @@
+---
+title: "Lattice"
+description: "Connect Lattice to Caspian so that new hires get an onboarding before their first day."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["people", "departments", "managers", "start-dates"]} />
+
+Lattice does not say when someone's last day is, so a person who leaves opens no offboarding in Caspian by itself. Once Lattice deactivates them, Caspian shows them as gone.
+
+Caspian never reads reviews, goals or pay, and changes nothing in Lattice.
+
+## Connect Lattice
+
+You need to be an **admin** in Lattice. Use an admin who stays: the key stops working when the person who made it is deactivated.
+
+<Steps>
+  <Step title="Create an API key">
+    In Lattice, go to **Admin**, then **Platform**, then **API keys**. Choose **Generate API key** and copy it: Lattice shows it once. Lattice describes this in [its help article](https://help.lattice.com/hc/en-us/articles/360059449534).
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Lattice**. Paste the key under **API key**, then click **Connect**.
+  </Step>
+</Steps>
+
+To see your new hires, choose Lattice as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **Lattice** under **HR System**. It saves by itself. New hires then show under **Onboardings** with their start date.
+
+## Disconnect
+
+Go to **Integrations**, click **Lattice**, then **Disconnect**. Caspian stops reading Lattice and removes the people it read, with the onboardings that came from them, also the ones in progress. What you started by hand stays. Nothing changes in Lattice itself, so delete the key there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Lattice sign-in expired">
+    Lattice no longer accepts the access Caspian was given, for example because it expired or was taken away. New hires, leavers and changes in Lattice no longer reach Caspian.
+
+    1. In Lattice, create a new key for Caspian as an admin. See [Connect Lattice](#connect-lattice).
+    2. Open **Integrations**, click **Lattice**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Lattice is missing a permission">
+    A permission Caspian needs in Lattice was not given, or was taken away. New hires, leavers and changes in Lattice no longer reach Caspian.
+
+    1. In Lattice, create a new key with every permission Caspian needs. See [Connect Lattice](#connect-lattice).
+    2. Open **Integrations**, click **Lattice**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="The account that connected Lattice is not an admin">
+    Caspian reads Lattice with the rights of the account that connected it, and that account does not have administrator rights there. New hires, leavers and changes in Lattice no longer reach Caspian.
+
+    1. In Lattice, sign in as an admin and create a new key for Caspian. See [Connect Lattice](#connect-lattice).
+    2. Open **Integrations**, click **Lattice**, then **Reconnect** and paste the new key.
+  </Accordion>
+  <Accordion title="Lattice updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Lattice, so Caspian kept the previous list.
+
+    1. If they are still in Lattice, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Lattice again.
+  </Accordion>
+  <Accordion title="Lattice does not accept the key">
+    Copy the key again, without spaces around it. A company whose Lattice data is kept in Europe cannot connect yet: write to support and we tell you when it can.
+  </Accordion>
+  <Accordion title="A new hire is missing">
+    Check that the person has a start date in Lattice and that **Lattice** is chosen under **HR System**. To read now, open **Users › Onboardings** and click the **Lattice sync** label at the top.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/lattice/logo.png" />

@@ -1,0 +1,89 @@
+---
+title: "Google Calendar"
+description: "Connect Google Calendar to Caspian to share team calendars with people, and to stop sharing them."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "resources"]} texts={{ accounts: "Everyone a team calendar is shared with, by email", roles: "What each person may do in a calendar", resources: "Your team calendars, and who can open them" }} />
+
+Caspian sees the team calendars that the connected account **owns**, and who each one is shared with. The account's own main calendar is left out.
+
+Caspian shares a calendar, or stops sharing it, only when that is asked in Caspian. It never reads events. A calendar that someone sees through a Google group or because it is shared with the whole company stays as it is.
+
+## Connect Google Calendar
+
+You need the Google account that **owns the team calendars**. If different people own them, first give one account the right **Make changes and manage sharing** on all of them.
+
+<Steps>
+  <Step title="Open Google Calendar in Caspian">
+    Go to **Integrations**, click **Google Calendar**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Google opens in a new window. Sign in with the account that owns the team calendars and allow the access Caspian asks for.
+  </Step>
+</Steps>
+
+Your calendars show in Caspian within a few minutes, and the people they are shared with under **Applications › Google Calendar › Users**.
+
+## Disconnect
+
+Go to **Integrations**, click **Google Calendar**, then **Disconnect**. Caspian stops reading Google Calendar. Users seen only through Google Calendar disappear from Caspian. Nothing changes in Google Calendar itself, so shared calendars stay shared.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Google Calendar sign-in expired">
+    Google Calendar no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Google Calendar no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Calendar**, then **Reconnect**.
+    2. Sign in to Google Calendar as the owner of the team calendars and approve Caspian.
+  </Accordion>
+  <Accordion title="Google Calendar is missing a permission">
+    A permission Caspian needs in Google Calendar was not given, or was taken away. Users and licences in Google Calendar no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Calendar**, then **Grant access**.
+    2. Approve every permission Google Calendar asks for.
+  </Accordion>
+  <Accordion title="The account that connected Google Calendar is not an admin">
+    Caspian reads Google Calendar with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Google Calendar no longer update in Caspian.
+
+    1. Open **Integrations**, click **Google Calendar**, then **Reconnect**.
+    2. Sign in to Google Calendar as the owner of the team calendars.
+  </Accordion>
+  <Accordion title="Google Calendar policies block Caspian">
+    A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Calendar no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    2. Open **Integrations**, click **Google Calendar**, then **Grant access**.
+  </Accordion>
+  <Accordion title="Google Calendar session control signs Caspian out">
+    Google Cloud session control signs apps out after a set time, and Caspian with them. Users and licences in Google Calendar no longer update in Caspian.
+
+    1. In the Google Admin console, open Security, then API controls, and mark Caspian as Trusted.
+    2. Open Security, then Access and data control, then Google Cloud session control, and choose Exempt Trusted apps.
+    3. Open **Integrations**, click **Google Calendar**, then **Reconnect**.
+  </Accordion>
+  <Accordion title="Google Calendar updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Google Calendar, so Caspian kept the previous list.
+
+    1. If they are still in Google Calendar, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Google Calendar again.
+  </Accordion>
+  <Accordion title="Google says Caspian is not verified">
+    Google checks each permission an app asks for, and has not finished that for Calendar yet. Your administrator can mark Caspian as trusted: in the Google Admin console, open **Security**, then **API controls**.
+  </Accordion>
+  <Accordion title="A calendar is missing">
+    The connected account does not own it. In Google Calendar, open the calendar's sharing settings and give that account **Make changes and manage sharing**. Then go to **Integrations**, click **Google Calendar**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Google Calendar is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/google-calendar/logo.png" />

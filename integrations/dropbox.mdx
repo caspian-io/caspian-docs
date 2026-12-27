@@ -1,0 +1,79 @@
+---
+title: "Dropbox"
+description: "Connect Dropbox to Caspian to see who is in your company's Dropbox team, who holds a license and which accounts belong to people who left."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace"]} texts={{ roles: "The admin roles of each member, or Member", licenses: "Who holds a license of the team" }} />
+
+**Last used** is the last new sign-in of the past 90 days. A Dropbox app on a laptop or phone that stays signed in makes no new sign-in, so someone who uses Dropbox daily can show an older date or none.
+
+Caspian never opens files or folders, and changes nothing in Dropbox.
+
+## Connect Dropbox
+
+You need to be a **team admin**, and your company needs a Dropbox **team** plan. Dropbox Basic, Plus, Essentials and Professional have no team, so they have no list of people.
+
+<Steps>
+  <Step title="Open Dropbox in Caspian">
+    Go to **Integrations**, click **Dropbox**, then **Connect**.
+  </Step>
+  <Step title="Allow access">
+    Dropbox opens in a new window. Sign in as a team admin of the company's team and click **Allow**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Dropbox › Users** and on each person. A limited member holds no license, so shows without a seat.
+
+## Disconnect
+
+Go to **Integrations**, click **Dropbox**, then **Disconnect**. Caspian stops reading Dropbox. Users seen only through Dropbox disappear from Caspian. Nothing changes in Dropbox itself.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Dropbox sign-in expired">
+    Dropbox no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Dropbox no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dropbox**, then **Reconnect**.
+    2. Sign in to Dropbox as a team admin and approve Caspian.
+  </Accordion>
+  <Accordion title="Dropbox is missing a permission">
+    A permission Caspian needs in Dropbox was not given, or was taken away. Users and licences in Dropbox no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dropbox**, then **Grant access**.
+    2. Approve every permission Dropbox asks for.
+  </Accordion>
+  <Accordion title="The account that connected Dropbox is not an admin">
+    Caspian reads Dropbox with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Dropbox no longer update in Caspian.
+
+    1. Open **Integrations**, click **Dropbox**, then **Reconnect**.
+    2. Sign in to Dropbox as a team admin.
+  </Accordion>
+  <Accordion title="Dropbox updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Dropbox, so Caspian kept the previous list.
+
+    1. If they are still in Dropbox, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Dropbox again.
+  </Accordion>
+  <Accordion title="Dropbox says the account is not a team admin">
+    A personal Dropbox account, or a member of the team without the admin role, cannot connect. Sign in with the account of a team admin.
+  </Accordion>
+  <Accordion title="Last used is empty for everyone">
+    The admin who connected may not read the team's activity log. Connect again as an admin who may.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    Caspian shows active, invited and suspended members of the team. People who only have a folder shared with them are not in the team, so Dropbox does not list them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Dropbox**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Dropbox is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/dropbox/logo.png" />

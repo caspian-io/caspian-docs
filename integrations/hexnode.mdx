@@ -39,6 +39,36 @@ Go to **Integrations**, click **Hexnode**, then **Disconnect**. Caspian deletes 
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Hexnode sign-in expired">
+    Caspian can no longer read Hexnode, usually because the key was reset or API access was turned off. Your devices and their history stay.
+
+    1. In Hexnode, create new credentials for Caspian as an admin. See [Connect Hexnode](#connect-hexnode).
+    2. Open **Integrations**, click **Hexnode**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Hexnode is missing a permission">
+    A permission Caspian needs in Hexnode was not given, or was taken away. Devices from Hexnode no longer update in Caspian.
+
+    1. In Hexnode, create new credentials with every permission Caspian needs. See [Connect Hexnode](#connect-hexnode).
+    2. Open **Integrations**, click **Hexnode**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="The account that connected Hexnode is not an admin">
+    The account that connected Hexnode no longer has administrator rights there. Devices from Hexnode no longer update in Caspian.
+
+    1. In Hexnode, sign in as an admin and create new credentials for Caspian. See [Connect Hexnode](#connect-hexnode).
+    2. Open **Integrations**, click **Hexnode**, then **Reconnect** and paste the new credentials.
+  </Accordion>
+  <Accordion title="Caspian can't reach the Hexnode server">
+    Caspian reads Hexnode at the address given when it was connected, and that address does not answer. Devices from Hexnode no longer update in Caspian.
+
+    1. Check that the Hexnode server is online and answers on a public https address.
+    2. If its address changed, click Reconnect and enter the new one.
+  </Accordion>
+  <Accordion title="Hexnode updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Hexnode, so Caspian kept the previous list.
+
+    1. If they are still in Hexnode, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Hexnode again.
+  </Accordion>
   <Accordion title="Hexnode does not accept the key">
     In Hexnode, open **Admin › API** and copy the key again. Somebody may have reset it. If there is no key, tick **Enable API Access** first.
   </Accordion>
@@ -47,9 +77,6 @@ Go to **Integrations**, click **Hexnode**, then **Disconnect**. Caspian deletes 
   </Accordion>
   <Accordion title="A device has no owner">
     Caspian takes the owner from the email address Hexnode has for the device. When there is none, or it belongs to nobody in your company, open the device in Caspian and choose the owner yourself.
-  </Accordion>
-  <Accordion title="Hexnode shows Reconnect or a failed sync">
-    Caspian can no longer read Hexnode, usually because the key was reset or API access was turned off. Click **Reconnect** and paste a new one. Your devices and their history stay.
   </Accordion>
 </AccordionGroup>
 

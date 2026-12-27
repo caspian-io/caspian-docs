@@ -1,0 +1,79 @@
+---
+title: "Webflow"
+description: "Connect Webflow to Caspian to see who is in your Webflow workspace, with which role, and when each person last signed in."
+---
+
+import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
+
+## What you get
+
+<IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ guests: "People with the role Guest or Client", roles: "The role of each person in the workspace" }} />
+
+Open invitations show too. Webflow does not say who holds which seat.
+
+Caspian never reads or changes your sites, and never changes members.
+
+## Connect Webflow
+
+You need Webflow **Enterprise**, and you need to be an **Admin** of the workspace. Webflow gives the list of members on no other plan.
+
+<Steps>
+  <Step title="Create a workspace API token">
+    In Webflow, open **Apps & integrations**, choose **Manage** and scroll to **Workspace API access**. Click **Generate API token** and name it Caspian. Give read access to the workspace, its members and its activity, and no other access. Click **Generate token** and copy it.
+  </Step>
+  <Step title="Paste it in Caspian">
+    Go to **Integrations** and click **Webflow**. Paste the token under **Workspace API token**, then click **Connect**.
+  </Step>
+</Steps>
+
+Your users show in Caspian within a few minutes, under **Applications › Webflow › Users** and on each person. One token is one workspace.
+
+## Disconnect
+
+Go to **Integrations**, click **Webflow**, then **Disconnect**. Caspian stops reading Webflow. Users seen only through Webflow disappear from Caspian. Nothing changes in Webflow itself, so delete the token there if you no longer need it.
+
+## Something wrong?
+
+<AccordionGroup>
+  <Accordion title="Webflow sign-in expired">
+    Webflow no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Webflow no longer update in Caspian.
+
+    1. In Webflow, create a new token for Caspian as an admin. See [Connect Webflow](#connect-webflow).
+    2. Open **Integrations**, click **Webflow**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Webflow is missing a permission">
+    A permission Caspian needs in Webflow was not given, or was taken away. Users and licences in Webflow no longer update in Caspian.
+
+    1. In Webflow, create a new token with every permission Caspian needs. See [Connect Webflow](#connect-webflow).
+    2. Open **Integrations**, click **Webflow**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="The account that connected Webflow is not an admin">
+    Caspian reads Webflow with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Webflow no longer update in Caspian.
+
+    1. In Webflow, sign in as an admin and create a new token for Caspian. See [Connect Webflow](#connect-webflow).
+    2. Open **Integrations**, click **Webflow**, then **Reconnect** and paste the new token.
+  </Accordion>
+  <Accordion title="Webflow updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Webflow, so Caspian kept the previous list.
+
+    1. If they are still in Webflow, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Webflow again.
+  </Accordion>
+  <Accordion title="Webflow does not accept the token">
+    Use a **workspace** API token, not the token of one site. Only a workspace on Webflow Enterprise can make one.
+  </Accordion>
+  <Accordion title="Last used is empty for everyone">
+    The token may not read the activity of the workspace. Create a new token with read access to it, click **Reconnect** and paste it.
+  </Accordion>
+  <Accordion title="Someone is missing">
+    A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Webflow**, then **Sync now**.
+  </Accordion>
+  <Accordion title="An account shows Not linked">
+    The email in Webflow is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
+
+<AppLogo src="/images/webflow/logo.png" />

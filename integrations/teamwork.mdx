@@ -39,6 +39,30 @@ Go to **Integrations**, click **Teamwork.com**, then **Disconnect**. Caspian sto
 ## Something wrong?
 
 <AccordionGroup>
+  <Accordion title="Teamwork.com sign-in expired">
+    Teamwork.com no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Teamwork.com do not update in Caspian.
+
+    1. Open **Integrations**, click **Teamwork.com**, then **Reconnect**.
+    2. Sign in to Teamwork.com as a site administrator and approve Caspian.
+  </Accordion>
+  <Accordion title="Teamwork.com is missing a permission">
+    A permission Caspian needs in Teamwork.com was not given, or was taken away. Users and licences in Teamwork.com do not update in Caspian.
+
+    1. Open **Integrations**, click **Teamwork.com**, then **Grant access**.
+    2. Approve every permission Teamwork.com asks for.
+  </Accordion>
+  <Accordion title="The account that connected Teamwork.com is not an admin">
+    Caspian reads Teamwork.com with the rights of the account that connected it, and that account does not have administrator rights there. Users and licences in Teamwork.com do not update in Caspian.
+
+    1. Open **Integrations**, click **Teamwork.com**, then **Reconnect**.
+    2. Sign in to Teamwork.com as a site administrator.
+  </Accordion>
+  <Accordion title="Teamwork.com updates are paused">
+    Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Teamwork.com, so Caspian kept the previous list.
+
+    1. If they are still in Teamwork.com, click Reconnect and use an account that sees every user.
+    2. If they were removed on purpose, click Disconnect, then connect Teamwork.com again.
+  </Accordion>
   <Accordion title="Teamwork.com shows everyone only to a site administrator">
     The person who connected is not a site administrator, or no longer is one. Connect Teamwork.com again as a **site administrator**.
   </Accordion>
