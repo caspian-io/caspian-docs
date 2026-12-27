@@ -1,30 +1,26 @@
 ---
-title: "Agent Instructions"
-description: "Tell whoever gives or removes an app what exactly to do: a role, a seat, a team, or a step before removal."
+title: "Role or Team and Do First"
+description: "Tell whoever gives or removes an app what exactly to do, and choose which user or group does it."
 ---
 
-*Updated 13 December 2026.*
+*Updated 27 December 2026.*
 
 ## What it is
 
-Every **Give Access** and **Remove Access** dialog in **Access Management** has one optional field, **Agent Instructions**. That covers **Apps** (**Provision** and **Revoke**), the cells of the **Access Matrix** and [Default Apps](/access/default-apps).
+The dialogs of the **Access Matrix** have one optional text field for whoever does the work:
 
-**Agent Instructions** is free text for whoever does the work. For example:
-
-- Giving access: "admin role", "Pro seat", "add to the Design team".
-- Removing access: "transfer repositories to Ana first".
-
-Left empty, the person gets the app's standard member access, such as **Team Member** in 1Password or **Member** in GitHub.
+- **Role or Team**, in **Give Access** and in an [automatic app](/access/default-apps). For example "admin", "Pro seat" or "Design team". Leave it empty for the app's default role.
+- **Do First**, in **Remove Access**. For example "transfer the repositories to Ana".
 
 ## Who does the work
 
-**Done By** is set once per app, not per assignment. It is one of:
+**Assign Task To** shows who gives or removes the access. It starts on you when you have an account in the app, else on the app's owner. Click it to pick another user, or open **Groups** to pick a group:
 
-- **The Caspian agent**, through the app's integration or a browser agent on an admin's device.
-- **A person**, the app's owner or an IT admin, who gets a task.
+- **A user** gets the task in Caspian.
+- **A group** shares the task. Every member sees it, and one of them does it. Groups without members are not in the list.
 
-Removing access still needs a human approval before it happens.
+The button then says **Send Task**. When an integration gives and removes the access, there is nothing to pick.
 
 ## When two rules disagree
 
-When two rules give one person the same app with different Agent Instructions, the latest one wins.
+When two rules give one person the same app with a different role or team, the latest one wins.

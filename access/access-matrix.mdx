@@ -3,7 +3,7 @@ title: "Access Matrix"
 description: "See which groups and people have which app, which access the rules cover, and which access falls outside them."
 ---
 
-*Updated 13 December 2026.*
+*Updated 27 December 2026.*
 
 ## What it is
 
@@ -47,7 +47,7 @@ The order is saved for everyone in the workspace. **Everyone** cannot be moved.
 - **Group** and **Group Source**.
 - **App**, **App Category**, **App Owner** and **Connection**.
 
-Only filters with values in the workspace show. To take away access outside the rules, use **Remove Access**. The dialog has an optional [Agent Instructions](/access/agent-instructions) field for whoever does the work.
+Only filters with values in the workspace show. To take away access outside the rules, use **Remove Access**. The dialog has an optional [Do First](/access/agent-instructions) field for whoever does the work.
 
 ## Who counts as having an app
 
@@ -60,6 +60,6 @@ Microsoft Entra and Okta count only sign-ins within a set number of days. The (i
 
 Google Workspace keeps counting anyone who once connected an app to their Google account, even after they stopped using it. **Clean Up** on the app resets that count.
 
-## Default App for joiners
+## Give an app during onboarding
 
-Click a group's cell, then **Default App?**, to make the app a **Default App** for that group. A cell of **Everyone** or of an empty group opens it at once. Everyone who joins the group from then on gets the app. People already in the group do not get it from the rule: the dialog lists them, and **Give Access** gives the app to each one. **Remove Default App** removes the rule; nobody loses access. See [Default Apps](/access/default-apps).
+Click a group's cell, then **Automatically Give to &lt;Group&gt; During Onboarding**, and turn the switch on. Every new hire in the group then gets the app during onboarding, and only then. People who are in the group already, or who are added to it later, do not get the app from it: give it to them from the same cell. See [Automatic Apps](/access/default-apps).
