@@ -9,18 +9,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles"]} texts={{ accounts: "The people Klaviyo lists through SCIM, by name and email", roles: "The Klaviyo role of each person, such as Admin or Analyst" }} />
+<IntegrationData reads={["accounts", "roles"]} texts={{ accounts: "The people in your Klaviyo account, by name and email", roles: "The Klaviyo role of each person, such as Admin or Analyst" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
-- **Accounts** (read): The people Klaviyo lists through SCIM, by name and email
+- **Accounts** (read): The people in your Klaviyo account, by name and email
 - **Roles** (read): The Klaviyo role of each person, such as Admin or Analyst
 
 </Visibility>
 
-Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. A role your company made itself shows by its Custom SCIM ID.
+Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. A role your company made itself can show as an ID instead of its name.
 
 ## Before you start
 
@@ -43,7 +43,7 @@ Caspian reads Klaviyo through **SCIM**, the connection your identity provider (s
 
 People show in Caspian within a few minutes, under **Applications › Klaviyo › Users** and on each person.
 
-This key can also change users in Klaviyo. Caspian only reads. It never adds, changes or removes anyone in Klaviyo.
+Klaviyo has no read-only SCIM key, so this key can also add, change and remove users. Caspian only reads. It never adds, changes or removes anyone in Klaviyo.
 
 Each Klaviyo account has its own key. If your company has more than one account, Caspian shows the people of the account whose key you paste.
 
@@ -55,19 +55,25 @@ Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="Klaviyo sign-in expired">
-    Klaviyo no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Klaviyo no longer update in Caspian.
+    The usual cause is that someone clicked **Replace SCIM key** in Klaviyo, which stops the old key at once. **Do not make another key first**: that also stops your identity provider. Users and licences in Klaviyo no longer update in Caspian.
+
+    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
 
     1. In Klaviyo, create a new key for Caspian as an admin. See [Connect Klaviyo](#connect-klaviyo).
     2. Open **Integrations**, click **Klaviyo**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="Klaviyo is missing a permission">
-    A permission Caspian needs in Klaviyo was not given, or was taken away. Users and licences in Klaviyo no longer update in Caspian.
+    Klaviyo refused to give the list of people. A SCIM key has no permissions to choose, so first check that you pasted the SCIM key your identity provider uses now, not a private API key. **Making a new key stops your identity provider** until it has the new one. Users and licences in Klaviyo no longer update in Caspian.
+
+    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
 
     1. In Klaviyo, create a new key with every permission Caspian needs. See [Connect Klaviyo](#connect-klaviyo).
     2. Open **Integrations**, click **Klaviyo**, then **Reconnect** and paste the new key.
   </Accordion>
   <Accordion title="The account that connected Klaviyo is not an admin">
-    The account that connected Klaviyo no longer has administrator rights there. Users and licences in Klaviyo no longer update in Caspian.
+    Caspian reads Klaviyo with the SCIM key, not with a person's account. First check that you pasted the key your identity provider uses now. **Making a new key stops your identity provider** until it has the new one. Users and licences in Klaviyo no longer update in Caspian.
+
+    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
 
     1. In Klaviyo, sign in as an admin and create a new key for Caspian. See [Connect Klaviyo](#connect-klaviyo).
     2. Open **Integrations**, click **Klaviyo**, then **Reconnect** and paste the new key.
@@ -85,7 +91,7 @@ Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops re
     You can make a new one in Klaviyo with **Replace SCIM key**, but **your identity provider then stops adding and removing people in Klaviyo until it has the new key**. Make sure you can change the key there first. Paste the new key in your identity provider right away and test it, then paste it in Caspian.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows only the people Klaviyo lists through SCIM. Klaviyo does not say that people who were invited by hand are in that list, so someone can be missing, even if they use Klaviyo every day. Caspian never says that someone has no Klaviyo account only because they are not listed.
+    Klaviyo's list is meant to name everyone in the account, also people who were not added through SCIM. Klaviyo has not confirmed that it names someone who has not accepted their invitation yet, so that person can be missing. If your company has more than one Klaviyo account, check that you pasted the key of the right one.
 
     A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Klaviyo**, then **Sync now**.
   </Accordion>
