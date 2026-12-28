@@ -1,7 +1,7 @@
 ---
 title: "Gorgias integration"
 sidebarTitle: "Gorgias"
-description: "Connect Gorgias to Caspian to see who is a user, with which role, and in which teams."
+description: "Connect Gorgias to Caspian to see who is a user, with which role, in which teams, and who still signs in."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -9,7 +9,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "groups", "workspace", "service-accounts"]} texts={{ roles: "Admin, Lead, Basic, Lite or Observer", workspace: "The helpdesk that is connected" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace", "service-accounts", "ai-agents"]} texts={{ roles: "Admin, Lead, Basic, Lite or Observer", "last-used": "The last sign-in in the past 12 months", "ai-agents": "The AI Agent of Gorgias", workspace: "The helpdesk that is connected" }} />
 
 <Visibility for="agents">
 
@@ -18,10 +18,14 @@ What Caspian gets from this integration:
 - **Accounts** (read): Everyone with an account, by name and email
 - **Roles** (read): Admin, Lead, Basic, Lite or Observer
 - **Groups** (read): Teams and who is in them
+- **Last used** (read): The last sign-in in the past 12 months
 - **Workspace** (read): The helpdesk that is connected
 - **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): The AI Agent of Gorgias
 
 </Visibility>
+
+Gorgias shows one admin as Account Owner. In Caspian that person is an Admin. Someone who stays signed in for weeks has an older last sign-in.
 
 Caspian reads your Gorgias users only. It never sees your tickets or customers.
 
@@ -78,7 +82,7 @@ Go to **Integrations**, click **Gorgias**, then **Disconnect**. Caspian stops re
     A key belongs to one person, so the username must be the email address of whoever made the key. A key stops when it is reset. Copy both again and connect again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian does not list a deactivated user or a bot. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Gorgias**, then **Sync now**.
+    Caspian does not list a deactivated user or a bot. Someone who has not accepted the invitation yet does not count as a user. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Gorgias**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Gorgias is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
