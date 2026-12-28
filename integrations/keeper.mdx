@@ -1,5 +1,6 @@
 ---
-title: "Keeper"
+title: "Keeper integration"
+sidebarTitle: "Keeper"
 description: "Connect Keeper to Caspian to see who in your company has a Keeper account."
 ---
 
@@ -9,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+
+</Visibility>
 
 Caspian reads the list of people only. It never sees passwords or anything else in a vault. Keeper does not share roles, licenses or the last login.
 

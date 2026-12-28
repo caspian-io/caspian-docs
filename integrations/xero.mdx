@@ -1,5 +1,6 @@
 ---
-title: "Xero"
+title: "Xero integration"
+sidebarTitle: "Xero"
 description: "Connect Xero to Caspian to see who has access to your Xero organisation, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "plan", "workspace"]} texts={{ roles: "The role of each person in the organisation", workspace: "The organisation that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The role of each person in the organisation
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The organisation that is connected
+
+</Visibility>
 
 Invitations that nobody accepted are left out. Xero does not say when someone last signed in, and has no seats per person.
 
@@ -70,6 +82,8 @@ Go to **Integrations**, click **Xero**, then **Disconnect**. Caspian stops readi
     The email in Xero is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Xero by hand, see the [Xero offboarding guide](https://getcaspian.io/apps/xero/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

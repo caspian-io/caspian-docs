@@ -1,5 +1,6 @@
 ---
-title: "Typeform"
+title: "Typeform integration"
+sidebarTitle: "Typeform"
 description: "Connect Typeform to Caspian to see who is in your company's Typeform workspaces."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone in the workspaces the connecting person is in, by name and email", workspace: "Each Typeform organization the connecting person is in" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in the workspaces the connecting person is in, by name and email
+- **Workspace** (read): Each Typeform organization the connecting person is in
+
+</Visibility>
 
 Typeform does not tell Caspian who is an Owner, Admin, Editor or Viewer, who holds a paid seat, or when someone last signed in. Caspian never reads your forms or their answers.
 
@@ -76,6 +86,8 @@ Go to **Integrations**, click **Typeform**, then **Disconnect**. Caspian stops r
     The connecting person is not in a workspace with them. Add the connecting person to that workspace in Typeform. Then go to **Integrations**, click **Typeform**, and click **Sync now**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Typeform by hand, see the [Typeform offboarding guide](https://getcaspian.io/apps/typeform/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Hexnode"
+title: "Hexnode integration"
+sidebarTitle: "Hexnode"
 description: "Connect Hexnode to Caspian to see every device it manages, the apps on it, who uses it and who manages Hexnode."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "devices", "software"]} texts={{ accounts: "Every technician in Hexnode, by first name and email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every technician in Hexnode, by first name and email
+- **Devices** (read): Every device with its model, system version and last check-in
+- **Software** (read): The apps installed on each device
+
+</Visibility>
 
 Hexnode does not share the role or last sign-in of a technician. Someone who was invited but has not accepted yet shows too.
 

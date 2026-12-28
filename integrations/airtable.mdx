@@ -1,5 +1,6 @@
 ---
-title: "Airtable"
+title: "Airtable integration"
+sidebarTitle: "Airtable"
 description: "Connect Airtable to Caspian to see who is in your Airtable workspaces and which role each person has."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian sees the workspaces that the connecting person owns: who is in each one, and with which role (Owner, Creator, Editor, Commenter or Read only). This works on every Airtable plan. A personal workspace that person owns counts too: Airtable does not say which workspaces are the company's.
 
@@ -80,6 +91,8 @@ Go to **Integrations**, click **Airtable**, then **Disconnect**. Caspian stops r
     The connecting person is not its Owner, or the token was made with only some bases under **Access**. Make them an Owner, or edit the token in Airtable and choose **Add all resources**. Then click **Sync now** on Airtable in **Integrations**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Airtable by hand, see the [Airtable offboarding guide](https://getcaspian.io/apps/airtable/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

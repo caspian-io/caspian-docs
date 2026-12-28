@@ -1,5 +1,6 @@
 ---
-title: "Adobe"
+title: "Adobe integration"
+sidebarTitle: "Adobe"
 description: "Connect Adobe to Caspian to see who is in your company's Adobe organization, and who administers it."
 ---
 
@@ -15,6 +16,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     roles: "Who is a System, Deployment or Support Administrator",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every active user of your Adobe organization, by name and email
+- **Roles** (read): Who is a System, Deployment or Support Administrator
+
+</Visibility>
 
 Someone without one of these three roles shows without a role. Caspian does not show which Adobe products someone has, or who administers only one product or group.
 
@@ -92,6 +102,8 @@ Go to **Integrations**, click **Adobe**, then **Disconnect**. Caspian stops read
     The email in Adobe is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Adobe Creative Cloud by hand, see the [Adobe Creative Cloud offboarding guide](https://getcaspian.io/apps/adobe-creative-cloud/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

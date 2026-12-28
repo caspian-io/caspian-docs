@@ -1,5 +1,6 @@
 ---
-title: "Buildkite"
+title: "Buildkite integration"
+sidebarTitle: "Buildkite"
 description: "Connect Buildkite to Caspian to see who is in your Buildkite organization, and who is an administrator."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "api-keys"]} texts={{ roles: "Who is an administrator and who is a member", "api-keys": "Agent tokens, only when Caspian's token may read them. Caspian never sees the agent token itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an administrator and who is a member
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Agent tokens, only when Caspian's token may read them. Caspian never sees the agent token itself
+
+</Visibility>
 
 Caspian never reads pipelines, builds or logs, and never changes anything in Buildkite.
 

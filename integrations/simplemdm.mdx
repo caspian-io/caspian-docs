@@ -1,5 +1,6 @@
 ---
-title: "SimpleMDM"
+title: "SimpleMDM integration"
+sidebarTitle: "SimpleMDM"
 description: "Connect SimpleMDM to Caspian to see every device it manages, the apps on it and who uses it."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["devices", "software", "disk-encryption"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Devices** (read): Every device with its model, system version and last check-in
+- **Software** (read): The apps installed on each device
+- **Disk encryption** (read): Whether the disk of each device is encrypted
+
+</Visibility>
 
 Caspian never reads device secrets, such as FileVault recovery keys.
 

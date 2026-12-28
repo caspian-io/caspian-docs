@@ -1,5 +1,6 @@
 ---
-title: "Microsoft 365"
+title: "Microsoft 365 integration"
+sidebarTitle: "Microsoft 365"
 description: "Connect Microsoft 365 to Caspian to see who holds which license, and who is in which group and Team."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "licenses", "groups", "resources", "service-accounts", "api-keys", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Seats** (read): The seat each account uses
+- **Groups** (read): Teams and who is in them
+- **Resources** (read): Projects, repos or pages, and who can open them
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Resources are your SharePoint sites. Caspian never reads mail, files, chats or calendars.
 

@@ -1,5 +1,6 @@
 ---
-title: "Coda"
+title: "Coda integration"
+sidebarTitle: "Coda"
 description: "Connect Coda to Caspian to see who is in your Coda workspace, with which role, and when they last used it."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Coda is now called Superhuman Docs. It is the same product, with the same workspaces.
 
@@ -76,6 +89,8 @@ Go to **Integrations**, click **Coda**, then **Disconnect**. Caspian stops readi
     The token was deleted or expired, or the person who made it left. Create a new one, click **Reconnect** and paste it.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Coda by hand, see the [Coda offboarding guide](https://getcaspian.io/apps/coda/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

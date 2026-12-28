@@ -1,5 +1,6 @@
 ---
-title: "JumpCloud"
+title: "JumpCloud integration"
+sidebarTitle: "JumpCloud"
 description: "Connect JumpCloud to Caspian to see every device it manages, the apps on it, who uses it and who has a JumpCloud user."
 ---
 
@@ -16,6 +17,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     workspace: "The JumpCloud organization that is connected",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every active JumpCloud user, by name and email
+- **Roles** (read): The administrator roles of a user who also manages JumpCloud
+- **Workspace** (read): The JumpCloud organization that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+- **Devices** (read): Every device with its model, system version and last check-in
+- **Software** (read): The apps installed on each device
+- **Disk encryption** (read): Whether the disk of each device is encrypted
+
+</Visibility>
 
 Connecting JumpCloud also adds it to your **Applications**. Caspian reads its users with the same service account: nothing extra to set up. User groups are not shown. An administrator who has no JumpCloud user is not in the list.
 

@@ -1,5 +1,6 @@
 ---
-title: "Attio"
+title: "Attio integration"
+sidebarTitle: "Attio"
 description: "Connect Attio to Caspian to see who is in your Attio workspace and who is an admin there."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Attio
 
@@ -76,6 +87,8 @@ Go to **Integrations**, click **Attio**, then **Disconnect**. Caspian stops read
     The email in Attio is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Attio by hand, see the [Attio offboarding guide](https://getcaspian.io/apps/attio/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

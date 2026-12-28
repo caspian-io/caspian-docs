@@ -1,5 +1,6 @@
 ---
-title: "Stripe"
+title: "Stripe integration"
+sidebarTitle: "Stripe"
 description: "Connect Stripe to Caspian to see who is on the team of your Stripe account."
 ---
 
@@ -9,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts"]} texts={{ accounts: "The people on your Stripe team, by name and email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The people on your Stripe team, by name and email
+
+</Visibility>
 
 This is about the colleagues who sign in to your Stripe Dashboard, not the people who pay you. Caspian never reads your customers, payments, invoices or bank details, and changes nothing in Stripe. Stripe does not share roles or the last sign-in this way.
 

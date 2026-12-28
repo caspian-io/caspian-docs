@@ -1,5 +1,6 @@
 ---
-title: "SurveyMonkey"
+title: "SurveyMonkey integration"
+sidebarTitle: "SurveyMonkey"
 description: "Connect SurveyMonkey to Caspian to see who is in your SurveyMonkey team, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is the Primary Admin, an admin or a regular member", workspace: "The team that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is the Primary Admin, an admin or a regular member
+- **Workspace** (read): The team that is connected
+
+</Visibility>
 
 Open invitations show too. SurveyMonkey does not say who holds which seat.
 

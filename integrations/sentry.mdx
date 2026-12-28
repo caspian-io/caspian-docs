@@ -1,5 +1,6 @@
 ---
-title: "Sentry"
+title: "Sentry integration"
+sidebarTitle: "Sentry"
 description: "Connect Sentry to Caspian to see who has a Sentry account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace", "service-accounts"]} texts={{ groups: "Your Sentry teams and who is in them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Your Sentry teams and who is in them
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 This page is about sentry.io, in both the EU and the US region. Sentry on your own server is not supported.
 
@@ -71,6 +86,8 @@ Go to **Integrations**, click **Sentry**, then **Disconnect**. Caspian stops rea
     The email in Sentry is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Sentry by hand, see the [Sentry offboarding guide](https://getcaspian.io/apps/sentry/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

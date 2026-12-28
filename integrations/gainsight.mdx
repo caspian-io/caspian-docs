@@ -1,5 +1,6 @@
 ---
-title: "Gainsight"
+title: "Gainsight integration"
+sidebarTitle: "Gainsight"
 description: "Connect Gainsight to Caspian to see who can sign in to Gainsight CS, which license each person holds and who is a Super Admin."
 ---
 
@@ -11,6 +12,17 @@ This page is about **Gainsight CS** (Customer Success). Gainsight PX, Customer C
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "licenses"]} texts={{ accounts: "Everyone who can sign in, by name and email", guests: "Guest Partners, from outside your company", roles: "Who is a Super Admin", licenses: "Full, Viewer+ Analytics or Viewer" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who can sign in, by name and email
+- **Guests** (read): Guest Partners, from outside your company
+- **Roles** (read): Who is a Super Admin
+- **Seats** (read): Full, Viewer+ Analytics or Viewer
+
+</Visibility>
 
 Gainsight does not say in its documentation that any of this needs a certain plan. Caspian never reads your customers or their data, and never changes anything in Gainsight.
 

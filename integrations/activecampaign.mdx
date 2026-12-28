@@ -1,5 +1,6 @@
 ---
-title: "ActiveCampaign"
+title: "ActiveCampaign integration"
+sidebarTitle: "ActiveCampaign"
 description: "Connect ActiveCampaign to Caspian to see who has a user in your company's account."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace", "service-accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Caspian reads the name, username and email of every user in your account. It never sees your contacts, campaigns or deals.
 

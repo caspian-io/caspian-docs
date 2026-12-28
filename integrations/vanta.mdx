@@ -1,5 +1,6 @@
 ---
-title: "Vanta"
+title: "Vanta integration"
+sidebarTitle: "Vanta"
 description: "Connect Vanta to Caspian to read your frameworks and controls, and see who has a Vanta account."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace", "ai-agents"]} texts={{ accounts: "Everyone who can sign in to Vanta, by name and email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who can sign in to Vanta, by name and email
+- **Workspace** (read): The workspace that is connected
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian also reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
 

@@ -1,5 +1,6 @@
 ---
-title: "Apollo"
+title: "Apollo integration"
+sidebarTitle: "Apollo"
 description: "Connect Apollo to Caspian to see who has an Apollo account."
 ---
 
@@ -11,6 +12,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+
+</Visibility>
 
 Apollo does not tell Caspian which permission profile someone has, when they last signed in, or which plan you are on. Caspian never reads contacts, companies, emails or calls, and never spends your credits.
 
@@ -70,6 +79,8 @@ Go to **Integrations**, click **Apollo**, then **Disconnect**. Caspian stops rea
     The email in Apollo is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+For the manual removal steps, see the [Apollo offboarding guide](https://getcaspian.io/apps/apollo-io/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

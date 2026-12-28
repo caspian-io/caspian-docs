@@ -1,5 +1,6 @@
 ---
-title: "Google Drive"
+title: "Google Drive integration"
+sidebarTitle: "Google Drive"
 description: "Connect Google Drive to Caspian to see who is in your shared drives, and to add or remove people."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "resources"]} texts={{ accounts: "Everyone in a shared drive, by name and email", roles: "The role in each drive: Viewer, Commenter, Contributor, Content manager or Manager", resources: "Your shared drives and their folders, and who can open them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in a shared drive, by name and email
+- **Roles** (read): The role in each drive: Viewer, Commenter, Contributor, Content manager or Manager
+- **Resources** (read): Your shared drives and their folders, and who can open them
+
+</Visibility>
 
 Caspian adds someone to a shared drive or folder, or removes them, only when that is asked in Caspian. It never opens files. Access that someone has through a Google group stays as it is.
 

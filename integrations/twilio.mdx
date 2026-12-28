@@ -1,5 +1,6 @@
 ---
-title: "Twilio"
+title: "Twilio integration"
+sidebarTitle: "Twilio"
 description: "Connect Twilio to Caspian to see who is in your Twilio organization and with which organization role."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "The managed users of your organization, by name and email", roles: "The organization roles of each user", workspace: "The Twilio organization that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The managed users of your organization, by name and email
+- **Roles** (read): The organization roles of each user
+- **Workspace** (read): The Twilio organization that is connected
+
+</Visibility>
 
 Caspian reads the **managed users** of your Twilio organization: people with an email on a domain your organization verified. Roles in a single Twilio account are not shown. Caspian never reads messages, calls or phone numbers.
 

@@ -1,5 +1,6 @@
 ---
-title: "Statsig"
+title: "Statsig integration"
+sidebarTitle: "Statsig"
 description: "Connect Statsig to Caspian to see who is in your project and what role each person has."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Statsig
 

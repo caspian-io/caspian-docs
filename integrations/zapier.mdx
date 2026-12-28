@@ -1,5 +1,6 @@
 ---
-title: "Zapier"
+title: "Zapier integration"
+sidebarTitle: "Zapier"
 description: "Connect Zapier to Caspian to see who is in your Zapier account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+
+</Visibility>
 
 Zapier gives Caspian the name and email address of each member. It does not say who is an admin, who holds a seat or when someone was last active.
 
@@ -80,6 +89,8 @@ Go to **Integrations**, click **Zapier**, then **Disconnect**. Caspian stops rea
     The email in Zapier is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Zapier by hand, see the [Zapier offboarding guide](https://getcaspian.io/apps/zapier/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

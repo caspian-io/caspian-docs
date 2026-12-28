@@ -1,5 +1,6 @@
 ---
-title: "Elastic Cloud"
+title: "Elastic Cloud integration"
+sidebarTitle: "Elastic Cloud"
 description: "Connect Elastic Cloud to Caspian to see who is in your Elastic Cloud organization and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace", "api-keys"]} texts={{ workspace: "The organization that is connected", "api-keys": "The API keys that Caspian's key may see, with who made each and its expiry. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Workspace** (read): The organization that is connected
+- **API keys** (read): The API keys that Caspian's key may see, with who made each and its expiry. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian does not show roles: Elastic Cloud gives them only to a key that can also change and delete everything, and Caspian does not ask for such a key.
 

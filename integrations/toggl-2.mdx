@@ -1,5 +1,6 @@
 ---
-title: "Toggl 2.0"
+title: "Toggl 2.0 integration"
+sidebarTitle: "Toggl 2.0"
 description: "Connect Toggl 2.0 to Caspian to see who has a Toggl account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect Toggl 2.0
 

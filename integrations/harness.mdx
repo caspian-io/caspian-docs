@@ -1,5 +1,6 @@
 ---
-title: "Harness"
+title: "Harness integration"
+sidebarTitle: "Harness"
 description: "Connect Harness to Caspian to see who is in Harness, in which user groups, and what role each person has."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace", "service-accounts"]} texts={{ roles: "The account roles of each person, also through a user group", groups: "User groups and who is in them", workspace: "The Harness account that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The account roles of each person, also through a user group
+- **Groups** (read): User groups and who is in them
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The Harness account that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 ## Connect Harness
 

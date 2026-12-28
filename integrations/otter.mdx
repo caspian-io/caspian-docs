@@ -1,5 +1,6 @@
 ---
-title: "Otter"
+title: "Otter integration"
+sidebarTitle: "Otter"
 description: "Connect Otter to Caspian to see who is in your Otter workspace and when they last used it."
 ---
 
@@ -15,6 +16,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "last-used": "When each member last created, viewed or annotated a conversation",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The members Otter lists, by name and email
+- **Last used** (read): When each member last created, viewed or annotated a conversation
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 This is [Otter.ai](https://otter.ai), the meeting notetaker. Caspian never reads your recordings, transcripts, summaries or notes, and changes nothing in Otter. Otter does not share who is an admin, who holds which seat, or your plan.
 
@@ -85,6 +96,8 @@ Go to **Integrations**, click **Otter**, then **Disconnect**. Caspian stops read
     The email in Otter is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Otter by hand, see the [Otter offboarding guide](https://getcaspian.io/apps/otter-ai/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

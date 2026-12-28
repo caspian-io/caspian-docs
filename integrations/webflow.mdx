@@ -1,5 +1,6 @@
 ---
-title: "Webflow"
+title: "Webflow integration"
+sidebarTitle: "Webflow"
 description: "Connect Webflow to Caspian to see who is in your Webflow workspace, with which role, and when each person last signed in."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "last-used", "workspace"]} texts={{ guests: "People with the role Guest or Client", roles: "The role of each person in the workspace" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People with the role Guest or Client
+- **Roles** (read): The role of each person in the workspace
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Open invitations show too. Webflow does not say who holds which seat.
 
@@ -73,6 +86,8 @@ Go to **Integrations**, click **Webflow**, then **Disconnect**. Caspian stops re
     The email in Webflow is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Webflow by hand, see the [Webflow offboarding guide](https://getcaspian.io/apps/webflow/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

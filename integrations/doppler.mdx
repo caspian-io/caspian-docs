@@ -1,5 +1,6 @@
 ---
-title: "Doppler"
+title: "Doppler integration"
+sidebarTitle: "Doppler"
 description: "Connect Doppler to Caspian to see who is in your Doppler workplace and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "service-accounts"]} texts={{ "service-accounts": "Service accounts, when the audit token may read them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Service accounts, when the audit token may read them
+
+</Visibility>
 
 Caspian never sees your secrets: the audit token it uses cannot read them.
 

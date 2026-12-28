@@ -1,5 +1,6 @@
 ---
-title: "Front"
+title: "Front integration"
+sidebarTitle: "Front"
 description: "Connect Front to Caspian to see which teammates have an account."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "service-accounts", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian reads your teammates only. It never reads conversations, messages or contacts. Someone who still has to accept an invitation counts as a user too: Front does not tell Caspian who that is.
 
@@ -65,6 +78,8 @@ Go to **Integrations**, click **Front**, then **Disconnect**. Caspian stops read
     The email in Front is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Front by hand, see the [Front offboarding guide](https://getcaspian.io/apps/front/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

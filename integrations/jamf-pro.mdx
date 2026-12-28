@@ -1,5 +1,6 @@
 ---
-title: "Jamf Pro"
+title: "Jamf Pro integration"
+sidebarTitle: "Jamf Pro"
 description: "Connect Jamf Pro to Caspian to see every Mac it manages, the apps on it, who uses it and who can sign in to Jamf Pro."
 ---
 
@@ -17,6 +18,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "service-accounts": "API clients, only when the API role may read them",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The user accounts that sign in to Jamf Pro, by name and email
+- **Roles** (read): The privilege set of an account with full access: Administrator, Auditor, Enrollment Only or Custom
+- **Workspace** (read): The Jamf Pro server that is connected
+- **Service accounts** (read): API clients, only when the API role may read them
+- **Devices** (read): Every device with its model, system version and last check-in
+- **Software** (read): The apps installed on each device
+- **Disk encryption** (read): Whether the disk of each device is encrypted
+
+</Visibility>
 
 Connecting Jamf Pro also adds it to your **Applications**. Its enabled user accounts show there under **Jamf Pro › Users**, and on each person they are linked to. An account limited to one site, or that gets its rights from a group, shows without a role. Someone who signs in to Jamf Pro only through a directory or single sign-on group may have no account of their own there, so Caspian may not show them.
 

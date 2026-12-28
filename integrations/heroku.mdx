@@ -1,5 +1,6 @@
 ---
-title: "Heroku"
+title: "Heroku integration"
+sidebarTitle: "Heroku"
 description: "Connect Heroku to Caspian to see who is in your Heroku teams, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "workspace"]} texts={{ guests: "Collaborators, who only have access to single apps", roles: "The role in the team: owner, admin, member, viewer or collaborator", workspace: "Every team that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): Collaborators, who only have access to single apps
+- **Roles** (read): The role in the team: owner, admin, member, viewer or collaborator
+- **Workspace** (read): Every team that is connected
+
+</Visibility>
 
 Caspian reads every Heroku team of the account that connects. Heroku does not say when someone was last active, and has no seats per person.
 

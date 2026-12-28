@@ -1,5 +1,6 @@
 ---
-title: "Salesloft"
+title: "Salesloft integration"
+sidebarTitle: "Salesloft"
 description: "Connect Salesloft to Caspian to see who has a Salesloft account and which role each person has."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Admin, User or the name of a custom role", workspace: "The Salesloft team that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Admin, User or the name of a custom role
+- **Workspace** (read): The Salesloft team that is connected
+
+</Visibility>
 
 Caspian reads the users, roles and name of your Salesloft team only. It never sees your prospects, emails or calls.
 

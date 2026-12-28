@@ -1,5 +1,6 @@
 ---
-title: "Storyblok"
+title: "Storyblok integration"
+sidebarTitle: "Storyblok"
 description: "Connect Storyblok to Caspian to see who works in your Storyblok spaces, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "The role in the organization, or in each space", "last-used": "When each account last signed in, only with an organization" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The role in the organization, or in each space
+- **Last used** (read): When each account last signed in, only with an organization
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Storyblok
 

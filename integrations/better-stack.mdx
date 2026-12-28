@@ -1,5 +1,6 @@
 ---
-title: "Better Stack"
+title: "Better Stack integration"
+sidebarTitle: "Better Stack"
 description: "Connect Better Stack to Caspian to see who is in your Better Stack teams and which role each person has."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads every team of the organization, with the members and their role in each team. Someone who has not accepted the invitation is not in the list Caspian reads from Better Stack yet. Better Stack does not share its plan, who holds a paid license, or when someone was last active. Caspian does not read monitors, incidents or logs.
 

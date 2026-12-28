@@ -1,5 +1,6 @@
 ---
-title: "Dialpad"
+title: "Dialpad integration"
+sidebarTitle: "Dialpad"
 description: "Connect Dialpad to Caspian to see who has an account and when they last signed in."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads your users only. It never reads calls, messages or recordings.
 

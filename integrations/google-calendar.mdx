@@ -1,5 +1,6 @@
 ---
-title: "Google Calendar"
+title: "Google Calendar integration"
+sidebarTitle: "Google Calendar"
 description: "Connect Google Calendar to Caspian to share team calendars with people, and to stop sharing them."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "resources"]} texts={{ accounts: "Everyone a team calendar is shared with, by email", roles: "What each person may do in a calendar", resources: "Your team calendars, and who can open them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone a team calendar is shared with, by email
+- **Roles** (read): What each person may do in a calendar
+- **Resources** (read): Your team calendars, and who can open them
+
+</Visibility>
 
 Caspian sees the team calendars that the connected account **owns**, and who each one is shared with. The account's own main calendar is left out.
 

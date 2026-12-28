@@ -1,5 +1,6 @@
 ---
-title: "ADP"
+title: "ADP integration"
+sidebarTitle: "ADP"
 description: "Connect ADP Workforce Now to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **People** (read): Everyone in your company, with work email and job title
+- **Departments** (read): The department or team of each person
+- **Managers** (read): Who each person reports to
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The last day of each person who leaves
+
+</Visibility>
 
 Caspian also reads where each person works. It does not keep pay or private details such as home addresses, and never changes anything in ADP.
 

@@ -1,5 +1,6 @@
 ---
-title: "Intercom"
+title: "Intercom integration"
+sidebarTitle: "Intercom"
 description: "Connect Intercom to Caspian to see which teammates have an account, with which role, and who has a Full seat."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "workspace", "ai-agents"]} texts={{ roles: "The role of each teammate who was given one", licenses: "Who has a Full seat", "ai-agents": "Fin, Intercom's own AI agent" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The role of each teammate who was given one
+- **Seats** (read): Who has a Full seat
+- **Workspace** (read): The workspace that is connected
+- **AI agents** (read): Fin, Intercom's own AI agent
+
+</Visibility>
 
 Caspian reads your teammates only. It never sees your contacts, conversations or tickets.
 
@@ -71,6 +84,8 @@ Go to **Integrations**, click **Intercom**, then **Disconnect**. Caspian stops r
     Intercom only says who has a Full seat. A teammate with a Lite or Collaborator seat shows without one.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Intercom by hand, see the [Intercom offboarding guide](https://getcaspian.io/apps/intercom/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Fleet"
+title: "Fleet integration"
+sidebarTitle: "Fleet"
 description: "Connect Fleet to Caspian to see every device it manages, the apps on it, who uses it and who can sign in to Fleet."
 ---
 
@@ -17,6 +18,22 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     workspace: "The Fleet server that is connected",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every Fleet user, by name and email
+- **Roles** (read): The global role of each user: Admin, Maintainer, Observer and the others
+- **Last used** (read): When each account was last active
+- **Plan** (read): Fleet Free or Fleet Premium
+- **Workspace** (read): The Fleet server that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **Devices** (read): Every device with its model, system version and last check-in
+- **Software** (read): The apps installed on each device
+- **Disk encryption** (read): Whether the disk of each device is encrypted
+
+</Visibility>
 
 Connecting Fleet also adds it to your **Applications**. Its users show there under **Fleet › Users**, and on each person they are linked to. Caspian reads them with the same API-only user: nothing extra to set up. On Fleet Premium a user's role in one fleet is not shown, only the global role. Caspian never runs queries or scripts through Fleet, and never adds, changes or removes a Fleet user.
 

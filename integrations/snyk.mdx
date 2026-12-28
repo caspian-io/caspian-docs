@@ -1,5 +1,6 @@
 ---
-title: "Snyk"
+title: "Snyk integration"
+sidebarTitle: "Snyk"
 description: "Connect Snyk to Caspian to see who is in your Snyk Group, and which role each person has."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "service-accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Caspian reads one Snyk Group: everyone in it, with their Group role (Group Admin, Group Member or a custom role). Someone who is only in one of the Group's Organizations is in the list too, as Group Member. Snyk does not share seats, the plan or when someone was last active.
 

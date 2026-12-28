@@ -1,5 +1,6 @@
 ---
-title: "Asana"
+title: "Asana integration"
+sidebarTitle: "Asana"
 description: "Connect Asana to Caspian to see who has an Asana account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "groups", "plan", "workspace", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Teams and who is in them
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect Asana
 
@@ -76,6 +91,8 @@ Go to **Integrations**, click **Asana**, then **Disconnect**. Caspian stops read
     The email in Asana is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Asana by hand, see the [Asana offboarding guide](https://getcaspian.io/apps/asana/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

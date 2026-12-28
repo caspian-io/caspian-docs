@@ -1,5 +1,6 @@
 ---
-title: "GitHub Copilot"
+title: "GitHub Copilot integration"
+sidebarTitle: "GitHub Copilot"
 description: "Connect GitHub Copilot to Caspian to see who has a Copilot seat and when they last used it."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "licenses", "last-used", "plan", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Seats** (read): The seat each account uses
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian never reads code or chats, and never gives or removes seats.
 
@@ -74,6 +87,8 @@ Go to **Integrations**, click **GitHub Copilot**, then **Disconnect**. Caspian s
     GitHub shows an email only when it is public or on a domain your organization verified. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from GitHub Copilot by hand, see the [GitHub Copilot offboarding guide](https://getcaspian.io/apps/github-copilot-business/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Deepgram"
+title: "Deepgram integration"
+sidebarTitle: "Deepgram"
 description: "Connect Deepgram to Caspian to see who is in your project and what role each person has."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "api-keys", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect Deepgram
 

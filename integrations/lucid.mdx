@@ -1,5 +1,6 @@
 ---
-title: "Lucid"
+title: "Lucid integration"
+sidebarTitle: "Lucid"
 description: "Connect Lucid to Caspian to see who has an account for Lucidchart and Lucidspark, with which admin roles, and who holds a license."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads the users and licenses of your account only. It never sees your documents or boards.
 
@@ -77,6 +89,8 @@ Go to **Integrations**, click **Lucid**, then **Disconnect**. Caspian stops read
     The email in Lucid is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Lucid by hand, see the [Lucid offboarding guide](https://getcaspian.io/apps/lucid/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

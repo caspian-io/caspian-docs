@@ -1,5 +1,6 @@
 ---
-title: "Box"
+title: "Box integration"
+sidebarTitle: "Box"
 description: "Connect Box to Caspian to see who has a Box account, who is an admin and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "service-accounts"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Caspian shows the managed users of your enterprise. People of other companies who share a folder with you, and users made by an app, are left out. Caspian never sees files or folders.
 
@@ -80,6 +92,8 @@ Go to **Integrations**, click **Box**, then **Disconnect**. Caspian stops readin
     The email in Box is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Box by hand, see the [Box offboarding guide](https://getcaspian.io/apps/box/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

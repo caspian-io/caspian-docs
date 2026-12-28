@@ -1,5 +1,6 @@
 ---
-title: "Freshservice"
+title: "Freshservice integration"
+sidebarTitle: "Freshservice"
 description: "Connect Freshservice to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace", "api-keys"]} texts={{ "api-keys": "Which agents have an API key. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Which agents have an API key. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never sees your tickets, assets or requesters.
 

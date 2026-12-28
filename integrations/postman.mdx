@@ -1,5 +1,6 @@
 ---
-title: "Postman"
+title: "Postman integration"
+sidebarTitle: "Postman"
 description: "Connect Postman to Caspian to see who is in your Postman team and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ groups: "Your user groups and who is in them, on Postman Enterprise", "last-used": "The last day each person used Postman, on Postman Enterprise", "service-accounts": "Service accounts that have a SCIM key", "api-keys": "SCIM keys, collection access keys and the API keys of whoever made Caspian's key, not those of colleagues. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Your user groups and who is in them, on Postman Enterprise
+- **Last used** (read): The last day each person used Postman, on Postman Enterprise
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Service accounts that have a SCIM key
+- **API keys** (read): SCIM keys, collection access keys and the API keys of whoever made Caspian's key, not those of colleagues. Caspian never sees the key itself
+
+</Visibility>
 
 ## Connect Postman
 
@@ -66,6 +81,8 @@ Go to **Integrations**, click **Postman**, then **Disconnect**. Caspian stops re
     The email in Postman is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Postman by hand, see the [Postman offboarding guide](https://getcaspian.io/apps/postman/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

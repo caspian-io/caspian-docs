@@ -1,5 +1,6 @@
 ---
-title: "GitHub"
+title: "GitHub integration"
+sidebarTitle: "GitHub"
 description: "Connect GitHub to Caspian to see who has a GitHub account and who works with you from outside your organization."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace", "service-accounts", "api-keys"]} texts={{ "service-accounts": "Installed GitHub Apps, only when Caspian App may read administration settings", "api-keys": "Deploy keys of repositories, only when Caspian App may read administration settings. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Installed GitHub Apps, only when Caspian App may read administration settings
+- **API keys** (read): Deploy keys of repositories, only when Caspian App may read administration settings. Caspian never sees the key itself
+
+</Visibility>
 
 This page is about GitHub.com. GitHub on your own server does not connect.
 
@@ -74,6 +89,8 @@ Go to **Integrations**, click **GitHub**, then **Disconnect**. Caspian stops rea
     Caspian reads the organization you chose when you connected.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from GitHub by hand, see the [GitHub offboarding guide](https://getcaspian.io/apps/github/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

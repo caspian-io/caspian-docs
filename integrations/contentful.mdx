@@ -1,5 +1,6 @@
 ---
-title: "Contentful"
+title: "Contentful integration"
+sidebarTitle: "Contentful"
 description: "Connect Contentful to Caspian to see who has an account in your company's Contentful organization."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ accounts: "The people in your organization, by name and email", roles: "Owner, Admin, Developer or Member. Only on Contentful's Premium plan", "last-used": "When each person was last active. Only on Contentful's Premium plan", workspace: "Each Contentful organization you are an Owner or Admin of" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The people in your organization, by name and email
+- **Roles** (read): Owner, Admin, Developer or Member. Only on Contentful's Premium plan
+- **Last used** (read): When each person was last active. Only on Contentful's Premium plan
+- **Workspace** (read): Each Contentful organization you are an Owner or Admin of
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Contentful does not tell Caspian who is a guest or which plan you have. Caspian never reads your entries or media.
 
@@ -78,6 +92,8 @@ Go to **Integrations**, click **Contentful**, then **Disconnect**. Caspian stops
     Someone who has not accepted their invitation does not count yet. On every plan below Premium, someone in no space is not in the list either: add them to a space in Contentful, or check them there by hand.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Contentful by hand, see the [Contentful offboarding guide](https://getcaspian.io/apps/contentful/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

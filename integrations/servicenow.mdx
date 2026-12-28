@@ -1,5 +1,6 @@
 ---
-title: "ServiceNow"
+title: "ServiceNow integration"
+sidebarTitle: "ServiceNow"
 description: "Connect ServiceNow to Caspian to see who holds which ServiceNow role, when each person last signed in and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "ai-agents"]} texts={{ accounts: "Everyone who has a role, by name and email", roles: "The roles of each person, by the name ServiceNow gives them", workspace: "The address of the instance", "service-accounts": "Users ServiceNow marks as software, when they have a role", "ai-agents": "Users ServiceNow marks as an AI agent, when they have a role" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who has a role, by name and email
+- **Roles** (read): The roles of each person, by the name ServiceNow gives them
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The address of the instance
+- **Service accounts** (read): Users ServiceNow marks as software, when they have a role
+- **AI agents** (read): Users ServiceNow marks as an AI agent, when they have a role
+
+</Visibility>
 
 Caspian shows the people who have a role in ServiceNow. Colleagues without a role, whom ServiceNow calls requesters, and contacts of customers or suppliers are left out.
 

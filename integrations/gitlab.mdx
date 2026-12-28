@@ -1,5 +1,6 @@
 ---
-title: "GitLab"
+title: "GitLab integration"
+sidebarTitle: "GitLab"
 description: "Connect GitLab to Caspian to see who has a GitLab account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,22 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "resources", "last-used", "plan", "workspace", "service-accounts", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Resources** (read): Projects, repos or pages, and who can open them
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 This page is about GitLab.com.
 
@@ -69,6 +86,8 @@ Go to **Integrations**, click **GitLab**, then **Disconnect**. Caspian stops rea
     GitLab gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. It also happens when nobody in **Users** has the email GitLab gives. If you know whose account it is, click **Link to user** at the end of the row and choose the person. Or the person chooses a **Public email** in their GitLab profile: Caspian finds them at the next read, within three hours.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from GitLab by hand, see the [GitLab offboarding guide](https://getcaspian.io/apps/gitlab-saas/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

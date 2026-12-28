@@ -1,5 +1,6 @@
 ---
-title: "Wiz"
+title: "Wiz integration"
+sidebarTitle: "Wiz"
 description: "Connect Wiz to Caspian to see who has a Wiz account, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles"]} texts={{ roles: "The role of each person, also when a SAML group gave it" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The role of each person, also when a SAML group gave it
+
+</Visibility>
 
 Service accounts are left out. Wiz has no seats per person.
 

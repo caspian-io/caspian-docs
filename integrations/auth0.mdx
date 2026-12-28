@@ -1,5 +1,6 @@
 ---
-title: "Auth0"
+title: "Auth0 integration"
+sidebarTitle: "Auth0"
 description: "Connect Auth0 to Caspian to give people roles in your company's own apps, and to take those roles back."
 ---
 
@@ -9,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["roles"]} writes={["roles"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Roles** (read and write): Who is an admin and who is a member
+
+</Visibility>
 
 Caspian gives or takes back a role only when you ask. It does not list everyone who signs in through Auth0, because those are often your customers. It never changes applications or sign-in settings.
 

@@ -1,5 +1,6 @@
 ---
-title: "Devin"
+title: "Devin integration"
+sidebarTitle: "Devin"
 description: "Connect Devin to Caspian to see who has a Devin account and which accounts belong to people who left."
 ---
 
@@ -16,6 +17,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "service-accounts": "Service users, with Devin Enterprise only",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): Devin Enterprise, when you connect an Enterprise key. Devin's API names no other plan
+- **Workspace** (read): Every workspace of a Devin Enterprise account. Any other key covers one workspace, and Devin's API does not give its name
+- **Service accounts** (read): Service users, with Devin Enterprise only
+
+</Visibility>
 
 ## Connect Devin
 

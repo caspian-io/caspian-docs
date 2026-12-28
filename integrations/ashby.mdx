@@ -1,5 +1,6 @@
 ---
-title: "Ashby"
+title: "Ashby integration"
+sidebarTitle: "Ashby"
 description: "Connect Ashby to Caspian so that everyone you hire gets an onboarding with their start date, and see who has an Ashby account."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "hires", "departments", "hiring-managers", "start-dates"]} texts={{ roles: "The global role of each user, from Organization Admin to External Recruiter" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The global role of each user, from Organization Admin to External Recruiter
+- **Hires** (read): Everyone you hired, and for which job
+- **Departments** (read): The department or team of each person
+- **Hiring managers** (read): Who the hire will work for
+- **Start dates** (read): The first day of each new hire
+
+</Visibility>
 
 Caspian does not keep resumes, feedback, scorecards or pay, and never changes anything in Ashby.
 

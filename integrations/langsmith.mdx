@@ -1,5 +1,6 @@
 ---
-title: "LangSmith"
+title: "LangSmith integration"
+sidebarTitle: "LangSmith"
 description: "Connect LangSmith to Caspian to see who is in your organization and what role each person has."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "plan", "workspace", "service-accounts", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 ## Connect LangSmith
 

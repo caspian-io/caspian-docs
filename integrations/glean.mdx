@@ -1,5 +1,6 @@
 ---
-title: "Glean"
+title: "Glean integration"
+sidebarTitle: "Glean"
 description: "Connect Glean to Caspian to see who uses Glean and which roles they have."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone who signed in to Glean at least once", roles: "Each user's roles in Glean" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who signed in to Glean at least once
+- **Roles** (read): Each user's roles in Glean
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Glean keeps a list of your whole company. Caspian only shows the people who really signed in. It never sees searches, chats or documents.
 

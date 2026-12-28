@@ -1,5 +1,6 @@
 ---
-title: "Rollbar"
+title: "Rollbar integration"
+sidebarTitle: "Rollbar"
 description: "Connect Rollbar to Caspian to see who is in your Rollbar account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Every member of the account, by email and username", roles: "Who is in the team Owners", workspace: "The number of the account" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every member of the account, by email and username
+- **Roles** (read): Who is in the team Owners
+- **Workspace** (read): The number of the account
+
+</Visibility>
 
 Caspian shows who is in the team **Owners**; other members show without a role. Rollbar gives emails and usernames, not full names, and only the number of the account, not its name.
 

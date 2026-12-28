@@ -1,5 +1,6 @@
 ---
-title: "Claude"
+title: "Claude integration"
+sidebarTitle: "Claude"
 description: "Connect Claude to Caspian to see who has a Claude account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace", "api-keys"]} texts={{ "api-keys": "The API keys of a Claude Console organization, by name. Not with Claude Enterprise. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): The API keys of a Claude Console organization, by name. Not with Claude Enterprise. Caspian never sees the key itself
+
+</Visibility>
 
 **Last used** and **Plan** show with Claude Enterprise only.
 
