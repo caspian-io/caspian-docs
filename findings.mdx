@@ -25,9 +25,32 @@ Open a finding to see its apps, devices or users. The **Actions** card on top ho
 
 **Ignore** hides a row for a set time, with an optional explanation. It comes back after that time, or as soon as something new is found. **Stop Ignoring** on the **Ignored** view brings it back at once.
 
-## Agents, keys and service accounts
+## What Caspian checks
 
-Findings also cover what acts in an app without being a person: an agent, key or service account without an owner, one that has not been used for 60 days, and a key that expires within 30 days. An owner who left counts as no owner. Choosing an owner is free.
+**Apps**
+
+- **Apps with company data to approve:** an app reaches mail, files, the user directory or admin settings, or was given access for every user, and nobody has allowed, restricted or blocked it yet.
+- **Blocked apps still in use:** people still use an app that was blocked, or use a restricted app beyond its limits.
+- **App accounts not used for 60 days:** for apps managed in Access, accounts with no use Caspian can see.
+- **Accounts of users who left or are suspended:** app accounts that are still active after someone left.
+- **Personal accounts on work devices:** a company app signed in with a personal account on a work device.
+- **Apps with a security hole that hackers use:** a device runs a version with a flaw that is known to be exploited.
+- **AI agents and keys without an owner**, **AI agents and keys not used for 60 days** and **Expiring keys** (within 30 days). An owner who left counts as no owner. Choosing an owner is free.
+
+**Users**
+
+- **Users without 2-step verification**
+- **Access of users who left or are suspended:** the apps, devices and work account they still have.
+- **Users who haven't signed in for 90 days**
+- **Too many admins:** more users with the full admin role of the identity provider than the limit set on the **Users** page.
+
+**Devices**
+
+- **Devices with issues:** a device fails a setting of its group, such as disk encryption, screen lock or an outdated system.
+- **Malware in developer tools:** a package or editor extension with malware or a security hole that hackers use.
+- **Devices not seen for a while**
+- **Devices without an owner**
+- **Devices without the Caspian app**
 
 ## Free and Pro
 
