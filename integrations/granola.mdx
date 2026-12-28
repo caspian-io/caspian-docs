@@ -1,5 +1,6 @@
 ---
-title: "Granola"
+title: "Granola integration"
+sidebarTitle: "Granola"
 description: "Connect Granola to Caspian to see who is in your Granola workspace and who is an admin."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+
+</Visibility>
 
 ## Connect Granola
 
@@ -72,6 +82,8 @@ Go to **Integrations**, click **Granola**, then **Disconnect**. Caspian stops re
     The email in Granola is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Granola by hand, see the [Granola offboarding guide](https://getcaspian.io/apps/granola/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

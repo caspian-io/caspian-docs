@@ -1,5 +1,6 @@
 ---
-title: "OpenRouter"
+title: "OpenRouter integration"
+sidebarTitle: "OpenRouter"
 description: "Connect OpenRouter to Caspian to see who is in your organization and what role each person has, and when they last used it."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace", "api-keys"]} texts={{ "groups": "Workspaces and who is in them", "last-used": "The last day each person used OpenRouter, of the last 30 days", "api-keys": "API keys and the keys of model providers, only when the management key may read them. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Workspaces and who is in them
+- **Last used** (read): The last day each person used OpenRouter, of the last 30 days
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): API keys and the keys of model providers, only when the management key may read them. Caspian never sees the key itself
+
+</Visibility>
 
 | In Caspian | Works |
 | --- | --- |

@@ -1,5 +1,6 @@
 ---
-title: "MongoDB Atlas"
+title: "MongoDB Atlas integration"
+sidebarTitle: "MongoDB Atlas"
 description: "Connect MongoDB Atlas to Caspian to see who is in your MongoDB Atlas organization, with which organization role, in which teams, when they last signed in and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ roles: "The organization role of each user", groups: "Your MongoDB Atlas teams and who is in them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The organization role of each user
+- **Groups** (read): Your MongoDB Atlas teams and who is in them
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 ## Connect MongoDB Atlas
 

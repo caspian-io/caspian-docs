@@ -2,6 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Caspian",
+  "description": "Help center for Caspian, the IT management platform for small IT teams. How to connect Microsoft Entra ID, Google Workspace or Okta, your apps and your devices, and how to manage access, onboarding and offboarding.",
   "colors": {
     "primary": "#0A0A0A",
     "light": "#FAFAFA",

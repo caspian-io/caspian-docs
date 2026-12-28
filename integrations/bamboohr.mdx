@@ -1,5 +1,6 @@
 ---
-title: "BambooHR"
+title: "BambooHR integration"
+sidebarTitle: "BambooHR"
 description: "Connect BambooHR to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **People** (read): Everyone in your company, with work email and job title
+- **Departments** (read): The department or team of each person
+- **Managers** (read): Who each person reports to
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The last day of each person who leaves
+
+</Visibility>
 
 Caspian does not keep pay or private details such as home addresses, and never changes anything in BambooHR.
 
@@ -93,6 +106,8 @@ Go to **Integrations**, click **BambooHR**, then **Disconnect**. Caspian stops r
     Caspian reads BambooHR every 6 hours. To read now, open **Users › Onboardings** and click the **BambooHR sync** label at the top. You see that label once BambooHR is chosen under **HR System**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from BambooHR by hand, see the [BambooHR offboarding guide](https://getcaspian.io/apps/bamboohr/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

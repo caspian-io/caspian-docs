@@ -1,5 +1,6 @@
 ---
-title: "Buffer"
+title: "Buffer integration"
+sidebarTitle: "Buffer"
 description: "Connect Buffer to Caspian to see who has a Buffer account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace"]} texts={{ accounts: "Everyone in your Buffer organization, by name and email", workspace: "Each Buffer organization with a team that the connecting person is in" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in your Buffer organization, by name and email
+- **Workspace** (read): Each Buffer organization with a team that the connecting person is in
+
+</Visibility>
 
 Buffer does not tell Caspian who is an Admin, Creator, Collaborator or Viewer, which plan you have, or when someone last signed in. Caspian never reads your posts or notes.
 
@@ -79,6 +89,8 @@ Go to **Integrations**, click **Buffer**, then **Disconnect**. Caspian stops rea
     Someone who has not accepted the invitation in Buffer has no account there yet. They show after they accept, at the next read. To read now, go to **Integrations**, click **Buffer**, then **Sync now**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Buffer by hand, see the [Buffer offboarding guide](https://getcaspian.io/apps/buffer/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

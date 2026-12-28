@@ -1,5 +1,6 @@
 ---
-title: "Confluence"
+title: "Confluence integration"
+sidebarTitle: "Confluence"
 description: "Connect Confluence to Caspian to see who can use Confluence and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "plan", "workspace", "service-accounts"]} texts={{ groups: "The groups your company made, and the linked users in them who can use Confluence" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Groups** (read): The groups your company made, and the linked users in them who can use Confluence
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Atlassian hides the email of almost everyone, so most accounts show only a name.
 
@@ -85,6 +101,8 @@ Go to **Integrations**, click **Confluence**, then **Disconnect**. This also dis
     Atlassian does not tell Caspian whether an invitation was accepted. The person can show in the list from the moment of the invitation.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Jira and Confluence by hand, see the [Atlassian offboarding guide](https://getcaspian.io/apps/atlassian/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Google Workspace"
+title: "Google Workspace integration"
+sidebarTitle: "Google Workspace"
 description: "Connect Google Workspace to Caspian to see your people, your groups and the apps people sign in to with Google."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "groups", "last-used", "service-accounts"]} texts={{ "service-accounts": "Service accounts that may act for everyone in your company (domain-wide delegation)" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Service accounts** (read): Service accounts that may act for everyone in your company (domain-wide delegation)
+
+</Visibility>
 
 Caspian also sees which apps people sign in to with their Google account, and what those apps may do. Caspian never reads mail, files or calendars.
 
@@ -89,6 +101,8 @@ Go to **Integrations**, click **Google Workspace**, then **Disconnect**. Caspian
     Caspian reads Google Workspace every four hours. To read it now, go to **Integrations**, click **Google Workspace**, then **Sync now**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Google Workspace by hand, see the [Google Workspace offboarding guide](https://getcaspian.io/apps/google-workspace/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

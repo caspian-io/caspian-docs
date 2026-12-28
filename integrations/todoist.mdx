@@ -1,5 +1,6 @@
 ---
-title: "Todoist"
+title: "Todoist integration"
+sidebarTitle: "Todoist"
 description: "Connect Todoist to Caspian to see who is in your team and what role each person has."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Todoist
 
@@ -60,6 +73,8 @@ Go to **Integrations**, click **Todoist**, then **Disconnect**. Caspian stops re
     Caspian reads the people of your team. Someone who uses Todoist on their own, outside the team, is not in the list.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Todoist by hand, see the [Todoist offboarding guide](https://getcaspian.io/apps/todoist/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

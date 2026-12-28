@@ -1,5 +1,6 @@
 ---
-title: "Docker"
+title: "Docker integration"
+sidebarTitle: "Docker"
 description: "Connect Docker to Caspian to see who is in your Docker organization, with which role, and which accounts belong to people who left."
 ---
 
@@ -17,6 +18,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "api-keys": "Access tokens of the organization, only when Caspian's token may read them. Caspian never sees the token itself",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People whose email is outside your verified domains in Docker
+- **Roles** (read): Who is an Owner, Editor or Member
+- **Last used** (read): When each account last signed in or used Docker Desktop, on Docker Business with Insights turned on
+- **API keys** (read): Access tokens of the organization, only when Caspian's token may read them. Caspian never sees the token itself
+
+</Visibility>
 
 ## Connect Docker
 
@@ -82,6 +95,8 @@ Go to **Integrations**, click **Docker**, then **Disconnect**. Caspian stops rea
     The email in Docker is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Docker by hand, see the [Docker offboarding guide](https://getcaspian.io/apps/docker/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

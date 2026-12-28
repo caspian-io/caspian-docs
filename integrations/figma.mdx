@@ -1,5 +1,6 @@
 ---
-title: "Figma"
+title: "Figma integration"
+sidebarTitle: "Figma"
 description: "Connect Figma to Caspian to see who has a Figma account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+
+</Visibility>
 
 Caspian never opens your files and never changes anything in Figma.
 
@@ -73,6 +84,8 @@ Go to **Integrations**, click **Figma**, then **Disconnect**. Caspian stops read
     The email in Figma is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Figma by hand, see the [Figma offboarding guide](https://getcaspian.io/apps/figma/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

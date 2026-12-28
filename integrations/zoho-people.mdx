@@ -1,5 +1,6 @@
 ---
-title: "Zoho People"
+title: "Zoho People integration"
+sidebarTitle: "Zoho People"
 description: "Connect Zoho People to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee, with work email, job title, location and employment type", "last-days": "The date of exit of each person who leaves" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **People** (read): Every employee, with work email, job title, location and employment type
+- **Departments** (read): The department or team of each person
+- **Managers** (read): Who each person reports to
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The date of exit of each person who leaves
+
+</Visibility>
 
 Caspian does not keep birth dates, home addresses, private phone numbers, private email addresses or ID numbers, and never changes anything in Zoho People.
 

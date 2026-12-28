@@ -1,5 +1,6 @@
 ---
-title: "Productboard"
+title: "Productboard integration"
+sidebarTitle: "Productboard"
 description: "Connect Productboard to Caspian to see who is in your Productboard workspace."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "service-accounts"]} texts={{ "service-accounts": "Integrations with Jira and those built on the plugin API" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Service accounts** (read): Integrations with Jira and those built on the plugin API
+
+</Visibility>
 
 Caspian never reads features, notes or the customers in them.
 
@@ -65,6 +76,8 @@ Go to **Integrations**, click **Productboard**, then **Disconnect**. Caspian sto
     The email in Productboard is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Productboard by hand, see the [Productboard offboarding guide](https://getcaspian.io/apps/productboard/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

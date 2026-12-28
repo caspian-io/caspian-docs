@@ -1,5 +1,6 @@
 ---
-title: "Gemini"
+title: "Gemini integration"
+sidebarTitle: "Gemini"
 description: "See who used Gemini in Google Workspace, and give or remove Gemini through a Google group."
 ---
 
@@ -8,6 +9,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 Caspian lists the people who used Gemini, with when they last used it, and the people Caspian [gave Gemini](#give-and-remove-access). It does not show everyone Gemini is turned on for. Google keeps six months of use. In a busy company the first read stops at the most recent 15,000 events or after a minute, so somebody who only used Gemini longer ago can be missing. Somebody who stops using Gemini stays in the list, with the date of their last use, for as long as their Google account is active.
 
 <IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ accounts: "The people who used Gemini, by email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The people who used Gemini, by email
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Only real use counts: asking Gemini in Gmail, Docs or another app. An AI overview that Google shows by itself, for example in the Admin console search, does not count.
 

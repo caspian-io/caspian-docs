@@ -1,5 +1,6 @@
 ---
-title: "Grafana Cloud"
+title: "Grafana Cloud integration"
+sidebarTitle: "Grafana Cloud"
 description: "Connect Grafana Cloud to Caspian to see who is in your Grafana stack, when they were last active and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Grafana Cloud
 

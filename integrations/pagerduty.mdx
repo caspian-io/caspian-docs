@@ -1,5 +1,6 @@
 ---
-title: "PagerDuty"
+title: "PagerDuty integration"
+sidebarTitle: "PagerDuty"
 description: "Connect PagerDuty to Caspian to see who has a PagerDuty account, with which role and license."
 ---
 
@@ -9,6 +10,20 @@ import { AppLogo } from "/snippets/app-logo.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "plan", "workspace", "service-accounts", "api-keys"]} texts={{ "service-accounts": "Connections of workflows to other apps", "api-keys": "The OAuth clients of webhooks, never their secret. PagerDuty does not list its API keys" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Connections of workflows to other apps
+- **API keys** (read): The OAuth clients of webhooks, never their secret. PagerDuty does not list its API keys
+
+</Visibility>
 
 ## Connect PagerDuty
 
@@ -66,6 +81,8 @@ Go to **Integrations**, click **PagerDuty**, then **Disconnect**. Caspian stops 
     The email in PagerDuty is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from PagerDuty by hand, see the [PagerDuty offboarding guide](https://getcaspian.io/apps/pagerduty/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Klaviyo"
+title: "Klaviyo integration"
+sidebarTitle: "Klaviyo"
 description: "Connect Klaviyo to Caspian to see who in your company has a Klaviyo account."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles"]} texts={{ accounts: "The people Klaviyo lists through SCIM, by name and email", roles: "The Klaviyo role of each person, such as Admin or Analyst" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The people Klaviyo lists through SCIM, by name and email
+- **Roles** (read): The Klaviyo role of each person, such as Admin or Analyst
+
+</Visibility>
 
 Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. A role your company made itself shows by its Custom SCIM ID.
 
@@ -88,6 +98,8 @@ Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops re
     The email in Klaviyo is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Klaviyo by hand, see the [Klaviyo offboarding guide](https://getcaspian.io/apps/klaviyo/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

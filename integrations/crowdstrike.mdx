@@ -1,5 +1,6 @@
 ---
-title: "CrowdStrike"
+title: "CrowdStrike integration"
+sidebarTitle: "CrowdStrike"
 description: "Connect CrowdStrike Falcon to Caspian to see who can sign in to the Falcon console, with which roles, and when they last did."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "workspace"]} texts={{ accounts: "Everyone who has signed in to the Falcon console, by name and email", groups: "Your Falcon profile groups and who is in them. A group with nobody in it does not show" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who has signed in to the Falcon console, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Your Falcon profile groups and who is in them. A group with nobody in it does not show
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian only reads console users and their profile groups. It never reads devices, detections or policies, and never changes anything in Falcon.
 

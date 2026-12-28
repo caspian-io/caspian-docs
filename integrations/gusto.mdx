@@ -1,5 +1,6 @@
 ---
-title: "Gusto"
+title: "Gusto integration"
+sidebarTitle: "Gusto"
 description: "Connect Gusto to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "departments", "managers", "start-dates", "last-days"]} texts={{ people: "Every employee and contractor, with work email, job title and work location", managers: "Who each employee reports to" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **People** (read): Every employee and contractor, with work email, job title and work location
+- **Departments** (read): The department or team of each person
+- **Managers** (read): Who each employee reports to
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The last day of each person who leaves
+
+</Visibility>
 
 Caspian does not keep pay, tax or bank details, or personal email addresses, and never changes anything in Gusto. The work location is the city and state of the work address in Gusto, never the street. Someone who works from home shows the location Gusto gives them, usually your company's own. Contractors have no manager, job title or work location in Caspian. A person without a work email in Gusto shows without an email.
 

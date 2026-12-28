@@ -1,5 +1,6 @@
 ---
-title: "Aircall"
+title: "Aircall integration"
+sidebarTitle: "Aircall"
 description: "Connect Aircall to Caspian to see who has an account and which teams they are in."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "groups", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Groups** (read): Teams and who is in them
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads your users and teams. It never reads calls, recordings or contacts.
 
@@ -65,6 +76,8 @@ Go to **Integrations**, click **Aircall**, then **Disconnect**. Caspian stops re
     The email in Aircall is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Aircall by hand, see the [Aircall offboarding guide](https://getcaspian.io/apps/aircall/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

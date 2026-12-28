@@ -1,5 +1,6 @@
 ---
-title: "Sigma"
+title: "Sigma integration"
+sidebarTitle: "Sigma"
 description: "Connect Sigma to Caspian to see who is in your Sigma organization, with which account type, and who is a guest."
 ---
 
@@ -16,6 +17,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     roles: "The account type of each member, such as View, Build or Admin",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every member, by name and email
+- **Guests** (read): Who is a guest user in Sigma
+- **Roles** (read): The account type of each member, such as View, Build or Admin
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 This is [Sigma Computing](https://www.sigmacomputing.com), the analytics tool. Caspian never reads the data in your workbooks or your connections, and changes nothing in Sigma. People who only see reports you embed in your own product are left out. Sigma does not share its plan or when someone was last active.
 

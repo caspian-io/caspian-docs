@@ -1,5 +1,6 @@
 ---
-title: "Linear"
+title: "Linear integration"
+sidebarTitle: "Linear"
 description: "Connect Linear to Caspian to see who has a Linear account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,23 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "last-used", "plan", "workspace", "service-accounts", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian never reads your issues, projects or comments.
 
@@ -75,6 +93,8 @@ Go to **Integrations**, click **Linear**, then **Disconnect**. Caspian stops rea
     The email in Linear is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Linear by hand, see the [Linear offboarding guide](https://getcaspian.io/apps/linear/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Teamtailor"
+title: "Teamtailor integration"
+sidebarTitle: "Teamtailor"
 description: "Connect Teamtailor to Caspian so that the IT of every new hire is ready before their first day."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["hires", "departments", "hiring-managers", "start-dates"]} texts={{ hires: "Everyone recently hired, with their job and location", departments: "The department of the onboarding, or else of the job", "hiring-managers": "The manager named on the onboarding in Teamtailor", "start-dates": "From the onboarding, or else from the accepted job offer" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Hires** (read): Everyone recently hired, with their job and location
+- **Departments** (read): The department of the onboarding, or else of the job
+- **Hiring managers** (read): The manager named on the onboarding in Teamtailor
+- **Start dates** (read): From the onboarding, or else from the accepted job offer
+
+</Visibility>
 
 Teamtailor is a recruiting system, so it only starts onboardings. Leavers come from your HR system or identity provider. Candidates marked as internal do not count as new hires.
 

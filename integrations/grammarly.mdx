@@ -1,5 +1,6 @@
 ---
-title: "Grammarly"
+title: "Grammarly integration"
+sidebarTitle: "Grammarly"
 description: "Connect Grammarly to Caspian to see who holds a Grammarly seat, who is an Admin and when each person last used it."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace"]} texts={{ roles: "Who is an Admin" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an Admin
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads your Grammarly organization only. Someone who has not accepted the invitation is not in the list Caspian reads from Grammarly yet. They can still show under **Users** when another source, such as the sign-in logs, names them, without a role. Caspian never sees documents or anything people write.
 
@@ -74,6 +86,8 @@ Go to **Integrations**, click **Grammarly**, then **Disconnect**. Caspian stops 
     The email in Grammarly is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Grammarly by hand, see the [Grammarly offboarding guide](https://getcaspian.io/apps/grammarly/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Google Cloud"
+title: "Google Cloud integration"
+sidebarTitle: "Google Cloud"
 description: "Connect Google Cloud to Caspian to see who has access to your Google Cloud organization, and which roles they have on it."
 ---
 
@@ -16,6 +17,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     workspace: "The name of your organization",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who was given a role by email address, anywhere in your organization
+- **Roles** (read): The roles each person has on the organization itself, for example Organization Administrator
+- **Workspace** (read): The name of your organization
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian reads who has access to your organization, folders, projects and the resources in them. Someone who only has a role on a project shows without a role. **People who only have access through a Google group are not listed**, because Google Cloud names the group and not its members.
 

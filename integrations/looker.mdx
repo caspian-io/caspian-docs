@@ -1,5 +1,6 @@
 ---
-title: "Looker"
+title: "Looker integration"
+sidebarTitle: "Looker"
 description: "Connect Looker to Caspian to see who is in your Looker, what roles each person has and when they last signed in."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "service-accounts", "api-keys"]} texts={{ roles: "Every role of each user, for example Admin, Developer or Viewer", "last-used": "When each user last signed in", "api-keys": "Which users have an API key. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Every role of each user, for example Admin, Developer or Viewer
+- **Last used** (read): When each user last signed in
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Which users have an API key. Caspian never sees the key itself
+
+</Visibility>
 
 Your Looker can be on Google's address or on one of your own. Looker Studio is another product and is not read. Caspian never reads dashboards, Looks, models or the data behind them, and never changes anything in Looker.
 

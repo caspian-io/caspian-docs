@@ -1,5 +1,6 @@
 ---
-title: "Cisco Duo"
+title: "Cisco Duo integration"
+sidebarTitle: "Cisco Duo"
 description: "Connect Cisco Duo to Caspian to see who has a Duo user, in which groups, who administers Duo and when they last signed in with it."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "service-accounts"]} texts={{ roles: "Who administers Duo, and with which role", "last-used": "When each person last signed in with Duo", plan: "The Duo edition your company is on" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who administers Duo, and with which role
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each person last signed in with Duo
+- **Plan** (read): The Duo edition your company is on
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Caspian keeps no phone numbers, devices or bypass codes, and never changes anything in Duo.
 

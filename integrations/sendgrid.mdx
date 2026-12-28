@@ -1,5 +1,6 @@
 ---
-title: "SendGrid"
+title: "SendGrid integration"
+sidebarTitle: "SendGrid"
 description: "Connect SendGrid to Caspian to see who is in your SendGrid account and what role each teammate has."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "plan", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect SendGrid
 

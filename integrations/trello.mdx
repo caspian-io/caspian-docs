@@ -1,5 +1,6 @@
 ---
-title: "Trello"
+title: "Trello integration"
+sidebarTitle: "Trello"
 description: "Connect Trello to Caspian to see who in your company uses it and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ accounts: "Managed accounts on your verified domain, by name and email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Managed accounts on your verified domain, by name and email
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Trello belongs to Atlassian, and only your Atlassian organization knows the email of everyone who uses it. So you connect that organization. Caspian shows the accounts your organization manages: those on your verified domain that it claimed. It does not show people from outside, or who is in which board or Trello workspace.
 
@@ -75,6 +86,8 @@ Go to **Integrations**, click **Trello**, then **Disconnect**. Caspian stops rea
     A Trello member whose account on your domain is not claimed yet does not show either. In Atlassian Administration › Domains, claim all accounts on the domain, then click **Sync now**.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Trello by hand, see the [Trello offboarding guide](https://getcaspian.io/apps/trello/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

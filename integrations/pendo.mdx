@@ -1,5 +1,6 @@
 ---
-title: "Pendo"
+title: "Pendo integration"
+sidebarTitle: "Pendo"
 description: "Connect Pendo to Caspian to see who in your company has a Pendo account."
 ---
 
@@ -9,6 +10,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts"]} texts={{ accounts: "The people Pendo lists through SCIM, by name and email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The people Pendo lists through SCIM, by name and email
+
+</Visibility>
 
 Caspian reads the list of people on your team only. It never reads the visitors of your product, guides or analytics. Pendo does not share roles or the last login. In Pendo, SCIM is turned on per subscription. People added by hand in a subscription without SCIM can be missing in Caspian.
 

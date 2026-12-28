@@ -1,5 +1,6 @@
 ---
-title: "Microsoft Entra"
+title: "Microsoft Entra integration"
+sidebarTitle: "Microsoft Entra"
 description: "Connect Microsoft Entra to Caspian to see your people, your groups and the apps people sign in to with Microsoft."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "groups", "last-used", "service-accounts", "api-keys", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian also sees which apps people sign in to with their Microsoft account, and what those apps may do. It reads [Microsoft 365](/integrations/microsoft-365) through the same connection. Caspian never reads mail or files.
 

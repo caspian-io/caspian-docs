@@ -1,5 +1,6 @@
 ---
-title: "Amazon Web Services"
+title: "Amazon Web Services integration"
+sidebarTitle: "Amazon Web Services"
 description: "Connect AWS to Caspian to see who can sign in to your AWS accounts through IAM Identity Center, and with which permission sets."
 ---
 
@@ -18,6 +19,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "ai-agents": "Bedrock agents and AgentCore runtimes, in every region the account has on",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who holds a permission set on one of your AWS accounts, by name and email
+- **Roles** (read): The permission sets each person holds, on which AWS account
+- **Service accounts** (read): IAM users that only have keys, and IAM roles that something outside the account may take, such as GitHub Actions
+- **API keys** (read): The keys of IAM users, also those for one AWS service, such as Amazon Bedrock. Caspian never sees the key itself
+- **AI agents** (read): Bedrock agents and AgentCore runtimes, in every region the account has on
+
+</Visibility>
 
 Caspian reads people from IAM Identity Center, so your company needs it switched on in AWS Organizations. People without a permission set are not listed; a permission set someone gets through an Identity Center group counts too. IAM users and root users are not listed as people.
 

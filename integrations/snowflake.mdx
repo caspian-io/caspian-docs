@@ -1,5 +1,6 @@
 ---
-title: "Snowflake"
+title: "Snowflake integration"
+sidebarTitle: "Snowflake"
 description: "Connect Snowflake to Caspian to see who is in your Snowflake account, with which roles, when they last signed in and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "ai-agents"]} texts={{ roles: "The roles given to each user, for example ACCOUNTADMIN", workspace: "The Snowflake account that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The roles given to each user, for example ACCOUNTADMIN
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The Snowflake account that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect Snowflake
 

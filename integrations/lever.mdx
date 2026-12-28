@@ -1,5 +1,6 @@
 ---
-title: "Lever"
+title: "Lever integration"
+sidebarTitle: "Lever"
 description: "Connect Lever to Caspian to see who has a Lever account and with which access role."
 ---
 
@@ -9,6 +10,15 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles"]} texts={{ roles: "The access role of each user, from Super Admin to Interviewer" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The access role of each user, from Super Admin to Interviewer
+
+</Visibility>
 
 Caspian reads your Lever users only. It never reads candidates, opportunities, offers or job postings.
 

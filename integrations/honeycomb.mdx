@@ -1,5 +1,6 @@
 ---
-title: "Honeycomb"
+title: "Honeycomb integration"
+sidebarTitle: "Honeycomb"
 description: "Connect Honeycomb to Caspian to see who is in your Honeycomb team, with which role, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone in the team, by email", roles: "Owner, Member or Read only" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in the team, by email
+- **Roles** (read): Owner, Member or Read only
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect Honeycomb
 

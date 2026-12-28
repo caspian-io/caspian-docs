@@ -1,5 +1,6 @@
 ---
-title: "SentinelOne"
+title: "SentinelOne integration"
+sidebarTitle: "SentinelOne"
 description: "Connect SentinelOne to Caspian to see who can sign in to the console, with which roles, and when they last did."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ accounts: "Everyone who can sign in to the SentinelOne console", roles: "The role of each person, such as Admin or Viewer", "last-used": "When each person last signed in to the console", workspace: "The SentinelOne account that is connected", "service-accounts": "Service users, only when Caspian's own role may see them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who can sign in to the SentinelOne console
+- **Roles** (read): The role of each person, such as Admin or Viewer
+- **Last used** (read): When each person last signed in to the console
+- **Workspace** (read): The SentinelOne account that is connected
+- **Service accounts** (read): Service users, only when Caspian's own role may see them
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never reads endpoints, threats or logs, and never changes anything in SentinelOne.
 

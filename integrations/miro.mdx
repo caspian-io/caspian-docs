@@ -1,5 +1,6 @@
 ---
-title: "Miro"
+title: "Miro integration"
+sidebarTitle: "Miro"
 description: "Connect Miro to Caspian to see who has a Miro account, with which role and license, and when each person was last active."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "licenses", "last-used", "plan", "workspace"]} texts={{ accounts: "Everyone with an account, by email", licenses: "The license each account uses" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The license each account uses
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Miro gives an email address but no name, so Caspian matches people by email address.
 
@@ -70,6 +85,8 @@ Go to **Integrations**, click **Miro**, then **Disconnect**. Caspian stops readi
     The email in Miro is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Miro by hand, see the [Miro offboarding guide](https://getcaspian.io/apps/miro/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

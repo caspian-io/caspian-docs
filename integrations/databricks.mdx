@@ -1,5 +1,6 @@
 ---
-title: "Databricks"
+title: "Databricks integration"
+sidebarTitle: "Databricks"
 description: "Connect Databricks to Caspian to see who is in your Databricks account, who is an admin and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "service-accounts"]} texts={{ roles: "The account roles of each user, for example Account admin" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The account roles of each user, for example Account admin
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 | What Caspian reads | Databricks plan |
 | --- | --- |

@@ -1,5 +1,6 @@
 ---
-title: "monday.com"
+title: "monday.com integration"
+sidebarTitle: "monday.com"
 description: "Connect monday.com to Caspian to see who has a monday.com account and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,22 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "plan", "workspace", "service-accounts", "ai-agents"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect monday.com
 
@@ -65,6 +82,8 @@ Go to **Integrations**, click **monday.com**, then **Disconnect**. Caspian stops
     The email in monday.com is not the email of anyone in your company, for example a guest or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from monday.com by hand, see the [monday.com offboarding guide](https://getcaspian.io/apps/monday-com/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

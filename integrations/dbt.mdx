@@ -1,5 +1,6 @@
 ---
-title: "dbt"
+title: "dbt integration"
+sidebarTitle: "dbt"
 description: "Connect dbt to Caspian to see who is in your dbt account, with which permissions and license, when they last signed in and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace", "api-keys"]} texts={{ "api-keys": "Service tokens and SCIM tokens, only when Caspian's token may read them. Caspian never sees the token itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Service tokens and SCIM tokens, only when Caspian's token may read them. Caspian never sees the token itself
+
+</Visibility>
 
 | What Caspian reads | dbt plan |
 | --- | --- |

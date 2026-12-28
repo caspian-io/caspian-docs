@@ -1,5 +1,6 @@
 ---
-title: "Adyen"
+title: "Adyen integration"
+sidebarTitle: "Adyen"
 description: "Connect Adyen to Caspian to see who can sign in to your Customer Area, and with which roles."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "service-accounts"]} texts={{ accounts: "Everyone who can sign in to the Customer Area, by name and email", roles: "Every role each person has, such as Merchant admin", workspace: "The company account that is connected", "service-accounts": "API credentials, only when Caspian's own credential may read them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone who can sign in to the Customer Area, by name and email
+- **Roles** (read): Every role each person has, such as Merchant admin
+- **Workspace** (read): The company account that is connected
+- **Service accounts** (read): API credentials, only when Caspian's own credential may read them
+
+</Visibility>
 
 Caspian reads your colleagues' accounts in the Adyen Customer Area. It never reads payments, shoppers or payouts, and changes nothing in Adyen. Adyen does not share when someone last signed in.
 

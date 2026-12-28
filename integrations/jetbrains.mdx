@@ -1,5 +1,6 @@
 ---
-title: "JetBrains"
+title: "JetBrains integration"
+sidebarTitle: "JetBrains"
 description: "Connect JetBrains to Caspian to see who holds a JetBrains licence, when they last used it and which licences belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "licenses", "last-used", "workspace"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Seats** (read): The seat each account uses
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 ## Connect JetBrains
 
@@ -66,6 +78,8 @@ Go to **Integrations**, click **JetBrains**, then **Disconnect**. Caspian stops 
     The email in JetBrains is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from JetBrains by hand, see the [JetBrains offboarding guide](https://getcaspian.io/apps/jetbrains/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

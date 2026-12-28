@@ -1,5 +1,6 @@
 ---
-title: "SonarQube Cloud"
+title: "SonarQube Cloud integration"
+sidebarTitle: "SonarQube Cloud"
 description: "Connect SonarQube Cloud to Caspian to see who is in your organizations, who is an administrator and when each person last signed in."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace", "api-keys"]} texts={{ "last-used": "When each account last signed in", plan: "The plan, when your organization is on Free" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account last signed in
+- **Plan** (read): The plan, when your organization is on Free
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never reads code, projects or issues, and changes nothing in SonarQube Cloud (formerly SonarCloud).
 

@@ -1,5 +1,6 @@
 ---
-title: "Freshdesk"
+title: "Freshdesk integration"
+sidebarTitle: "Freshdesk"
 description: "Connect Freshdesk to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
 ---
 
@@ -9,6 +10,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "last-used", "plan", "workspace", "service-accounts", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Last used** (read): When each account was last active
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never sees your tickets or contacts.
 
@@ -74,6 +90,8 @@ Go to **Integrations**, click **Freshdesk**, then **Disconnect**. Caspian stops 
     The email in Freshdesk is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Freshdesk by hand, see the [Freshdesk offboarding guide](https://getcaspian.io/apps/freshdesk/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

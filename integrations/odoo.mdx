@@ -1,5 +1,6 @@
 ---
-title: "Odoo"
+title: "Odoo integration"
+sidebarTitle: "Odoo"
 description: "Connect Odoo to Caspian to see who works in your Odoo, who is an administrator and when they last signed in."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "api-keys"]} texts={{ "api-keys": "Everyone's API keys, only when Caspian's key belongs to an administrator. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Everyone's API keys, only when Caspian's key belongs to an administrator. Caspian never sees the key itself
+
+</Visibility>
 
 ## Connect Odoo
 

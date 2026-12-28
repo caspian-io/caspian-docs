@@ -1,5 +1,6 @@
 ---
-title: "OneLogin"
+title: "OneLogin integration"
+sidebarTitle: "OneLogin"
 description: "Connect OneLogin to Caspian to see who has a OneLogin user, when they last signed in, and which users belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ "last-used": "When each person last signed in to OneLogin", workspace: "The OneLogin address that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Last used** (read): When each person last signed in to OneLogin
+- **Workspace** (read): The OneLogin address that is connected
+
+</Visibility>
 
 Caspian only reads users. It does not read who administers OneLogin or which apps a person can open there, and never changes anything in OneLogin.
 

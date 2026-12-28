@@ -1,5 +1,6 @@
 ---
-title: "Greenhouse"
+title: "Greenhouse integration"
+sidebarTitle: "Greenhouse"
 description: "Connect Greenhouse to Caspian so that everyone you hire gets an onboarding with their start date."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["hires", "departments", "hiring-managers", "start-dates"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Hires** (read): Everyone you hired, and for which job
+- **Departments** (read): The department or team of each person
+- **Hiring managers** (read): Who the hire will work for
+- **Start dates** (read): The first day of each new hire
+
+</Visibility>
 
 Caspian does not keep resumes, scorecards or pay, and never changes anything in Greenhouse.
 

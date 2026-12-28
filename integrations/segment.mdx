@@ -1,5 +1,6 @@
 ---
-title: "Segment"
+title: "Segment integration"
+sidebarTitle: "Segment"
 description: "Connect Segment to Caspian to see who is in your Segment workspace, with which roles, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone in the workspace, by name and email", roles: "The roles each person has in the whole workspace, their own and those of their groups" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in the workspace, by name and email
+- **Roles** (read): The roles each person has in the whole workspace, their own and those of their groups
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 A role on only some sources or spaces does not show. Segment does not tell Caspian which plan you are on or when someone last signed in. Caspian never reads events or profiles.
 

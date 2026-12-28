@@ -1,5 +1,6 @@
 ---
-title: "Bitbucket"
+title: "Bitbucket integration"
+sidebarTitle: "Bitbucket"
 description: "Connect Bitbucket Cloud to Caspian to see who is in your Bitbucket workspaces, and which workspace permission each person has."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ accounts: "Everyone in the workspace, by name" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone in the workspace, by name
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 Caspian reads every Bitbucket workspace that the connecting person administers: everyone in it, with their workspace permission (Admin, Member or Collaborator). Someone in two of those workspaces shows once, with the permission of each. Bitbucket does not share members' email addresses, seats, the plan or when someone was last active.
 
@@ -73,6 +84,8 @@ Go to **Integrations**, click **Bitbucket**, then **Disconnect**. Caspian stops 
     Bitbucket shares only the email address of the person who connected. For everyone else, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Bitbucket by hand, see the [Bitbucket offboarding guide](https://getcaspian.io/apps/bitbucket-cloud/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

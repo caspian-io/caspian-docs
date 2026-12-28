@@ -1,5 +1,6 @@
 ---
-title: "PandaDoc"
+title: "PandaDoc integration"
+sidebarTitle: "PandaDoc"
 description: "Connect PandaDoc to Caspian to see who has a PandaDoc account, who holds a paid license and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "workspace"]} texts={{ roles: "The role in each workspace, and who owns the account", workspace: "The names of your workspaces" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The role in each workspace, and who owns the account
+- **Seats** (read): The seat each account uses
+- **Workspace** (read): The names of your workspaces
+
+</Visibility>
 
 A **Guest** license in PandaDoc is free, so it shows without a seat. PandaDoc does not say when someone was last active, or which plan you are on.
 

@@ -1,5 +1,6 @@
 ---
-title: "Drata"
+title: "Drata integration"
+sidebarTitle: "Drata"
 description: "Connect Drata to Caspian to see who has a Drata account and with which role, and to send evidence to Drata."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "The Drata roles of each user, such as Admin", workspace: "Your primary Drata workspace" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The Drata roles of each user, such as Admin
+- **Workspace** (read): Your primary Drata workspace
+
+</Visibility>
 
 Drata does not give seats, last sign-in or the name of your plan through its API, so Caspian shows none of those for Drata. It also does not say whether a user can still sign in, so someone who left stays on the list for as long as Drata lists them.
 

@@ -1,5 +1,6 @@
 ---
-title: "Salesforce"
+title: "Salesforce integration"
+sidebarTitle: "Salesforce"
 description: "Connect Salesforce to Caspian to see who has a Salesforce user, when they last signed in, and which users belong to people who left."
 ---
 
@@ -9,6 +10,22 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "plan", "workspace", "service-accounts", "ai-agents"]} texts={{ groups: "Your public groups and queues, and who is in them", plan: "The Salesforce edition your company is on" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Seats** (read): The seat each account uses
+- **Groups** (read): Your public groups and queues, and who is in them
+- **Last used** (read): When each account was last active
+- **Plan** (read): The Salesforce edition your company is on
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 The role is the user's **profile** in Salesforce. Caspian never reads accounts, contacts, opportunities or other records. Customers and partners who sign in to one of your sites are not read.
 
@@ -80,6 +97,8 @@ Go to **Integrations**, click **Salesforce**, then **Disconnect**. Caspian stops
     The email in Salesforce is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Salesforce by hand, see the [Salesforce offboarding guide](https://getcaspian.io/apps/salesforce/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

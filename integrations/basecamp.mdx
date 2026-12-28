@@ -1,5 +1,6 @@
 ---
-title: "Basecamp"
+title: "Basecamp integration"
+sidebarTitle: "Basecamp"
 description: "Connect Basecamp to Caspian to see who has a Basecamp account, who owns or administers it, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "plan", "workspace", "service-accounts", "ai-agents"]} texts={{ guests: "Outside collaborators", roles: "Who is an owner and who is an admin", workspace: "Every Basecamp account you own or administer" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): Outside collaborators
+- **Roles** (read): Who is an owner and who is an admin
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): Every Basecamp account you own or administer
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian never reads your projects, messages or files. Clients you work with in Basecamp are not listed.
 

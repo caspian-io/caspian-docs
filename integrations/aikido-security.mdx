@@ -1,5 +1,6 @@
 ---
-title: "Aikido Security"
+title: "Aikido Security integration"
+sidebarTitle: "Aikido Security"
 description: "Connect Aikido Security to Caspian to see who is in your Aikido workspace, with which role, and when they last signed in."
 ---
 
@@ -17,6 +18,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     "api-keys": "IDE tokens, each with its owner and last use. Caspian never sees the token itself",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every active user, by name and email
+- **Roles** (read): Admin, Default or Team Only
+- **Last used** (read): When each user last signed in to Aikido
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): IDE tokens, each with its owner and last use. Caspian never sees the token itself
+
+</Visibility>
 
 Caspian never reads your code, repositories or issues, and changes nothing in Aikido. Someone who has not accepted the invitation is not in the list Caspian reads from Aikido yet. Aikido does not share seats or the plan.
 

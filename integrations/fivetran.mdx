@@ -1,5 +1,6 @@
 ---
-title: "Fivetran"
+title: "Fivetran integration"
+sidebarTitle: "Fivetran"
 description: "Connect Fivetran to Caspian to see who is in your Fivetran account, with which role, when they last signed in and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ roles: "The account role of each user, for example Account Administrator", "last-used": "When each user last signed in" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The account role of each user, for example Account Administrator
+- **Last used** (read): When each user last signed in
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 | What Caspian reads | Fivetran plan |
 | --- | --- |

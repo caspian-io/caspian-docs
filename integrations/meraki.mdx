@@ -1,5 +1,6 @@
 ---
-title: "Cisco Meraki"
+title: "Cisco Meraki integration"
+sidebarTitle: "Cisco Meraki"
 description: "Connect Cisco Meraki to Caspian to see who administers your networks, with which access, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used", "workspace", "service-accounts", "api-keys"]} texts={{ accounts: "Every administrator in the Meraki dashboard, by name and email", roles: "Who has full or read-only access, and who only manages some networks", workspace: "The Meraki organizations that are connected", "service-accounts": "The integrations that are on in each organization", "api-keys": "Which administrators have an API key. Caspian never sees the key itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Every administrator in the Meraki dashboard, by name and email
+- **Roles** (read): Who has full or read-only access, and who only manages some networks
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The Meraki organizations that are connected
+- **Service accounts** (read): The integrations that are on in each organization
+- **API keys** (read): Which administrators have an API key. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never reads devices, clients or traffic, and never changes anything in Meraki.
 

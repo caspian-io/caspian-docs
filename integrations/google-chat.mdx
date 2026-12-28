@@ -1,5 +1,6 @@
 ---
-title: "Google Chat"
+title: "Google Chat integration"
+sidebarTitle: "Google Chat"
 description: "Install Caspian in Google Chat, so people can ask for access to apps in a chat and approvers can answer there."
 ---
 
@@ -47,6 +48,17 @@ You need:
 This is a second connection, next to the Caspian app in Google Chat. Once it and [Google Workspace](/integrations/google-workspace) are both connected, Caspian lists the people who have Google Chat, with when they last used it.
 
 <IntegrationData reads={["accounts", "guests", "last-used", "workspace"]} texts={{ accounts: "The users of your Google Workspace, by email" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): The users of your Google Workspace, by email
+- **Guests** (read): People from outside your company
+- **Last used** (read): When each account was last active
+- **Workspace** (read): The workspace that is connected
+
+</Visibility>
 
 - Google Chat comes with the Google account and has no user list of its own, so Caspian lists your Google Workspace users. Somebody you turned Google Chat off for is listed too, with their last use from before if Google still has it.
 - The last use is the last thing somebody did themselves in Google Chat. Google keeps about six months of it.

@@ -1,5 +1,6 @@
 ---
-title: "Fathom"
+title: "Fathom integration"
+sidebarTitle: "Fathom"
 description: "Connect Fathom, the AI meeting notetaker, to Caspian to see who has an account, who administers it, and who is in which team."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups"]} texts={{ roles: "Who is an Account Admin and who is a Team Admin" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an Account Admin and who is a Team Admin
+- **Groups** (read): Teams and who is in them
+
+</Visibility>
 
 | What Caspian reads | In Fathom |
 | --- | --- |
@@ -77,6 +88,8 @@ Go to **Integrations**, click **Fathom**, then **Disconnect**. Caspian stops rea
     The email in Fathom is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Fathom by hand, see the [Fathom offboarding guide](https://getcaspian.io/apps/fathom/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

@@ -1,5 +1,6 @@
 ---
-title: "Guru"
+title: "Guru integration"
+sidebarTitle: "Guru"
 description: "Connect Guru to Caspian to see who is in your Guru workspace and who is an Admin."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "api-keys", "ai-agents"]} texts={{ roles: "Who is an Admin" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an Admin
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian reads the members of your workspace. It never sees your cards, collections or answers. Guru does not share who holds a paid seat.
 

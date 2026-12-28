@@ -1,5 +1,6 @@
 ---
-title: "Okta"
+title: "Okta integration"
+sidebarTitle: "Okta"
 description: "Connect Okta to Caspian to see who has which app, who signs in, and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "service-accounts", "api-keys"]} texts={{ "service-accounts": "API service apps, with their scopes", "api-keys": "The public keys of API service apps. Caspian never sees the private key" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Service accounts** (read): API service apps, with their scopes
+- **API keys** (read): The public keys of API service apps. Caspian never sees the private key
+
+</Visibility>
 
 Caspian also finds the apps in Okta and who has each one. It only reads, unless you allow a change as described below.
 

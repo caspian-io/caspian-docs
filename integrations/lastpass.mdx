@@ -1,5 +1,6 @@
 ---
-title: "LastPass"
+title: "LastPass integration"
+sidebarTitle: "LastPass"
 description: "Connect LastPass to Caspian to see who has a LastPass account, who is an admin and when they last signed in."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "last-used"]} texts={{ roles: "Who is an admin", "last-used": "When each account last signed in to LastPass" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin
+- **Last used** (read): When each account last signed in to LastPass
+
+</Visibility>
 
 Caspian reads the users of your company only. It never sees passwords, vault items or shared folders, and never changes anything in LastPass.
 

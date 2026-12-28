@@ -1,5 +1,6 @@
 ---
-title: "ChatGPT"
+title: "ChatGPT integration"
+sidebarTitle: "ChatGPT"
 description: "Connect ChatGPT Enterprise or Edu to Caspian to see who is in your ChatGPT workspace, with each member's role, seat and last use."
 ---
 
@@ -11,6 +12,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "licenses", "last-used", "service-accounts", "api-keys", "ai-agents"]} texts={{ roles: "Owner, Admin, Member or Analytics viewer", licenses: "ChatGPT or Codex", "last-used": "The last day each member used ChatGPT, of the last 30 days", "service-accounts": "Service accounts, only when the admin key may read them", "api-keys": "The access tokens of service accounts, only when the admin key may read them. Caspian never sees the token itself", "ai-agents": "Workspace Agents and who owns them, only when the admin key may read them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Owner, Admin, Member or Analytics viewer
+- **Seats** (read): ChatGPT or Codex
+- **Last used** (read): The last day each member used ChatGPT, of the last 30 days
+- **Service accounts** (read): Service accounts, only when the admin key may read them
+- **API keys** (read): The access tokens of service accounts, only when the admin key may read them. Caspian never sees the token itself
+- **AI agents** (read): Workspace Agents and who owns them, only when the admin key may read them
+
+</Visibility>
 
 Caspian lists the active members of the workspace. It also reads open invitations, but does not list those people as users until they accept. It never reads chats, GPTs or files, and never changes anything in ChatGPT.
 

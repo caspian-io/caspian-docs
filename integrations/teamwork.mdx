@@ -1,5 +1,6 @@
 ---
-title: "Teamwork.com"
+title: "Teamwork.com integration"
+sidebarTitle: "Teamwork.com"
 description: "See who has a Teamwork.com account, who administers the site, who takes a seat and which teams each person is in."
 ---
 
@@ -11,6 +12,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "last-used", "plan", "workspace"]} texts={{ guests: "Client users and people from other companies on your site", roles: "Who is the site owner and who is a site administrator", licenses: "Who is a standard user", groups: "Teams and who is in them, also teams made inside one project", "last-used": "When each account last signed in", workspace: "The Teamwork.com site that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): Client users and people from other companies on your site
+- **Roles** (read): Who is the site owner and who is a site administrator
+- **Seats** (read): Who is a standard user
+- **Groups** (read): Teams and who is in them, also teams made inside one project
+- **Last used** (read): When each account last signed in
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The Teamwork.com site that is connected
+
+</Visibility>
 
 Caspian never reads your projects, tasks or messages. Contacts, who cannot sign in to Teamwork.com, are not listed.
 

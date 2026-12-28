@@ -1,5 +1,6 @@
 ---
-title: "Gorgias"
+title: "Gorgias integration"
+sidebarTitle: "Gorgias"
 description: "Connect Gorgias to Caspian to see who is a user, with which role, and in which teams."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "workspace", "service-accounts"]} texts={{ roles: "Admin, Lead, Basic, Lite or Observer", workspace: "The helpdesk that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Admin, Lead, Basic, Lite or Observer
+- **Groups** (read): Teams and who is in them
+- **Workspace** (read): The helpdesk that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 Caspian reads your Gorgias users only. It never sees your tickets or customers.
 

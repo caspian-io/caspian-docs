@@ -1,5 +1,6 @@
 ---
-title: "Mixpanel"
+title: "Mixpanel integration"
+sidebarTitle: "Mixpanel"
 description: "Connect Mixpanel to Caspian to see who is in your organization, which role and teams each person has and when they were last active."
 ---
 
@@ -9,6 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "last-used", "plan", "workspace", "service-accounts"]} texts={{ roles: "Owner, Admin, Billing Admin or Member", plan: "Free or Enterprise", workspace: "The Mixpanel organization that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Owner, Admin, Billing Admin or Member
+- **Groups** (read): Teams and who is in them
+- **Last used** (read): When each account was last active
+- **Plan** (read): Free or Enterprise
+- **Workspace** (read): The Mixpanel organization that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+
+</Visibility>
 
 ## Connect Mixpanel
 
@@ -72,6 +87,8 @@ Go to **Integrations**, click **Mixpanel**, then **Disconnect**. Caspian stops r
     Mixpanel bills by events, not by person, so there are no seats to show.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Mixpanel by hand, see the [Mixpanel offboarding guide](https://getcaspian.io/apps/mixpanel/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

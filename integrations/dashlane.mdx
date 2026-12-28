@@ -1,5 +1,6 @@
 ---
-title: "Dashlane"
+title: "Dashlane integration"
+sidebarTitle: "Dashlane"
 description: "Connect Dashlane to Caspian to see who has a Dashlane account and who is an admin."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace"]} texts={{ roles: "Who is an Admin, a Group manager or the Billing contact", workspace: "The name of the Dashlane team that is connected" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an Admin, a Group manager or the Billing contact
+- **Workspace** (read): The name of the Dashlane team that is connected
+
+</Visibility>
 
 Caspian keeps the name, email and role of each member. It never sees passwords or anything else in a vault. Dashlane also sends password counts and health scores with the list of members, and Caspian does not keep them.
 

@@ -1,5 +1,6 @@
 ---
-title: "Culture Amp"
+title: "Culture Amp integration"
+sidebarTitle: "Culture Amp"
 description: "Connect Culture Amp to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "start-dates", "last-days"]} texts={{ people: "Every employee, with name and work email", "last-days": "The end date of each person who leaves" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **People** (read): Every employee, with name and work email
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The end date of each person who leaves
+
+</Visibility>
 
 Culture Amp keeps departments, managers and job titles as demographics, next to private ones such as gender. Caspian does not read those. It never reads surveys or reviews, does not keep birth dates, and never changes anything in Culture Amp.
 
@@ -78,6 +89,8 @@ Go to **Integrations**, click **Culture Amp**, then **Disconnect**. Caspian stop
     Give them an end date in Culture Amp. Deactivating them there is not enough.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Culture Amp by hand, see the [Culture Amp offboarding guide](https://getcaspian.io/apps/culture-amp/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

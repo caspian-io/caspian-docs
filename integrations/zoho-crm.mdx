@@ -1,5 +1,6 @@
 ---
-title: "Zoho CRM"
+title: "Zoho CRM integration"
+sidebarTitle: "Zoho CRM"
 description: "Connect Zoho CRM to Caspian to see who has a Zoho CRM user, with which profile and role, in which groups, and which edition you are on."
 ---
 
@@ -11,6 +12,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace", "ai-agents"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user", groups: "Your Zoho CRM user groups and who is in them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): The profile (Administrator, Standard) and the role of each user
+- **Groups** (read): Your Zoho CRM user groups and who is in them
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Caspian reads your users, AI agents, roles, user groups and your organization's edition only. It never reads leads, contacts, deals or other records. Zoho CRM does not tell Caspian when someone last signed in.
 

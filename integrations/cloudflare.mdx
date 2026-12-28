@@ -1,5 +1,6 @@
 ---
-title: "Cloudflare"
+title: "Cloudflare integration"
+sidebarTitle: "Cloudflare"
 description: "Connect Cloudflare to Caspian to see who is a member of your Cloudflare account, with which roles, and which members left the company."
 ---
 
@@ -9,6 +10,17 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "workspace", "api-keys"]} texts={{ "api-keys": "API tokens of the account and Access service tokens, only when Caspian's token may read them. Caspian never sees the token itself" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): API tokens of the account and Access service tokens, only when Caspian's token may read them. Caspian never sees the token itself
+
+</Visibility>
 
 Caspian never reads domains or traffic, and never changes anything in Cloudflare.
 
@@ -73,6 +85,8 @@ Go to **Integrations**, click **Cloudflare**, then **Disconnect**. Caspian stops
     The email in Cloudflare is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
 </AccordionGroup>
+
+To remove someone from Cloudflare by hand, see the [Cloudflare offboarding guide](https://getcaspian.io/apps/cloudflare/offboarding). It gives the admin steps, what happens to the person's content, and which plan includes SCIM.
 
 Still stuck? Write to [support@getcaspian.io](mailto:support@getcaspian.io).
 

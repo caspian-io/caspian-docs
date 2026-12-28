@@ -1,5 +1,6 @@
 ---
-title: "Sage HR"
+title: "Sage HR integration"
+sidebarTitle: "Sage HR"
 description: "Connect Sage HR to Caspian so that new hires get an onboarding and people who leave get an offboarding."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["people", "departments", "groups", "managers", "start-dates", "last-days"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Groups** (read): Teams and who is in them
+- **People** (read): Everyone in your company, with work email and job title
+- **Departments** (read): The department or team of each person
+- **Managers** (read): Who each person reports to
+- **Start dates** (read): The first day of each new hire
+- **Last days** (read): The last day of each person who leaves
+
+</Visibility>
 
 Caspian does not keep pay or private details such as home addresses, and never changes anything in Sage HR.
 

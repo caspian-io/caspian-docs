@@ -1,5 +1,6 @@
 ---
-title: "Railway"
+title: "Railway integration"
+sidebarTitle: "Railway"
 description: "Connect Railway to Caspian to see who is in your Railway workspace and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,16 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "workspace", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 ## Connect Railway
 

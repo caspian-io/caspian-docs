@@ -1,5 +1,6 @@
 ---
-title: "Neon"
+title: "Neon integration"
+sidebarTitle: "Neon"
 description: "Connect Neon to Caspian to see who is in your Neon organization and which accounts belong to people who left."
 ---
 
@@ -9,6 +10,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "plan", "workspace", "api-keys"]} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Plan** (read): The plan your company is on
+- **Workspace** (read): The workspace that is connected
+- **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
+
+</Visibility>
 
 Caspian never reads projects or databases. Neon gives no names, so people who are not linked to someone in your company show with their email only.
 

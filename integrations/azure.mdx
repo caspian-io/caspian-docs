@@ -1,5 +1,6 @@
 ---
-title: "Microsoft Azure"
+title: "Microsoft Azure integration"
+sidebarTitle: "Microsoft Azure"
 description: "Connect Microsoft Azure to Caspian to see who has access to your Azure subscriptions, and with which role."
 ---
 
@@ -16,6 +17,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
     workspace: "The Azure subscriptions Caspian can read",
   }}
 />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with a role on a subscription or on something in it, by name and email
+- **Guests** (read): People from outside your company
+- **Roles** (read): The roles each person holds on a subscription, such as Owner, Contributor or Reader
+- **Workspace** (read): The Azure subscriptions Caspian can read
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 Connecting Azure also adds it to your **Applications**. The people show there under **Microsoft Azure › Users**, and on each person. Somebody who gets a role through a Microsoft Entra group counts too. Somebody with a role on only a resource group or a resource shows without a role.
 

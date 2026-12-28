@@ -1,5 +1,6 @@
 ---
-title: "n8n"
+title: "n8n integration"
+sidebarTitle: "n8n"
 description: "Connect n8n to Caspian to see who is in your n8n and what role each person has, and which projects they are in."
 ---
 
@@ -9,6 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 ## What you get
 
 <IntegrationData reads={["accounts", "roles", "groups", "workspace", "service-accounts", "ai-agents"]} texts={{ groups: "Your n8n team projects and who is in them" }} />
+
+<Visibility for="agents">
+
+What Caspian gets from this integration:
+
+- **Accounts** (read): Everyone with an account, by name and email
+- **Roles** (read): Who is an admin and who is a member
+- **Groups** (read): Your n8n team projects and who is in them
+- **Workspace** (read): The workspace that is connected
+- **Service accounts** (read): Accounts of apps, bots and scripts, not of people
+- **AI agents** (read): Every AI agent in the app, by name
+
+</Visibility>
 
 ## Connect n8n
 
