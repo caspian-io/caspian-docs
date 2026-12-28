@@ -9,17 +9,18 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts"]} />
+<IntegrationData reads={["accounts", "groups"]} texts={{ groups: "Your teams in Zapier and who is in them" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
 - **Accounts** (read): Everyone with an account, by name and email
+- **Groups** (read): Your teams in Zapier and who is in them
 
 </Visibility>
 
-Zapier gives Caspian the name and email address of each member. It does not say who is an admin, who holds a seat or when someone was last active.
+Zapier gives Caspian the name and email address of each member, and which teams they are in. It does not say who is an admin, who holds a seat or when someone was last active.
 
 Caspian never reads Zaps, connections or the data that runs through them, and changes nothing in Zapier.
 
@@ -37,6 +38,10 @@ You need the **Enterprise** plan of Zapier, and you need to be an **owner** or *
 </Steps>
 
 Your users show in Caspian within a few minutes, under **Applications › Zapier › Users** and on each person.
+
+<Warning>
+  If user provisioning is still off, know this before you click **Enable**: Zapier then no longer lets you remove members on its **Members** page, only through your identity provider. Members also cannot change their own details in Zapier any more. See [Zapier's SCIM article](https://help.zapier.com/hc/en-us/articles/8496291497741-Provision-user-accounts-with-SCIM).
+</Warning>
 
 <Note>
   Zapier has one SCIM token at a time. If your identity provider already adds people to Zapier, use the token it uses. A new token replaces the old one, so your identity provider needs the new one too. The token can also add and remove members. Caspian only reads.
