@@ -1,0 +1,63 @@
+---
+title: "Provisioning without SCIM"
+description: "How Caspian gives and removes app access when an app has no SCIM: through the app's API, a browser agent on a laptop, or a task for a person."
+---
+
+*Updated 28 December 2026.*
+
+## What it is
+
+Many apps offer SCIM only on their most expensive plan, or not at all. Caspian can still give and remove access in those apps. It uses the app's integration, a browser agent in the [Caspian app](/devices/install-caspian-app), or a task for a person.
+
+Caspian works alongside Google Workspace, Microsoft Entra and Okta. Those stay the place where people sign in. Caspian handles the apps around them.
+
+## The three ways
+
+| Way | What happens |
+| --- | --- |
+| **Integration** | Caspian makes the change through the app's API. For some apps that API is SCIM. The app must be [connected](/integrations/overview) and allow the change. |
+| **Browser agent** | An agent in the Caspian app opens the app's admin pages on a laptop and makes the change there, signed in as the person whose laptop it is. |
+| **Task** | A person gets a task, makes the change by hand and clicks **Mark Done**. |
+
+## Which way Caspian uses
+
+That depends on where the change starts.
+
+- **[Access requests](/access/access-requests) and [offboarding](/users/offboarding):** Caspian uses the integration first. When the integration cannot make the change, a browser agent does it. When no browser agent can, a person gets a task.
+- **Onboarding and the [Access Matrix](/access/access-matrix):** a browser agent or a person does the work. These changes do not go through the integration.
+
+## Give access from the Access Matrix
+
+<Steps>
+  <Step title="Open the cell">
+    Go to **Applications › Access Management** and click the cell of a group and an app.
+  </Step>
+  <Step title="Pick the person">
+    Open **No Access** and click **Give Access** next to the person.
+  </Step>
+  <Step title="Say what and who">
+    Fill in **Role or Team** if the person needs something other than the default role. Choose who does the work under **Assign Task To**. See [Role or Team and Do First](/access/agent-instructions).
+  </Step>
+  <Step title="Confirm">
+    When the work is yours, click **Give Access** and the browser agent starts on your laptop. When it is someone else's, click **Send Task**.
+  </Step>
+</Steps>
+
+**Remove Access** works the same way, from **Has Access**. Your click is the approval of that removal.
+
+## The browser agent
+
+- It runs in the Caspian app on the laptop of the person responsible, so that app must be open.
+- It never starts on someone else's laptop by itself. A task given to another person waits for them. They do it by hand, or hand it to Caspian with **Assign Task to Caspian** where the task offers that.
+- It asks for help when the app wants a password or another check only a person can pass.
+- When a run fails, the work comes back to a person as a task.
+
+## Checking the result
+
+After a change, Caspian checks that the app shows it. Where Caspian can read the app's members, it reads them again. A browser agent keeps screenshots of what it did. For a task done by hand, the person confirms with **Mark Done**.
+
+Every change shows in **Reports › Activity**.
+
+## Apps that Google Workspace, Entra or Okta already give
+
+When Okta or Microsoft Entra assigns an app to someone, Caspian leaves that assignment alone. If the app's accounts come from Okta or Entra through SCIM and someone outside those groups needs it, a person gets a task to assign them there.
