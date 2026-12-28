@@ -10,9 +10,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user", groups: "Your Zoho CRM user groups and who is in them" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace", "ai-agents"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user", groups: "Your Zoho CRM user groups and who is in them" }} />
 
-Caspian reads your users, roles, user groups and your organization's edition only. It never reads leads, contacts, deals or other records. Zoho CRM does not tell Caspian when someone last signed in.
+Caspian reads your users, AI agents, roles, user groups and your organization's edition only. It never reads leads, contacts, deals or other records. Zoho CRM does not tell Caspian when someone last signed in.
 
 ## Connect Zoho CRM
 
@@ -80,7 +80,7 @@ Go to **Integrations**, click **Zoho CRM**, then **Disconnect**. Caspian stops r
     The email in Zoho CRM is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
   </Accordion>
   <Accordion title="No groups are shown">
-    A Zoho CRM group can hold users, roles, other groups and territories. Caspian cannot see who is in a territory. When one of your groups holds a territory, Caspian shows no Zoho CRM groups, because the list of people would not be complete.
+    A Zoho CRM group can hold users, roles, other groups and territories. Caspian cannot see who is in a territory. While one of your groups holds a territory, Caspian does not read any Zoho CRM groups, because the list of people would not be complete. Groups it read before stay as they were and no longer update.
   </Accordion>
   <Accordion title="No seats are shown">
     Zoho CRM does not say which user holds which license, only how many you bought. So Caspian shows no seat per user.
