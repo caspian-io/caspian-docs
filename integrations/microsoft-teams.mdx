@@ -5,6 +5,7 @@ description: "Connect Microsoft Teams through Microsoft 365, and add the Caspian
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
+import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
@@ -42,11 +43,22 @@ Then go to **Settings › Communication**, click the settings icon next to **Mic
 - **Selected Users**: only the users and groups you add. With nobody on the list, only owners and admins can use it.
 - **Everyone**: everybody in your company. Caspian first shows how many people that is and how many get a welcome message. Click **Turn On** to confirm.
 
+## See who has Microsoft Teams
+
+This works without the chat bot. When [Microsoft 365](/integrations/microsoft-365) or [Microsoft Entra](/integrations/microsoft-entra) is connected, Caspian also lists the people who have Microsoft Teams, and the teams they are in. It asks for no extra permission.
+
+<IntegrationData reads={["accounts", "guests", "groups", "workspace"]} />
+
+- Somebody has Microsoft Teams when they hold a Microsoft 365 license with Teams turned on. Guests are listed when they are in a team.
+- The license itself is on Microsoft 365, so Caspian counts it once.
+- Meeting rooms and shared phones are left out. So is a team that hides its members.
+- When a person leaves, their Microsoft 365 license and account are what close Microsoft Teams. Caspian asks for nothing extra.
+
 ## Disconnect
 
 To stop the chat bot, go to **Settings › Communication**, click the settings icon next to **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
 
-The connection itself is the one of Microsoft 365: disconnect it in the **Microsoft 365** window in **Integrations**.
+The connection itself is the one of Microsoft 365: disconnect it in the **Microsoft 365** window in **Integrations**. The list of people with Microsoft Teams stops with it. If you connected Microsoft Entra instead, it stops when you disconnect that.
 
 ## Something wrong?
 
