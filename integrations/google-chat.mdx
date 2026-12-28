@@ -24,24 +24,24 @@ You need:
 
 <Steps>
   <Step title="Open Google Chat in Caspian">
-    Go to **Settings › Communication**, click **Google Chat**, then **Install**. Caspian opens its page in the Google Workspace Marketplace.
+    Go to **Settings › Communication**, click **Connect** next to **Google Chat**, then **Install**. Caspian opens its page in the Google Workspace Marketplace.
   </Step>
   <Step title="Install the app">
-    Click **Admin install** and choose who gets the app. Everybody you choose sees Caspian in Google Chat, but it only answers testers until you roll it out.
+    Click **Admin install** and choose who gets the app. Everybody you choose sees Caspian in Google Chat, but at first it only answers you.
   </Step>
   <Step title="Write the first message">
     In Google Chat, start a new chat, search for **Caspian** and write a message. From that message on, Google Chat shows **Connected** in Caspian. A new installation can take up to 24 hours to show for everybody.
   </Step>
 </Steps>
 
-## Try it out, then roll it out
+## Choose who can use it
 
-<Frame>
-  <img src="/images/google-chat/google-chat-try-out.png" alt="The Google Chat dialog in Caspian with the steps Try It Out First and Roll Out to the Whole Team" />
-</Frame>
+A new connection starts on **Selected Users**, with only the admin who connected it. Try it yourself first: write to Caspian in Google Chat and ask for access to an app.
 
-1. Under **Try It Out First**, click **Open in Google Chat** and ask Caspian for access to an app. **Send Test Request** sends you an example of a request, which changes nothing.
-2. Under **Roll Out to the Whole Team**, choose **Pilot Group** with the people and groups who start, or **Everyone**. Then click **Roll Out**.
+Then go to **Settings › Communication**, click the settings icon next to **Google Chat** and choose under **Users**:
+
+- **Selected Users**: only the users and groups you add. With nobody on the list, only owners and admins can use it.
+- **Everyone**: everybody in your company. Caspian first shows how many people that is and how many get a welcome message. Click **Turn On** to confirm.
 
 ## See who has Google Chat (optional)
 
@@ -93,7 +93,7 @@ You need:
 
 ## Disconnect
 
-To stop the chat bot, go to **Settings › Communication**, click **Google Chat**, then **Disconnect**. Caspian stops answering in Google Chat. The app stays installed in Google Workspace until an administrator removes it in the Google Admin console.
+To stop the chat bot, go to **Settings › Communication**, click the settings icon next to **Google Chat**, then **Disconnect**. Caspian stops answering in Google Chat. The app stays installed in Google Workspace until an administrator removes it in the Google Admin console.
 
 The list of people and the spaces have their own **Disconnect**: go to **Integrations** and click **Google Chat**. It does not stop the Caspian app in Google Chat. Google can keep the permission you gave: remove it in your Google Account, under the apps with access to your account.
 
@@ -150,7 +150,7 @@ The list of people and the spaces have their own **Disconnect**: go to **Integra
     Nobody has written to Caspian yet. Write it a message in Google Chat, then open the window again.
   </Accordion>
   <Accordion title="Somebody gets no answer">
-    Until you choose **Everyone**, Caspian only answers testers and the pilot group. Also check that the person has the same email address in Google Workspace and in Caspian.
+    With **Selected Users**, Caspian only answers the people and groups on the list. Somebody else reads "Caspian is not available here yet." once. Add them in **Settings › Communication**, or choose **Everyone**. Also check that the person has the same email address in Google Workspace and in Caspian.
   </Accordion>
   <Accordion title="Caspian says Connect Google Workspace too">
     The list of people comes from Google Workspace. [Connect Google Workspace](/integrations/google-workspace) as a super administrator. The list follows at the next read.

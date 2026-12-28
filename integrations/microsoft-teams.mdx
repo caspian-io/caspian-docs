@@ -23,24 +23,28 @@ You need to be a **Global Administrator** in Microsoft 365.
 
 <Steps>
   <Step title="Open the settings of the chat bot">
-    Go to **Settings › Communication**, click **Microsoft Teams**, then **Sign In**.
+    Go to **Settings › Communication**, click **Connect** next to **Microsoft Teams**, then **Sign In**.
   </Step>
   <Step title="Sign in to Microsoft">
     Microsoft opens in a new tab. Choose your Global Administrator account.
   </Step>
   <Step title="Accept the permissions">
-    Click **Accept**. Caspian adds its app to the Teams apps of your company. Until you roll it out, it only answers testers.
+    Click **Accept**. Caspian adds its app to the Teams apps of your company. At first it only answers you.
   </Step>
 </Steps>
 
-## Try it out, then roll it out
+## Choose who can use it
 
-1. Under **Try It Out First**, click **Open in Teams** and ask Caspian for access to an app. **Send Test Request** sends you an example of a request, which changes nothing.
-2. Under **Roll Out to the Whole Team**, choose **Pilot Group** with the people and groups who start, or **Everyone**. Then click **Roll Out**.
+A new connection starts on **Selected Users**, with only the admin who connected it. Try it yourself first: write to Caspian in Microsoft Teams and ask for access to an app.
+
+Then go to **Settings › Communication**, click the settings icon next to **Microsoft Teams** and choose under **Users**:
+
+- **Selected Users**: only the users and groups you add. With nobody on the list, only owners and admins can use it.
+- **Everyone**: everybody in your company. Caspian first shows how many people that is and how many get a welcome message. Click **Turn On** to confirm.
 
 ## Disconnect
 
-To stop the chat bot, go to **Settings › Communication**, click **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
+To stop the chat bot, go to **Settings › Communication**, click the settings icon next to **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
 
 The connection itself is the one of Microsoft 365: disconnect it in the **Microsoft 365** window in **Integrations**.
 
@@ -60,7 +64,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
     The account you signed in with is not a Global Administrator. Click **Sign In** again and choose an account that is.
   </Accordion>
   <Accordion title="Somebody gets no answer">
-    Until you choose **Everyone**, Caspian only answers testers and the pilot group.
+    With **Selected Users**, Caspian only answers the people and groups on the list. Somebody else reads "Caspian is not available here yet." once. Add them in **Settings › Communication**, or choose **Everyone**.
   </Accordion>
 </AccordionGroup>
 
@@ -70,7 +74,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="Microsoft Teams did not accept these details">
     Nothing was connected.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. Sign in to Microsoft Teams as an admin and approve Caspian.
@@ -84,7 +88,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="Microsoft Teams did not give Caspian every permission">
     Nothing was connected.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. Approve every permission Microsoft Teams asks for.
@@ -92,7 +96,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="An administrator must approve Caspian in Microsoft Teams">
     Your Microsoft tenant lets only a Global Administrator approve new apps.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. Sign in as a Global Administrator and approve Caspian.
@@ -114,7 +118,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="Microsoft Teams sign-in was cancelled">
     Nothing was connected.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. Approve Caspian in Microsoft Teams.
@@ -122,7 +126,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="Microsoft Teams sign-in was not finished">
     The sign-in took too long, or ended in another browser. Nothing was connected.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. Finish at Microsoft Teams within 10 minutes, in this same browser.
@@ -148,7 +152,7 @@ The connection itself is the one of Microsoft 365: disconnect it in the **Micros
   <Accordion title="Caspian could not connect Microsoft Teams">
     Something went wrong while connecting. Nothing was connected.
 
-    Open **Integrations** and click **Microsoft Teams**.
+    Open **Settings › Communication** and click **Connect** next to **Microsoft Teams**.
 
     1. Click Sign In again.
     2. If it keeps failing, email support@getcaspian.io.
