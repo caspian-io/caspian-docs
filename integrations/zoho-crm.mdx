@@ -1,6 +1,6 @@
 ---
 title: "Zoho CRM"
-description: "Connect Zoho CRM to Caspian to see who has a Zoho CRM user, with which profile and role, and which edition you are on."
+description: "Connect Zoho CRM to Caspian to see who has a Zoho CRM user, with which profile and role, in which groups, and which edition you are on."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -10,9 +10,9 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "plan", "workspace"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user" }} />
+<IntegrationData reads={["accounts", "roles", "groups", "plan", "workspace", "ai-agents"]} texts={{ roles: "The profile (Administrator, Standard) and the role of each user", groups: "Your Zoho CRM user groups and who is in them" }} />
 
-Caspian reads your users and your organization's edition only. It never reads leads, contacts, deals or other records. Zoho CRM does not tell Caspian when someone last signed in.
+Caspian reads your users, AI agents, roles, user groups and your organization's edition only. It never reads leads, contacts, deals or other records. Zoho CRM does not tell Caspian when someone last signed in.
 
 ## Connect Zoho CRM
 
@@ -36,7 +36,7 @@ You need a Zoho CRM user with the **Administrator** profile.
     Zoho opens in a new window. Sign in as the administrator. If Zoho asks for an organization, choose the one of your company.
   </Step>
   <Step title="Allow access">
-    Click **Accept**. Zoho asks for two things, both read only: the users and the organization's details.
+    Click **Accept**. Zoho asks for four things, all read only: the users, the user groups, the roles and the organization's details.
   </Step>
 </Steps>
 
@@ -78,6 +78,9 @@ Go to **Integrations**, click **Zoho CRM**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Zoho CRM is not the email of anyone in your company, for example a private address. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+  <Accordion title="No groups are shown">
+    A Zoho CRM group can hold users, roles, other groups and territories. Caspian cannot see who is in a territory. While one of your groups holds a territory, Caspian does not read any Zoho CRM groups, because the list of people would not be complete. Groups it read before stay as they were and no longer update.
   </Accordion>
   <Accordion title="No seats are shown">
     Zoho CRM does not say which user holds which license, only how many you bought. So Caspian shows no seat per user.
