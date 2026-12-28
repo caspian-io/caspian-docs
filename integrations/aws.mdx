@@ -42,7 +42,7 @@ You need to be able to create a CloudFormation stack with IAM roles in your orga
 
 <Steps>
   <Step title="Open the dialog">
-    In Caspian, go to **Integrations** and click **AWS**.
+    In Caspian, go to **Integrations** and click **Amazon Web Services**. The dialog shows the steps.
   </Step>
   <Step title="Create the stack">
     Sign in to AWS in the same browser, as someone in the management account. Back in Caspian, click **Open CloudFormation**. AWS opens with everything filled in. Click **Create stack**.
@@ -52,7 +52,7 @@ You need to be able to create a CloudFormation stack with IAM roles in your orga
   </Step>
 </Steps>
 
-You sign in to AWS through IAM Identity Center? Use the **SSO** tab: enter your access portal and the permission set you sign in with, then create the stack from there. Prefer the command line or Terraform? Pick that tab and run what it shows. Its template link works for one hour.
+You sign in to AWS through IAM Identity Center? Choose **SSO** at **Create the Role With** and enter your access portal; the permission set you sign in with is optional. Prefer the command line or Terraform? Choose **CLI** or **Terraform** there and run what it shows. Its template link works for one hour.
 
 ## What the role may do
 
@@ -92,7 +92,7 @@ Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. 
     2. If they were removed on purpose, click Disconnect, then connect Amazon Web Services again.
   </Accordion>
   <Accordion title="Caspian does not find the role">
-    If the stack finished, enter your 12-digit AWS account ID in the dialog. If you gave the stack another name, open **Renamed the stack?** and paste the role ARN from the stack's outputs.
+    If the stack finished, enter your 12-digit AWS account ID in the dialog. If you gave the stack another name, paste the role ARN from the stack's outputs at **Role ARN (Optional)**.
   </Accordion>
   <Accordion title="AWS says the stack already exists">
     Close the AWS tab. That stack is the right one, and Caspian connects to it on its own.
@@ -105,6 +105,44 @@ Go to **Integrations**, click **AWS**, then **Disconnect** next to the account. 
   </Accordion>
   <Accordion title="A person shows Not linked">
     The email in Identity Center is not the work email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
+  </Accordion>
+</AccordionGroup>
+
+### While connecting
+
+<AccordionGroup>
+  <Accordion title="Caspian has no access to Amazon Web Services yet">
+    Nothing was connected.
+
+    1. In the AWS management account, open CloudFormation and check that the Caspian stack is complete.
+    2. Check the account ID, or paste the role ARN if you renamed the stack.
+    3. Click Connect.
+  </Accordion>
+  <Accordion title="Only a workspace admin can connect Amazon Web Services">
+    Your Caspian account may not connect integrations.
+
+    1. Ask an admin of your Caspian workspace to connect it, or to make you an admin.
+  </Accordion>
+  <Accordion title="Amazon Web Services is not answering">
+    The problem is at Amazon Web Services, not with you. Nothing was connected.
+
+    1. Wait a few minutes.
+    2. Click Connect again.
+    3. If it keeps failing, email support@getcaspian.io.
+  </Accordion>
+  <Accordion title="The connection dropped while connecting Amazon Web Services">
+    Nothing was connected.
+
+    1. Check your internet connection.
+    2. Click Connect again.
+  </Accordion>
+  <Accordion title="Caspian could not connect Amazon Web Services">
+    Something went wrong while connecting. Nothing was connected.
+
+    Open **Integrations** and click **Amazon Web Services**.
+
+    1. Click Connect again.
+    2. If it keeps failing, email support@getcaspian.io.
   </Accordion>
 </AccordionGroup>
 
