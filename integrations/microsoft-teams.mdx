@@ -45,13 +45,14 @@ Then go to **Settings › Communication**, click the settings icon next to **Mic
 
 ## See who has Microsoft Teams
 
-This works without the chat bot. When [Microsoft 365](/integrations/microsoft-365) or [Microsoft Entra](/integrations/microsoft-entra) is connected, Caspian also lists the people who have Microsoft Teams, and the teams they are in. It asks for no extra permission.
+This works without the chat bot. When [Microsoft 365](/integrations/microsoft-365) or [Microsoft Entra](/integrations/microsoft-entra) is connected, Caspian also lists the people who have Microsoft Teams, and shows which members of each team have it. It asks for no extra permission.
 
 <IntegrationData reads={["accounts", "guests", "groups", "workspace"]} />
 
 - Somebody has Microsoft Teams when they hold a Microsoft 365 license with Teams turned on. Guests are listed when they are in a team.
 - The license itself is on Microsoft 365, so Caspian counts it once.
 - Meeting rooms and shared phones are left out. So is a team that hides its members.
+- A team is a Microsoft 365 group. With Microsoft Entra connected, you find it under that group, which shows who of its members has Microsoft Teams.
 - When a person leaves, their Microsoft 365 license and account are what close Microsoft Teams. Caspian asks for nothing extra.
 
 ## Disconnect
