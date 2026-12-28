@@ -1,23 +1,29 @@
 ---
 title: "Microsoft Teams integration"
 sidebarTitle: "Microsoft Teams"
-description: "Connect Microsoft Teams to Caspian, so people can ask for access to apps in a chat and approvers can answer there."
+description: "Connect Microsoft Teams through Microsoft 365, and add the Caspian chat bot so people can ask for access to apps in a chat."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
 
 ## What you get
 
-- People ask Caspian for access to an app in Microsoft Teams.
-- Approvers get the request in Microsoft Teams and answer it there.
+Microsoft Teams connects in two separate places:
+
+- **Integrations** connects your Microsoft account. Caspian reads Microsoft Teams through [Microsoft 365](/integrations/microsoft-365): one sign-in connects both.
+- **Settings › Communication** adds the Caspian chat bot. People ask it for access to an app, and approvers answer there.
 
 ## Connect Microsoft Teams
+
+You need to be a **Global Administrator** in Microsoft 365. Go to **Integrations**, click **Microsoft Teams**, then **Sign In**. If Microsoft 365 is already connected, there is nothing to do.
+
+## Add the Caspian chat bot
 
 You need to be a **Global Administrator** in Microsoft 365.
 
 <Steps>
-  <Step title="Open Microsoft Teams in Caspian">
-    Go to **Integrations**, click **Microsoft Teams**, then **Connect**.
+  <Step title="Open the settings of the chat bot">
+    Go to **Settings › Communication**, click **Microsoft Teams**, then **Sign In**.
   </Step>
   <Step title="Sign in to Microsoft">
     Microsoft opens in a new tab. Choose your Global Administrator account.
@@ -34,7 +40,9 @@ You need to be a **Global Administrator** in Microsoft 365.
 
 ## Disconnect
 
-Go to **Integrations**, click **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
+To stop the chat bot, go to **Settings › Communication**, click **Microsoft Teams**, then **Disconnect**. Caspian stops answering in Microsoft Teams. The app stays in the Teams apps of your company until an administrator removes it in the Teams admin center.
+
+The connection itself is the one of Microsoft 365: disconnect it in the **Microsoft 365** window in **Integrations**.
 
 ## Something wrong?
 
@@ -42,17 +50,108 @@ Go to **Integrations**, click **Microsoft Teams**, then **Disconnect**. Caspian 
   <Accordion title="Caspian was removed from Microsoft Teams">
     Somebody removed Caspian from Microsoft Teams. Caspian can no longer message people in Microsoft Teams.
 
-    1. Open **Integrations**, click **Microsoft Teams**, then **Add again**.
+    1. Open **Settings › Communication**, click **Microsoft Teams**, then **Add again**.
     2. Approve Caspian in Microsoft Teams.
   </Accordion>
   <Accordion title="Caspian says your tenant blocked automatic publishing">
     Your company does not let apps add themselves to Teams. Click **Download the package** in the message. In the Teams admin center, go to **Teams apps › Manage apps**, click **Upload new app** and choose the package.
   </Accordion>
   <Accordion title="Microsoft did not allow the install">
-    The account you signed in with is not a Global Administrator. Click **Connect** again and choose an account that is.
+    The account you signed in with is not a Global Administrator. Click **Sign In** again and choose an account that is.
   </Accordion>
   <Accordion title="Somebody gets no answer">
     Until you choose **Everyone**, Caspian only answers testers and the pilot group.
+  </Accordion>
+</AccordionGroup>
+
+### While connecting
+
+<AccordionGroup>
+  <Accordion title="Microsoft Teams did not accept these details">
+    Nothing was connected.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. Sign in to Microsoft Teams as an admin and approve Caspian.
+  </Accordion>
+  <Accordion title="This Microsoft Teams account is not an admin">
+    Caspian needs an admin's sign-in to see everyone in Microsoft Teams.
+
+    1. Sign out of Microsoft Teams in this browser.
+    2. Click Sign In and sign in as an admin.
+  </Accordion>
+  <Accordion title="Microsoft Teams did not give Caspian every permission">
+    Nothing was connected.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. Approve every permission Microsoft Teams asks for.
+  </Accordion>
+  <Accordion title="An administrator must approve Caspian in Microsoft Teams">
+    Your Microsoft tenant lets only a Global Administrator approve new apps.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. Sign in as a Global Administrator and approve Caspian.
+    3. Not one yourself? Ask a Global Administrator to connect it here.
+  </Accordion>
+  <Accordion title="Microsoft Teams blocks automatic publishing">
+    Your tenant does not let Caspian add its app to Teams by itself.
+
+    1. Download the Caspian package.
+    2. In the Teams admin center, open Teams apps, then Manage apps, and upload it.
+    3. Click Sign In again.
+  </Accordion>
+  <Accordion title="Microsoft Teams is connected to another Caspian workspace">
+    One Microsoft Teams can be connected to one Caspian workspace at a time.
+
+    1. In the other Caspian workspace, open Settings > Communication, click Microsoft Teams and disconnect it.
+    2. Come back here and click Sign In.
+  </Accordion>
+  <Accordion title="Microsoft Teams sign-in was cancelled">
+    Nothing was connected.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. Approve Caspian in Microsoft Teams.
+  </Accordion>
+  <Accordion title="Microsoft Teams sign-in was not finished">
+    The sign-in took too long, or ended in another browser. Nothing was connected.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. Finish at Microsoft Teams within 10 minutes, in this same browser.
+  </Accordion>
+  <Accordion title="Only a workspace admin can connect Microsoft Teams">
+    Your Caspian account may not connect integrations.
+
+    1. Ask an admin of your Caspian workspace to connect it, or to make you an admin.
+  </Accordion>
+  <Accordion title="Microsoft Teams is not answering">
+    The problem is at Microsoft Teams, not with you. Nothing was connected.
+
+    1. Wait a few minutes.
+    2. Click Sign In again.
+    3. If it keeps failing, email support@getcaspian.io.
+  </Accordion>
+  <Accordion title="The connection dropped while connecting Microsoft Teams">
+    Nothing was connected.
+
+    1. Check your internet connection.
+    2. Click Sign In again.
+  </Accordion>
+  <Accordion title="Caspian could not connect Microsoft Teams">
+    Something went wrong while connecting. Nothing was connected.
+
+    Open **Integrations** and click **Microsoft Teams**.
+
+    1. Click Sign In again.
+    2. If it keeps failing, email support@getcaspian.io.
   </Accordion>
 </AccordionGroup>
 

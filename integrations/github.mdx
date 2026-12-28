@@ -33,10 +33,10 @@ You need to be an **owner** of your company's organization in GitHub.
 
 <Steps>
   <Step title="Install Caspian App in GitHub">
-    Open [Caspian App](https://github.com/apps/caspian-app) in GitHub and click **Install**. Choose your organization, keep **All repositories** and click **Install**.
+    In Caspian, go to **Integrations** and click **GitHub**. At step 1, click **Install**. GitHub opens. Choose your organization, keep **All repositories** and click **Install**.
   </Step>
-  <Step title="Connect">
-    In Caspian, go to **Integrations**, click **GitHub**, then **Connect**. Sign in to GitHub as an owner, choose the organization and click **Connect** again.
+  <Step title="Sign in to GitHub">
+    Back in Caspian, click **Sign In** at step 2. Sign in to GitHub as an owner, choose the organization and click **Connect**.
   </Step>
 </Steps>
 
@@ -80,13 +80,89 @@ Go to **Integrations**, click **GitHub**, then **Disconnect**. Caspian stops rea
     2. If they were removed on purpose, click Disconnect, then connect GitHub again.
   </Accordion>
   <Accordion title="Caspian App is not installed yet">
-    Connect only works after an owner installed **Caspian App** on the organization. Do step 1 first, then click **Connect** again.
+    Connect only works after an owner installed **Caspian App** on the organization. Do step 1 first, then click **Sign In** again.
   </Accordion>
   <Accordion title="An account shows Not linked">
     GitHub gives an email only when someone made it public. Without an email, Caspian often cannot know whose account it is. If you know, click **Link to user** at the end of the row and choose the person. Did someone change their user name in GitHub? Link them once more.
   </Accordion>
   <Accordion title="We have more than one organization">
     Caspian reads the organization you chose when you connected.
+  </Accordion>
+</AccordionGroup>
+
+### While connecting
+
+<AccordionGroup>
+  <Accordion title="Caspian App is not installed on GitHub">
+    Caspian reads GitHub through this app, so it must be on your organization first.
+
+    Open **Integrations** and click **GitHub**.
+
+    1. Click Install and choose your company's organization, not a personal account.
+    2. Come back here and click Sign In.
+  </Accordion>
+  <Accordion title="You are not an owner of the GitHub organization">
+    Caspian App is installed, but only an owner of the organization can connect it.
+
+    1. Sign in to GitHub as an owner of the organization, then click Sign In.
+    2. Not an owner yourself? Ask an owner to connect GitHub here.
+  </Accordion>
+  <Accordion title="Caspian App is missing a permission on GitHub">
+    Caspian asks for a permission that was not approved when the app was installed.
+
+    1. In GitHub, open your organization's Settings, then GitHub Apps, then Caspian App.
+    2. Approve the new permissions.
+    3. Come back here and click Sign In.
+  </Accordion>
+  <Accordion title="GitHub did not accept these details">
+    Nothing was connected.
+
+    Open **Integrations** and click **GitHub**.
+
+    1. Click Sign In again.
+    2. Sign in to GitHub as an organization owner and approve Caspian.
+  </Accordion>
+  <Accordion title="GitHub sign-in was cancelled">
+    Nothing was connected.
+
+    Open **Integrations** and click **GitHub**.
+
+    1. Click Sign In again.
+    2. Approve Caspian in GitHub.
+  </Accordion>
+  <Accordion title="GitHub sign-in was not finished">
+    The sign-in took too long, or ended in another browser. Nothing was connected.
+
+    Open **Integrations** and click **GitHub**.
+
+    1. Click Sign In again.
+    2. Finish at GitHub within 10 minutes, in this same browser.
+  </Accordion>
+  <Accordion title="Only a workspace admin can connect GitHub">
+    Your Caspian account may not connect integrations.
+
+    1. Ask an admin of your Caspian workspace to connect it, or to make you an admin.
+  </Accordion>
+  <Accordion title="GitHub is not answering">
+    The problem is at GitHub, not with you. Nothing was connected.
+
+    1. Wait a few minutes.
+    2. Click Sign In again.
+    3. If it keeps failing, email support@getcaspian.io.
+  </Accordion>
+  <Accordion title="The connection dropped while connecting GitHub">
+    Nothing was connected.
+
+    1. Check your internet connection.
+    2. Click Sign In again.
+  </Accordion>
+  <Accordion title="Caspian could not connect GitHub">
+    Something went wrong while connecting. Nothing was connected.
+
+    Open **Integrations** and click **GitHub**.
+
+    1. Click Sign In again.
+    2. If it keeps failing, email support@getcaspian.io.
   </Accordion>
 </AccordionGroup>
 
