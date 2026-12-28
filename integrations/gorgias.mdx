@@ -27,6 +27,8 @@ What Caspian gets from this integration:
 
 Gorgias shows one admin as Account Owner. In Caspian that person is an Admin. Someone who stays signed in for weeks has an older last sign-in.
 
+The last sign-in and open invitations come from the audit log, which Gorgias gives on Pro and Advanced. On Starter and Basic, Caspian shows no last sign-in, and someone who has not accepted the invitation yet counts as a user.
+
 Caspian reads your Gorgias users only. It never sees your tickets or customers.
 
 ## Connect Gorgias
@@ -52,19 +54,19 @@ Go to **Integrations**, click **Gorgias**, then **Disconnect**. Caspian stops re
 
 <AccordionGroup>
   <Accordion title="Gorgias sign-in expired">
-    Gorgias no longer accepts the access Caspian was given, for example because it expired or was taken away. Users and licences in Gorgias no longer update in Caspian.
+    Gorgias no longer accepts the API key Caspian uses. Usually someone clicked **Reset** on it under **Settings › Account › REST API**, or the person who made it was removed. Users in Gorgias no longer update in Caspian.
 
     1. In Gorgias, create new credentials for Caspian as an admin. See [Connect Gorgias](#connect-gorgias).
     2. Open **Integrations**, click **Gorgias**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="Gorgias is missing a permission">
-    A permission Caspian needs in Gorgias was not given, or was taken away. Users and licences in Gorgias no longer update in Caspian.
+    A Gorgias key has no permissions of its own: it can do what its owner can. The owner's role was lowered, so the key may no longer read users or teams. Users in Gorgias no longer update in Caspian.
 
     1. In Gorgias, create new credentials with every permission Caspian needs. See [Connect Gorgias](#connect-gorgias).
     2. Open **Integrations**, click **Gorgias**, then **Reconnect** and paste the new credentials.
   </Accordion>
   <Accordion title="The account that connected Gorgias is not an admin">
-    The account that connected Gorgias no longer has administrator rights there. Users and licences in Gorgias no longer update in Caspian.
+    The person whose key Caspian uses is no longer an Admin in Gorgias (see **Settings › Users**). Users in Gorgias no longer update in Caspian.
 
     1. In Gorgias, sign in as an admin and create new credentials for Caspian. See [Connect Gorgias](#connect-gorgias).
     2. Open **Integrations**, click **Gorgias**, then **Reconnect** and paste the new credentials.
@@ -82,7 +84,7 @@ Go to **Integrations**, click **Gorgias**, then **Disconnect**. Caspian stops re
     A key belongs to one person, so the username must be the email address of whoever made the key. A key stops when it is reset. Copy both again and connect again.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian does not list a deactivated user or a bot. Someone who has not accepted the invitation yet does not count as a user. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Gorgias**, then **Sync now**.
+    Caspian does not list a deactivated user or a bot. Someone who has not accepted the invitation yet does not count as a user, except on a plan without the audit log (Starter, Basic). A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Gorgias**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Gorgias is not the email of anyone in your company. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
