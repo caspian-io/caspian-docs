@@ -1,0 +1,51 @@
+---
+title: "Access requests"
+description: "Employees ask for an app in Slack, Microsoft Teams or Google Chat. The right person approves, and Caspian gives the access."
+---
+
+*Updated 28 December 2026.*
+
+## What it is
+
+An employee asks Caspian for an app in the chat app they already use. Caspian sends the request to the person who decides. Once it is approved, Caspian gives the access and tells the employee.
+
+## Connect a chat app
+
+<Steps>
+  <Step title="Open Communication">
+    Go to **Settings › Communication**. Under **Channels**, click **Connect** next to Slack, Microsoft Teams or Google Chat.
+  </Step>
+  <Step title="Choose who can use it">
+    Click the settings icon next to the connected chat app. A new connection starts on **Selected Users**, so you can try it first. Switch to **Everyone** when you are ready.
+  </Step>
+</Steps>
+
+Caspian recognizes each person by their work email. This chat connection is separate from the [Slack integration](/integrations/slack), which reads who has a Slack account.
+
+## Ask for an app
+
+The employee sends Caspian a direct message, such as "Can I get access to Figma?". Caspian checks whether they already have it. If not, Caspian says who decides and asks whether to send the request. Nothing is sent before the employee says yes.
+
+An employee has one open request per app at a time.
+
+## Who decides
+
+The request goes to the app's **Access Granters**. To set them, open the app under **Applications**, go to its **Users** tab and click **Add** next to **Access Granters**. A granter can be a user or a group.
+
+When an app has no granters, the request goes to the owners and admins of your Caspian workspace. Nobody decides their own request.
+
+## Approve or decline
+
+Each approver gets a private message with **Approve** and **Decline**. The first answer counts. Owners and admins can also decide in **Reports › Activity**.
+
+A declined request is reported to the employee at once.
+
+## After approval
+
+Caspian gives the access through the app's integration when it can. Otherwise the work goes to the person who gives access to the app, as a task. They can do it by hand or let a browser agent do it. See [Provisioning without SCIM](/access/provisioning-without-scim).
+
+When the access is in place, the employee gets a message in the chat where they asked.
+
+## Audit log
+
+Every request and every decision is recorded. **Reports › Activity** shows requests and the access changes that follow. **Reports › Logs** keeps who did what, and **Export** downloads it.

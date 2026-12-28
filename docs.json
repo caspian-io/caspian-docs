@@ -239,11 +239,11 @@
       },
       {
         "group": "Access",
-        "pages": ["access/overview", "access/access-matrix", "access/default-apps", "access/agent-instructions"]
+        "pages": ["access/overview", "access/access-matrix", "access/default-apps", "access/agent-instructions", "access/access-requests", "access/provisioning-without-scim"]
       },
       {
         "group": "Users",
-        "pages": ["users/groups", "app-usage"]
+        "pages": ["users/groups", "users/offboarding", "app-usage"]
       },
       {
         "group": "Devices",
