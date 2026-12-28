@@ -56,26 +56,23 @@ Go to **Integrations**, click **Pendo**, then **Disconnect**. Caspian stops read
   <Accordion title="Pendo sign-in expired">
     The usual cause is that someone made a new SCIM key in Pendo, which stops the old one. **Do not make another key first**: that also stops your identity provider. If your identity provider already has a newer key, paste that one in Caspian. Users and licences in Pendo no longer update in Caspian.
 
-    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
-
-    1. In Pendo, create a new key for Caspian as an admin. See [Connect Pendo](#connect-pendo).
-    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+    1. Find the key your identity provider uses for Pendo now. Do not make a new one: that stops your identity provider.
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste that key.
+    3. You cannot find that key, or it does not work? Create a new one in Pendo as an admin. If your identity provider uses one, paste it there first, then in Caspian. See [Connect Pendo](#connect-pendo).
   </Accordion>
   <Accordion title="Pendo is missing a permission">
     Pendo refused to give the list of people. A SCIM key has no permissions to choose, so first check that you pasted the SCIM key that your identity provider uses now, not an integration key. **Making a new key stops your identity provider** until it has the new one. Users and licences in Pendo no longer update in Caspian.
 
-    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
-
-    1. In Pendo, create a new key with every permission Caspian needs. See [Connect Pendo](#connect-pendo).
-    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+    1. Find the key your identity provider uses for Pendo now. Do not make a new one: that stops your identity provider.
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste that key.
+    3. You cannot find that key, or it does not work? Create a new one in Pendo as an admin. If your identity provider uses one, paste it there first, then in Caspian. See [Connect Pendo](#connect-pendo).
   </Accordion>
   <Accordion title="The account that connected Pendo is not an admin">
     Caspian reads Pendo with the SCIM key, not with a person's account. First check that you pasted the key that your identity provider uses now. **Making a new key stops your identity provider** until it has the new one. Users and licences in Pendo no longer update in Caspian.
 
-    Follow step 1 only when nobody has a working key, and paste the new key in your identity provider first. Otherwise go to step 2 and paste the key your identity provider uses now.
-
-    1. In Pendo, sign in as an admin and create a new key for Caspian. See [Connect Pendo](#connect-pendo).
-    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste the new key.
+    1. Find the key your identity provider uses for Pendo now. Do not make a new one: that stops your identity provider.
+    2. Open **Integrations**, click **Pendo**, then **Reconnect** and paste that key.
+    3. You cannot find that key, or it does not work? Create a new one in Pendo as an admin. If your identity provider uses one, paste it there first, then in Caspian. See [Connect Pendo](#connect-pendo).
   </Accordion>
   <Accordion title="Pendo updates are paused">
     Caspian never removes many people at once on the word of one read. The last read missed many of the people Caspian knows in Pendo, so Caspian kept the previous list.
