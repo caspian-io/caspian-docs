@@ -4,7 +4,7 @@ sidebarTitle: "Offboarding"
 description: "Prepare every removal for a leaver's last day. Nothing is removed until an admin approves the offboarding."
 ---
 
-*Updated 28 December 2026.*
+*Updated 29 December 2026.*
 
 ## What it is
 
@@ -26,19 +26,23 @@ Open the leaver and go through the steps.
 
 <Steps>
   <Step title="Personal Details">
-    Check the **Last Day**, the time under **Day Ends At**, and the **Manager** who takes over the files. **Cut-Off** is **End of Last Day** by default. Choose **Today** to take access away at once.
+    Check the **Last Day** and the **Manager** who takes over the files. Access ends that day at your workspace's end of the working day.
   </Step>
   <Step title="Work Account">
     Choose **Deactivate**, **Delete** or **Keep**. With **Deactivate**, **Delete Later** sets when the account is deleted, or keeps it deactivated. **Sign Out Everywhere** ends open sessions.
   </Step>
-  <Step title="Apps & Licenses">
+  <Step title="Access & Devices">
     Each app the leaver uses with other people is selected. Deselect an app to leave it open. Each app names the person who handles what Caspian cannot do itself.
+
+    Below them are the apps nobody else uses, the keys and service accounts the leaver owns, and their devices. Open a key to give it a new owner: Caspian leaves it on.
   </Step>
-  <Step title="Device">
-    For each device, choose **Lock**, **Unassign** or **Erase**.
+  <Step title="Extras">
+    Two messages go out before the last day, each with its own switch and text:
+    - The **wrap-up email** asks the leaver to hand over the apps nobody else uses. It goes out 5 days before the last day; pick another day if you like.
+    - A **ticket** in your ticket system, for example to collect the laptop and badge. It is off by default.
   </Step>
   <Step title="Caspian does the offboarding">
-    Review every planned step and its time, then click **Create Offboarding**.
+    Review every planned step and its time, then click **Create Offboarding**. Turn on **Remove Access Now** first when someone has to leave at once.
   </Step>
 </Steps>
 
@@ -49,7 +53,7 @@ With the default choices, Caspian does this at the cut-off:
 - signs the leaver out everywhere and suspends their work account
 - transfers their files and calendar to their manager
 - removes them from each selected app
-- locks and unassigns their device
+- unassigns their devices
 
 The work account is deleted later, on the day chosen under **Delete Later**. A step Caspian cannot do in your company account becomes a task for IT.
 
@@ -60,9 +64,9 @@ The work account is deleted later, on the day chosen under **Delete Later**. A s
 
 ## Devices
 
-Caspian can lock a company Mac on Caspian MDM, or in a connected Jamf Pro or Iru. By default it locks the Mac at the cut-off and then unassigns it, so the Mac shows as **Ready for Next Person**.
+Caspian unassigns each device from the leaver on the last day, so you can give it to someone else. Turn a device off under **Access & Devices** to keep it assigned. A shared device is left alone.
 
-**Erase** waits a day. After that, an owner or admin sends it from the device. A personal device can only be unassigned.
+An offboarding does not lock or erase a device. Do that from the device itself, under **Actions**.
 
 ## Follow an offboarding
 
