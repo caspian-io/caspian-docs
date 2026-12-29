@@ -1,7 +1,7 @@
 ---
 title: "Freshservice integration"
 sidebarTitle: "Freshservice"
-description: "Connect Freshservice to Caspian to see who is an agent, with which roles, who holds a full-time seat, and when they were last active."
+description: "Connect Freshservice to Caspian to see who is an agent, with which roles and in which groups, who holds a full-time seat, and when they were last active."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -9,7 +9,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "last-used", "workspace", "api-keys"]} texts={{ "api-keys": "Which agents have an API key. Caspian never sees the key itself" }} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "workspace", "api-keys"]} texts={{ groups: "The agent groups of every workspace, and the linked agents in them", "api-keys": "Which agents have an API key. Caspian never sees the key itself" }} />
 
 <Visibility for="agents">
 
@@ -18,6 +18,7 @@ What Caspian gets from this integration:
 - **Accounts** (read): Everyone with an account, by name and email
 - **Roles** (read): Who is an admin and who is a member
 - **Seats** (read): The seat each account uses
+- **Groups** (read): The agent groups of every workspace, and the linked agents in them
 - **Last used** (read): When each account was last active
 - **Workspace** (read): The workspace that is connected
 - **API keys** (read): Which agents have an API key. Caspian never sees the key itself
@@ -81,6 +82,11 @@ Go to **Integrations**, click **Freshservice**, then **Disconnect**. Caspian sto
   </Accordion>
   <Accordion title="Someone has no seat">
     An occasional agent uses day passes, so holds no license.
+  </Accordion>
+  <Accordion title="A group is missing or shows fewer people">
+    Caspian shows agent groups, not requester groups. In a group, under **Users › Groups**, you see only the members whose account is linked to an active user, not someone who only observes the group. A group without any such member does not show.
+
+    To link an account, go to **Applications › Freshservice › Users**. If it shows **Not linked**, click **Link to user** at the end of its row and choose the person.
   </Accordion>
   <Accordion title="Someone is missing">
     Caspian reads active agents from Freshservice, not a deactivated agent or an employee who only raises tickets (a requester). A person can still show under **Users** when a sign-in or the Caspian agent names them, without a role. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Freshservice**, then **Sync now**.
