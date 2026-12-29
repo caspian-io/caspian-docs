@@ -1,7 +1,7 @@
 ---
 title: "Intercom integration"
 sidebarTitle: "Intercom"
-description: "Connect Intercom to Caspian to see which teammates have an account, with which role, and who has a Full seat."
+description: "Connect Intercom to Caspian to see which teammates have an account, with which role, in which teams, and who has a Full seat."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -9,7 +9,7 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "roles", "licenses", "workspace", "ai-agents"]} texts={{ roles: "The role of each teammate who was given one", licenses: "Who has a Full seat", "ai-agents": "Fin, Intercom's own AI agent" }} />
+<IntegrationData reads={["accounts", "roles", "licenses", "groups", "last-used", "workspace", "ai-agents"]} texts={{ roles: "The role of each teammate who was given one", licenses: "Who has a Full seat", groups: "Your Intercom teams and who is in them", "last-used": "When each teammate last signed in to Intercom", "ai-agents": "Fin, Intercom's own AI agent" }} />
 
 <Visibility for="agents">
 
@@ -18,6 +18,8 @@ What Caspian gets from this integration:
 - **Accounts** (read): Everyone with an account, by name and email
 - **Roles** (read): The role of each teammate who was given one
 - **Seats** (read): Who has a Full seat
+- **Groups** (read): Your Intercom teams and who is in them
+- **Last used** (read): When each teammate last signed in to Intercom
 - **Workspace** (read): The workspace that is connected
 - **AI agents** (read): Fin, Intercom's own AI agent
 
@@ -79,6 +81,9 @@ Go to **Integrations**, click **Intercom**, then **Disconnect**. Caspian stops r
   </Accordion>
   <Accordion title="Someone has no role">
     Intercom shares a role only for teammates who were given one. Permissions set one by one do not show in Caspian.
+  </Accordion>
+  <Accordion title="Someone's last used date is old or missing">
+    Caspian shows when someone last signed in to Intercom. A teammate who stays signed in for weeks keeps the date of that sign-in, and a teammate with no sign-in in Intercom's activity log in the past year has no date. To check, open **Settings › Workspace › Teammates › Activity logs** in Intercom.
   </Accordion>
   <Accordion title="Someone shows no seat">
     Intercom only says who has a Full seat. A teammate with a Lite or Collaborator seat shows without one.
