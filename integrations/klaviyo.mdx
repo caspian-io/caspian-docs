@@ -20,7 +20,7 @@ What Caspian gets from this integration:
 
 </Visibility>
 
-Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. A role your company made itself can show as an ID instead of its name.
+Caspian reads only the people on your team who sign in to Klaviyo. It never reads your profiles, lists, campaigns or messages. Klaviyo does not share the last login. Klaviyo gives only the ID of a role your company made itself, so it shows as **Custom role** with that ID.
 
 ## Before you start
 
@@ -88,7 +88,7 @@ Go to **Integrations**, click **Klaviyo**, then **Disconnect**. Caspian stops re
     You can make a new one in Klaviyo with **Replace SCIM key**, but **your identity provider then stops adding and removing people in Klaviyo until it has the new key**. Make sure you can change the key there first. Paste the new key in your identity provider right away and test it, then paste it in Caspian.
   </Accordion>
   <Accordion title="Someone is missing">
-    Klaviyo's list is meant to name everyone in the account, also people who were not added through SCIM. Klaviyo has not confirmed that it names someone who has not accepted their invitation yet, so that person can be missing. If your company has more than one Klaviyo account, check that you pasted the key of the right one.
+    Klaviyo's list names everyone in the account, also people who were not added through SCIM. Someone who has not accepted their invitation yet, or who was turned off by your identity provider, does not show in Caspian. If your company has more than one Klaviyo account, check that you pasted the key of the right one.
 
     A new person shows after the next read, within three hours. To read now, go to **Integrations**, click **Klaviyo**, then **Sync now**.
   </Accordion>
