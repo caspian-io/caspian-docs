@@ -9,22 +9,25 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-Microsoft Teams connects in two separate places:
+Microsoft Teams connects in two steps, in this order:
 
 - **Integrations** connects your Microsoft account. Caspian reads Microsoft Teams through [Microsoft 365](/integrations/microsoft-365): one sign-in connects both.
-- **Settings › Communication** adds the Caspian chat bot. People ask it for access to an app, and approvers answer there.
+- **Settings › Communication** then turns on the Caspian chat bot. People ask it for access to an app, and approvers answer there.
 
 ## Connect Microsoft Teams
 
 You need to be a **Global Administrator** in Microsoft 365. Go to **Integrations**, click **Microsoft Teams**, then **Sign In**. If Microsoft 365 is already connected, there is nothing to do.
 
-## Add the Caspian chat bot
+## Turn on the Caspian chat bot
 
-You need to be a **Global Administrator** in Microsoft 365.
+You need:
+
+- Microsoft Teams connected on **Integrations**, as above. Until then, **Settings › Communication** shows **Connect** next to **Microsoft Teams**, which opens that connection.
+- To be a **Global Administrator** in Microsoft 365.
 
 <Steps>
   <Step title="Open the settings of the chat bot">
-    Go to **Settings › Communication**, click **Connect** next to **Microsoft Teams**, then **Sign In**.
+    Go to **Settings › Communication**, turn on the switch next to **Microsoft Teams**, then click **Sign In**.
   </Step>
   <Step title="Sign in to Microsoft">
     Microsoft opens in a new tab. Choose your Global Administrator account.
