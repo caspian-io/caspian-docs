@@ -14,6 +14,19 @@
       "dark": "#0A0A0A"
     }
   },
+  "seo": {
+    "organization": {
+      "id": "https://getcaspian.io/#organization",
+      "url": "https://getcaspian.io/",
+      "sameAs": [
+        "https://www.linkedin.com/company/caspian-io/",
+        "https://www.crunchbase.com/organization/caspian-83b7",
+        "https://github.com/caspian-io",
+        "https://www.wikidata.org/wiki/Q142019955",
+        "https://alternativeto.net/software/caspian/"
+      ]
+    }
+  },
   "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
