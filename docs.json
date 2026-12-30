@@ -40,7 +40,13 @@
     "groups": [
       {
         "group": "Get started",
-        "pages": ["index", "getting-started/connect-identity-provider", "devices/install-caspian-app", "employees"]
+        "pages": [
+          "index",
+          "getting-started/connect-identity-provider",
+          "devices/install-caspian-app",
+          "employees",
+          "applications/app-owners"
+        ]
       },
       {
         "group": "Every day",
