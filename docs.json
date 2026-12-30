@@ -297,7 +297,7 @@
         ]
       },
       {
-        "group": "Device Rules",
+        "group": "Device checks",
         "root": "devices/rules",
         "hidden": true,
         "searchable": true,
