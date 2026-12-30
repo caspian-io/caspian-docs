@@ -28,16 +28,33 @@ Caspian shares a calendar, or stops sharing it, only when that is asked in Caspi
 
 ## Connect Google Calendar
 
-You need the Google account that **owns the team calendars**. If different people own them, first give one account the right **Make changes and manage sharing** on all of them.
+You need:
+
+- A **Google Workspace admin** who may manage app access in Google Admin. A super administrator always may.
+- The Google account that **owns the team calendars**. If different people own them, first give one account the right **Make changes and manage sharing** on all of them.
 
 <Steps>
   <Step title="Open Google Calendar in Caspian">
-    Go to **Integrations**, click **Google Calendar**, then **Sign In**.
+    Go to **Integrations** and click **Google Calendar**. Do you see only **Sign In**? Then Caspian is already trusted: go to the last step.
   </Step>
-  <Step title="Allow access">
-    Google opens in a new window. Sign in with the account that owns the team calendars and allow the access Caspian asks for.
+  <Step title="Copy Caspian's ID">
+    Click **Copy**. You need the ID to find Caspian in Google Admin.
+  </Step>
+  <Step title="Trust Caspian in Google Admin">
+    Click **Open Google Admin**. It opens [the list of configured apps](https://admin.google.com/ac/owl/list?tab=configuredApps).
+
+    1. Click **Configure new app**.
+    2. Paste the ID and click **Search**.
+    3. Select **Caspian**, then **Continue**.
+    4. Choose **Trusted**, then **Continue**.
+    5. Click **Finish**.
+  </Step>
+  <Step title="Sign in to Google">
+    Back in Caspian, click **Sign In**. Choose the account that owns the team calendars and allow the access Caspian asks for.
   </Step>
 </Steps>
+
+You trust Caspian once: Google Drive, Google Calendar and Google Chat share it.
 
 Your calendars show in Caspian within a few minutes, and the people they are shared with under **Applications › Google Calendar › Users**.
 
@@ -69,7 +86,7 @@ Go to **Integrations**, click **Google Calendar**, then **Disconnect**. Caspian 
   <Accordion title="Google Calendar policies block Caspian">
     A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Calendar no longer update in Caspian.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Open **Integrations**, click **Google Calendar**, then **Grant access**.
   </Accordion>
   <Accordion title="Google Calendar session control signs Caspian out">
@@ -84,9 +101,6 @@ Go to **Integrations**, click **Google Calendar**, then **Disconnect**. Caspian 
 
     1. If they are still in Google Calendar, click Reconnect and use an account that sees every user.
     2. If they were removed on purpose, click Disconnect, then connect Google Calendar again.
-  </Accordion>
-  <Accordion title="Google says Caspian is not verified">
-    Google checks each permission an app asks for, and has not finished that for Calendar yet. Your administrator can mark Caspian as trusted: in the Google Admin console, open **Security**, then **API controls**.
   </Accordion>
   <Accordion title="A calendar is missing">
     The connected account does not own it. In Google Calendar, open the calendar's sharing settings and give that account **Make changes and manage sharing**. Then go to **Integrations**, click **Google Calendar**, then **Sync now**.
@@ -122,9 +136,9 @@ Go to **Integrations**, click **Google Calendar**, then **Disconnect**. Caspian 
     2. Approve every permission Google Calendar asks for.
   </Accordion>
   <Accordion title="An administrator must approve Caspian in Google Calendar">
-    Your Google Workspace blocks apps that no administrator trusts.
+    Google Admin blocks apps that are not trusted there.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Click Sign In again.
   </Accordion>
   <Accordion title="Google Calendar sign-in was cancelled">

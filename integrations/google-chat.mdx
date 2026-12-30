@@ -23,22 +23,30 @@ Connect Google Chat first, then turn on the chat bot.
 You need:
 
 - [Google Workspace](/integrations/google-workspace) connected in Caspian by a **super administrator**, for the same organization.
-- A **Google Workspace administrator** who may manage Google Chat and has Google Chat turned on for their own account.
+- A **Google Workspace administrator** who may manage Google Chat and app access in Google Admin, and has Google Chat turned on for their own account.
 
 <Steps>
-  <Step title="Open the connection">
-    Go to **Integrations**, click **Google Chat**, then **Sign In**.
+  <Step title="Open Google Chat in Caspian">
+    Go to **Integrations** and click **Google Chat**. Do you see only **Sign In**? Then Caspian is already trusted: go to the last step.
   </Step>
-  <Step title="Mark Caspian as Trusted, if Caspian asks">
-    Follow the steps in the window to mark Caspian as **Trusted** in the Google Admin console, then click **Continue to Google**. You can also skip this step with **Continue anyway (Google shows a warning)**.
+  <Step title="Copy Caspian's ID">
+    Click **Copy**. You need the ID to find Caspian in Google Admin.
   </Step>
-  <Step title="Sign in with Google">
-    Sign in as the administrator. If Google warns that it has not verified the app, open the details of the warning and click **Go to getcaspian.io (unsafe)**.
+  <Step title="Trust Caspian in Google Admin">
+    Click **Open Google Admin**. It opens [the list of configured apps](https://admin.google.com/ac/owl/list?tab=configuredApps).
+
+    1. Click **Configure new app**.
+    2. Paste the ID and click **Search**.
+    3. Select **Caspian**, then **Continue**.
+    4. Choose **Trusted**, then **Continue**.
+    5. Click **Finish**.
   </Step>
-  <Step title="Allow both permissions">
-    Allow both permissions on Google's screen and continue. Caspian then shows your Google Workspace domain and who connected it. The list of people follows by itself. **Sync Now** reads it again at once.
+  <Step title="Sign in to Google">
+    Back in Caspian, click **Sign In**. Choose the administrator's account and allow both permissions. Caspian then shows your Google Workspace domain and who connected it. The list of people follows by itself. **Sync Now** reads it again at once.
   </Step>
 </Steps>
+
+You trust Caspian once: Google Drive, Google Calendar and Google Chat share it.
 
 ## Turn on the Caspian chat bot
 
@@ -126,7 +134,7 @@ The list of people and the spaces have their own **Disconnect**: go to **Integra
   <Accordion title="Google Chat policies block Caspian">
     A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Chat no longer update in Caspian.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Open **Integrations**, click **Google Chat**, then **Grant access**.
   </Accordion>
   <Accordion title="Google Chat session control signs Caspian out">
@@ -197,9 +205,9 @@ The list of people and the spaces have their own **Disconnect**: go to **Integra
     2. Approve every permission Google Chat asks for.
   </Accordion>
   <Accordion title="An administrator must approve Caspian in Google Chat">
-    Your Google Workspace blocks apps that no administrator trusts.
+    Google Admin blocks apps that are not trusted there.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Click Sign In again.
   </Accordion>
   <Accordion title="This Google account does not have Google Chat">

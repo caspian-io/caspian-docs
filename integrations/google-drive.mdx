@@ -26,16 +26,30 @@ Caspian adds someone to a shared drive or folder, or removes them, only when tha
 
 ## Connect Google Drive
 
-You need to be a **Google Workspace admin** to see every shared drive of your company. With another account, Caspian sees only the shared drives where that account is a **Manager**.
+You need to be a **Google Workspace admin** who may manage app access in Google Admin. A super administrator always may.
 
 <Steps>
   <Step title="Open Google Drive in Caspian">
-    Go to **Integrations**, click **Google Drive**, then **Sign In**.
+    Go to **Integrations** and click **Google Drive**. Do you see only **Sign In**? Then Caspian is already trusted: go to the last step.
   </Step>
-  <Step title="Allow access">
-    Google opens in a new window. Sign in as a Google Workspace admin and allow the access Caspian asks for. Google names all of Drive there, because it has no smaller permission for the members of shared drives.
+  <Step title="Copy Caspian's ID">
+    Click **Copy**. You need the ID to find Caspian in Google Admin.
+  </Step>
+  <Step title="Trust Caspian in Google Admin">
+    Click **Open Google Admin**. It opens [the list of configured apps](https://admin.google.com/ac/owl/list?tab=configuredApps).
+
+    1. Click **Configure new app**.
+    2. Paste the ID and click **Search**.
+    3. Select **Caspian**, then **Continue**.
+    4. Choose **Trusted**, then **Continue**.
+    5. Click **Finish**.
+  </Step>
+  <Step title="Sign in to Google">
+    Back in Caspian, click **Sign In**. Choose your Google Workspace admin account and allow the access Caspian asks for. Google names all of Drive there, because it has no smaller permission for the members of shared drives.
   </Step>
 </Steps>
+
+You trust Caspian once: Google Drive, Google Calendar and Google Chat share it.
 
 Your shared drives show in Caspian within a few minutes, and the people in them under **Applications › Google Drive › Users**.
 
@@ -67,7 +81,7 @@ Go to **Integrations**, click **Google Drive**, then **Disconnect**. Caspian sto
   <Accordion title="Google Drive policies block Caspian">
     A Google Workspace API control blocks apps that no administrator marked as trusted. Users and licences in Google Drive no longer update in Caspian.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Open **Integrations**, click **Google Drive**, then **Grant access**.
   </Accordion>
   <Accordion title="Google Drive session control signs Caspian out">
@@ -82,9 +96,6 @@ Go to **Integrations**, click **Google Drive**, then **Disconnect**. Caspian sto
 
     1. If they are still in Google Drive, click Reconnect and use an account that sees every user.
     2. If they were removed on purpose, click Disconnect, then connect Google Drive again.
-  </Accordion>
-  <Accordion title="Google says Caspian is not verified">
-    Google checks each permission an app asks for, and has not finished that for Drive yet. Your administrator can mark Caspian as trusted: in the Google Admin console, open **Security**, then **API controls**.
   </Accordion>
   <Accordion title="A shared drive is missing">
     The account that connected is not a Google Workspace admin, and is not a Manager of that drive. Click **Reconnect** and sign in as an admin.
@@ -123,9 +134,9 @@ Go to **Integrations**, click **Google Drive**, then **Disconnect**. Caspian sto
     2. Approve every permission Google Drive asks for.
   </Accordion>
   <Accordion title="An administrator must approve Caspian in Google Drive">
-    Your Google Workspace blocks apps that no administrator trusts.
+    Google Admin blocks apps that are not trusted there.
 
-    1. In the Google Admin console, open Security, then API controls, and mark Caspian as trusted.
+    1. In Google Admin, open Security, then API controls, and mark Caspian as Trusted.
     2. Click Sign In again.
   </Accordion>
   <Accordion title="Google Drive sign-in was cancelled">
