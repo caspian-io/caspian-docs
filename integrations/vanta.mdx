@@ -1,7 +1,7 @@
 ---
 title: "Vanta integration"
 sidebarTitle: "Vanta"
-description: "Connect Vanta to Caspian to read your frameworks and controls, and see who has a Vanta account."
+description: "Connect Vanta to Caspian to read your frameworks and controls, and see who has a Vanta account and when each person last signed in."
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -9,13 +9,14 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "workspace", "ai-agents"]} texts={{ accounts: "Everyone who can sign in to Vanta, by name and email" }} />
+<IntegrationData reads={["accounts", "last-used", "workspace", "ai-agents"]} texts={{ accounts: "Everyone who can sign in to Vanta, by name and email", "last-used": "When each person last signed in to Vanta, up to 61 days back" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
 - **Accounts** (read): Everyone who can sign in to Vanta, by name and email
+- **Last used** (read): When each person last signed in to Vanta, up to 61 days back
 - **Workspace** (read): The workspace that is connected
 - **AI agents** (read): Every AI agent in the app, by name
 
@@ -23,7 +24,9 @@ What Caspian gets from this integration:
 
 Caspian also reads your frameworks and controls, with their tests and documents, and shows how many it found. Connecting sends nothing to Vanta.
 
-Vanta does not give roles, seats or your plan through its API, so Caspian cannot read those from Vanta. Caspian does not read sign-ins from Vanta either: a **Last used** date for Vanta comes from somewhere else, such as your Google, Microsoft or Okta sign-in log. The people Vanta tracks for compliance who never sign in to Vanta are not counted as accounts.
+**Last used** is a person's last sign-in in Vanta's own event log, up to 61 days back. If your Vanta is very active, Caspian looks back fewer days. For a sign-in Caspian did not find there, the date can come from somewhere else, such as your Google, Microsoft or Okta sign-in log.
+
+Vanta does not give roles, seats or your plan through its API, so Caspian cannot read those from Vanta. The people Vanta tracks for compliance who never sign in to Vanta are not counted as accounts.
 
 ## Connect Vanta
 
