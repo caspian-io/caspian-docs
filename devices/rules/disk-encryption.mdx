@@ -1,43 +1,22 @@
 ---
 title: "Disk is encrypted"
-description: "Everything on the disk is encrypted, so a lost or stolen device leaks no company data."
+description: "Why Caspian checks this, and how to fix it on a Mac and Windows."
 ---
 
-## What it means
+Encryption makes the files on a lost or stolen device unreadable. On a Mac this is FileVault, on Windows BitLocker or Device encryption.
 
-The whole disk of the device is encrypted. On a Mac that is FileVault, on Windows BitLocker or Device encryption. On a Mac, Caspian also looks at Time Machine backups and, from macOS 26, external drives, and on a Mac enrolled in an MDM it checks that FileVault cannot be turned off.
-
-## Why it matters
-
-Laptops get lost and stolen. Without encryption, anyone who takes the disk out can read every file on it, including company documents, emails and saved sign-ins.
-
-## How Caspian checks
-
-Caspian checks that FileVault or BitLocker encrypts the whole disk and, on macOS, that external drives and Time Machine backups are encrypted. On devices with MDM it also checks that FileVault cannot be turned off.
-
-## How to fix
-
-**In short:** Turn on disk encryption on the device.
+## How to fix it
 
 ### On a Mac
 
 1. Open **System Settings › Privacy & Security › FileVault** and click **Turn On**.
-2. Keep the recovery key somewhere safe, such as the company's MDM or password manager. The Mac encrypts in the background.
-3. Encrypt external drives too: in Finder, Control-click the drive and choose **Encrypt**.
-4. For Time Machine, open **System Settings › General › Time Machine**, remove the backup disk and add it again with **Encrypt Backup** on.
-5. To keep FileVault on for good, send a FileVault profile from the company's MDM.
+2. Keep the recovery key somewhere safe, but not on this Mac.
 
 ### On Windows
 
-1. Open **Settings › Privacy & security › Device encryption** and turn it on. On Windows Pro, turn on **BitLocker** in Control Panel instead.
-2. Save the recovery key to the work account or print it.
+1. Open **Settings › Privacy & security › Device encryption** and turn it on. Not there? Turn on **BitLocker** in Control Panel.
+2. Save the recovery key to your work account.
 
-## What the person using the device does
+## For admins
 
-1. Turn on FileVault on a Mac or Device encryption on Windows, as in the steps above. If the device asks for an administrator, tell IT.
-2. If FileVault is already on and Caspian still lists the device, only IT's profile can keep it on. Tell IT.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac and Windows · On by default · 3 days to fix. Change it in the [device group](/devices/groups).

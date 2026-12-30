@@ -1,32 +1,14 @@
 ---
-title: "Developer tools are free of known risky code"
-description: "No package or editor extension on the device is known to be malicious or seriously flawed, and no MCP server sends data to a host that is not one of the company's apps, so a poisoned dependency cannot reach company code."
+title: "Developer tools are safe"
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+No code package or editor extension on the Mac is malware or has a security hole that hackers use. It could read company code and passwords.
 
-## What it means
+## How to fix it
 
-No package or editor extension on the Mac is known to be malicious or seriously flawed, and no MCP server sends data to a host that is not one of the company's apps. Caspian checks against the OSV list.
+Update or remove the package or extension Caspian names.
 
-## Why it matters
+## For admins
 
-A poisoned dependency or extension runs with the person's access, so it can read company code and secrets.
-
-## How Caspian checks
-
-Caspian checks the packages and editor extensions on the device against the OSV list of known malicious and flawed code, and each remote MCP server's host against the company's apps.
-
-## How to fix
-
-**In short:** Update or remove the package, editor extension or MCP server the finding names.
-
-### On a Mac
-
-1. Update or remove the package, editor extension or MCP server that the finding names.
-2. If work needs an MCP server that sends data to another host, ask IT to add that host to the company's apps.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · On by default · 7 days to fix. Change it in the [device group](/devices/groups).

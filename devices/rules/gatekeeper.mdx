@@ -1,33 +1,15 @@
 ---
-title: "Gatekeeper is on"
-description: "Gatekeeper stays on, so a download posing as a normal app cannot open unnoticed."
+title: "Apps from unknown makers can't open without a warning"
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+macOS warns before it opens an app from a maker Apple does not know. This is called Gatekeeper. Without it, malware can pose as a normal app.
 
-## What it means
-
-Gatekeeper is on. It is the macOS guard that opens only apps from the App Store or from identified developers that Apple checked. The Caspian app reads it without admin rights.
-
-## Why it matters
-
-With Gatekeeper off, any download can open, including malware that poses as a normal app.
-
-## How Caspian checks
-
-Caspian checks that Gatekeeper is on, as the Caspian app reads it without admin rights.
-
-## How to fix
-
-**In short:** Allow apps only from the App Store and known developers.
-
-### On the Mac
+## How to fix it
 
 1. Open **System Settings › Privacy & Security**.
 2. Under **Security**, set **Allow applications from** to **App Store & Known Developers**.
-3. Gatekeeper can also be kept on with a configuration profile from the company's MDM.
 
-## Related
+## For admins
 
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · On by default · 3 days to fix. Change it in the [device group](/devices/groups).

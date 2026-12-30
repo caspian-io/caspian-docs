@@ -39,125 +39,49 @@
   "navigation": {
     "groups": [
       {
-        "group": "Welcome",
-        "pages": ["index"]
+        "group": "Get started",
+        "pages": ["index", "getting-started/connect-identity-provider", "devices/install-caspian-app", "employees"]
       },
       {
-        "group": "Getting started",
-        "pages": ["getting-started/connect-identity-provider"]
+        "group": "Every day",
+        "pages": ["chat", "findings", "tasks"]
       },
       {
-        "group": "Findings",
-        "pages": ["findings"]
+        "group": "Users",
+        "pages": ["users/overview", "users/onboarding", "users/offboarding", "users/groups"]
+      },
+      {
+        "group": "Applications",
+        "pages": [
+          "applications/overview",
+          "access/access-matrix",
+          "access/access-requests",
+          "access/provisioning-without-scim",
+          "access/access-reviews",
+          "app-usage"
+        ]
+      },
+      {
+        "group": "Devices",
+        "pages": ["devices/overview", "devices/groups", "devices/rules", "devices/device-actions"]
+      },
+      {
+        "group": "Reports",
+        "pages": ["reports"]
       },
       {
         "group": "Integrations",
         "pages": ["integrations/overview"]
       },
       {
-        "group": "Access",
-        "pages": ["access/overview", "access/access-matrix", "access/default-apps", "access/agent-instructions", "access/access-requests", "access/provisioning-without-scim"]
-      },
-      {
-        "group": "Users",
-        "pages": ["users/groups", "users/offboarding", "app-usage"]
-      },
-      {
-        "group": "Devices",
+        "group": "Settings",
         "pages": [
-          "devices/overview",
-          "devices/install-caspian-app",
-          "devices/checks",
-          "devices/groups",
-          "devices/browser-extensions",
-          "devices/device-actions",
-          {
-            "group": "Device Rules",
-            "pages": [
-              "devices/rules",
-              "devices/rules/disk-encryption",
-              "devices/rules/passcode",
-              "devices/rules/passwords",
-              "devices/rules/firewall",
-              "devices/rules/system-integrity-protection",
-              "devices/rules/edr",
-              "devices/rules/sign-in",
-              "devices/rules/admin-password",
-              "devices/rules/nearby-sharing",
-              "devices/rules/remote-access",
-              "devices/rules/file-sharing",
-              "devices/rules/apple-intelligence",
-              "devices/rules/data-to-apple",
-              "devices/rules/app-settings",
-              "devices/rules/security-logging",
-              "devices/rules/time-sync",
-              "devices/rules/os-current",
-              "devices/rules/browsers-current",
-              "devices/rules/sudo-needs-password",
-              "devices/rules/no-secrets-in-shell",
-              "devices/rules/safe-browsing",
-              "devices/rules/apps-current",
-              "devices/rules/recent-restart",
-              "devices/rules/password-manager",
-              "devices/rules/developer-mode-off",
-              "devices/rules/touch-id",
-              "devices/rules/no-config-drift",
-              "devices/rules/no-blocked-app",
-              "devices/rules/every-app-decided",
-              "devices/rules/no-risky-extensions",
-              "devices/rules/device-managed",
-              "devices/rules/gatekeeper",
-              "devices/rules/find-my",
-              "devices/rules/signed-apps",
-              "devices/rules/required-profiles",
-              "devices/rules/login-banner",
-              "devices/rules/sleep-settings",
-              "devices/rules/location-services",
-              "devices/rules/bonjour-advertising",
-              "devices/rules/time-machine-backup",
-              "devices/rules/icloud-sync",
-              "devices/rules/media-sharing",
-              "devices/rules/auto-login-off",
-              "devices/rules/guest-account-off",
-              "devices/rules/only-company-admins",
-              "devices/rules/automatic-updates-on",
-              "devices/rules/content-caching-off",
-              "devices/rules/ai-tools-ask-before-acting",
-              "devices/rules/no-blocked-ai-app",
-              "devices/rules/local-model-servers",
-              "devices/rules/security-agent-approved",
-              "devices/rules/outside-accounts",
-              "devices/rules/risky-code",
-              "devices/rules/internet-sharing-off"
-            ]
-          },
-          {
-            "group": "MDM",
-            "pages": [
-              "devices/mdm/overview",
-              "devices/mdm/set-up-caspian-mdm",
-              "devices/mdm/move-devices",
-              "devices/mdm/work-account-sign-in",
-              "devices/mdm/admin-rights-on-request",
-              "devices/mdm/wi-fi",
-              "devices/mdm/os-updates",
-              "devices/mdm/apps",
-              "devices/mdm/custom-settings"
-            ]
-          }
+          "settings/members",
+          "settings/plans",
+          "settings/communication",
+          "ai-assistants/connect-mcp",
+          "security/overview"
         ]
-      },
-      {
-        "group": "Spend",
-        "pages": ["spend/overview"]
-      },
-      {
-        "group": "AI assistants",
-        "pages": ["ai-assistants/connect-mcp"]
-      },
-      {
-        "group": "Security & privacy",
-        "pages": ["security/overview", "browser-extension"]
       },
       {
         "group": "Integrations",
@@ -371,9 +295,84 @@
           "integrations/zoho-people",
           "integrations/zoom"
         ]
+      },
+      {
+        "group": "Device Rules",
+        "root": "devices/rules",
+        "hidden": true,
+        "searchable": true,
+        "pages": [
+          "devices/rules/disk-encryption",
+          "devices/rules/passcode",
+          "devices/rules/auto-login-off",
+          "devices/rules/guest-account-off",
+          "devices/rules/firewall",
+          "devices/rules/remote-access",
+          "devices/rules/file-sharing",
+          "devices/rules/os-current",
+          "devices/rules/automatic-updates-on",
+          "devices/rules/browsers-current",
+          "devices/rules/apps-current",
+          "devices/rules/no-exploited-flaws",
+          "devices/rules/gatekeeper",
+          "devices/rules/system-integrity-protection",
+          "devices/rules/security-agent-approved",
+          "devices/rules/no-blocked-app",
+          "devices/rules/no-risky-extensions",
+          "devices/rules/outside-accounts",
+          "devices/rules/risky-code",
+          "devices/rules/edr",
+          "devices/rules/password-manager",
+          "devices/rules/find-my",
+          "devices/rules/only-company-admins",
+          "devices/rules/approved-apps-only",
+          "devices/rules/no-config-drift",
+          "devices/rules/recent-restart",
+          "devices/rules/no-secrets-in-shell",
+          "devices/rules/ai-tools-ask-before-acting"
+        ]
       }
     ]
   },
+  "redirects": [
+    { "source": "/access/default-apps", "destination": "/users/onboarding" },
+    { "source": "/access/agent-instructions", "destination": "/access/access-matrix" },
+    { "source": "/access/instructions", "destination": "/access/access-matrix" },
+    { "source": "/access/overview", "destination": "/access/access-matrix" },
+    { "source": "/spend/overview", "destination": "/applications/overview" },
+    { "source": "/browser-extension", "destination": "/devices/rules/no-risky-extensions" },
+    { "source": "/devices/browser-extensions", "destination": "/devices/rules/no-risky-extensions" },
+    { "source": "/devices/checks", "destination": "/devices/groups" },
+    { "source": "/devices/rules/passwords", "destination": "/devices/rules" },
+    { "source": "/devices/rules/sign-in", "destination": "/devices/rules" },
+    { "source": "/devices/rules/admin-password", "destination": "/devices/rules" },
+    { "source": "/devices/rules/nearby-sharing", "destination": "/devices/rules" },
+    { "source": "/devices/rules/apple-intelligence", "destination": "/devices/rules" },
+    { "source": "/devices/rules/data-to-apple", "destination": "/devices/rules" },
+    { "source": "/devices/rules/app-settings", "destination": "/devices/rules" },
+    { "source": "/devices/rules/security-logging", "destination": "/devices/rules" },
+    { "source": "/devices/rules/time-sync", "destination": "/devices/rules" },
+    { "source": "/devices/rules/sudo-needs-password", "destination": "/devices/rules" },
+    { "source": "/devices/rules/safe-browsing", "destination": "/devices/rules" },
+    { "source": "/devices/rules/developer-mode-off", "destination": "/devices/rules" },
+    { "source": "/devices/rules/touch-id", "destination": "/devices/rules" },
+    { "source": "/devices/rules/every-app-decided", "destination": "/devices/rules" },
+    { "source": "/devices/rules/device-managed", "destination": "/devices/rules" },
+    { "source": "/devices/rules/signed-apps", "destination": "/devices/rules" },
+    { "source": "/devices/rules/required-profiles", "destination": "/devices/rules" },
+    { "source": "/devices/rules/login-banner", "destination": "/devices/rules" },
+    { "source": "/devices/rules/sleep-settings", "destination": "/devices/rules" },
+    { "source": "/devices/rules/location-services", "destination": "/devices/rules" },
+    { "source": "/devices/rules/bonjour-advertising", "destination": "/devices/rules" },
+    { "source": "/devices/rules/time-machine-backup", "destination": "/devices/rules" },
+    { "source": "/devices/rules/icloud-sync", "destination": "/devices/rules" },
+    { "source": "/devices/rules/media-sharing", "destination": "/devices/rules" },
+    { "source": "/devices/rules/content-caching-off", "destination": "/devices/rules" },
+    { "source": "/devices/rules/no-blocked-ai-app", "destination": "/devices/rules" },
+    { "source": "/devices/rules/local-model-servers", "destination": "/devices/rules" },
+    { "source": "/devices/rules/internet-sharing-off", "destination": "/devices/rules" },
+    { "source": "/devices/mdm/:slug*", "destination": "/devices/device-actions", "permanent": false }
+  ],
   "navbar": {
     "links": [
       { "label": "Support", "href": "mailto:support@getcaspian.io" },

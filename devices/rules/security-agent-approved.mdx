@@ -1,32 +1,16 @@
 ---
-title: "Security agent is approved"
-description: "A security agent such as SentinelOne or CrowdStrike is allowed to run on the device, because until then it is installed but cannot spot or stop anything."
+title: "Antivirus has the permission it needs"
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+Antivirus such as SentinelOne or CrowdStrike is installed but can't stop anything yet, because macOS still waits for permission.
 
-## What it means
+## How to fix it
 
-No known security agent on the Mac still waits for its system extension to be allowed.
+Open **System Settings › General › Login Items & Extensions › Endpoint Security Extensions** and turn the antivirus on.
 
-## Why it matters
+## For admins
 
-An agent such as SentinelOne or CrowdStrike that is installed but not allowed cannot spot or stop anything.
+To allow it on every Mac at once, send the permission for its system extension from your MDM, the system that manages your devices.
 
-## How Caspian checks
-
-Caspian checks that no known security agent on the device still waits for its system extension to be allowed.
-
-## How to fix
-
-**In short:** Allow the security agent to run on the device.
-
-### On a Mac
-
-1. Send the approval for the agent's system extension from the company's MDM, so every Mac gets it.
-2. To allow it by hand, open **System Settings › General › Login Items & Extensions › Endpoint Security Extensions** and turn the agent on.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · On by default · 7 days to fix. Change it in the [device group](/devices/groups).

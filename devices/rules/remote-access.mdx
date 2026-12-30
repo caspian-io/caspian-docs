@@ -1,32 +1,15 @@
 ---
-title: "Remote access is off"
-description: "Nobody can control the device over the network, so an attacker cannot take it over from a distance."
+title: "Nobody can control the device remotely"
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+Nobody can control the Mac or sign in to it over the network.
 
-## What it means
+## How to fix it
 
-Nothing on the Mac lets someone control it or sign in to it over the network: Screen Sharing, Remote Login, Remote Management and Remote Apple Events are off, and so is Wake for network access. On Intel Macs, Power Nap is off too.
+1. Open **System Settings › General › Sharing**.
+2. Turn off **Screen Sharing**, **Remote Login**, **Remote Management** and **Remote Apple Events**.
 
-## Why it matters
+## For admins
 
-Each of these opens the Mac to the network. A weak password or a new security hole is then enough for someone far away to take it over.
-
-## How Caspian checks
-
-Caspian checks that screen sharing, remote login, remote management, remote Apple events, Power Nap and wake for network access are off.
-
-## How to fix
-
-**In short:** Turn off every way to control or wake the device over the network.
-
-### On a Mac
-
-1. Open **System Settings › General › Sharing** and turn off **Screen Sharing**, **Remote Login**, **Remote Management** and **Remote Apple Events**.
-2. Open **System Settings › Energy** (on a laptop, **Battery › Options**) and turn off **Wake for network access**, and **Power Nap** on an Intel Mac.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · On by default · 3 days to fix. Change it in the [device group](/devices/groups).

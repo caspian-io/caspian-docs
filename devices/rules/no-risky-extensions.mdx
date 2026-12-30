@@ -1,43 +1,26 @@
 ---
-title: "Risky browser extensions are not installed"
-description: "No dangerous browser extension is installed, so none can read company pages or passwords."
+title: "Blocked browser extensions are not installed"
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+A browser extension can read every page you open, passwords included. Remove the ones that are known to be malicious or that your company blocked.
 
-## What it means
+## How to fix it
 
-No browser extension known to be malicious, and none on the group's own list, is installed in Chrome, Edge, Brave, Arc, Firefox or Safari. Caspian checks every browser profile on the Mac.
+### Chrome, Edge, Brave or Arc
 
-## Why it matters
+Open the **Extensions** page and click **Remove** at the extension Caspian names.
 
-An extension can read every page the browser opens, including company apps, passwords and sign-ins. A hijacked or malicious one sends them to an attacker.
+### Firefox
 
-## How Caspian checks
+Open **Add-ons and Themes** and **Remove** the extension.
 
-Caspian checks the extensions of every browser profile on the device against its list of extensions known to be malicious and the group's own list of extension ids.
+### Safari
 
-## How to fix
+Open **Safari › Settings › Extensions**, select the extension and click **Uninstall**.
 
-**In short:** Remove the browser extension Caspian names.
+## For admins
 
-### In Chrome, Edge, Brave or Arc
+Each Mac's page lists its extensions. To block one, open the group, click the gear next to this check and add its ID under **Extensions to Remove**. Caspian says who has it, and the user removes it.
 
-1. Open the browser's **Extensions** page, find the extension Caspian names and click **Remove**.
-
-### In Firefox
-
-1. Open **Add-ons and Themes**, find the extension and click **Remove**.
-
-### In Safari
-
-1. Open **Safari › Settings › Extensions**, select the extension and click **Uninstall**. Safari shows the app the extension came with; move that app to the Trash.
-
-### For the group
-
-1. To flag more extensions, add their ids under **Extensions to remove** in the setting's options on the group.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · On by default · Fix at once. Change it in the [device group](/devices/groups).
