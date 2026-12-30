@@ -1,0 +1,65 @@
+---
+title: "Onboarding"
+description: "Prepare a new hire's work account, groups and apps before the first day."
+---
+
+Go to **Users › Onboardings** and click **New Onboarding**. Fill in five steps. Caspian then does the work before the person starts.
+
+<Steps>
+  <Step title="Personal Details">
+    The name, a personal email, the job and the **First Day**. On the first day the sign-in link goes to the personal email.
+  </Step>
+  <Step title="Work Account">
+    The work email, the license and the groups. Skip this for someone who already has an account.
+  </Step>
+  <Step title="Access to Apps">
+    The apps of the person's groups are already selected. Take one off, or add others. **Given By** is who gives the account. Caspian does not buy licenses.
+  </Step>
+  <Step title="Extras">
+    An introduction email, and a Jira ticket, for example for a laptop.
+  </Step>
+  <Step title="Caspian does the onboarding">
+    Check each action and its time, then click **Create Onboarding**. Nothing happens before that click.
+  </Step>
+</Steps>
+
+## When does it happen?
+
+- **One working day before the start:** Caspian makes the account, blocked, and sends the extras. You can pick an earlier day.
+- **9:00 on the first day:** the account opens.
+- **Apps:** the person under **Given By** does it, or an AI agent does it on their computer. Their Caspian app must be open.
+
+What should already have happened runs at once.
+
+## Get new hires from your HR system
+
+1. [Connect your HR system](/integrations/overview).
+2. In **Users › Onboardings**, open **Settings** and pick it under **Add Automatically From**.
+
+New hires then show with **Needs Input**. Open each one, check the steps and click **Create Onboarding**. **Employment Types** leaves out, for example, contractors.
+
+## Give apps to every new hire
+
+In **Settings › Automatic Apps**, click **Add Group**, then **Add App**. New hires in that group get the app. **Everyone** is for all new hires.
+
+You can also do this in [Access Management](/access/access-matrix): click the cell of a group and an app, then **Automatically Give to … During Onboarding**.
+
+<Note>
+  Automatic apps are for onboardings only. Someone who is in the group already, or joins it later, gets nothing. [Give them the app by hand](/access/access-matrix#give-an-app).
+</Note>
+
+## Put new hires in the right group
+
+With an HR system picked, use **Settings › Automatic Groups** and click **Add Rule**. For example: when **Department** is **Sales**, add to group **Sales**. The apps of Sales then follow.
+
+## Something failed
+
+Open the person. The last step shows every action and what went wrong. Click **Retry**, or **Cancel** to skip that action. The rest goes on.
+
+| Status | Meaning |
+| --- | --- |
+| **Needs Input** | Finish the steps |
+| **Scheduled** | Ready, starts by itself |
+| **In Progress** | Running |
+| **Completed** | Done |
+| **Not Started** | You are on the Free plan. Creating an onboarding is [Pro](/settings/plans) |

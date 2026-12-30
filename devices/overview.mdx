@@ -1,38 +1,29 @@
 ---
 title: "Devices"
-description: "Every company device in one list: computers, phones and servers, who has each one, and what needs attention."
+description: "Every company computer, phone and server, who has it, and whether it is safe."
 ---
 
-## What it is
+**Devices** lists every device Caspian knows, with who has it, its group and its findings. Click one to see its apps, browser extensions and details. **Filter** narrows the list, for example by **Type** or **Operating System**.
 
-**Devices** lists every company device Caspian knows about: computers, phones, tablets and servers. A device shows up from any of these sources:
+## Where do devices come from?
 
-- **The Caspian app** on a Mac or Windows PC. See [Install the Caspian app](/devices/install-caspian-app).
-- **A connected MDM:** [Fleet](/integrations/fleet), [JumpCloud](/integrations/jumpcloud) or [Hexnode](/integrations/hexnode). An Iru (Kandji), Jamf Pro or SimpleMDM connection made earlier stays.
-- **Sign-ins** to Google Workspace, Microsoft Entra or Okta. These devices have no Caspian app and no MDM yet.
-- **[Caspian MDM](/devices/mdm/overview)**, coming soon.
+| Source | What Caspian knows |
+| --- | --- |
+| [The Caspian app](/devices/install-caspian-app) | Security settings, apps and, on a Mac, browser extensions |
+| Your device management: [Fleet](/integrations/fleet), [Hexnode](/integrations/hexnode) or [JumpCloud](/integrations/jumpcloud) | What that system reports |
+| Sign-ins to Google Workspace, Entra or Okta | Only that the device exists and who uses it |
 
-## Read the list
+A sign-in to Google does not give a device's name. Caspian then calls it "Anna's iPhone 16", for example.
 
-The columns are **Device**, **OS**, **Assigned To**, **Serial Number**, **Group** and **Findings**. An icon shows the type of each device, and hovering over the operating system icon shows its name. The **Filter** button narrows the list, for example by **Type** (Computer, Phone, Tablet, Server or Other), **Assigned To** or **Operating System**.
+## Give a device to someone
 
-A sign-in to Google Workspace names no device, so Caspian names it after the user and the model, such as "Anna's iPhone 16". A server that users sign in to Google from is in the list too.
+Open the device. Under **Details**, click **Change** next to **Assigned To** and pick a person, **Shared Device** or **No Owner**. This is [Pro](/settings/plans).
 
-Click a device to open it: its findings and details, its **Applications**, and the countries it signed in from under **Sign-In Locations**.
+## A device should not be here
 
-## Add a device
+- **Hide it:** click the eye icon next to its name. It moves to the bottom and no longer counts. You can't hide a device that has the Caspian app.
+- **It is gone:** a device leaves the list when its source no longer reports it, or 30 days after its last sign-in. Find it back with **Filter › Status › Removed**.
 
-Click **Connect Device**:
+## Next
 
-- **Install Manually:** download the Caspian app, or copy the download link for a user. Good for small teams.
-- **Deploy via MDM:** download the installers, the Mac configuration profile and the Windows install command, and roll them out with the MDM in use.
-
-A computer without the Caspian app has a finding on the device, **Doesn't have the Caspian app installed**. Caspian cannot see what is installed on it, or whether it is encrypted and up to date, until the app runs there.
-
-## Hide a device
-
-The eye icon next to a device's name hides it, for example a test machine. A hidden device moves to the bottom of the list in grey, no longer counts and raises no finding. The same icon shows it again. Only a device without the Caspian app and outside Caspian MDM can be hidden, and it comes back by itself once either reaches it.
-
-## Groups and checks
-
-Every device is in one [device group](/devices/groups). The group decides which [checks](/devices/checks) the device must pass. Users see their own device under Home, with a step to fix each check that fails.
+[Check that devices are safe](/devices/groups) · [Lock or erase a device](/devices/device-actions)

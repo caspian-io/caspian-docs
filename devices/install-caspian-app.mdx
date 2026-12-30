@@ -1,34 +1,45 @@
 ---
 title: "Install the Caspian app"
-description: "Put the Caspian app on a Mac or Windows PC, so the computer shows in Devices with its apps and security settings."
+description: "Put Caspian on one computer, or on all of them with the device management you already use."
 ---
 
-## Get the installer
+Download it at [getcaspian.io/install](https://getcaspian.io/install), open it and sign in with your work account. The computer then shows in **Devices** by itself. It needs macOS 14 or later, or Windows.
 
-In Caspian, open **Devices**, click **Connect Device** and choose **Install Manually**. Download the installer for **Mac** (**Apple Silicon** or **Intel**) or **Windows**, or copy the **Download Link** (getcaspian.io/install) and send it to the user.
+## On a Mac
 
-To install on many computers at once, choose **Deploy via MDM** instead.
+1. Open the file you downloaded. Pick **Apple Silicon** for a Mac from 2020 or later, or **Intel** for an older one.
+2. Enter an administrator's password when the installer asks. You need it once.
+3. Sign in with your work account.
 
-## Install on a Mac
+Later, macOS can ask for a password to **Show why a website is blocked**. You can click **Not Now**: Caspian still blocks dangerous websites, only without the explanation in Safari.
 
-<Steps>
-  <Step title="Open the installer">
-    Open **Caspian.pkg**. Installing needs an administrator of the Mac. A user who is not one asks IT.
-  </Step>
-  <Step title="Enter the administrator password">
-    The installer asks for it once, so the device service runs in the background.
-  </Step>
-  <Step title="Sign in">
-    Caspian opens and finishes setting up the Mac. Sign in with the work account.
-  </Step>
-</Steps>
+## On a Windows PC
 
-The computer then appears in **Devices**.
+Open the installer and sign in with your work account. You don't need an administrator.
+
+## On many computers at once
+
+In **Devices**, click **Connect Device** and choose **Deploy via MDM**. MDM is the system that manages your computers, such as Intune or Jamf Pro.
+
+- **Mac:** send the installer and the **Mac Configuration Profile**.
+- **Windows:** send the installer and run the **Windows Install Command**.
+
+To let people install it themselves, choose **Install Manually** and send them the **Download Link**.
 
 ## What the app sends
 
-The computer's model, system and serial number, the installed apps, and security settings such as disk encryption, the firewall, Gatekeeper and the screen lock. It never sends what is typed, the screen, messages or the contents of files. Users can see what Caspian collects under **What my company sees**.
+- The computer's model, serial number and system.
+- Security settings, such as disk encryption, firewall and screen lock.
+- On a Mac: installed apps, browser extensions, and the accounts signed in to apps and AI tools. On Windows: installed apps.
+- Which work apps were used on which days, only when [App usage](/app-usage) is on.
 
-## Personal computers
+It never sends what you type, your screen, your messages, your browsing history or what is in your files.
 
-A freelancer or an employee can use an own Mac or Windows PC for work. Send them to [app.getcaspian.io/download/personal](https://app.getcaspian.io/download/personal). They install the app, sign in with the work account and pick **Personal Laptop**. Caspian checks its security settings but runs no fixes, installs or commands on it, and does not collect its app list.
+<Warning>
+  Caspian treats every computer with the app as a company computer. On a private laptop it sends the same list.
+</Warning>
+
+## Remove the app
+
+- **Mac:** right-click the Caspian icon in the menu bar and choose **Quit Caspian Completely**. Drag Caspian to the Trash. Then run `sudo /Library/Caspian/uninstall.sh` in Terminal as an administrator, to remove the part that runs in the background.
+- **Windows:** remove Caspian in **Settings › Apps**.
