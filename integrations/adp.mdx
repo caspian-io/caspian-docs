@@ -55,7 +55,7 @@ This works with **ADP Workforce Now**. Your company also needs **ADP API Central
 
 When it worked, the ADP dialog in Caspian shows a **Disconnect** button. Caspian reads ADP right away, and then every 6 hours.
 
-To see your new hires, choose ADP as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **ADP** under **Add Automatically From**. It saves by itself. Do the same under **Users › Offboardings**, there under **Detected In**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
+To see your new hires, choose ADP as your HR system. Open **Users › Onboardings**, click **Start Now** if you see it, open the **Settings** tab and choose **ADP** under **HR System**. It saves by itself. Do the same under **Users › Offboardings**, there under **HR System**. New hires then show under **Onboardings** with their start date, and people who leave under **Offboardings** with their last day. Someone who started before the day you connected does not show. Someone who left in the last 30 days does.
 
 The certificate works for two years. After that, Caspian can no longer read ADP. Request a new one in the same project before it ends. When the ADP dialog in Caspian shows **Reconnect**, fill in all four fields with the new certificate and key and click it. Do not disconnect ADP for this: that removes its people, onboardings and offboardings from Caspian.
 
@@ -94,7 +94,7 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
     The client ID, client secret, certificate and private key must all come from the same project, and the certificate must be ready in ADP. Paste one certificate, not a chain of several. The private key must start with `-----BEGIN PRIVATE KEY-----`. A key that starts with `-----BEGIN RSA PRIVATE KEY-----` does not work. Change it with `openssl pkcs8 -topk8 -nocrypt -in old.key -out new.key` and paste the new one.
   </Accordion>
   <Accordion title="ADP is connected but cannot read yet, and lacks a permission">
-    The project may not read your workers. In ADP API Central, open **APIs** in the project, click **Add more APIs** and add the Workers API with the permission to read workers. Also ask your Workforce Now administrator to check that the project may see every worker. Caspian does not try again by itself here. Open **ADP** under **Integrations**, fill in all four fields again and click **Reconnect**. If you do not see **Reconnect**, choose ADP under **Add Automatically From** ([see above](#connect-adp)) and open **Users › Onboardings**. Caspian reads ADP again when that page opens. If the label still says **ADP sync failed**, wait a few minutes and reload the page.
+    The project may not read your workers. In ADP API Central, open **APIs** in the project, click **Add more APIs** and add the Workers API with the permission to read workers. Also ask your Workforce Now administrator to check that the project may see every worker. Caspian does not try again by itself here. Open **ADP** under **Integrations**, fill in all four fields again and click **Reconnect**. If you do not see **Reconnect**, choose ADP under **HR System** ([see above](#connect-adp)) and open **Users › Onboardings**. Caspian reads ADP again when that page opens. If the label still says **ADP sync failed**, wait a few minutes and reload the page.
   </Accordion>
   <Accordion title="Caspian says ADP showed no workers">
     ADP answers, but gives an empty list. Ask your Workforce Now administrator to check that the project may see every worker. You do not have to connect again, even if Caspian says so: it tries again by itself after about 30 minutes.
@@ -103,7 +103,7 @@ Go to **Integrations**, click **ADP**, then **Disconnect**. Caspian stops readin
     The project may see only a part of your company. Ask your Workforce Now administrator to check that it may see every worker. While people are missing, Caspian adds and updates the people it can read, but does not remove anybody.
   </Accordion>
   <Accordion title="A new hire is missing">
-    Caspian reads ADP every 6 hours. To read now, open **Users › Onboardings** and click the **ADP sync** label at the top. You see that label once ADP is chosen under **Add Automatically From**.
+    Caspian reads ADP every 6 hours. To read now, open **Users › Onboardings** and click the **ADP sync** label at the top. You see that label once ADP is chosen under **HR System**.
   </Accordion>
 </AccordionGroup>
 
