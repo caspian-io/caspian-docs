@@ -1,23 +1,54 @@
 ---
 title: "Lock or erase a device"
-description: "What you can do to a lost or returned computer from Caspian, and where to do the rest."
+description: "Lock or erase a lost or returned computer from Caspian, and what to do when macOS is erased too."
 ---
 
-You can lock and erase a Mac from Caspian when **Jamf Pro** or **Iru** manages it. Lock and erase every other device in the system that manages it.
+Open the device in **Devices**, click **Actions** and pick **Lock this device** or **Erase this device**. It happens as soon as the device is online.
+
+This works for Macs and Windows PCs in [Caspian MDM](/devices/mdm/set-up-caspian-mdm), and for Macs in **Jamf Pro** or **Iru**. Lock and erase every other device [somewhere else](#not-in-caspian-mdm).
 
 ## The actions
 
-On a Mac in Jamf Pro or Iru, open the device, click **Actions** and pick **Lock**, **Restart**, **Shut Down**, **Rename** or **Erase**. It happens as soon as the Mac is online. Erasing deletes everything on it and can't be undone.
+**Lock:** type a **Message on the Lock Screen** if you want, and click **Lock Device**.
 
-The connection needs permission for this in Jamf Pro or Iru. Actions are [Pro](/settings/plans), and **Activity** on the device shows who did what.
+- **On a Mac:** it shuts down and opens only with the **Unlock PIN**. Find the PIN back with **Show PIN** on the device.
+- **On a Windows PC:** nobody can sign in until you click **Unlock** on the device.
+
+To see every locked device, use **Filter › Status › Locked**.
+
+**Rename:** click **Change** next to **Name** under **Details**.
+
+Actions are [Pro](/settings/plans), and **Activity** on the device shows who did what.
 
 ## Erase or remove a device
 
-A Mac in Jamf Pro or Iru you erase in Caspian. Any other device:
+Give a **Reason**, type the **Device Name** and click **Erase Device**. All files, apps and accounts are deleted. You can't undo it.
+
+A Mac keeps macOS. It restarts and shows the setup screen, ready for the next person.
+
+To let someone keep the device with everything on it, click **De-enroll** under **Details › MDM** instead.
+
+## When macOS is erased too
+
+Some Macs can only be erased together with macOS. Caspian then erases nothing and asks you first. After **Erase With macOS**, the Mac does not start until someone installs macOS again.
+
+- **Lost or stolen?** Click **Erase With macOS**. The data is gone.
+- **Going to a colleague?** Click it only when someone can install macOS on it. Otherwise close the window: nothing is erased.
+
+To install macOS again you need the Mac, its power adapter and internet:
+
+1. Shut it down. **Apple chip:** hold the power button until you see the startup options, and choose **Options**. **Intel:** press the power button and hold **Command** and **R**. Apple shows it [step by step](https://support.apple.com/102655).
+2. Choose **Reinstall macOS** and follow the screen.
+3. Does that not start? [Restore the Mac](https://support.apple.com/108900) with a second Mac and a USB-C cable.
+4. Set it up and [enroll it again](/devices/mdm/set-up-caspian-mdm#with-a-link).
+
+It happens on Intel Macs without a T2 chip, on macOS 11 and older, and on some Macs with disk encryption off. Keep [disk encryption](/devices/rules/disk-encryption) on to avoid it.
+
+## Not in Caspian MDM
 
 | Device | Where to lock or erase it |
 | --- | --- |
-| In another MDM, the system that manages your devices, such as Intune | In that MDM |
+| In another MDM, such as Intune | In that MDM |
 | A Mac that nothing manages | At [icloud.com/find](https://www.icloud.com/find), with the user's Apple Account, when Find My is on |
 | A Windows PC that nothing manages | At [account.microsoft.com/devices](https://account.microsoft.com/devices). It can lock the PC when Find my device is on |
 

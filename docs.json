@@ -69,7 +69,14 @@
       },
       {
         "group": "Devices",
-        "pages": ["devices/overview", "devices/groups", "devices/rules", "devices/device-actions"]
+        "pages": [
+          "devices/overview",
+          "devices/groups",
+          "devices/rules",
+          "devices/mdm/set-up-caspian-mdm",
+          "devices/mdm/move-devices",
+          "devices/device-actions"
+        ]
       },
       {
         "group": "Reports",
@@ -377,7 +384,23 @@
     { "source": "/devices/rules/no-blocked-ai-app", "destination": "/devices/rules" },
     { "source": "/devices/rules/local-model-servers", "destination": "/devices/rules" },
     { "source": "/devices/rules/internet-sharing-off", "destination": "/devices/rules" },
-    { "source": "/devices/mdm/:slug*", "destination": "/devices/device-actions", "permanent": false }
+    { "source": "/devices/mdm/migrate", "destination": "/devices/mdm/move-devices" },
+    { "source": "/devices/mdm/migrate/:slug*", "destination": "/devices/mdm/move-devices" },
+    { "source": "/devices/mdm/overview", "destination": "/devices/mdm/set-up-caspian-mdm", "permanent": false },
+    { "source": "/devices/mdm/wi-fi", "destination": "/devices/mdm/set-up-caspian-mdm", "permanent": false },
+    {
+      "source": "/devices/mdm/work-account-sign-in",
+      "destination": "/devices/mdm/set-up-caspian-mdm",
+      "permanent": false
+    },
+    {
+      "source": "/devices/mdm/admin-rights-on-request",
+      "destination": "/devices/mdm/set-up-caspian-mdm",
+      "permanent": false
+    },
+    { "source": "/devices/mdm/os-updates", "destination": "/devices/mdm/set-up-caspian-mdm", "permanent": false },
+    { "source": "/devices/mdm/apps", "destination": "/devices/mdm/set-up-caspian-mdm", "permanent": false },
+    { "source": "/devices/mdm/custom-settings", "destination": "/devices/mdm/set-up-caspian-mdm", "permanent": false }
   ],
   "navbar": {
     "links": [

@@ -1,0 +1,61 @@
+---
+title: "Move Macs to Caspian MDM"
+sidebarTitle: "Move from another MDM"
+description: "Move Macs from Jamf Pro, Iru, Hexnode, Intune, Mosyle or another MDM to Caspian, without erasing them."
+---
+
+A Mac can be in only one MDM, the system that manages it. Moving it to Caspian erases nothing, and people keep working.
+
+<Note>
+  A Mac in **Jamf Pro** or **Iru** has no **Move to Caspian MDM** button. Remove it there without erasing it, then [enroll it with a link](/devices/mdm/set-up-caspian-mdm#with-a-link).
+</Note>
+
+## Before you start
+
+- [Create the Apple certificate](/devices/mdm/set-up-caspian-mdm#1-create-the-apple-certificate).
+- Company Wi-Fi that came from the old MDM goes away with it. Have another way to get online.
+- Security tools may ask for their permissions again.
+
+## Move a Mac
+
+<Steps>
+  <Step title="Open the Mac">
+    In **Devices**, open it, click **Actions**, then **Move to Caspian MDM**. **Check** shows how it will move.
+  </Step>
+  <Step title="Save the Recovery Keys">
+    Export the disk recovery keys from the old MDM. The screen says where to find them. Then tick **Recovery keys exported**.
+  </Step>
+  <Step title="Assign the Mac to Caspian">
+    Only for a Mac in Apple Business. Click **Copy Serial Numbers** and **Open Apple Business**. Go to **Devices › Inventory**, select the Mac, click **Assign Device Management** and choose Caspian. If the screen says **With a Deadline**, pick one of 1 to 90 days.
+  </Step>
+  <Step title="Start Move">
+    Click **Start Move**. You can close the screen: the move goes on. Open it again to see how far it is. **Stop Move** stops a Mac that has not moved yet.
+  </Step>
+</Steps>
+
+When every Mac has moved, disconnect the old MDM in **Integrations**.
+
+## What does the person see?
+
+| The Mac | What happens on it |
+| --- | --- |
+| In Apple Business, with macOS 26 or later | Apple asks to move it. At the deadline it happens by itself |
+| In Apple Business, with an older macOS | One notification, and one click on it |
+| Not in Apple Business | The Caspian app asks to install Caspian MDM. The person clicks **Install** and enters the Mac's password |
+
+After the move, the Mac asks once for the login password, so that Caspian can make a new recovery key.
+
+## Let Caspian take it out of the old MDM
+
+For a Mac that is not in Apple Business, the old MDM has to let go first. Give Caspian's connection this permission and it happens by itself:
+
+| Old MDM | Permission |
+| --- | --- |
+| Hexnode | **Enable API Access**, under **Admin › API** |
+| Intune | **DeviceManagementManagedDevices.PrivilegedOperations.All**, on the Caspian app in Microsoft Entra |
+
+With any other MDM, or without the permission, remove the Mac there yourself. Choose the option that does not erase it, often called **Unenroll** or **Retire**.
+
+## It says Needs an Enrollment Link
+
+This Mac can't move by itself. Click **Email Links**. The person [opens the link on the Mac](/devices/mdm/set-up-caspian-mdm#with-a-link).

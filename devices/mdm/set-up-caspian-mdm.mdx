@@ -1,0 +1,79 @@
+---
+title: "Set up Caspian MDM"
+description: "Manage Macs and Windows PCs from Caspian: connect Caspian to Apple, add your devices, renew it every year, or remove it."
+---
+
+With Caspian MDM you can lock and erase devices from Caspian, and Macs get the Caspian app by themselves. MDM is short for the system that manages a company's devices.
+
+Windows needs no setup: go to **Devices › MDM** and click **Turn On** next to **Windows**. For Macs, Apple asks for a certificate.
+
+## 1. Create the Apple certificate
+
+You need the company's Apple Account. Don't use someone's private one: you need the same account every year.
+
+Go to **Devices › MDM** and click **Create** next to **Push Certificate**.
+
+<Steps>
+  <Step title="Download the Request File">
+    Click **Download**.
+  </Step>
+  <Step title="Create the Certificate at Apple">
+    Click **Open Apple** and sign in. Upload the file you just downloaded, and download the certificate Apple gives you.
+  </Step>
+  <Step title="Bring it to Caspian">
+    Fill in the Apple Account you used. Click **Upload .pem**, pick the certificate and click **Connect**.
+  </Step>
+</Steps>
+
+## 2. Add your Macs
+
+| The Mac | How it gets in |
+| --- | --- |
+| Has the Caspian app | In **Devices**, open it and click **Actions › Enroll in Caspian MDM › Caspian App**. The person approves it |
+| Is in use, without the app | [Send a link](#with-a-link) |
+| Was bought through Apple Business | [By itself, when it is turned on](#macs-from-apple-business) |
+| Is in another MDM, such as Jamf Pro | [Move it](/devices/mdm/move-devices). Nothing is erased |
+
+Only add company devices. People with a private computer [install the Caspian app](/devices/install-caspian-app) instead.
+
+### With a link
+
+In **Devices**, click **Connect Device**, then **Enroll in Caspian MDM** and **macOS** or **Windows**. Send the link to the person who has the computer. It works once.
+
+**On a Mac:**
+
+1. Open the link, click **Download Profile** and open the downloaded file.
+2. Click **Open System Settings** and double-click **Caspian device management**.
+3. Click **Enroll**, then **Install**, and enter the password of the Mac.
+
+**On a Windows PC:** open the link as an administrator of the PC and click **Add This Device**. A PC with the Caspian app doesn't need this: open it in **Devices** and click **Actions › Enroll in Caspian MDM › Caspian App**. If the PC is in another MDM, such as Intune, take it out there first.
+
+### Macs from Apple Business
+
+Apple Business is where a company buys and manages Apple devices. New Macs from it enroll the first time they are turned on.
+
+<Steps>
+  <Step title="Download Caspian's Key">
+    In **Devices › MDM**, click **Connect** next to **Apple Business**, then **Download Key**.
+  </Step>
+  <Step title="Add Caspian in Apple Business">
+    Go to **Devices › Management Services** and click **Connect external device management**. Name it Caspian and upload the key. Click **Download Service Token**. Then choose Caspian for Mac under **Default Device Assignment**.
+  </Step>
+  <Step title="Upload the Token">
+    Back in Caspian, click **Upload .p7m**, pick the token and click **Connect**.
+  </Step>
+</Steps>
+
+## Renew it every year
+
+The certificate and the token work for one year. **Valid Until** shows the last day. Click **Renew** before then, and use the same Apple Account.
+
+<Warning>
+  With another Apple Account, or after the certificate has ended, every Mac has to enroll again.
+</Warning>
+
+## Remove Caspian MDM
+
+Take one device out: open it and click **De-enroll** under **Details › MDM**. If it is in Apple Business, take it off Caspian there too, or it comes back after an erase.
+
+Stop completely: in **Devices › MDM**, click the gear next to **macOS** or **Windows**, then **Remove macOS MDM** or **Remove Windows MDM**. Caspian's settings, and the apps Caspian installed, leave the devices. People keep their files and their own apps. Caspian keeps the recovery keys.
