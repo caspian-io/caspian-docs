@@ -4,7 +4,7 @@ sidebarTitle: "Offboarding"
 description: "Prepare every removal for a leaver's last day. Nothing is removed until an admin approves the offboarding."
 ---
 
-*Updated 29 December 2026.*
+*Updated 31 December 2026.*
 
 ## What it is
 
@@ -55,12 +55,12 @@ With the default choices, Caspian does this at the cut-off:
 - removes them from each selected app
 - unassigns their devices
 
-The work account is deleted later, on the day chosen under **Delete Later**. A step Caspian cannot do in your company account becomes a task for IT.
+The work account is deleted later, on the day chosen under **Delete Later**. A step Caspian cannot do in your company account waits for IT, and the offboarding reads **Needs Attention**.
 
 ## Google Workspace, Slack and GitHub
 
 - **[Google Workspace](/integrations/google-workspace):** Caspian suspends the account and signs the leaver out. If Caspian lacks the right to do this, **Work Account** shows **Give Permission**. The offboarding can start once that is given.
-- **[Slack](/integrations/slack) and [GitHub](/integrations/github):** these are removed like any other app. Caspian uses the app's integration when it can, otherwise a browser agent, otherwise a task for a person. See [Provisioning without SCIM](/access/provisioning-without-scim).
+- **[Slack](/integrations/slack) and [GitHub](/integrations/github):** these are removed like any other app. Caspian uses the app's integration when it can, otherwise a browser agent, otherwise a person. See [Provisioning without SCIM](/access/provisioning-without-scim).
 
 ## Devices
 
@@ -70,7 +70,7 @@ An offboarding does not lock or erase a device. Do that from the device itself, 
 
 ## Follow an offboarding
 
-Open the leaver again to see each step's status.
+Offboardings that need attention are listed first in **Users › Offboardings**, each with the reason. Open the leaver again to see each step's status.
 
 - **Update Offboarding** saves changes while the offboarding is still scheduled.
 - **Run Now** runs the steps planned for later at once. The delete of the work account keeps its own day.
