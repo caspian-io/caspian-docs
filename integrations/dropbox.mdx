@@ -2,6 +2,7 @@
 title: "Dropbox integration"
 sidebarTitle: "Dropbox"
 description: "Connect Dropbox to Caspian to see who is in your company's Dropbox team, who holds a license and which accounts belong to people who left."
+category: "Work and collaboration"
 ---
 
 import { AppLogo } from "/snippets/app-logo.jsx"
@@ -36,7 +37,7 @@ You need to be a **team admin**, and your company needs a Dropbox **team** plan.
     Go to **Integrations**, click **Dropbox**, then **Sign In**.
   </Step>
   <Step title="Allow access">
-    Dropbox opens in a new window. Sign in as a team admin of the company's team and click **Allow**.
+    Dropbox opens in a new window. Sign in as a team admin of the company's team. Dropbox may first warn "Before you connect this app"; go on past it, then click **Allow**.
   </Step>
 </Steps>
 
@@ -80,7 +81,7 @@ Go to **Integrations**, click **Dropbox**, then **Disconnect**. Caspian stops re
     The admin who connected may not read the team's activity log. Connect again as an admin who may.
   </Accordion>
   <Accordion title="Someone is missing">
-    Caspian shows active, invited and suspended members of the team. People who only have a folder shared with them are not in the team, so Dropbox does not list them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Dropbox**, then **Sync now**.
+    Caspian shows active and suspended members of the team. Someone invited shows once they accept the invitation, since until then they have no access. People who only have a folder shared with them are not in the team, so Dropbox does not list them. A new user shows after the next read, within three hours. To read now, go to **Integrations**, click **Dropbox**, then **Sync now**.
   </Accordion>
   <Accordion title="An account shows Not linked">
     The email in Dropbox is not the email of anyone in your company, for example a private address or an old account. If you know whose account it is, click **Link to user** at the end of the row and choose the person.
