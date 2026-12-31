@@ -3,13 +3,13 @@ title: "Device Actions"
 description: "Lock, erase, rename, message and restart a device, show its recovery keys, and change its owner, from one device in Caspian."
 ---
 
-*Updated 12 December 2026.*
+*Updated 31 December 2026.*
 
 ## What it is
 
 **Device Actions** are the things IT can do to one device from its page in Caspian: lock it, erase it, rename it, send a message, restart it, show a recovery key, clear an old enrollment and more. Each action is a card with a button on the **Actions** tab of the device. Changing the owner is on the **Overview** tab.
 
-Caspian MDM sends the actions to Macs, iPhones and iPads. Caspian does not send them to Windows PCs or other devices, which show no **Actions** tab.
+Caspian MDM sends the actions to Macs, iPhones and iPads. A Windows PC in Caspian MDM takes **Lock** and **Erase**, and **De-enroll** on its **Overview**. Other devices show no **Actions** tab.
 
 ## Why companies use it
 
@@ -77,6 +77,9 @@ When a device changes hands, Caspian offers **Review Erase** so you can erase it
     The key cards appear only for keys Caspian holds for that device. A one-time key that was already read does not show again until Caspian keeps a new one.
   </Accordion>
   <Accordion title="Why is there no Actions tab?">
-    The tab is hidden for people who may not act on devices, and for a Windows PC or other device that takes no action. A removed Mac, iPhone or iPad that was in Caspian MDM keeps the tab, with only **Clear Old Enrollment**.
+    The tab is hidden for people who may not act on devices, and for a device that takes no action, such as a Windows PC outside Caspian MDM. A removed Mac, iPhone, iPad or Windows PC that was in Caspian MDM keeps the tab, with only **Clear Old Enrollment**.
+  </Accordion>
+  <Accordion title="How does Lock work on a Windows PC?">
+    A locked Windows PC has no PIN: nobody can sign in until IT clicks **Unlock** on the device in Caspian. Without the Caspian app, the PC restarts to lock about 5 minutes after it gets the lock, and unsaved work is lost. An unlock before then calls the restart off.
   </Accordion>
 </AccordionGroup>
