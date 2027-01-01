@@ -10,16 +10,19 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "licenses", "groups", "resources", "service-accounts", "api-keys", "ai-agents"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "licenses", "groups", "resources", "last-used", "service-accounts", "api-keys", "ai-agents"]} texts={{ guests: "People from outside your company who accepted the invitation", roles: "The Microsoft Entra admin roles each person has, such as Global Administrator", "last-used": "When each person last signed in with Microsoft. Needs Microsoft Entra ID P1 or P2" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
 - **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company who accepted the invitation
+- **Roles** (read): The Microsoft Entra admin roles each person has, such as Global Administrator
 - **Seats** (read): The seat each account uses
 - **Groups** (read): Teams and who is in them
 - **Resources** (read): Projects, repos or pages, and who can open them
+- **Last used** (read): When each person last signed in with Microsoft. Needs Microsoft Entra ID P1 or P2
 - **Service accounts** (read): Accounts of apps, bots and scripts, not of people
 - **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
 - **AI agents** (read): Every AI agent in the app, by name
@@ -27,6 +30,8 @@ What Caspian gets from this integration:
 </Visibility>
 
 Resources are your SharePoint sites. Caspian never reads mail, files, chats or calendars.
+
+Some of this comes from [Microsoft Entra](/integrations/microsoft-entra) and shows only when that is connected too: the **Guest** label, roles, last sign-ins, service accounts, API keys and AI agents. With only Microsoft 365 connected, guests are in the list without the label.
 
 ## Connect Microsoft 365
 
