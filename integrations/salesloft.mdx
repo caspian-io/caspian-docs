@@ -71,7 +71,11 @@ Go to **Integrations**, click **Salesloft**, then **Disconnect**. Caspian stops 
     2. If they were removed on purpose, click Disconnect, then connect Salesloft again.
   </Accordion>
   <Accordion title="Salesloft does not accept the values">
-    Check that the application has the grant type **Client Credentials**. One with **Authorization Code** does not work here.
+    Check these in Salesloft, under **Your Applications › OAuth Applications**:
+
+    1. The **Application Id** and the **Secret** are copied whole, without a space or a missing character.
+    2. The application has the grant type **Client Credentials**. One with **Authorization Code** does not work here.
+    3. The application has the scope `team:read`.
   </Accordion>
   <Accordion title="Caspian says the application may not read the whole team">
     The application works with the rights of the person who made it. Someone who is an **Admin** in Salesloft has to make it, with the scope `team:read`.
