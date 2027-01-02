@@ -1,55 +1,31 @@
 ---
 title: "Access requests in Slack, Microsoft Teams and Google Chat"
 sidebarTitle: "Access requests"
-description: "Employees ask for an app in Slack, Microsoft Teams or Google Chat. The right person approves, and Caspian gives the access."
+description: "Let people ask for an app in your chat app. The right person approves, and Caspian gives the access."
 ---
 
-*Updated 29 December 2026.*
+A colleague sends Caspian a message, such as "Can I get access to Figma?". Caspian asks the person who decides. After a yes, it gives the access and tells the colleague.
 
-## What it is
+## Turn it on
 
-An employee asks Caspian for an app in the chat app they already use. Caspian sends the request to the person who decides. Once it is approved, Caspian gives the access and tells the employee.
+1. In **Integrations**, connect [Slack](/integrations/slack), [Microsoft Teams](/integrations/microsoft-teams) or [Google Chat](/integrations/google-chat).
+2. In **Settings › Communication**, turn on its switch under **Channels**.
+3. Click the settings icon next to it. **Selected Users** lets you try it first, with only yourself. Choose **Everyone** when you are ready.
 
-## Connect a chat app
+Caspian recognizes people by their work email.
 
-<Steps>
-  <Step title="Connect the chat app">
-    Go to **Integrations** and connect [Slack](/integrations/slack), [Microsoft Teams](/integrations/microsoft-teams) or [Google Chat](/integrations/google-chat).
-  </Step>
-  <Step title="Turn on the chat bot">
-    Go to **Settings › Communication**. Under **Channels**, turn on the switch next to the chat app and follow the steps it shows.
-  </Step>
-  <Step title="Choose who can use it">
-    Click the settings icon next to the connected chat app. A new connection starts on **Selected Users**, so you can try it first. Switch to **Everyone** when you are ready.
-  </Step>
-</Steps>
+## Who decides?
 
-Caspian recognizes each person by their work email. When you set up a new Caspian workspace, its chat step connects the chat bot and turns it on for you.
+The app's [Access Granters](/applications/overview#choose-who-gives-access). An app without any goes to your Owners and Admins. Nobody decides on their own request.
 
-## Ask for an app
+They get a message with **Approve** and **Decline**. The request also waits in their [Tasks](/tasks). The first answer counts.
 
-The employee sends Caspian a direct message, such as "Can I get access to Figma?". Caspian checks whether they already have it. If not, Caspian says who decides and asks whether to send the request. Nothing is sent before the employee says yes.
+## What happens after a yes?
 
-An employee has one open request per app at a time.
+Caspian gives the access through the app's integration when it can. Otherwise the person who decides gets a task. See [How Caspian gives and removes access](/access/provisioning-without-scim).
 
-## Who decides
+## What else can people ask there?
 
-The request goes to the app's **Access Granters**. To set them, open the app under **Applications**, go to its **Users** tab and click **Add** next to **Access Granters**. A granter can be a user or a group.
+Which apps they have, how their request is going, and to pass a question to IT.
 
-When an app has no granters, the request goes to the owners and admins of your Caspian workspace. Nobody decides their own request.
-
-## Approve or decline
-
-Each approver gets a private message with **Approve** and **Decline**. The first answer counts. Owners and admins can also decide in **Reports › Activity**.
-
-A declined request is reported to the employee at once.
-
-## After approval
-
-Caspian gives the access through the app's integration when it can. Otherwise the work goes to the person who gives access to the app, as a task. They can do it by hand or let a browser agent do it. See [Provisioning without SCIM](/access/provisioning-without-scim).
-
-When the access is in place, the employee gets a message in the chat where they asked.
-
-## Audit log
-
-Every request and every decision is recorded. **Reports › Activity** shows requests and the access changes that follow. **Reports › Logs** keeps who did what, and **Export** downloads it.
+**Reports › Activity** shows every request and answer. Approving is [Pro](/settings/plans).

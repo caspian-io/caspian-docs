@@ -1,83 +1,47 @@
 ---
-title: "Device Rules"
-description: "Every rule Caspian can check on a group's devices, what it means and how to fix a device that fails it."
+title: "All device checks"
+description: "Every check Caspian can run on a computer, which ones are on from the start, and how to fix each one."
+sidebarTitle: "All checks"
 ---
 
-A **rule** is a state every device of a group must be in, such as **Disk is encrypted**. In Caspian, open **Devices**, then the **Groups** tab, click a [group](/devices/groups), click the gear next to its name and switch on the checks its devices must pass. Caspian checks each device of the group and lists the ones that fail. In a rule's settings, **Learn more** opens its page here: what it means, why it matters and how to fix it step by step.
+Click a check to see how to fix it. You turn checks on or off, and change the time to fix, per [device group](/devices/groups).
 
-Some macOS settings can only be set by a configuration profile from an MDM. On a Mac without an MDM, Caspian leaves those settings out of the rule.
+## On from the start
 
-## Data Protection
+| Check | Works on | Time to fix |
+| --- | --- | --- |
+| [Disk is encrypted](/devices/rules/disk-encryption) | Mac and Windows | 3 days |
+| [Screen locks by itself](/devices/rules/passcode) | Mac and Windows | 3 days |
+| [Device asks for a password at start](/devices/rules/auto-login-off) | Mac | 7 days |
+| [Guest account is off](/devices/rules/guest-account-off) | Mac | 7 days |
+| [Firewall is on](/devices/rules/firewall) | Mac and Windows | 3 days |
+| [Nobody can control the device remotely](/devices/rules/remote-access) | Mac | 3 days |
+| [Files are not shared on the network](/devices/rules/file-sharing) | Mac | 3 days |
+| [Operating system is up to date](/devices/rules/os-current) | Mac and Windows | 14 days |
+| [Automatic updates are on](/devices/rules/automatic-updates-on) | Mac | 7 days |
+| [Browsers are up to date](/devices/rules/browsers-current) | Mac and Windows | 3 days |
+| [Apps are up to date](/devices/rules/apps-current) | Mac and Windows | 7 days |
+| [Apps have no security hole that hackers use](/devices/rules/no-exploited-flaws) | Mac | 3 days |
+| [Apps from unknown makers can't open without a warning](/devices/rules/gatekeeper) | Mac | 3 days |
+| [Built-in protection of macOS is on](/devices/rules/system-integrity-protection) | Mac | 3 days |
+| [Antivirus has the permission it needs](/devices/rules/security-agent-approved) | Mac | 7 days |
+| [Blocked apps are not installed](/devices/rules/no-blocked-app) | Mac and Windows | At once |
+| [Blocked browser extensions are not installed](/devices/rules/no-risky-extensions) | Mac | At once |
+| [AI tools use the company account](/devices/rules/outside-accounts) | Mac | 7 days |
+| [Developer tools are safe](/devices/rules/risky-code) | Mac | 7 days |
 
-- [Disk is encrypted](/devices/rules/disk-encryption): Everything on the disk is encrypted, so a lost or stolen device leaks no company data.
-- [Screen locks when idle](/devices/rules/passcode): The screen locks soon after the device is left alone, so nobody can use it while its owner is away.
-- [Passwords are strong](/devices/rules/passwords): The device password is long and changes over time, so nobody can guess the way into a lost device.
-- [Sign-in window is locked down](/devices/rules/sign-in): The device only opens with a real account and password, so whoever picks it up cannot get in.
-- [Admin changes ask for a password every time](/devices/rules/admin-password): Every system change asks for the password again, so no app or passer-by can quietly take control.
-- [Apple Intelligence stays on the device](/devices/rules/apple-intelligence): AI features stay on the device, so no company text goes to an outside AI service.
-- [Data sent to Apple is off](/devices/rules/data-to-apple): The device sends no usage data to Apple, so less company information leaves it.
-- [Admin rights require a password](/devices/rules/sudo-needs-password): Acting as administrator always takes a password, so a script or an app cannot quietly take over the device.
-- [Passwords and keys stay out of shell files](/devices/rules/no-secrets-in-shell): No password or key sits in plain text in the files the terminal loads, where any program can read it.
-- [Password manager is installed](/devices/rules/password-manager): A password manager is installed, so every site gets a long and different password.
-- [Touch ID has a fingerprint](/devices/rules/touch-id): A fingerprint is set up, so the person unlocks the device without typing the password where others can watch.
-- [Device sleeps soon after use](/devices/rules/sleep-settings): A MacBook with Apple silicon puts its display to sleep after 10 idle minutes and itself after 15 on battery, so a device left open does not stay readable for long.
-- [Location Services are on](/devices/rules/location-services): Location Services stay on, so the device can be found when it is lost or stolen and apps ask the person before they use the location.
-- [Time Machine backs up automatically](/devices/rules/time-machine-backup): Time Machine backs the device up on its own, so work survives a lost, broken or wiped device.
-- [iCloud Desktop and Documents sync is off](/devices/rules/icloud-sync): The Desktop and Documents folders stay on the device and out of personal iCloud accounts, so company files do not leave through a private Apple account.
+## Off until you turn them on
 
-## Accounts
+| Check | Works on | Time to fix |
+| --- | --- | --- |
+| [Antivirus is running](/devices/rules/edr) | Mac and Windows | 1 day |
+| [Password manager is installed](/devices/rules/password-manager) | Mac | 14 days |
+| [Find My is on](/devices/rules/find-my) | Mac | 7 days |
+| [Only the person using this device can be an admin](/devices/rules/only-company-admins) | Mac | 7 days |
+| [Apps are approved](/devices/rules/approved-apps-only) | Mac and Windows | 7 days |
+| [Required apps are installed](/devices/rules/no-config-drift) | Mac and Windows | 7 days |
+| [Device restarts now and then](/devices/rules/recent-restart) | Mac | 2 days |
+| [Passwords are not saved in plain text](/devices/rules/no-secrets-in-shell) | Mac | 3 days |
+| [Claude Code and Codex ask before acting](/devices/rules/ai-tools-ask-before-acting) | Mac | 7 days |
 
-- [Sign-in window shows a notice](/devices/rules/login-banner): The sign-in window shows the company's legal notice before anyone signs in, so a person who picks up the device knows it belongs to the company and is watched.
-- [Automatic login is off](/devices/rules/auto-login-off): The device asks for a password at sign-in instead of opening an account on its own, so a stolen or unattended device does not hand the owner's files to whoever starts it.
-- [Guest account is off](/devices/rules/guest-account-off): Nobody can use the device without an account, so a stranger cannot browse the web or reach the disk from the sign-in window.
-- [Only the person using this device can be an admin](/devices/rules/only-company-admins): Only the person the device is assigned to, and Caspian's managed admin, can change the system, so no forgotten account holds full control of the device.
-- [Company AI tools use a company account](/devices/rules/outside-accounts): Claude Code and Codex on a work device are signed in with an address on the company's domains, so company code and chats stay in the company's account and leave with it when a person leaves.
-
-## Network
-
-- [Firewall is on](/devices/rules/firewall): The device refuses connections it did not ask for, so nobody on the same Wi-Fi can reach it.
-- [Nearby sharing is off](/devices/rules/nearby-sharing): Sharing with nearby devices stays off, so strangers cannot push files onto the device.
-- [Remote access is off](/devices/rules/remote-access): Nobody can control the device over the network, so an attacker cannot take it over from a distance.
-- [File sharing is off](/devices/rules/file-sharing): The device does not share its files or connection, so others on the same network cannot reach them.
-- [Clock stays in sync](/devices/rules/time-sync): The device clock stays correct, so logs line up and sign-ins keep working.
-- [Bonjour advertising is off](/devices/rules/bonjour-advertising): The device does not announce its services to everyone on the network, so a stranger on the same Wi-Fi sees less of what runs on it.
-- [Media sharing is off](/devices/rules/media-sharing): Home sharing and public media sharing stay off, so the device does not serve music, photos or videos to the network.
-- [Content caching is off](/devices/rules/content-caching-off): The device does not store and hand out Apple downloads to other devices on the network, so it is not a shared server that nobody looks after.
-- [Internet sharing is off](/devices/rules/internet-sharing-off): The device does not pass its internet connection on to other devices, so an unknown phone or laptop cannot reach the company network through it.
-
-## Software
-
-- [System protections are on](/devices/rules/system-integrity-protection): The protections built into the system stay on, so malware cannot quietly take over the device.
-- [Antivirus is running](/devices/rules/edr): Security software runs on the device, so malware and break-ins are stopped early.
-- [Built-in apps have safe settings](/devices/rules/app-settings): Built-in apps use safe settings, so fake websites and disguised files are easier to spot.
-- [Security events are logged](/devices/rules/security-logging): The device keeps a record of security events, so it is clear what happened after an incident.
-- [Operating system is up to date](/devices/rules/os-current): The system gets its security updates on time, so known holes are closed before attackers use them.
-- [Browsers are up to date](/devices/rules/browsers-current): Every browser runs its newest release, so one bad web page cannot use an old security hole.
-- [Browsers have safe browsing on](/devices/rules/safe-browsing): Browsers keep the protection against bad websites on, so one wrong click does not hand over a password.
-- [Apps are up to date](/devices/rules/apps-current): Every app runs its newest release, so security holes that are already fixed stay closed.
-- [Developer mode is off](/devices/rules/developer-mode-off): Developer mode is off, so a program cannot spy on other programs without an admin password.
-- [Required apps are installed](/devices/rules/no-config-drift): Every app the company requires stays installed, so no device misses a tool or a protection.
-- [Blocked apps are not used](/devices/rules/no-blocked-app): No blocked app is installed or running, so software the company rejected stays off the device.
-- [Apps are reviewed](/devices/rules/every-app-decided): Every installed app is approved or blocked, so IT knows what software runs on the device.
-- [Risky browser extensions are not installed](/devices/rules/no-risky-extensions): No dangerous browser extension is installed, so none can read company pages or passwords.
-- [Gatekeeper is on](/devices/rules/gatekeeper): Gatekeeper stays on, so a download posing as a normal app cannot open unnoticed.
-- [Apps are signed](/devices/rules/signed-apps): Every app is signed by its developer and checked by Apple, so a changed or unknown app stands out.
-- [Automatic updates are on](/devices/rules/automatic-updates-on): The device checks for, downloads and installs macOS and security updates by itself, so a fixed hole does not stay open until someone remembers to update.
-- [Security agent is approved](/devices/rules/security-agent-approved): A security agent such as SentinelOne or CrowdStrike is allowed to run on the device, because until then it is installed but cannot spot or stop anything.
-- [Developer tools are free of known risky code](/devices/rules/risky-code): No package or editor extension on the device is known to be malicious or seriously flawed, and no MCP server sends data to a host that is not one of the company's apps, so a poisoned dependency cannot reach company code.
-
-## AI
-
-- [Claude Code and Codex ask before acting](/devices/rules/ai-tools-ask-before-acting): Claude Code and Codex ask before they run commands or change files, so an AI coding tool cannot quietly delete files, leak secrets or push code on a laptop that holds company data.
-- [Blocked AI apps are not installed](/devices/rules/no-blocked-ai-app): No AI app the company blocked in Apps is installed on a device, so an AI tool IT ruled out cannot keep running on a laptop that holds company data.
-- [Local AI model servers stay on the device](/devices/rules/local-model-servers): An AI model server such as Ollama or LM Studio answers only the device it runs on, so nobody else on the office or cafe network can use it or the models on it.
-
-## Device Health
-
-- [Device restarts now and then](/devices/rules/recent-restart): The device restarts regularly, so security updates that need a restart can finish.
-- [Device is managed](/devices/rules/device-managed): The device is enrolled in the company's MDM, so IT can set it up, update it and lock or erase it when it is lost.
-- [Find My is on](/devices/rules/find-my): Find My is on, so a lost or stolen device can be found, locked or erased.
-
-## Other
-
-- [Devices have these profiles installed](/devices/rules/required-profiles): The configuration profiles the company requires stay installed, so the Wi-Fi, VPN and security settings they carry are never missing.
+A computer needs [the Caspian app](/devices/install-caspian-app) for all of these. Another MDM, the system that manages your devices, reports only some.

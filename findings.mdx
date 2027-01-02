@@ -1,58 +1,57 @@
 ---
-title: "Findings: what needs attention in apps, devices and users"
-sidebarTitle: "Findings"
-description: "Everything Caspian found wrong with apps, devices and users, and what to do about it."
+title: "Findings"
+description: "What needs attention in your apps, people and devices, and what you can do about each."
 ---
 
-## What a finding is
+**Findings** lists everything that needs a look, the most serious first. Click one to see which apps, people or devices it is about.
 
-A **finding** is one thing that needs a look, such as devices without disk encryption, an app that sees company data but was never approved, or an account of someone who left. **Findings** in the sidebar lists them all, the most critical first. The filter narrows the list by **Severity** and by what a finding is **About**: apps, devices or users. Apps, devices and users also show their own findings on their pages.
+## Solve a finding
 
-Each finding is **Critical**, **High**, **Medium** or **Low**.
+Use the buttons on the **Actions** card. They work on the rows you select, or on all of them. The icons at the end of a row do the same for that row only.
 
-Caspian checks again after every sync and on a regular schedule. A finding whose cause is gone leaves the list by itself. On the Free plan Caspian syncs and checks every 2 days.
+- **Nudge** sends the person a message with what to do.
+- **Remove**, **Suspend** or **Offboard** takes access away.
+- **Fix** or **Update** solves it on a device.
+- **Assign** gives a device to a person.
+- **Ignore** hides it for 7, 30 or 90 days, or until you stop ignoring it. You find it back on the **Ignored** tab.
 
-## The Actions card
+A finding leaves the list by itself once it is solved. Caspian looks again every hour and after every read of your apps. **Check now** does it at once.
 
-Open a finding to see its apps, devices or users. The **Actions** card on top holds what can be done, for the selected rows or for all of them. The icons at the end of a row do the same for that row. Depending on the finding, the actions are things like:
+## What Caspian looks for
 
-- **Nudge:** send the user a message about what to do.
-- **Fix:** send the fix to a device that Caspian can change.
-- **Remove Access** or remove the accounts.
-- **Assign** a device, or choose the owner of an agent, key or service account.
-- **Ignore:** move a row to the **Ignored** view.
+### Apps
 
-## Ignore
+| Finding | Level | What to do |
+| --- | --- | --- |
+| Apps that can read every user's mail or files | Critical | Allow, restrict or block the app |
+| Apps with company data to approve | High | Allow, restrict or block the app |
+| Blocked apps still in use | High | Remove the access, or nudge the person |
+| Apps with a security hole that hackers use | High | Update the app |
+| Personal accounts on work devices | Medium | Nudge the person to use the company account |
+| AI agents and keys not used for 60 days | Medium | Nudge the owner |
+| Expiring keys, within 30 days | Medium | Nudge the owner to renew |
+| AI agents and keys without an owner | Low | Choose an owner |
+| App accounts not used for 60 days | Low | Remove the access |
 
-**Ignore** hides a row for a set time, with an optional explanation. It comes back after that time, or as soon as something new is found. **Stop Ignoring** on the **Ignored** view brings it back at once.
+### Users
 
-## What Caspian checks
+| Finding | Level | What to do |
+| --- | --- | --- |
+| Access of users who left or are suspended | High. Critical for an admin, or when used after leaving | Remove the access or create an offboarding |
+| Users without 2-step verification | Medium. Critical for an admin | Nudge |
+| Users who haven't signed in for 90 days | Medium | Suspend or create an offboarding |
+| Too many admins, more than 4 | Medium | Take the admin role away from some |
 
-**Apps**
+### Devices
 
-- **Apps with company data to approve:** an app reaches mail, files, the user directory or admin settings, or was given access for every user, and nobody has allowed, restricted or blocked it yet.
-- **Blocked apps still in use:** people still use an app that was blocked, or use a restricted app beyond its limits.
-- **App accounts not used for 60 days:** for apps managed in Access, accounts with no use Caspian can see.
-- **Accounts of users who left or are suspended:** app accounts that are still active after someone left.
-- **Personal accounts on work devices:** a company app signed in with a personal account on a work device.
-- **Apps with a security hole that hackers use:** a device runs a version with a flaw that is known to be exploited.
-- **AI agents and keys without an owner**, **AI agents and keys not used for 60 days** and **Expiring keys** (within 30 days). An owner who left counts as no owner. Choosing an owner is free.
+| Finding | Level | What to do |
+| --- | --- | --- |
+| Devices with issues | Depends on the [check](/devices/rules) | Fix, or nudge the person |
+| Malware in developer tools | Medium to Critical | Nudge the person to update or remove it |
+| Devices without the Caspian app | High | Send the install link |
+| Devices not seen for a while, 30 days | Medium | Nudge |
+| Devices without an owner | Medium | Assign a person |
 
-**Users**
+## Who sees it
 
-- **Users without 2-step verification**
-- **Access of users who left or are suspended:** the apps, devices and work account they still have.
-- **Users who haven't signed in for 90 days**
-- **Too many admins:** more users with the full admin role of the identity provider than the limit set on the **Users** page.
-
-**Devices**
-
-- **Devices with issues:** a device fails a setting of its group, such as disk encryption, screen lock or an outdated system.
-- **Malware in developer tools:** a package or editor extension with malware or a security hole that hackers use.
-- **Devices not seen for a while**
-- **Devices without an owner**
-- **Devices without the Caspian app**
-
-## Free and Pro
-
-The Free plan shows everything Caspian finds and connects integrations. Letting Caspian act on a finding, such as fixing, nudging, removing access or ignoring, is Pro. The trial includes Pro.
+Owners and Admins. The Free plan shows everything and checks every 2 days. Acting on a finding is [Pro](/settings/plans), except choosing an owner.

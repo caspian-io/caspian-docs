@@ -1,32 +1,15 @@
 ---
 title: "Claude Code and Codex ask before acting"
-description: "Claude Code and Codex ask before they run commands or change files, so an AI coding tool cannot quietly delete files, leak secrets or push code on a laptop that holds company data."
+description: "Why Caspian checks this, and how to fix it on a Mac."
 ---
 
-*macOS only.*
+Claude Code and Codex ask before they run commands or change files. Otherwise they can delete files or send out code without anyone noticing.
 
-## What it means
+## How to fix it
 
-Claude Code and Codex ask before they run commands or change files. Claude Code must not skip its permission prompts. Codex must not run without approval or with full disk access.
+1. Claude Code: remove `"defaultMode": "bypassPermissions"` from `~/.claude/settings.json`.
+2. Codex: in `~/.codex/config.toml`, set `approval_policy` to `"on-request"` and remove `sandbox_mode = "danger-full-access"`.
 
-## Why it matters
+## For admins
 
-An AI coding tool that never asks can delete files, leak secrets or push code from a laptop that holds company data.
-
-## How Caspian checks
-
-Caspian checks each user's Claude Code and Codex settings on the device: Claude Code must not skip its permission prompts and Codex must not run without approval or with full disk access.
-
-## How to fix
-
-**In short:** Make Claude Code and Codex ask before they run commands or change files.
-
-### On a Mac
-
-1. For Claude Code, remove `"defaultMode": "bypassPermissions"` from `~/.claude/settings.json`.
-2. For Codex, set `approval_policy` to `"on-request"` in `~/.codex/config.toml` and remove `sandbox_mode = "danger-full-access"`.
-
-## Related
-
-- [All device rules](/devices/rules)
-- [Device Groups](/devices/groups)
+Mac · Off by default · 7 days to fix. Change it in the [device group](/devices/groups).

@@ -1,28 +1,42 @@
 ---
-title: "Connect Microsoft Entra ID, Google Workspace or Okta to Caspian"
-sidebarTitle: "Connect your identity provider"
-description: "Create a workspace and connect Microsoft Entra ID, Google Workspace or Okta."
+title: "Set up Caspian"
+description: "Install the app, create a workspace and connect Google Workspace, Microsoft Entra or Okta."
 ---
 
-Caspian starts from your company directory. Sign in at [app.getcaspian.io](https://app.getcaspian.io), create a workspace, and connect the identity provider your company uses. Caspian supports three: Microsoft Entra ID, Google Workspace and Okta. Each one has a Connect button during setup, and the same choice is available later under Integrations.
+It takes about ten minutes. You need an administrator of your **identity provider**, the system your colleagues sign in with: Google Workspace, Microsoft Entra or Okta.
 
-## Before you start
+<Steps>
+  <Step title="Install the app">
+    Download Caspian at [getcaspian.io/install](https://getcaspian.io/install) and open it. The admin pages open only in the app, not in a browser.
+  </Step>
+  <Step title="Sign in">
+    Click **Sign in** and use your work account. If your company already has a workspace, click **Ask to Join**. An admin then lets you in.
+  </Step>
+  <Step title="Create the workspace">
+    Fill in the **Workspace Name** and click **Next**.
+  </Step>
+  <Step title="Connect your identity provider">
+    Pick yours and approve what it asks. Not an administrator there? Send the invite link to someone who is.
 
-Connect with an account that is allowed to grant the access Caspian asks for. Caspian only reads from the provider.
+    | Identity provider | Who connects it | Help |
+    | --- | --- | --- |
+    | Google Workspace | A super administrator | [Google Workspace](/integrations/google-workspace) |
+    | Microsoft Entra | A Global Administrator | [Microsoft Entra](/integrations/microsoft-entra) |
+    | Okta | A super administrator | [Okta](/integrations/okta) |
+  </Step>
+  <Step title="Connect your chat app">
+    Slack, Microsoft Teams or Google Chat. People can then [ask for apps](/access/access-requests) there. You can also do this later.
+  </Step>
+</Steps>
 
-- **Google Workspace:** read access to users, groups and the list of apps used in the company. The Google Admin privileges are Users > Read, Groups > Read, and Reports or Security > User Security Management.
-- **Microsoft Entra ID:** admin consent for Directory.Read.All (read users and groups) and Application.Read.All (read apps).
-- **Okta:** an API Services app with read-only scopes and the Read-Only Administrator role.
+You land on **Findings**. The first read of a large company takes a while, so the numbers still grow.
 
-## Okta steps
+## What it asks for
 
-Follow [Okta](/integrations/okta).
-
-Caspian checks the app at once and starts the first sync. For Google Workspace and Entra ID, choose Connect and approve the consent screen.
-
-If a connection stops working, its tile under **Integrations** shows **Needs attention**. Click the tile: the window says what is wrong and has the button that fixes it.
+Caspian asks to read your users, groups, apps and sign-ins. It changes something, such as suspending a leaver's account, only after an admin allows it.
 
 ## Next
 
-- Read what Caspian found under [Findings](/findings).
-- [Install the Caspian app](/devices/install-caspian-app) on company computers, so their apps and security settings show in [Devices](/devices/overview).
+1. [Install Caspian on the company's computers](/devices/install-caspian-app).
+2. [Connect your apps](/integrations/overview) and your HR system.
+3. [Invite your IT colleagues](/settings/members).

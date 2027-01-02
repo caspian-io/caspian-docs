@@ -1,80 +1,54 @@
 ---
-title: "Offboarding: remove a leaver's access on their last day"
-sidebarTitle: "Offboarding"
-description: "Prepare every removal for a leaver's last day. Nothing is removed until an admin approves the offboarding."
+title: "Offboarding"
+description: "Take back a leaver's work account, apps and devices on their last day."
 ---
 
-*Updated 29 December 2026.*
-
-## What it is
-
-An offboarding takes back what a leaver has: their work account, their apps and their device. Caspian prepares each removal for the end of the last day. An admin reviews the plan and approves it.
-
-<Warning>
-  Nothing is removed before an admin clicks **Create Offboarding**. That click approves every removal in the plan.
-</Warning>
-
-## Find leavers
-
-Go to **Users › Offboardings** and open the **Settings** tab. Under **Detected In**, pick your HR system, such as [HiBob](/integrations/hibob). Everyone with a last day there gets an offboarding. **Employment Types** limits this to some kinds of employees.
-
-A leaver Caspian finds appears in the **Overview** tab with their last day. To offboard someone yourself, click **New Offboarding** and pick the person.
-
-## Set up an offboarding
-
-Open the leaver and go through the steps.
+Go to **Users › Offboardings**, click **New Offboarding** and pick the person. You approve the plan, and Caspian carries it out at the end of the last working day.
 
 <Steps>
   <Step title="Personal Details">
-    Check the **Last Day** and the **Manager** who takes over the files. Access ends that day at your workspace's end of the working day.
+    The **Last Day**, and the **Manager** who gets the files.
   </Step>
   <Step title="Work Account">
-    Choose **Deactivate**, **Delete** or **Keep**. With **Deactivate**, **Delete Later** sets when the account is deleted, or keeps it deactivated. **Sign Out Everywhere** ends open sessions.
+    **Deactivate**, **Delete** or **Keep**. After a deactivation, **Delete Later** sets when it is deleted. **Sign Out Everywhere** ends open sessions.
   </Step>
   <Step title="Access & Devices">
-    Each app the leaver uses with other people is selected. Deselect an app to leave it open. When you keep the work account, only the selected apps are removed: an app Caspian finds later stays. Each app names the person who handles what Caspian cannot do itself.
-
-    Below them are the apps nobody else uses, the keys and service accounts the leaver owns, and their devices. Open a key to give it a new owner: Caspian leaves it on.
+    All apps the person shares with others are selected. Take off what they may keep. Below are the apps only they use, their keys and their devices. Give each key a new owner: Caspian never switches a key off.
   </Step>
   <Step title="Extras">
-    Two messages go out before the last day, each with its own switch and text:
-    - The **wrap-up email** asks the leaver to hand over the apps nobody else uses. It goes out 5 days before the last day; pick another day if you like.
-    - A **ticket** in your ticket system, for example to collect the laptop and badge. It is off by default.
+    A **wrap-up email** asks the leaver to hand over the apps only they use, 5 days before the last day. A ticket can ask someone to collect the laptop.
   </Step>
   <Step title="Caspian does the offboarding">
-    Review every planned step and its time, then click **Create Offboarding**. Turn on **Remove Access Now** first when someone has to leave at once.
+    Check every action, then click **Create Offboarding**. Someone has to leave right now? Turn on **Remove Access Now** first.
   </Step>
 </Steps>
 
+<Warning>
+  Nothing is removed before you click **Create Offboarding**. That click approves everything in the plan.
+</Warning>
+
 ## What happens on the last day
 
-With the default choices, Caspian does this at the cut-off:
+- The person is signed out everywhere and the work account is suspended.
+- Files and calendar go to the manager.
+- The person is removed from each selected app. [What Caspian can't do itself](/access/provisioning-without-scim) becomes a task.
+- Their devices no longer have an owner.
 
-- signs the leaver out everywhere and suspends their work account
-- transfers their files and calendar to their manager
-- removes them from each selected app
-- unassigns their devices
+Caspian does not lock or erase the laptop. Do that [in the system that manages it](/devices/device-actions).
 
-The work account is deleted later, on the day chosen under **Delete Later**. A step Caspian cannot do in your company account becomes a task for IT.
+## Get leavers from your HR system
 
-## Google Workspace, Slack and GitHub
+Open the **Settings** tab and pick your HR system under **Detected In**. Everyone who gets a last day there shows in the list. You still click **Create Offboarding** for each.
 
-- **[Google Workspace](/integrations/google-workspace):** Caspian suspends the account and signs the leaver out. If Caspian lacks the right to do this, **Work Account** shows **Give Permission**. The offboarding can start once that is given.
-- **[Slack](/integrations/slack) and [GitHub](/integrations/github):** these are removed like any other app. Caspian uses the app's integration when it can, otherwise a browser agent, otherwise a task for a person. See [Provisioning without SCIM](/access/provisioning-without-scim).
+## Change or undo it
 
-## Devices
+Open the person.
 
-Caspian unassigns each device from the leaver on the last day, so you can give it to someone else. Turn a device off under **Access & Devices** to keep it assigned. A shared device is left alone.
+- **Update Offboarding** saves a change while it is still scheduled.
+- **Run Now** does everything at once, except deleting the account.
+- **Retry** and **Cancel** are on each action that failed.
+- **Undo Offboarding** opens the account again and stops the deletion. Apps that were removed stay removed.
 
-An offboarding does not lock or erase a device. Do that from the device itself, under **Actions**.
+It can't start yet? **Work Account** shows **Give Permission** when Caspian may not suspend accounts in Google Workspace yet.
 
-## Follow an offboarding
-
-Open the leaver again to see each step's status.
-
-- **Update Offboarding** saves changes while the offboarding is still scheduled.
-- **Run Now** runs the steps planned for later at once. The delete of the work account keeps its own day.
-- **Retry** and **Cancel** appear on a step that failed or stopped.
-- **Undo Offboarding** unsuspends the account and cancels the planned delete. Apps already removed stay removed.
-
-**Reports › Onboarding & Offboarding** lists each leaver and when their access was removed. [Findings](/findings) shows access that people who left still have.
+**Reports › Onboarding & Offboarding** shows when each access was removed. Creating an offboarding is [Pro](/settings/plans).

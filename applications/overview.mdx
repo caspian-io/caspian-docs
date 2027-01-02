@@ -1,0 +1,39 @@
+---
+title: "Applications"
+description: "Every app your people use: who uses it, who is responsible, and whether it is allowed."
+---
+
+**Applications** lists the apps Caspian found through sign-ins, computers and connected apps. Click an app to see its users, devices and findings.
+
+## I don't see an app
+
+Apps that only one person uses, on one device, are left out. Click **Filter** and take off **Multi-identity Only**.
+
+## Allow or block an app
+
+Click the status of the app and pick one:
+
+| Status | Meaning |
+| --- | --- |
+| **Allowed** | Everyone may use it |
+| **Restricted** | Allowed, except for some access, such as reading mail, or for some groups |
+| **Blocked** | Nobody may use it |
+| **No status** | Not decided yet |
+
+A status does not stop anyone by itself. When people use a blocked app, you get a [finding](/findings). To close a blocked app on Macs, add it to [Blocked apps are not installed](/devices/rules/no-blocked-app).
+
+## Choose who gives access
+
+**Access Granters** are the people or groups responsible for the app. They [decide on requests](/access/access-requests) and get the tasks. They don't have to work in IT.
+
+Open the app, go to **Users** and click **Add** next to **Access Granters**. The first one shows in the list as **Owner**. An app without any goes to the workspace's Owners and Admins.
+
+## Find AI agents, API keys and service accounts
+
+Open an app and look under **Agents & Keys** on **Overview**. It shows who owns each one, when it was last used and when it ends. Caspian never sees the key itself. Renew or delete it in the app.
+
+For all apps together, ask [Chat](/chat), for example "Which API keys have no owner?".
+
+## See who no longer uses an app
+
+[App usage](/app-usage) shows when each person last used it. The finding **App accounts not used for 60 days** lists the accounts you can take back.

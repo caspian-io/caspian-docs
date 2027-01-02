@@ -1,28 +1,38 @@
 ---
-title: "Device Groups"
-description: "Group devices to decide which security checks each one must pass."
+title: "Device groups and checks"
+sidebarTitle: "Groups and checks"
+description: "Choose what every device must have, such as disk encryption, and see which devices fail."
 ---
 
-## What it is
+A group decides which checks its devices must pass. Every device is in one group. New devices start in **Default**, with [19 checks](/devices/rules) already on.
 
-A **device group** is a named set of devices with its own [checks](/devices/checks). Every device is in exactly one group. A device that is in no other group belongs to the **Default** group.
+## See which devices fail
 
-In **Devices**, the **Groups** tab lists each **Group** with its number of **Devices** and **Failing Devices**. Click the failing count to see which devices they are.
+In **Devices**, open the **Groups** tab. Click the number under **Failing Devices**. For each device you can:
 
-## Create a group
+- **Nudge** the user, who gets a message with the steps.
+- **Fix** it, on your own computer.
+- **Assign** it, when nobody has it.
+- **Ignore** it, when it is fine as it is.
 
-<Steps>
-  <Step title="Start the group">
-    Click **Create Group** and type a **Name**.
-  </Step>
-  <Step title="Add devices">
-    Click **Add Devices** and pick them.
-  </Step>
-  <Step title="Save">
-    Save the group, then open it and set its checks with the gear next to its name.
-  </Step>
-</Steps>
+Failing devices also show in [Findings](/findings).
 
-## Change or delete a group
+## Turn a check on or off
 
-Open a group and click **Edit Group** to change its name or devices, or **Delete Group**. The devices of a deleted group move to the **Default** group and follow its checks from then on. The **Default** group cannot be edited or deleted.
+Open the group, click the gear next to its name and flip the switch. The gear next to a check has its settings, such as **Days to Fix**: how long the user gets before it is late.
+
+## Make a group
+
+For devices that need other checks, such as those of developers:
+
+1. On the **Groups** tab, click **Create Group** and type a **Name**.
+2. Click **Add Devices**, pick them and click **Create Group**.
+3. Open the group and turn its checks on or off.
+
+To move one device, open it and click **Change** next to **Group**. When you delete a group, its devices go back to **Default**, which you can't rename or delete.
+
+## Nudge people automatically
+
+Turn on **Settings › Communication › Nudge Automatically**. A user gets a message once a device has failed for a day, on a weekday between 9:00 and 17:00. If it stays that way, the reminders come less often: after 3 days, after 4 more, then every week.
+
+The Free plan only checks. The buttons above are [Pro](/settings/plans).

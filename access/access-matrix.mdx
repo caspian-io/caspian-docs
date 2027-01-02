@@ -1,66 +1,44 @@
 ---
-title: "Access Matrix: groups and the apps they give"
-sidebarTitle: "Access Matrix"
-description: "See which groups and people have which app, which access the rules cover, and which access falls outside them."
+title: "Access Management: who has which app"
+sidebarTitle: "Access Management"
+description: "See which groups and people have an app, and give or remove it."
 ---
 
-*Updated 29 December 2026.*
+Go to **Applications › Access Management**. Rows are [groups](/users/groups), columns are apps. **5/7** in a cell means that 5 of the 7 people in the group have the app. Click a group's name to see its people.
 
-## What it is
+## Give an app
 
-The **Access Matrix** shows groups against apps.
+1. Click the cell of the group and the app, and open **No Access**.
+2. Click **Give Access** next to a person. For more people, select them, or **Select All**, and click **Give Access to N Users**.
+3. Type a role, team or seat if the default is not enough, such as "admin" or "same access as Emma".
+4. Choose who does the work under **Done by**, then confirm.
 
-- **Rows** are groups. **Everyone** is always on top. Below it come the groups of **Users** › **Groups**: from the identity provider, the HR tool, or made in Caspian. See [User Groups](/users/groups). A person in no group gets a row of their own at the bottom.
-- **Columns** are all apps Caspian knows about.
+**Give Access** means you do it: an AI agent starts in a browser on your computer. **Send Task** sends the work to someone else. See [How Caspian gives and removes access](/access/provisioning-without-scim).
 
-## Read a cell
+## Remove an app
 
-A badge such as **5/7** means 5 of the group's 7 people have the app. The **#** / **%** toggle switches between the count and the percentage.
+Do the same from **Has Access**, with **Remove Access**. You can say what has to happen first, such as "transfer the files to Ana".
 
-The legend above the grid gives the two colors:
+## Give it to every new hire
 
-- **Green:** covered by rules. The group has a rule for the app.
-- **Grey:** not covered by rules.
+Click **Automatically Give to … During Onboarding** in the cell. People already in the group don't get it. See [Onboarding](/users/onboarding#give-apps-to-every-new-hire).
 
-Click a cell to see who has the app and who does not, and to give or remove access, for one person or for several at once. A cell nobody uses shows its badge only on hover.
+## Find access that should not be there
 
-## Open a group
+Click **Filter**, then **Access**:
 
-Click the people count next to a group's name to show its people, one per row. A person's check is green when any group's rule, or a personal rule, gives the app. It is grey when no rule does. Hovering over the check shows which rule gives the app. Click the count again to close the group.
+- **Outside Rules:** people who have an app that nobody gave their group.
+- **Missing Access:** people who should have an app and don't.
+- **Needs Attention:** cells that need a look.
+
+You can also filter on a person, department, group, app or **Access Granter**.
+
+## Why does Caspian say someone has an app?
+
+One of these is true: the app lists them as a user, Entra or Okta assigns it to them, they signed in to it with their work account, or Caspian saw them use it on a computer.
+
+Someone who stopped using it still counts? Open the app, go to **Users**, click the broom icon and then **Clean Up**. It leaves out everyone without a sign-in in the last 30 days. Nothing changes in the app.
 
 ## Arrange the grid
 
-- **Move to Front:** in an app's column menu. The app becomes the first column.
-- **Move to Top:** in a group's **…** menu. The group comes right under **Everyone**.
-
-The order is saved for everyone in the workspace. **Everyone** cannot be moved.
-
-## Hide a group
-
-**Hide** in a group's **…** menu hides the group, as in **Users** › **Groups**. It asks first. The group leaves the Access Matrix and every list but **Users** › **Groups**, and its access rules are removed. App accounts stay. See [Hide a group](/users/groups#hide-a-group) for what changes and how to show the group again. **Everyone** cannot be hidden.
-
-## Filter
-
-**Filter** narrows the grid. The filters stay on the next visit.
-
-- **Access:** **Outside Rules** shows only access that no rule gives. **Missing Access** shows people a rule should give an app to who do not have it yet. **Needs Attention** shows cells that need a look.
-- **Person**, and directory fields such as **Department**, **Job Title**, **Location**, **Employee Type** and **Status**.
-- **Group** and **Group Source**.
-- **App**, **App Category**, **App Owner** and **Connection**.
-
-Only filters with values in the workspace show. To take away access outside the rules, use **Remove Access**. The dialog has an optional [Do First](/access/agent-instructions) field for whoever does the work.
-
-## Who counts as having an app
-
-A person has an app when:
-
-- they signed in to it with the work account, or
-- Caspian saw them use it on a laptop.
-
-Microsoft Entra and Okta count only sign-ins within a set number of days. The (i) next to the **#** / **%** toggle shows the window and links to the setting.
-
-Google Workspace keeps counting anyone who once connected an app to their Google account, even after they stopped using it. **Clean Up** on the app resets that count.
-
-## Give an app during onboarding
-
-Click a group's cell, then **Automatically Give to &lt;Group&gt; During Onboarding**, and turn the switch on. Every new hire in the group then gets the app during onboarding, and only then. People who are in the group already, or who are added to it later, do not get the app from it: give it to them from the same cell. See [Automatic Apps](/access/default-apps).
+**Move to Front** in an app's **…** menu makes it the first column. **Move to Top** does the same for a group. Everyone in the workspace sees that order.
