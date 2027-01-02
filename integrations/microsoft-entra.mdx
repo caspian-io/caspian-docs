@@ -10,18 +10,20 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "groups", "last-used", "service-accounts", "api-keys", "ai-agents"]} />
+<IntegrationData reads={["accounts", "guests", "roles", "groups", "last-used", "service-accounts", "api-keys", "ai-agents"]} texts={{ guests: "People from outside your company with a guest account in Microsoft Entra", roles: "The active built-in Microsoft Entra roles each person has, such as Global Administrator", "last-used": "When each person last signed in with Microsoft. Needs Microsoft Entra ID P1 or P2", "ai-agents": "AI agents that have their own identity or app in Microsoft Entra, by name. Other Microsoft 365 Copilot agents are not read" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
 - **Accounts** (read): Everyone with an account, by name and email
+- **Guests** (read): People from outside your company with a guest account in Microsoft Entra
+- **Roles** (read): The active built-in Microsoft Entra roles each person has, such as Global Administrator
 - **Groups** (read): Teams and who is in them
-- **Last used** (read): When each account was last active
+- **Last used** (read): When each person last signed in with Microsoft. Needs Microsoft Entra ID P1 or P2
 - **Service accounts** (read): Accounts of apps, bots and scripts, not of people
 - **API keys** (read): Each key by name, with its owner, expiry and last use where known. Caspian never sees the key itself
-- **AI agents** (read): Every AI agent in the app, by name
+- **AI agents** (read): AI agents that have their own identity or app in Microsoft Entra, by name. Other Microsoft 365 Copilot agents are not read
 
 </Visibility>
 
