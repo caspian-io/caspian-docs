@@ -10,19 +10,21 @@ import { IntegrationData } from "/snippets/integration-data.jsx"
 
 ## What you get
 
-<IntegrationData reads={["accounts", "last-used", "workspace"]} texts={{ accounts: "Managed accounts on your verified domain, by name and email" }} />
+<IntegrationData reads={["accounts", "roles", "last-used", "plan", "workspace"]} texts={{ accounts: "Managed accounts on your verified domain, by name and email", roles: "Admin or normal member, in each Trello workspace. Needs a Trello token", plan: "The plan of each Trello workspace. Needs a Trello token" }} />
 
 <Visibility for="agents">
 
 What Caspian gets from this integration:
 
 - **Accounts** (read): Managed accounts on your verified domain, by name and email
+- **Roles** (read): Admin or normal member, in each Trello workspace. Needs a Trello token
 - **Last used** (read): When each account was last active
+- **Plan** (read): The plan of each Trello workspace. Needs a Trello token
 - **Workspace** (read): The workspace that is connected
 
 </Visibility>
 
-Trello belongs to Atlassian, and only your Atlassian organization knows the email of everyone who uses it. So you connect that organization. Caspian shows the accounts your organization manages: those on your verified domain that it claimed. It does not show people from outside, or who is in which board or Trello workspace.
+Trello belongs to Atlassian, and only your Atlassian organization knows the email of everyone who uses it. So you connect that organization. Caspian shows the accounts your organization manages: those on your verified domain that it claimed. It does not show people from outside, or who is in which board. With an optional [Trello token](#add-a-trello-token-optional) it also shows roles and plans.
 
 ## Before you start
 
@@ -44,6 +46,25 @@ You need to be an **organization admin** in Atlassian.
 People show in Caspian within a few minutes, under **Applications › Trello › Users** and on each person. Caspian only reads. It never sees boards or cards, and never changes anything in Atlassian.
 
 The key works for a year at most. Create a new one and connect again before it ends.
+
+## Add a Trello token (optional)
+
+Atlassian does not say which role people have in Trello, or which plan you are on. A Trello token adds both: each person's role in your Trello workspaces, and the plan of each workspace. Everything else works without it.
+
+The token sees only the workspaces its owner is in. So let someone make it who is a member of every Trello workspace you want to see.
+
+<Steps>
+  <Step title="Allow Caspian to read">
+    In Caspian, go to **Integrations**, click **Trello** and open the link under **Trello token**. Trello asks whether Caspian may read your account. Click **Allow**. Caspian can only read: it cannot change anything.
+  </Step>
+  <Step title="Paste the token">
+    Copy the token Trello shows, paste it under **Trello token** and click **Add**.
+  </Step>
+</Steps>
+
+Roles and plans show after the next sync. If Trello no longer accepts the token, the people stay and so do the roles and plans Caspian read before. Click **Trello** in **Integrations**, then **Replace**, and paste a new one.
+
+To stop, click **Remove**. Disconnecting Trello removes the token from Caspian too. To end it in Trello as well, open your Trello account settings and revoke **Caspian** there.
 
 ## Disconnect
 
