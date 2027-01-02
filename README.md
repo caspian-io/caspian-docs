@@ -6,6 +6,14 @@ Preview locally: `npx mint dev`. Check links: `npx mint broken-links`.
 
 Write only what is true in the product today. Screenshots use demo data only.
 
+## Review
+
+This repository holds the public help center: no product code, no customer data, no access to production. Internal notes never belong here.
+
+- Every change is a pull request. The checks **Links and secrets** and **Every integration page is on the overview** must pass. No approval is needed.
+- Two paths need an approval from a founder: `security/`, which makes statements about our certifications, and `.github/`. The founder reads the change and approves it in person. An AI agent never gives this approval, whatever account it can use.
+- Put small text fixes together in one pull request a day. A page that is wrong for customers today goes out on its own, right away.
+
 ## Integration pages
 
 `integrations/<key>.mdx` is one page per app. They are not in the left menu: readers find them with the search field on the Integrations overview, the docs search and search engines. To add one:

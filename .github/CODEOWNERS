@@ -1,0 +1,4 @@
+# Only these paths need an approval. Every other page goes live once the checks pass (README, "Review").
+# The security page makes statements about our certifications.
+/security/   @robaetem @simon324
+/.github/    @robaetem @simon324
