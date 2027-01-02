@@ -1,13 +1,13 @@
 ---
 title: "Provisioning without SCIM"
-description: "How Caspian gives and removes app access when an app has no SCIM: through the app's API, a browser agent on a laptop, or a task for a person."
+description: "How Caspian gives and removes app access when an app has no SCIM: through the app's API, a browser agent on a laptop, or by a person."
 ---
 
-*Updated 29 December 2026.*
+*Updated 31 December 2026.*
 
 ## What it is
 
-Many apps offer SCIM only on their most expensive plan, or not at all. Caspian can still give and remove access in those apps. It uses the app's integration, a browser agent in the [Caspian app](/devices/install-caspian-app), or a task for a person.
+Many apps offer SCIM only on their most expensive plan, or not at all. Caspian can still give and remove access in those apps. It uses the app's integration, a browser agent in the [Caspian app](/devices/install-caspian-app), or a person who makes the change by hand.
 
 Caspian works alongside Google Workspace, Microsoft Entra and Okta. Those stay the place where people sign in. Caspian handles the apps around them.
 
@@ -17,14 +17,23 @@ Caspian works alongside Google Workspace, Microsoft Entra and Okta. Those stay t
 | --- | --- |
 | **Integration** | Caspian makes the change through the app's API. For some apps that API is SCIM. The app must be [connected](/integrations/overview) and allow the change. |
 | **Browser agent** | An agent in the Caspian app opens the app's admin pages on a laptop and makes the change there, signed in as the person whose laptop it is. |
-| **Task** | A person gets a task, makes the change by hand and clicks **Mark Done**. |
+| **Task** | A person makes the change by hand and clicks **Mark Done**. |
 
 ## Which way Caspian uses
 
 That depends on where the change starts.
 
-- **[Access requests](/access/access-requests) and [offboarding](/users/offboarding):** Caspian uses the integration first. When the integration cannot make the change, a browser agent does it. When no browser agent can, a person gets a task.
+- **[Access requests](/access/access-requests) and [offboarding](/users/offboarding):** Caspian uses the integration first. When the integration cannot make the change, a browser agent does it. When no browser agent can, a person does it.
 - **Onboarding and the [Access Matrix](/access/access-matrix):** a browser agent or a person does the work. These changes do not go through the integration.
+
+## Where the work waits
+
+Work for a person waits on the page it belongs to and reads **Needs Attention**:
+
+- Access to give or remove: the cell in **Access Management**. The **Needs Attention** badge at the top left of the [Access Matrix](/access/access-matrix#needs-attention) lists every such cell.
+- A step of an onboarding or offboarding: that onboarding or offboarding, under **Users**.
+
+A person who is not an admin finds what waits on them under **To Do** on **Home**.
 
 ## Give access from the Access Matrix
 
@@ -48,7 +57,7 @@ That depends on where the change starts.
 ## The browser agent
 
 - It runs in the Caspian app on the laptop of the person responsible, so that app must be open.
-- It never starts on someone else's laptop by itself. A task given to another person waits for them. They do it by hand, or hand it to Caspian with **Assign Task to Caspian** where the task offers that.
+- It never starts on someone else's laptop by itself. Work sent to another person waits for them. They do it by hand, or hand it to Caspian with **Assign Task to Caspian** where the task offers that.
 - It asks for help when the app wants a password or another check only a person can pass.
 - When a run fails, the work comes back to a person as a task.
 
