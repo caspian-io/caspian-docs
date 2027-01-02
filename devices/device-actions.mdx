@@ -3,7 +3,7 @@ title: "Device Actions"
 description: "Lock, erase, rename, message and restart a device, show its recovery keys, and change its owner, from one device in Caspian."
 ---
 
-*Updated 12 December 2026.*
+*Updated 30 December 2026.*
 
 ## What it is
 
@@ -34,7 +34,7 @@ In Caspian, go to **Devices** and click a device to open it. Click the **Actions
 - **Delete a Local Account** deletes a local account and its files from the device. The work account stays.
 - **Clear Old Enrollment** makes Caspian MDM forget the old enrollment of a Mac, iPhone or iPad, so it can enroll fresh. Use it when a device will not enroll again, for example after an erase or reinstall.
 - **Remove From Caspian MDM** stops managing the device and removes its policies. Its files stay, and the device stays in Devices under Removed.
-- **Erase** deletes all data and resets the device to factory settings.
+- **Erase** deletes everything on the device. A Mac keeps macOS, so it is ready to set up again. See [Erase a device](#erase-or-remove-a-device).
 
 An iPhone or iPad takes only **Lock**, **Restart**, **Shut Down**, **Rename**, **Erase** and **Remove From Caspian MDM**. **Restart**, **Shut Down** and **Rename** need a supervised device. A personal device takes no whole-device action.
 
@@ -53,7 +53,55 @@ When Caspian keeps a key for the device, a card with a **Show** button appears: 
 
 ### Erase or remove a device
 
-**Erase** and **Remove From Caspian MDM** open a dialog in three steps: **Check** (what happens and what Caspian knows about the device), **Confirm** and then the result. In **Confirm**, give a **Reason** and type the device's name. An erase cannot be undone. Removing a device means Caspian can no longer lock or erase it.
+**To erase a device**, click **Erase this device**, give a **Reason**, type the device's name and click **Erase Device**. Every file, app and account on the device is deleted. This cannot be undone. A device that is offline erases when it is back online.
+
+A Mac keeps macOS. It restarts by itself and shows the setup screen, like a new Mac, ready for the next person. This is so for a Mac in Caspian MDM. When Jamf Pro or Iru manages the Mac, that system decides whether macOS stays.
+
+**To remove a device**, use **Remove From Caspian MDM**: check what happens, give a **Reason** and type the device's name. Its files stay. Caspian can no longer lock or erase the device after that.
+
+### When macOS is erased too
+
+Caspian always tries to keep macOS. Sometimes a Mac cannot do that: it can only be erased together with macOS. Caspian then **erases nothing** and asks you first, with the question **Erase (device name) with macOS?**
+
+| | Erase | Erase With macOS |
+| --- | --- | --- |
+| Files, apps and accounts | Deleted | Deleted |
+| macOS | Stays | **Deleted** |
+| After the erase | The Mac shows the setup screen | The Mac **does not start** until someone installs macOS again |
+| Who has to do something | Nobody | Someone with the Mac in their hands |
+
+**What should you choose?**
+
+- **The Mac is lost or stolen:** click **Erase With macOS**. The data is gone, and that is what counts.
+- **The Mac goes to a colleague:** click **Erase With macOS** only when someone can install macOS on it afterwards. Otherwise close the card. Nothing is erased, and the Mac keeps working.
+
+#### Install macOS again
+
+You need the Mac itself, its power adapter and Wi-Fi or a network cable.
+
+<Steps>
+  <Step title="Start the Mac in Recovery">
+    Shut the Mac down. On a Mac with an Apple chip, press and hold the power button until the startup options show, then choose **Options**. On an Intel Mac, press the power button and hold **Command** and **R**. Apple shows it [step by step](https://support.apple.com/102655).
+  </Step>
+  <Step title="Reinstall macOS">
+    Choose **Reinstall macOS** and follow the screen. Keep the Mac open and on power until it is done.
+  </Step>
+  <Step title="Does Recovery not start?">
+    Use a second Mac and a USB-C cable to [restore the Mac](https://support.apple.com/108900). This also puts macOS back.
+  </Step>
+  <Step title="Enroll it again">
+    Set the Mac up, then enroll it in Caspian MDM again to manage it from Caspian.
+  </Step>
+</Steps>
+
+#### Why a Mac cannot keep macOS
+
+- It is an older Intel Mac without the Apple T2 chip. Caspian knows this and asks at once.
+- It runs macOS 11 or older.
+- It cannot use the key Caspian holds for it, the bootstrap token. In our tests this happened on a Mac with FileVault off. After FileVault was turned on, the same Mac could keep macOS.
+- It started from another disk, or its startup security was lowered.
+
+**How to avoid it:** keep FileVault on and macOS up to date on every Mac.
 
 ### Assign an owner
 
@@ -72,6 +120,9 @@ When a device changes hands, Caspian offers **Review Erase** so you can erase it
   </Accordion>
   <Accordion title="Why does Lock say it happens at the next check-in?">
     Caspian sends the command to the device and the device carries it out when it next checks in. The dialog shows the status once the lock is sent.
+  </Accordion>
+  <Accordion title="I clicked Erase and nothing was erased">
+    The device can only be erased together with macOS, so Caspian asks you first. Click **Erase With macOS** to go on. Read [When macOS is erased too](#when-macos-is-erased-too) before you do.
   </Accordion>
   <Accordion title="There is no key to show">
     The key cards appear only for keys Caspian holds for that device. A one-time key that was already read does not show again until Caspian keeps a new one.
